@@ -213,11 +213,16 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   height of the screen too. The card has no title there: the ranges and the history button are in
   one row, so the graph gets the height. Before, a turned phone showed the old screen with the BG circle and the
   chips. The status (sensor, insulin, cannula, battery) opens from the *Sensor* tile.
-* The bottom menu: *Log* (the treatment history), *Statistics*, *History*, a *+* in the middle as a
-  filled button (the treatments sheet), *Scenes* and *Manage*, and the buttons that need the user (pump setup, BG
-  source, objectives, loop request, permissions). There is no *Home*: the menu belongs to the home
-  screen, so Home did nothing. It holds at most 5 buttons: when more are needed, History, then
-  Statistics, then Log give way (they are in the side menu too).
+* The bottom menu has **five places that never move**: *Log* (the treatment history), *Statistics*, a *+* in the
+  middle (the treatments sheet, a pill of 56 x 32 dp like the Material indicator), one changing place and *Manage*.
+  The changing place shows the first of these that applies: a loop request waits, the BG source has a problem,
+  permissions are missing, the pump needs setup, objectives are not finished (*Objectives 3/12*), scenes exist; when
+  none applies it shows *History*. When the first one goes away, the next one shows up, and nothing else moves. Before,
+  the number of buttons depended on how many setup buttons were visible, so the menu rearranged itself when for
+  example the objectives were finished. All of them are in the side menu too. There is no *Home*: the menu belongs to the
+  home screen, so Home did nothing. Every label has one line and one size, and the labels do not follow a system font
+  bigger than 100 %, five buttons do not fit then. A label that is still too long gets smaller instead of breaking in the
+  middle of a word. The *+* is painted behind a normal icon slot, so its label is on the same line as the others.
 * **Who gave it**, in the treatment history: each bolus and each temp basal gets a small line
   *Algorithm* (an SMB or a TBR of the loop), *Automation*, *Client: <device name>*, or *You* with the
   screen it came from (*You · Bolus wizard*, *You · Wear*, ...). It is read from the user entry log,

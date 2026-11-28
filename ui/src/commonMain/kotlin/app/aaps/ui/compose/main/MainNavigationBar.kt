@@ -1,7 +1,9 @@
 package app.aaps.ui.compose.main
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -11,23 +13,31 @@ import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemColors
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.plugin.PluginBase
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.icons.IcAutomation
@@ -36,7 +46,21 @@ import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.overview.FitText
 
+/**
+ * autoISF build: the bar of the home screen. It has five places that never move: the treatment log, Statistics,
+ * the "+" in the middle, one changing place (see below) and Manage. Before, the number of buttons and the place of the
+ * "+" depended on how many setup buttons were visible, so the bar rearranged itself each time one of them went away,
+ * for example when the objectives were finished.
+ *
+ * The fourth place shows the first of these that applies: a loop request waits, the glucose source has a problem,
+ * permissions are missing, the pump needs setup, objectives are not finished, scenes exist. When none applies it
+ * shows the history. When the first one goes away, the next one shows up. All of them are in the side menu too.
+ *
+ * Every label has one line and one size. The bar does not follow a big system font, five buttons do not fit then, and
+ * a label that is still too long gets smaller (`FitText`) instead of breaking in the middle of a word.
+ */
 @Composable
 fun MainNavigationBar(
     onManageClick: () -> Unit,
@@ -80,263 +104,195 @@ fun MainNavigationBar(
         unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
         unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
     )
+    val plusColor = MaterialTheme.colorScheme.primary
 
     // A client whose role cannot use what a button opens does not get the button: the master would refuse it.
     val role = LocalClientRole.current
-    NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surface,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        windowInsets = WindowInsets(0),
-        modifier = modifier
-    ) {
-        // autoISF build: the design the user chose: the treatment history ("Log"), Statistics, History, the treatments
-        // ("+"), then Scenes and Manage. There is no Home: the bar belongs to the home screen, so Home was always the
-        // selected place and did nothing. The single treatments (bolus, carbs, temp basal, ...) are tiles of the
-        // overview. The buttons that need the user (setup, warnings, loop request) come first: with too many buttons
-        // the labels are cut, so History, then Statistics, then the log give way. All of them are in the side menu too.
-        val showTreatmentsSheet = onTreatmentClick != null && masterOrPairedClient && role.allows(ElementType.TREATMENT.role)
-        val otherItems = listOf(
-            showTreatmentsSheet,
-            masterOrPairedClient && role.allows(ElementType.SCENE.role) && automationTotal > 0,
-            true, // Manage
-            pumpSetupPlugin != null,
-            bgSetupPlugin?.pluginDescription?.icon != null,
-            objectivesSetupPlugin?.pluginDescription?.icon != null,
-            loopActionAvailable,
-            permissionsMissing
-        ).count { it }
-        val fixedItems = (MAX_BAR_ITEMS - otherItems).coerceIn(0, 3)
-        for ((element, label) in listOf(
-            ElementType.TREATMENTS to UiStrings.nav_treatments_log,
-            ElementType.STATISTICS to CoreUiStrings.statistics,
-            ElementType.HISTORY_BROWSER to UiStrings.nav_history
-        ).take(fixedItems)) {
-            NavigationBarItem(
-                selected = false,
-                enabled = element != ElementType.TREATMENTS || treatmentsHistoryEnabled,
-                onClick = { onNavigate(NavigationRequest.Element(element)) },
-                icon = { Icon(imageVector = element.icon(), contentDescription = null, modifier = Modifier.size(24.dp)) },
-                label = { Text(text = stringResource(label), textAlign = TextAlign.Center, maxLines = 1) },
+    val showTreatmentsSheet = onTreatmentClick != null && masterOrPairedClient && role.allows(ElementType.TREATMENT.role)
+    val showScenes = masterOrPairedClient && role.allows(ElementType.SCENE.role) && automationTotal > 0
+
+    // The labels do not grow with the system font. Five buttons cannot take more on a phone.
+    val density = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = minOf(density.fontScale, MAX_LABEL_FONT_SCALE))) {
+        NavigationBar(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            windowInsets = WindowInsets(0),
+            modifier = modifier
+        ) {
+            // 1. The treatment log. It needs a profile, as in the side menu.
+            BarItem(
+                icon = ElementType.TREATMENTS.icon(),
+                label = stringResource(UiStrings.nav_treatments_log),
+                onClick = { onNavigate(NavigationRequest.Element(ElementType.TREATMENTS)) },
+                colors = navColors,
+                enabled = treatmentsHistoryEnabled
+            )
+            // 2. Statistics
+            BarItem(
+                icon = ElementType.STATISTICS.icon(),
+                label = stringResource(CoreUiStrings.statistics),
+                onClick = { onNavigate(NavigationRequest.Element(ElementType.STATISTICS)) },
                 colors = navColors
             )
-        }
-        // autoISF build: the treatments ("+") after the places, in the middle of the bar
-        if (showTreatmentsSheet && onTreatmentClick != null) NavigationBarItem(
-            selected = false,
-            onClick = onTreatmentClick,
-            // A filled square button in the primary colour, as in the design, so the actions stand out from the places
-            icon = {
-                Surface(color = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary, shape = MaterialTheme.shapes.medium) {
-                    Icon(
-                        imageVector = Icons.Filled.Add,
-                        contentDescription = null,
+            // 3. The "+" opens the treatments sheet. It is always in the middle.
+            if (showTreatmentsSheet && onTreatmentClick != null) NavigationBarItem(
+                selected = false,
+                onClick = onTreatmentClick,
+                // The pill is painted behind an icon slot of 24 dp, like the other icons. Its size does not count in the
+                // layout, so its label stands on the same line as the others. 56 x 32 dp is the size of the M3 indicator.
+                icon = {
+                    Box(
+                        contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .padding(TREATMENT_ICON_PADDING)
-                            .size(TREATMENT_ICON_SIZE)
-                    )
-                }
-            },
-            label = { Text(text = stringResource(CoreUiStrings.treatments), textAlign = TextAlign.Center, maxLines = 1) },
-            colors = navColors
-        )
-
-        // Scenes/automation button — visible whenever scenes or automation items exist on a paired
-        // client (regardless of pump/loop/profile state). The badge counts only items the user can act
-        // on right now; gated items are visible inside the sheet, dimmed with reason.
-        if (masterOrPairedClient && role.allows(ElementType.SCENE.role) && automationTotal > 0) {
-            NavigationBarItem(
-                selected = false,
-                modifier = Modifier.badgeState(
-                    if (automationCount > 0) stringResource(UiStrings.a11y_badge_available, automationCount) else null
-                ),
-                onClick = onAutomationClick,
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            if (automationCount > 0) {
-                                Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
-                                    Text(text = automationCount.toString())
-                                }
+                            .size(ICON_SIZE)
+                            .drawBehind {
+                                val pill = Size(TREATMENT_PILL_WIDTH.toPx(), TREATMENT_PILL_HEIGHT.toPx())
+                                drawRoundRect(
+                                    color = plusColor,
+                                    topLeft = Offset((size.width - pill.width) / 2, (size.height - pill.height) / 2),
+                                    size = pill,
+                                    cornerRadius = CornerRadius(TREATMENT_PILL_HEIGHT.toPx() / 2)
+                                )
                             }
-                        }
                     ) {
-                        Icon(
-                            imageVector = IcAutomation,
-                            contentDescription = stringResource(CoreUiStrings.scenes),
-                            modifier = Modifier.size(24.dp)
-                        )
+                        Icon(imageVector = Icons.Filled.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(ICON_SIZE))
                     }
                 },
-                label = { Text(text = stringResource(CoreUiStrings.scenes), textAlign = TextAlign.Center) },
+                label = { FitText(stringResource(CoreUiStrings.treatments), MaterialTheme.typography.labelMedium, LocalContentColor.current) },
                 colors = navColors
             )
-        }
 
-        // Manage action button (opens bottom sheet)
-        NavigationBarItem(
-            selected = false,
-            onClick = onManageClick,
-            icon = {
-                Icon(
-                    imageVector = Icons.Default.ManageAccounts,
-                    contentDescription = stringResource(CoreUiStrings.manage)
+            // 4. The place that shows what needs the user now. The first that applies wins.
+            val bgIcon = bgSetupPlugin?.pluginDescription?.icon
+            val objectivesIcon = objectivesSetupPlugin?.pluginDescription?.icon
+            when {
+                // A suggestion of the open loop waits. The badge is a constant "1", spoken so it matches.
+                loopActionAvailable                    -> BarItem(
+                    icon = Icons.Default.PlayCircle,
+                    label = stringResource(UiStrings.loop_accept_nav_label),
+                    onClick = onLoopActionClick,
+                    colors = navColors,
+                    modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_available, 1)),
+                    badge = { Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) { Text(text = "1") } }
                 )
-            },
-            label = { Text(text = stringResource(CoreUiStrings.manage), textAlign = TextAlign.Center) },
-            colors = navColors
-        )
 
-        // Pump setup (visible only when pump not initialized and has compose content)
-        if (pumpSetupPlugin != null) {
-            val label = pumpSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: pumpSetupPlugin.name
-            NavigationBarItem(
-                selected = false,
-                modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_attention)),
-                onClick = { onNavigate(NavigationRequest.Plugin(pumpSetupPlugin::class.simpleName.orEmpty())) },
-                icon = {
-                    BadgedBox(
-                        badge = { Badge { Text("!") } }
-                    ) {
-                        Icon(
-                            imageVector = pumpSetupPlugin.pluginDescription.icon ?: Pump,
-                            contentDescription = label,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = label, textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // BG source shortcut (visible when BG quality check reports FLAT or DOUBLED)
-        val bgIcon = bgSetupPlugin?.pluginDescription?.icon
-        if (bgSetupPlugin != null && bgIcon != null) {
-            val label = bgSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: bgSetupPlugin.name
-            NavigationBarItem(
-                selected = false,
-                // The quality problem, or a bare "action needed" when the badge is only an exclamation
-                // mark. bgQualityBadgeDescription used to sit on the Icon below, inside the slot
-                // Material3 clears, so it was never spoken.
-                modifier = Modifier.badgeState(bgQualityBadgeDescription ?: stringResource(UiStrings.a11y_badge_attention)),
-                onClick = { onNavigate(NavigationRequest.Plugin(bgSetupPlugin::class.simpleName.orEmpty())) },
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            if (bgQualityBadgeIcon != null) {
-                                Badge(containerColor = Color.Transparent) {
-                                    Icon(
-                                        imageVector = bgQualityBadgeIcon,
-                                        // Decorative here: its meaning is on the item as a state above.
-                                        contentDescription = null,
-                                        tint = bgQualityBadgeTint,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                }
-                            } else {
-                                Badge { Text("!") }
+                // The BG quality check reports FLAT or DOUBLED
+                bgSetupPlugin != null && bgIcon != null -> BarItem(
+                    icon = bgIcon,
+                    label = bgSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: bgSetupPlugin.name,
+                    onClick = { onNavigate(NavigationRequest.Plugin(bgSetupPlugin::class.simpleName.orEmpty())) },
+                    colors = navColors,
+                    // The quality problem, or a bare "action needed" when the badge is only an exclamation mark.
+                    // It is set here because Material3 clears the semantics of the icon slot, so a description
+                    // inside the badge is never spoken.
+                    modifier = Modifier.badgeState(bgQualityBadgeDescription ?: stringResource(UiStrings.a11y_badge_attention)),
+                    badge = {
+                        if (bgQualityBadgeIcon != null) {
+                            Badge(containerColor = Color.Transparent) {
+                                // Decorative here: its meaning is on the item as a state.
+                                Icon(imageVector = bgQualityBadgeIcon, contentDescription = null, tint = bgQualityBadgeTint, modifier = Modifier.size(BADGE_ICON_SIZE))
                             }
+                        } else {
+                            Badge { Text("!") }
                         }
-                    ) {
-                        Icon(
-                            imageVector = bgIcon,
-                            contentDescription = label,
-                            modifier = Modifier.size(24.dp)
-                        )
                     }
-                },
-                label = { Text(text = label, textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Objectives progress (visible while any objective is not yet accomplished)
-        val objectivesIcon = objectivesSetupPlugin?.pluginDescription?.icon
-        if (objectivesSetupPlugin != null && objectivesIcon != null) {
-            val label = objectivesSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: objectivesSetupPlugin.name
-            NavigationBarItem(
-                selected = false,
-                // "9 of 10 done", so a blind user hears why this button is on her screen at all.
-                modifier = Modifier.badgeState(objectivesProgressDescription ?: stringResource(UiStrings.a11y_badge_attention)),
-                onClick = { onNavigate(NavigationRequest.Plugin(objectivesSetupPlugin::class.simpleName.orEmpty())) },
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            if (objectivesProgressText != null) {
-                                Badge(
-                                    containerColor = AapsTheme.generalColors.statusWarning,
-                                    contentColor = Color.Black
-                                ) { Text(text = objectivesProgressText) }
-                            } else {
-                                Badge(
-                                    containerColor = AapsTheme.generalColors.statusWarning,
-                                    contentColor = Color.Black
-                                ) { Text("!") }
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = objectivesIcon,
-                            contentDescription = label,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = label, textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Loop accept action (visible only when AAPS has a pending suggestion in open loop)
-        if (loopActionAvailable) {
-            NavigationBarItem(
-                selected = false,
-                // The badge is a constant "1": one suggestion is waiting. Spoken so it matches.
-                modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_available, 1)),
-                onClick = onLoopActionClick,
-                icon = {
-                    BadgedBox(
-                        badge = {
-                            Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) {
-                                Text(text = "1")
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PlayCircle,
-                            contentDescription = stringResource(UiStrings.loop_accept_nav_label),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                },
-                label = { Text(text = stringResource(UiStrings.loop_accept_nav_label), textAlign = TextAlign.Center) },
-                colors = navColors
-            )
-        }
-
-        // Permissions (visible only when some are missing)
-        if (permissionsMissing) {
-            NavigationBarItem(
-                selected = false,
-                // The badge is a bare dot, so there is nothing to read even in the unmerged tree.
-                modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_attention)),
-                onClick = onPermissionsClick,
-                icon = {
-                    BadgedBox(badge = { Badge() }) {
-                        Icon(
-                            imageVector = Icons.Default.GppMaybe,
-                            contentDescription = stringResource(UiStrings.permission_sheet_title),
-                        )
-                    }
-                },
-                label = { Text(text = stringResource(UiStrings.permission_nav_label), textAlign = TextAlign.Center) },
-                colors = navColors.copy(
-                    unselectedIconColor = MaterialTheme.colorScheme.error,
-                    unselectedTextColor = MaterialTheme.colorScheme.error,
                 )
+
+                // The badge is a bare dot, so there is nothing to read even in the unmerged tree
+                permissionsMissing                     -> BarItem(
+                    icon = Icons.Default.GppMaybe,
+                    label = stringResource(UiStrings.permission_nav_label),
+                    onClick = onPermissionsClick,
+                    colors = navColors.copy(
+                        unselectedIconColor = MaterialTheme.colorScheme.error,
+                        unselectedTextColor = MaterialTheme.colorScheme.error
+                    ),
+                    modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_attention)),
+                    badge = { Badge() }
+                )
+
+                // The pump is not initialized and its plugin has a setup screen
+                pumpSetupPlugin != null                -> BarItem(
+                    icon = pumpSetupPlugin.pluginDescription.icon ?: Pump,
+                    label = pumpSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: pumpSetupPlugin.name,
+                    onClick = { onNavigate(NavigationRequest.Plugin(pumpSetupPlugin::class.simpleName.orEmpty())) },
+                    colors = navColors,
+                    modifier = Modifier.badgeState(stringResource(UiStrings.a11y_badge_attention)),
+                    badge = { Badge { Text("!") } }
+                )
+
+                // Some objective is not accomplished yet
+                objectivesSetupPlugin != null && objectivesIcon != null -> BarItem(
+                    icon = objectivesIcon,
+                    label = objectivesSetupPlugin.pluginDescription.pluginName?.let { stringResource(it) } ?: objectivesSetupPlugin.name,
+                    onClick = { onNavigate(NavigationRequest.Plugin(objectivesSetupPlugin::class.simpleName.orEmpty())) },
+                    colors = navColors,
+                    // "9 of 10 done", so a blind user hears why this button is on the screen at all
+                    modifier = Modifier.badgeState(objectivesProgressDescription ?: stringResource(UiStrings.a11y_badge_attention)),
+                    badge = {
+                        Badge(containerColor = AapsTheme.generalColors.statusWarning, contentColor = Color.Black) { Text(text = objectivesProgressText ?: "!") }
+                    }
+                )
+
+                // Scenes exist. The badge counts only the items the user can act on right now, the others are dimmed
+                // with a reason inside the sheet.
+                showScenes                             -> BarItem(
+                    icon = IcAutomation,
+                    label = stringResource(CoreUiStrings.scenes),
+                    onClick = onAutomationClick,
+                    colors = navColors,
+                    modifier = Modifier.badgeState(if (automationCount > 0) stringResource(UiStrings.a11y_badge_available, automationCount) else null),
+                    badge = {
+                        if (automationCount > 0) {
+                            Badge(containerColor = AapsTheme.generalColors.statusNormal, contentColor = Color.Black) { Text(text = automationCount.toString()) }
+                        }
+                    }
+                )
+
+                else                                   -> BarItem(
+                    icon = ElementType.HISTORY_BROWSER.icon(),
+                    label = stringResource(UiStrings.nav_history),
+                    onClick = { onNavigate(NavigationRequest.Element(ElementType.HISTORY_BROWSER)) },
+                    colors = navColors
+                )
+            }
+
+            // 5. Manage opens a bottom sheet
+            BarItem(
+                icon = Icons.Default.ManageAccounts,
+                label = stringResource(CoreUiStrings.manage),
+                onClick = onManageClick,
+                colors = navColors
             )
         }
     }
+}
+
+/** One place of the bar: an icon with an optional badge and a label of one line. */
+@Composable
+private fun RowScope.BarItem(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    colors: NavigationBarItemColors,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    badge: (@Composable BoxScope.() -> Unit)? = null
+) {
+    NavigationBarItem(
+        selected = false,
+        enabled = enabled,
+        onClick = onClick,
+        modifier = modifier,
+        icon = {
+            if (badge == null) Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(ICON_SIZE))
+            else BadgedBox(badge = badge) { Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(ICON_SIZE)) }
+        },
+        // The colour of the slot (grey, red for a warning, dimmed when disabled), because FitText does not take it itself
+        label = { FitText(label, MaterialTheme.typography.labelMedium, LocalContentColor.current) },
+        colors = colors
+    )
 }
 
 /**
@@ -359,9 +315,12 @@ fun MainNavigationBar(
 private fun Modifier.badgeState(state: String?): Modifier =
     if (state != null) semantics { stateDescription = state } else this
 
-/** autoISF build: more buttons than this make the labels too narrow on a phone (seen at 411 dp with eight). */
-private const val MAX_BAR_ITEMS = 5
+/** autoISF build: the labels do not follow a system font bigger than this. Five buttons would not fit. */
+private const val MAX_LABEL_FONT_SCALE = 1.0f
 
-/** autoISF build: the "+" of the treatments is a little larger than the other icons, it is the main button. */
-private val TREATMENT_ICON_SIZE = 24.dp
-private val TREATMENT_ICON_PADDING = 6.dp
+private val ICON_SIZE = 24.dp
+private val BADGE_ICON_SIZE = 16.dp
+
+/** autoISF build: the "+" is a pill of the size of the M3 indicator, painted behind a normal icon slot. */
+private val TREATMENT_PILL_WIDTH = 56.dp
+private val TREATMENT_PILL_HEIGHT = 32.dp

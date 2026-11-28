@@ -1,6 +1,25 @@
 package app.aaps.ui.compose.overview
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import app.aaps.core.interfaces.navigation.ElementType
+import app.aaps.core.interfaces.notifications.NotificationLevel
+import app.aaps.core.ui.compose.navigation.icon
+import app.aaps.ui.compose.main.MainNavigationBar
+import app.aaps.ui.compose.notificationsSheet.NotificationFab
+import app.aaps.ui.compose.quickLaunch.QuickLaunchAction
+import app.aaps.ui.compose.quickLaunch.QuickLaunchToolbar
+import app.aaps.ui.compose.quickLaunch.ResolvedQuickLaunchItem
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -301,6 +320,63 @@ class OverviewScreenshotTest {
         val dir = File("build/screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+
+    /**
+     * autoISF build: the overview with the chrome of the real main screen over it, as MainScreen builds it: the bottom
+     * bar, the quick launch pill 8 dp over the bar and the notification button at the right. [scrolled] shows the end of
+     * the content, where the last card meets the bars.
+     */
+    private fun renderChrome(name: String, scrolled: Boolean, pill: Boolean, notifications: Int) {
+        val graph = vm.graphViewModel
+        val chips = vm.chipsViewModel
+        val manage = vm.manageViewModel
+        val status = vm.awaitStatusItems()
+        compose.setAapsContent(screen) {
+            var barHeightPx by remember { mutableIntStateOf(0) }
+            val density = LocalDensity.current
+            val barHeight = with(density) { barHeightPx.toDp() }
+            Box(modifier = Modifier.fillMaxSize()) {
+                OverviewScreenStacked(
+                    profileName = "Profile A", isProfileModified = true, profileProgress = 0.4f,
+                    tempTargetText = "100", tempTargetState = TempTargetChipState.None, tempTargetProgress = 0f, tempTargetReason = null,
+                    runningMode = RM.Mode.CLOSED_LOOP, runningModeText = "Closed Loop",
+                    isSimpleMode = false,
+                    graphViewModel = graph, chipsViewModel = chips, manageViewModel = manage, statusViewModel = status,
+                    statusLightsDef = statusLightsDef, onNavigate = {}, onIobChipClick = {}, paddingValues = PaddingValues(bottom = barHeight)
+                )
+                if (notifications > 0) NotificationFab(
+                    notificationCount = notifications, highestLevel = NotificationLevel.NORMAL, onClick = {},
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 72.dp + barHeight)
+                )
+                if (pill) QuickLaunchToolbar(
+                    items = listOf(
+                        ResolvedQuickLaunchItem(QuickLaunchAction.StaticAction(ElementType.BOLUS_WIZARD), "Calculator", ElementType.BOLUS_WIZARD.icon()),
+                        ResolvedQuickLaunchItem(QuickLaunchAction.StaticAction(ElementType.QUICK_LAUNCH_CONFIG), "Quick launch", ElementType.QUICK_LAUNCH_CONFIG.icon())
+                    ),
+                    onActionClick = {},
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = barHeight + 8.dp)
+                )
+                val barModifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { if (it.height > 0) barHeightPx = it.height }
+                MainNavigationBar(onManageClick = {}, onTreatmentClick = {}, modifier = barModifier)
+            }
+        }
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(2_000)
+        compose.waitForIdle()
+        if (scrolled) repeat(5) {
+            compose.onRoot().performTouchInput { swipeUp(startY = bottom * 0.7f, endY = top + 10f) }
+            compose.waitForIdle()
+        }
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        val dir = File("build/screenshots").apply { mkdirs() }
+        File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test @Config(qualifiers = "uk-w393dp-h852dp-port-xxhdpi", fontScale = 1.0f)
+    fun chromeTopLight() { fill(false); renderChrome("20_chrome_top_light", scrolled = false, pill = true, notifications = 2) }
+
+    @Test @Config(qualifiers = "uk-w393dp-h852dp-port-night-xxhdpi", fontScale = 1.0f)
+    fun chromeEndDark() { fill(false); dark(); renderChrome("21_chrome_end_dark", scrolled = true, pill = true, notifications = 2) }
 
     @Test @Config(qualifiers = "w393dp-h852dp-port-xxhdpi")
     fun portraitDefaultLight() { fill(false); render("01_portrait_default_light", false) }
