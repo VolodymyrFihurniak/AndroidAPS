@@ -97,9 +97,6 @@ internal fun <T> LoadingSheet(load: suspend () -> T, onDismiss: () -> Unit, body
     }
 }
 
-private val PERCENT_CHOICES = listOf(0, 50, 80, 120, 150)
-private const val PERCENT_DEFAULT = 2
-private val TBR_MINUTES = listOf(30, 60, 120, 240)
 private val PROFILE_PERCENT = listOf(80, 90, 100, 110, 120)
 private val PROFILE_MINUTES = listOf(0, 60, 120, 240)
 private val CARB_STEPS = listOf(5, 10, 20, 50)
@@ -107,7 +104,7 @@ private val CARB_TIMES = listOf(0, 15, 30, -15)
 private val INSULIN_STEPS = listOf(0.5, 1.0, 2.0)
 
 @Composable
-private fun durationText(minutes: Int): String = when {
+internal fun durationText(minutes: Int): String = when {
     minutes == 0       -> stringResource(UiStrings.sheet_no_end)
     minutes % 60 == 0  -> stringResource(UiStrings.sheet_hours, minutes / 60)
     else               -> stringResource(CoreUiStrings.format_mins, minutes)
@@ -380,8 +377,6 @@ internal fun IobSheetBody(state: IobSheetState, onDetails: () -> Unit) {
 
 @Composable
 internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsAllowed: Boolean, onStart: (Int, Int) -> Unit, onCancel: () -> Unit, onProfile: () -> Unit) {
-    var percent by remember { mutableIntStateOf(PERCENT_DEFAULT) }
-    var minutes by remember { mutableIntStateOf(1) }
     val basalColor = AapsTheme.elementColors.tempBasal
     val running = state.runningProgress != null
     TileSheetBody(
@@ -431,21 +426,7 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
                 SheetCaption(stringResource(UiStrings.sheet_basal_changes))
                 state.changes.forEach { (change, duration) -> SheetValue(change, duration) }
             }
-        if (state.canSetTempBasal)
-            SheetCard {
-                SheetTitle(stringResource(UiStrings.sheet_basal_own), if (state.loopMayChange) stringResource(UiStrings.sheet_basal_own_sub) else "")
-                SheetChips(PERCENT_CHOICES.map { stringResource(UiStrings.sheet_percent, it) }, percent, commandsAllowed) { percent = it }
-                SheetCaption(stringResource(UiStrings.sheet_for))
-                SheetChips(TBR_MINUTES.map { durationText(it) }, minutes, commandsAllowed) { minutes = it }
-                Button(onClick = { onStart(PERCENT_CHOICES[percent], TBR_MINUTES[minutes]) }, enabled = commandsAllowed, modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        stringResource(
-                            UiStrings.sheet_basal_start_rate, PERCENT_CHOICES[percent], durationText(TBR_MINUTES[minutes]),
-                            stringResource(CoreUiStrings.pump_base_basal_rate, state.profileRate * PERCENT_CHOICES[percent] / 100.0)
-                        )
-                    )
-                }
-            }
+        if (state.canSetTempBasal) OwnTempBasalCard(state, commandsAllowed, onStart)
         SheetLink(stringResource(UiStrings.sheet_basal_profile_link), onProfile)
     }
 }

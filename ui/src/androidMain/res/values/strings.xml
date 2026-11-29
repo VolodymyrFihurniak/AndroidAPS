@@ -592,6 +592,39 @@
     <string name="sheet_for" comment="Before a choice of durations">For</string>
     <string name="sheet_basal_profile_link">Basal rates of the profile</string>
     <string name="sheet_basal_pump_old" comment="%1$d=minutes since the pump last answered. Example: Last data from the pump 35 min ago">Last data from the pump %1$d min ago</string>
+    <string name="own_value">Value</string>
+    <string name="own_start_pick">Pick a value</string>
+    <string name="own_start_fix">Fix the value</string>
+    <string name="own_hint_percent" comment="%1$d=step of the pump in percent. Example: Step of the pump: 10 %">Type a value, pick a chip or use the advice. Step of the pump: %1$d %%.</string>
+    <string name="own_hint_rate" comment="%1$s=step of the pump as a basal rate with unit. Example: Step of the pump: 0.05 U/h">Type a value, pick a chip or use the advice. Step of the pump: %1$s.</string>
+    <string name="own_snap_percent" comment="%1$d=step of the pump in percent, %2$d=percent that the pump will set. Example: The pump works in steps of 10 %. It will be 140 %.">The pump works in steps of %1$d %%. It will be %2$d %%.</string>
+    <string name="own_snap_rate" comment="%1$s=step of the pump as a basal rate with unit, %2$s=rate that the pump will set. Example: The pump works in steps of 0.05 U/h. It will be 0.55 U/h.">The pump works in steps of %1$s. It will be %2$s.</string>
+    <string name="own_effect_up" comment="%1$s=rate that will run, %2$s=difference to the profile basal (rate with unit), %3$s=insulin with unit, %4$s=duration. Example: 0.52 U/h · 0.12 U/h above the profile · 0.24 U more in 2 h">%1$s · %2$s above the profile · %3$s more in %4$s</string>
+    <string name="own_effect_down" comment="%1$s=rate that will run, %2$s=difference to the profile basal (rate with unit), %3$s=insulin with unit, %4$s=duration. Example: 0.20 U/h · 0.20 U/h below the profile · 0.40 U less in 2 h">%1$s · %2$s below the profile · %3$s less in %4$s</string>
+    <string name="own_effect_same" comment="%1$s=rate that will run. Example: 0.40 U/h · same as the profile">%1$s · same as the profile</string>
+    <string name="own_err_number">Type a number.</string>
+    <string name="own_err_max" comment="%1$s=the highest value (percent or rate with unit), %2$s=who sets the limit. Example: Not more than 500 % (limit of the pump).">Not more than %1$s (%2$s).</string>
+    <string name="own_err_max_pump" comment="Who sets the limit of a temp basal">limit of the pump</string>
+    <string name="own_err_max_settings" comment="Who sets the limit of a temp basal">max basal in the settings</string>
+    <string name="own_warn_low" comment="%1$s=the low mark of glucose with unit">Glucose or the prediction is below %1$s. Do not raise the basal.</string>
+    <string name="own_warn_more" comment="%1$d=percent of the advice">Advice is %1$d %%. You set more.</string>
+    <string name="own_warn_less" comment="%1$d=percent of the advice">Advice is %1$d %%. You set less.</string>
+    <string name="own_adv_head" comment="%1$d=percent, %2$s=duration. Example: Advice: 130 % for 2 h">Advice: %1$d %% for %2$s</string>
+    <string name="own_adv_keep">No change needed</string>
+    <string name="own_adv_none">No advice</string>
+    <string name="own_adv_hold">Do not raise the basal</string>
+    <string name="own_adv_use" comment="%1$d=percent. Button that puts the advice into the field. Example: Use 130 %">Use %1$d %%</string>
+    <string name="own_adv_delta_up" comment="%1$s=difference to the profile basal (rate with unit), %2$s=insulin with unit. Example: 0.12 U/h above the profile · 0.24 U more in total">%1$s above the profile · %2$s more in total</string>
+    <string name="own_adv_delta_down" comment="%1$s=difference to the profile basal (rate with unit), %2$s=insulin with unit. Example: 0.32 U/h below the profile · 0.32 U less in total">%1$s below the profile · %2$s less in total</string>
+    <string name="own_adv_why_up" comment="%1$s=predicted glucose with unit, %2$s=target with unit, %3$s=insulin with unit, %4$s=time since the run. Example: Prediction 7.6 mmol/l, target 6.0 mmol/l. About 0.27 U more is needed. Loop run 3 min ago.">Prediction %1$s, target %2$s. About %3$s more is needed. Loop run %4$s.</string>
+    <string name="own_adv_why_up_smb" comment="%1$s=predicted glucose with unit, %2$s=target with unit, %3$s=insulin with unit, %4$s=SMB of the run with unit, %5$s=time since the run">Prediction %1$s, target %2$s. About %3$s more is needed after the SMB of %4$s. Loop run %5$s.</string>
+    <string name="own_adv_why_down" comment="%1$s=predicted glucose with unit, %2$s=target with unit, %3$s=insulin with unit, %4$s=time since the run. Example: Prediction 5.2 mmol/l, target 6.0 mmol/l. About 0.29 U too much. Loop run 2 min ago.">Prediction %1$s, target %2$s. About %3$s too much. Loop run %4$s.</string>
+    <string name="own_adv_why_low" comment="%1$s=lowest predicted glucose with unit, %2$s=time until then, %3$s=insulin with unit. Example: Prediction falls to 3.5 mmol/l in 35 min. About 0.89 U too much. The basal acts slowly.">Prediction falls to %1$s in %2$s. About %3$s too much. The basal acts slowly.</string>
+    <string name="own_adv_why_low_now" comment="%1$s=the low mark of glucose with unit, %2$s=insulin with unit">Glucose is below %1$s now. About %2$s too much. The basal acts slowly.</string>
+    <string name="own_adv_why_hold" comment="%1$s=the low mark of glucose with unit">Glucose or the prediction is below %1$s.</string>
+    <string name="own_adv_why_keep" comment="%1$s=predicted glucose with unit, %2$s=target with unit, %3$s=time since the run. Example: Prediction 6.3 mmol/l, target 6.0 mmol/l. Loop run 2 min ago.">Prediction %1$s, target %2$s. Loop run %3$s.</string>
+    <string name="own_adv_why_none">No loop run or no glucose value.</string>
+    <string name="own_adv_why_none_old" comment="%1$s=time since the run. Example: The last loop run was 25 min ago. The advice needs a run of the last 15 minutes.">The last loop run was %1$s. The advice needs a run of the last 15 minutes.</string>
     <string name="sheet_basal_tbr" comment="%1$s=basal rate with unit. Example: 0.94 U/h (temp basal)">%1$s (temp basal)</string>
     <string name="sheet_tbr_percent" comment="%1$d=percent. Example: TBR 110 %">TBR %1$d %%</string>
     <string name="sheet_tbr_rate" comment="%1$s=basal rate with unit. Example: TBR 0.50 U/h">TBR %1$s</string>

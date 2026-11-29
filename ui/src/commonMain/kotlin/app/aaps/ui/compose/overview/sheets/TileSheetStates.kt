@@ -117,7 +117,11 @@ data class BasalSheetState(
     /** True in closed loop: the loop may change a temp basal of the user */
     val loopMayChange: Boolean = false,
     /** Whether the pump takes temp basals at all */
-    val canSetTempBasal: Boolean = true
+    val canSetTempBasal: Boolean = true,
+    /** What the last run of the algorithm says, for the advice of the card "Own temp basal"; null when it could not be read */
+    val adviceFacts: BasalAdviceFacts? = null,
+    /** What the pump and the settings allow for a temp basal */
+    val limits: TbrLimits = TbrLimits()
 )
 
 /** A clock time on a time axis: the point index and the label, e.g. 21:00. */

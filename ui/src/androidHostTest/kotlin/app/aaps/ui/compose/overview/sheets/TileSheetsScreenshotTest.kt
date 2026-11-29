@@ -9,8 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.TT
@@ -64,13 +68,16 @@ class TileSheetsScreenshotTest {
         screen = AapsScreenFixture()
     }
 
-    private fun shot(name: String, dark: Boolean, content: @Composable () -> Unit) {
+    /** [after] is what a person does on the drawn sheet before the picture is taken */
+    private fun shot(name: String, dark: Boolean, after: () -> Unit = {}, content: @Composable () -> Unit) {
         if (dark) whenever(screen.preferences.observe(StringKey.GeneralDarkMode)).thenReturn(MutableStateFlow("dark"))
         compose.setAapsContent(screen) {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column(modifier = Modifier.padding(top = 24.dp)) { content() }
             }
         }
+        compose.waitForIdle()
+        after()
         compose.waitForIdle()
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         val dir = File("build/screenshots").apply { mkdirs() }
@@ -153,6 +160,56 @@ class TileSheetsScreenshotTest {
 
     private fun basal(dark: Boolean) = basalReal("06_basal", dark)
 
+    private fun click(text: String) {
+        compose.onNodeWithText(text).performClick()
+        compose.waitForIdle()
+    }
+
+    private fun type(text: String) {
+        compose.onNode(hasSetTextAction()).performTextInput(text)
+        compose.waitForIdle()
+    }
+
+    /** The card "Own temp basal" alone, in one of its states: [prepare] sets the last loop run, [steps] are the taps */
+    private fun own(name: String, dark: Boolean, prepare: TileSheetSourceFixture.() -> Unit = {}, steps: () -> Unit = {}) {
+        val fixture = TileSheetSourceFixture(screen).apply(prepare)
+        val state = runBlocking { fixture.source().basalSheet() }
+        shot("07_own_$name", dark, after = steps) {
+            Column(modifier = Modifier.padding(horizontal = 12.dp)) { OwnTempBasalCard(state, true) { _, _ -> } }
+        }
+    }
+
+    /** Raising: the loop still needs insulin after its SMB, 2 h chosen */
+    private fun ownRaise(dark: Boolean) = own("raise", dark, steps = { click("2 h") })
+
+    /** The advice was taken over with the "Use" button */
+    private fun ownFilled(dark: Boolean) = own("filled", dark, steps = { click("Use 130 %") })
+
+    /** A value far above the advice */
+    private fun ownFar(dark: Boolean) = own("far", dark, steps = { click("2 h"); type("250") })
+
+    /** A typed percent, shown in U/h */
+    private fun ownUnits(dark: Boolean) = own("units", dark, steps = { type("120"); click("U/h") })
+
+    /** Lowering: the prediction ends below the target */
+    private fun ownLower(dark: Boolean) = own("lower", dark, prepare = { lastRun(eventual = 93.0, smb = 0.0) })
+
+    /** The prediction goes below the low mark: no raise, a raise typed is warned about */
+    private fun ownLow(dark: Boolean) = own(
+        "low", dark,
+        prepare = { lastRun(bg = 140.0, eventual = 131.0, curve = (0..24).map { if (it <= 7) 140 - 11 * it else 63 + 4 * (it - 7) }) },
+        steps = { type("120") }
+    )
+
+    /** Prediction in range: nothing to change */
+    private fun ownKeep(dark: Boolean) = own("keep", dark, prepare = { lastRun(eventual = 108.0, smb = 0.0) })
+
+    /** The last run is too old */
+    private fun ownNoData(dark: Boolean) = own("nodata", dark, prepare = { lastRun(minutesAgo = 25) })
+
+    /** Over the limit of the pump */
+    private fun ownLimit(dark: Boolean) = own("limit", dark, steps = { type("600") })
+
     private fun basalNone(dark: Boolean) = basalReal("06b_basal_none", dark) { noTbrNow() }
 
     private fun basalOld(dark: Boolean) = basalReal("06c_basal_old_data", dark) { pumpAnswered(minutesAgo = 45) }
@@ -190,14 +247,34 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun carbsLight() = carbs(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun iobDark() = iob(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun iobLight() = iob(false)
-    @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun basalDark() = basal(true)
-    @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun basalLight() = basal(false)
-    @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun basalNoneDark() = basalNone(true)
-    @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun basalNoneLight() = basalNone(false)
-    @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun basalOldDark() = basalOld(true)
-    @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun basalOldLight() = basalOld(false)
-    @Test @Config(qualifiers = "w393dp-h1300dp-port-night-xxhdpi", fontScale = 1.5f) fun basalBigDark() = basalBig(true)
-    @Test @Config(qualifiers = "w393dp-h1300dp-port-xxhdpi", fontScale = 1.5f) fun basalBigLight() = basalBig(false)
+    @Test @Config(qualifiers = "w393dp-h1900dp-port-night-xxhdpi") fun basalDark() = basal(true)
+    @Test @Config(qualifiers = "w393dp-h1900dp-port-xxhdpi") fun basalLight() = basal(false)
+    @Test @Config(qualifiers = "w393dp-h1900dp-port-night-xxhdpi") fun basalNoneDark() = basalNone(true)
+    @Test @Config(qualifiers = "w393dp-h1900dp-port-xxhdpi") fun basalNoneLight() = basalNone(false)
+    @Test @Config(qualifiers = "w393dp-h1900dp-port-night-xxhdpi") fun basalOldDark() = basalOld(true)
+    @Test @Config(qualifiers = "w393dp-h1900dp-port-xxhdpi") fun basalOldLight() = basalOld(false)
+    @Test @Config(qualifiers = "w393dp-h2600dp-port-night-xxhdpi", fontScale = 1.5f) fun basalBigDark() = basalBig(true)
+    @Test @Config(qualifiers = "w393dp-h2600dp-port-xxhdpi", fontScale = 1.5f) fun basalBigLight() = basalBig(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownRaiseDark() = ownRaise(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownRaiseLight() = ownRaise(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownFilledDark() = ownFilled(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownFilledLight() = ownFilled(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownFarDark() = ownFar(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownFarLight() = ownFar(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownUnitsDark() = ownUnits(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownUnitsLight() = ownUnits(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownLowerDark() = ownLower(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownLowerLight() = ownLower(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownLowDark() = ownLow(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownLowLight() = ownLow(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownKeepDark() = ownKeep(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownKeepLight() = ownKeep(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownNoDataDark() = ownNoData(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownNoDataLight() = ownNoData(false)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun ownLimitDark() = ownLimit(true)
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun ownLimitLight() = ownLimit(false)
+    @Test @Config(qualifiers = "w393dp-h1700dp-port-night-xxhdpi", fontScale = 1.5f) fun ownFarBigDark() = own("far_font15", true, steps = { click("2 h"); type("250") })
+    @Test @Config(qualifiers = "w393dp-h1700dp-port-xxhdpi", fontScale = 1.5f) fun ownFarBigLight() = own("far_font15", false, steps = { click("2 h"); type("250") })
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun suppliesDark() = supplies(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun suppliesLight() = supplies(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun profileDark() = profile(true)

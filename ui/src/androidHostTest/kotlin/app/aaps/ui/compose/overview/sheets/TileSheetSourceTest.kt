@@ -5,7 +5,9 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import app.aaps.core.data.model.RM
+import app.aaps.core.data.pump.defs.PumpDescription
 import app.aaps.core.keys.IntKey
+import app.aaps.core.objects.constraints.ConstraintObject
 import app.aaps.ui.compose.testing.TileSheetSourceFixture
 import app.aaps.ui.compose.testing.setAapsContent
 import kotlinx.coroutines.runBlocking
@@ -16,6 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.kotlin.any
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -135,6 +138,76 @@ class TileSheetSourceTest {
         val s = basal()
         assertEquals(0.0, number(s.rateText), 0.0)
         assertTrue(s.warningText.isNotEmpty())
+    }
+
+    @Test
+    fun adviceFactsComeFromTheLastRun() {
+        val facts = basal().adviceFacts!!
+        assertTrue(facts.usable)
+        // The prediction goes from 150 to 137 against the target 108. The loop gave 0.30 U, so about 0.28 U are still needed.
+        assertEquals(0.28, facts.neededUnits, 0.01)
+        assertEquals(0.30, facts.smbUnits, 0.0001)
+        assertEquals("137 mg/dl", facts.basisText)
+        assertEquals("108 mg/dl", facts.targetText)
+        assertEquals("72 mg/dl", facts.lowText)
+        assertEquals("3 min ago", facts.ageText)
+    }
+
+    @Test
+    fun noRunGivesNoAdvice() {
+        fixture.noRun()
+        val facts = basal().adviceFacts!!
+        assertEquals(false, facts.usable)
+        assertEquals("", facts.ageText)
+    }
+
+    @Test
+    fun anOldRunGivesNoAdvice() {
+        fixture.lastRun(minutesAgo = 25)
+        val facts = basal().adviceFacts!!
+        assertEquals(false, facts.usable)
+        assertEquals("25 min ago", facts.ageText)
+    }
+
+    @Test
+    fun aPumpWithoutTempBasalHasNoAdvice() {
+        fixture.overview.pumpDescription.isTempBasalCapable = false
+        val s = basal()
+        assertNull(s.adviceFacts)
+        assertEquals(false, s.canSetTempBasal)
+    }
+
+    @Test
+    fun theLimitIsTheOneOfThePump() {
+        val limits = basal().limits
+        assertTrue(limits.isPercentPump)
+        assertEquals(10, limits.percentStep)
+        assertEquals(500, limits.maxPercent)
+        assertTrue(limits.maxIsPump)
+    }
+
+    @Test
+    fun aLowerMaxBasalOfTheSettingsIsTheLimit() {
+        whenever(fixture.overview.constraintChecker.getMaxBasalPercentAllowed(any()))
+            .thenReturn(ConstraintObject(200, fixture.overview.aapsLogger))
+        val limits = basal().limits
+        assertEquals(200, limits.maxPercent)
+        assertEquals(false, limits.maxIsPump)
+    }
+
+    @Test
+    fun aPumpWithRateOnlyIsLimitedAsAPercentOfTheProfile() {
+        fixture.overview.pumpDescription.apply {
+            tempBasalStyle = PumpDescription.ABSOLUTE
+            maxTempAbsolute = 5.0
+            tempAbsoluteStep = 0.05
+        }
+        val limits = basal().limits
+        assertEquals(false, limits.isPercentPump)
+        assertEquals(0.05, limits.absoluteStep, 0.0001)
+        // The settings allow 4.0 U/h, the pump 5.0 U/h. The profile basal is 0.85 U/h: 4.0 / 0.85 = 470 %.
+        assertEquals(470, limits.maxPercent)
+        assertEquals(false, limits.maxIsPump)
     }
 
     @Test

@@ -20,6 +20,7 @@ import app.aaps.core.interfaces.clientcontrol.ActionProgress
 import app.aaps.core.interfaces.clientcontrol.FailureReason
 import app.aaps.core.interfaces.clientcontrol.isNotDeliveryError
 import app.aaps.core.interfaces.configuration.Config
+import app.aaps.core.interfaces.constraints.ConstraintsChecker
 import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.interfaces.db.ProcessedTbrEbData
 import app.aaps.core.interfaces.insulin.ConcentrationHelper
@@ -27,6 +28,7 @@ import app.aaps.core.interfaces.iob.IobCobCalculator
 import app.aaps.core.interfaces.nsclient.ProcessedDeviceStatusData
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.plugin.ActivePlugin
+import app.aaps.core.interfaces.profile.Profile
 import app.aaps.core.interfaces.profile.ProfileFunction
 import app.aaps.core.interfaces.profile.ProfileRepository
 import app.aaps.core.interfaces.profile.ProfileUtil
@@ -64,8 +66,10 @@ import app.aaps.ui.compose.overview.chips.basalDataMaxAgeMs
 import app.aaps.ui.compose.tempTarget.toTTPresetsWithDisplayName
 import dev.zacsweers.metro.Inject
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.time.TimeSource
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -128,6 +132,7 @@ class TileSheetSource(
     private val ch: ConcentrationHelper,
     private val automation: Automation,
     private val processedDeviceStatusData: ProcessedDeviceStatusData,
+    private val constraintChecker: ConstraintsChecker,
     // Unqualified, as in ChipsViewModel: the graph binds the application scope under this name too
     private val appScope: CoroutineScope
 ) : TileSheetActions {
@@ -399,8 +404,70 @@ class TileSheetSource(
             todayDifferenceText = insulin(givenToday - profileToday),
             changes = changes,
             loopMayChange = loop.runningMode() == RM.Mode.CLOSED_LOOP,
-            canSetTempBasal = pump.pumpDescription.isTempBasalCapable
+            canSetTempBasal = pump.pumpDescription.isTempBasalCapable,
+            adviceFacts = if (pump.pumpDescription.isTempBasalCapable) adviceFacts() else null,
+            limits = tbrLimits(profile, pump.pumpDescription)
         )
+    }
+
+    /**
+     * What the pump and the settings allow for a temp basal. The max basal of the settings may be lower than the limit
+     * of the pump, then it is the one that counts. A pump that takes only an absolute rate is limited as a rate, and the
+     * limit is turned into a percent of the profile basal now.
+     */
+    private fun tbrLimits(profile: Profile, description: PumpDescription): TbrLimits {
+        val isPercentPump = description.tempBasalStyle and PumpDescription.PERCENT == PumpDescription.PERCENT
+        val rate = profile.getBasal()
+        val pumpMax = if (isPercentPump) description.maxTempPercent else if (rate > 0.0) floor(description.maxTempAbsolute / rate * 100.0).toInt() else 0
+        val settingsMax = try {
+            if (isPercentPump) constraintChecker.getMaxBasalPercentAllowed(profile).value()
+            else if (rate > 0.0) floor(constraintChecker.getMaxBasalAllowed(profile).value() / rate * 100.0).toInt()
+            else null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        return TbrLimits(
+            isPercentPump = isPercentPump,
+            percentStep = description.tempPercentStep.coerceAtLeast(1),
+            absoluteStep = description.tempAbsoluteStep,
+            maxPercent = if (settingsMax != null && settingsMax < pumpMax) settingsMax else pumpMax,
+            maxIsPump = settingsMax == null || settingsMax >= pumpMax
+        )
+    }
+
+    /**
+     * What the last run of the algorithm says, for the advice of the card "Own temp basal". Like the Bolus card, it
+     * reads the run of the own loop on the master and the run that the master sent on a client.
+     */
+    private suspend fun adviceFacts(): BasalAdviceFacts = try {
+        val now = dateUtil.now()
+        val (result, runAt) =
+            if (config.AAPSCLIENT) processedDeviceStatusData.openAPSData.suggested to processedDeviceStatusData.openApsTimestamp
+            else loop.lastRun?.let { it.request?.algorithmResult to it.lastAPSRun } ?: (null to 0L)
+        val units = profileUtil.units
+        val facts = basalAdviceFactsOf(
+            BasalAdviceInput(
+                bgMgdl = iobCobCalculator.ads.actualBg()?.value,
+                lowMgdl = profileUtil.convertToMgdl(preferences.get(UnitDoubleKey.OverviewLowMark), units),
+                result = result,
+                resultAgeMs = if (runAt > 0L) now - runAt else Long.MAX_VALUE,
+                iobRoom = result?.let { constraintChecker.getMaxIOBAllowed().value() - (it.IOB ?: 0.0) }
+            )
+        )
+        facts.copy(
+            basisText = facts.basisMgdl?.let { profileUtil.fromMgdlToStringWithUnits(it) }.orEmpty(),
+            targetText = facts.targetMgdl?.let { profileUtil.fromMgdlToStringWithUnits(it) }.orEmpty(),
+            lowText = profileUtil.fromMgdlToStringWithUnits(profileUtil.convertToMgdl(preferences.get(UnitDoubleKey.OverviewLowMark), units)),
+            minPredictedText = facts.minPredictedMgdl?.let { profileUtil.fromMgdlToStringWithUnits(it) }.orEmpty(),
+            minPredictedInText = minutes(facts.minPredictedInMinutes),
+            ageText = if (runAt > 0L) dateUtil.minAgo(rh, runAt) else ""
+        )
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        BasalAdviceFacts()
     }
 
     override suspend fun loopSheet(): LoopSheetState {

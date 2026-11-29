@@ -1,8 +1,16 @@
 package app.aaps.ui.compose.testing
 
+import app.aaps.core.data.iob.InMemoryGlucoseValue
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.model.TB
+import app.aaps.core.data.pump.defs.PumpDescription
+import app.aaps.core.interfaces.aps.APSResult
+import app.aaps.core.interfaces.aps.Loop
+import app.aaps.core.interfaces.aps.Predictions
+import app.aaps.core.interfaces.aps.RT
 import app.aaps.core.interfaces.profile.EffectiveProfile
+import app.aaps.core.keys.UnitDoubleKey
+import app.aaps.core.objects.constraints.ConstraintObject
 import app.aaps.shared.tests.generatedTextResolver
 import app.aaps.ui.UiStringsValues
 import app.aaps.ui.compose.overview.sheets.TileSheetSource
@@ -11,6 +19,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlin.math.roundToInt
 import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
@@ -20,7 +29,8 @@ import org.mockito.kotlin.whenever
  * really works out (and not from numbers typed into a test).
  *
  * The day: 28 Nov 2026, 20:40 UTC. The profile basal is 0.80 U/h until 12:00, 0.85 until 22:00 and 0.90 after.
- * The loop has set a temp basal every 10 minutes since 14:30, the last one (30 minutes) 10 minutes ago.
+ * The loop has set a temp basal every 10 minutes since 14:30, the last one (30 minutes) 10 minutes ago. The last run
+ * of the algorithm, 3 minutes old, finds glucose 150 mg/dl going to 137 against the target 108 (see [lastRun]).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class TileSheetSourceFixture(val screen: AapsScreenFixture = AapsScreenFixture()) {
@@ -59,9 +69,59 @@ internal class TileSheetSourceFixture(val screen: AapsScreenFixture = AapsScreen
             whenever(overview.persistenceLayer.getTemporaryBasalsStartingFromTime(any(), any())).thenAnswer { stored.toList() }
             whenever(overview.processedTbrEbData.getTempBasalIncludingConvertedExtended(any())).thenAnswer { running }
         }
-        overview.pumpDescription.isTempBasalCapable = true
+        overview.pumpDescription.apply {
+            isTempBasalCapable = true
+            tempBasalStyle = PumpDescription.PERCENT
+            maxTempPercent = 500
+            tempPercentStep = 10
+            maxTempAbsolute = 10.0
+            tempAbsoluteStep = 0.05
+        }
+        // The units of the tests are mg/dl, so a conversion changes nothing
+        whenever(screen.profileUtil.convertToMgdl(any(), any())).thenAnswer { it.arguments[0] as Double }
+        whenever(screen.profileUtil.fromMgdlToStringWithUnits(any())).thenAnswer { "${(it.arguments[0] as Double).roundToInt()} mg/dl" }
+        whenever(screen.preferences.get(UnitDoubleKey.OverviewLowMark)).thenReturn(LOW_MGDL)
+        whenever(screen.dateUtil.minAgo(any(), any())).thenAnswer { "${(now - (it.arguments[1] as Long)) / minute} min ago" }
+        runBlocking {
+            whenever(overview.constraintChecker.getMaxIOBAllowed()).thenReturn(ConstraintObject(MAX_IOB, overview.aapsLogger))
+        }
+        whenever(overview.constraintChecker.getMaxBasalPercentAllowed(any())).thenReturn(ConstraintObject(MAX_PERCENT, overview.aapsLogger))
+        whenever(overview.constraintChecker.getMaxBasalAllowed(any())).thenReturn(ConstraintObject(MAX_RATE, overview.aapsLogger))
         pumpAnswered(minutesAgo = 2)
         loopDay()
+        lastRun()
+    }
+
+    /**
+     * The last run of the algorithm, [minutesAgo] minutes old. BG values are mg/dl. The prediction curve goes from [bg]
+     * to [eventual] in 24 steps of 5 minutes, or is [curve] when given. With the defaults the loop still needs about
+     * 0.28 U after its SMB: 130 % for 2 hours.
+     */
+    fun lastRun(
+        bg: Double? = 150.0,
+        eventual: Double = 137.0,
+        target: Double = 108.0,
+        sensitivity: Double = 50.0,
+        smb: Double? = 0.3,
+        minutesAgo: Long = 3,
+        curve: List<Int>? = null
+    ) {
+        whenever(overview.iobCobCalculator.ads.actualBg()).thenReturn(bg?.let { InMemoryGlucoseValue(now, it) })
+        val start = bg ?: eventual
+        val points = curve ?: (0..24).map { (start + (eventual - start) * it / 24).roundToInt() }
+        val rt = RT(runningDynamicIsf = false, eventualBG = eventual, targetBG = target, variable_sens = sensitivity, units = smb, IOB = 1.0, predBGs = Predictions(IOB = points))
+        val result: APSResult = mock()
+        whenever(result.algorithmResult).thenReturn(rt)
+        val run = Loop.LastRun().apply {
+            request = result
+            lastAPSRun = now - minutesAgo * minute
+        }
+        whenever(overview.loop.lastRun).thenReturn(run)
+    }
+
+    /** No run of the loop at all */
+    fun noRun() {
+        whenever(overview.loop.lastRun).thenReturn(null)
     }
 
     /** The pump gave data this many minutes ago */
@@ -106,7 +166,7 @@ internal class TileSheetSourceFixture(val screen: AapsScreenFixture = AapsScreen
         overview.persistenceLayer, overview.profileFunction, screen.profileUtil, mock(), overview.activePlugin, overview.loop,
         overview.iobCobCalculator, overview.processedTbrEbData, screen.preferences, screen.dateUtil,
         generatedTextResolver(overview.rh, "ui" to UiStringsValues::textOf), screen.decimalFormatter, overview.batchExecutor,
-        mock(), overview.rxBus, screen.config, mock(), mock(), mock(), mock(), overview.processedDeviceStatusData,
+        mock(), overview.rxBus, screen.config, mock(), mock(), mock(), mock(), overview.processedDeviceStatusData, overview.constraintChecker,
         CoroutineScope(UnconfinedTestDispatcher())
     )
 
@@ -115,5 +175,11 @@ internal class TileSheetSourceFixture(val screen: AapsScreenFixture = AapsScreen
         /** 28 Nov 2026, 20:40 UTC */
         const val NOW = 1_795_898_400_000L
         const val DAY = 86_400_000L
+
+        /** 4 mmol/l */
+        const val LOW_MGDL = 72.0
+        const val MAX_IOB = 7.0
+        const val MAX_PERCENT = 500
+        const val MAX_RATE = 4.0
     }
 }

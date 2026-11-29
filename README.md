@@ -153,8 +153,23 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   - *Basal*: the rate now in large type with the share of the profile, the time left of a temp
     basal with *Cancel* (or, without one, when the profile rate changes next), a chart of the last
     6 hours and the next 3 (given basal filled, profile dashed, a line for now), the basal given
-    today against the profile and the difference, the last temp basals, an own temp basal (0 to
-    150 %, 30 min to 4 h; the button says the rate it gives), a link to the basal rates of the profile.
+    today against the profile and the difference, the last temp basals, an own temp basal, a link to
+    the basal rates of the profile. The own temp basal starts empty: type a value (a percent, or U/h
+    with the switch), tap a chip (0, 50, 80, 120, 150 %) or use + and −, then pick 30 min, 1, 2 or 4 h.
+    The button names what it will start and is off until the value is valid. Below the field the card
+    says what the value comes to (rate, difference to the profile, units more or less over the time)
+    and, when the pump works in steps (e.g. 10 %), the value it will really take. A value over the limit
+    of the pump or over the max basal of the settings is an error and stops the start. A warning that
+    does not stop it: the value is more than 0.5 U away from the advice, or it raises the basal while
+    glucose or the prediction is below the low mark. The card also gives an advice for the chosen time:
+    from the last run of the algorithm (on a client: the run the master sent) it takes the lower of the
+    lowest predicted value and the eventual BG, works out the insulin to the target with the ISF of the
+    run, takes off the SMB that was just given, keeps within the room left to max IOB, and spreads the
+    rest over the time. The percent is rounded down to the step of the pump, so the advice never gives
+    more insulin than the maths. *Use* only fills the field. There is no advice (and no *Use* button)
+    when the last run is older than 15 minutes, there is no glucose value, or the change is under
+    0.05 U. When glucose or the prediction is below the low mark the advice never raises: it lowers
+    (down to 0 %) or says to hold the profile rate.
     A line in the warning colour says when the rate may not be what the pump gives: the pump sent no data
     for longer than the *pump unreachable* time of the settings (at least 30 minutes; the loop does not
     call the pump when it changes nothing, so 15 to 20 minutes of silence is normal), it is suspended, or
