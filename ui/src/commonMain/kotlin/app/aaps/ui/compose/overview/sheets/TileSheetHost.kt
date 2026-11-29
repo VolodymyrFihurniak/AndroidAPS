@@ -133,6 +133,7 @@ internal fun TileSheetHost(
                 onRefresh = then { tileSheets.refreshPump() },
                 onHistory = go(ElementType.TREATMENTS),
                 onDisconnect = then { tileSheets.setRunningMode(RM.Mode.DISCONNECTED_PUMP, PUMP_DISCONNECT_MINUTES) },
+                onReconnect = then { tileSheets.setRunningMode(RM.Mode.RESUME, 0) },
                 onPumpScreen = if (showPump) go(ElementType.PUMP) else null
             )
         }

@@ -153,11 +153,11 @@ data class LoopSheetState(
     /** A pause may start (or, when one runs, be made longer) */
     val canSuspend: Boolean = false,
     val canDisconnect: Boolean = false,
-    /** The loop may be turned off with no end: it stays off until the user turns it on */
+    /** The loop may be turned off with no end (the tile "Off"): it stays off until the user turns it on */
     val canStop: Boolean = false,
-    /** Suspended or disconnected now: the sheet offers to resume */
+    /** Suspended or disconnected now: the sheet offers to cancel it */
     val canResume: Boolean = false,
-    /** What a mode that is not a running loop (pause, pump off, loop off) says; null while the loop runs */
+    /** What a temporary mode (pause, pump off) says; null while the loop runs or is off */
     val inEffect: LoopInEffect? = null,
     /** The last run, null when there is none or on a client */
     val lastRun: LoopLastRun? = null,
@@ -172,7 +172,7 @@ data class LoopSheetState(
 /** The card of a mode that is in effect now instead of the loop. */
 @Immutable
 data class LoopInEffect(
-    /** "42 min left · until 15:14", or "No end: it will not turn on by itself"; empty when there is nothing to add */
+    /** "42 min left · until 15:14"; empty when there is nothing to add */
     val detailText: String = "",
     /** The share of a pause or a pump off that is still to run, 0..1; null when it has no end */
     val leftFraction: Float? = null
@@ -227,5 +227,7 @@ data class PumpSheetState(
     val lastBolusText: String = "",
     /** Only on the phone that drives the pump */
     val canRefresh: Boolean = false,
-    val canDisconnect: Boolean = false
+    val canDisconnect: Boolean = false,
+    /** The pump is disconnected now: the time left, and the sheet offers to cancel it; null otherwise */
+    val disconnected: LoopInEffect? = null
 )

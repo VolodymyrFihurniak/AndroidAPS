@@ -89,8 +89,11 @@ class LoopSheetScreenshotTest {
 
     private val stopped = LoopSheetState(
         mode = RM.Mode.DISABLED_LOOP, lastRunText = "3 h ago", loopModes = loopModes, canDisconnect = true,
-        inEffect = LoopInEffect("No end: it will not turn on by itself"), lastRun = lastRun.copy(timeText = "11:20"), runStrip = strip, apsClassName = "OpenAPSAutoISFPlugin"
+        lastRun = lastRun.copy(timeText = "11:20"), runStrip = strip, apsClassName = "OpenAPSAutoISFPlugin"
     )
+
+    /** The loop does not allow the closed loop now (a constraint): its tile is dimmed */
+    private val noClosed = running(RM.Mode.OPEN_LOOP).copy(loopModes = listOf(RM.Mode.OPEN_LOOP, RM.Mode.CLOSED_LOOP_LGS))
 
     private val client = running(RM.Mode.CLOSED_LOOP).copy(lastRunText = "", lastRun = null, runStrip = LoopRunStrip(), canRunNow = false, apsClassName = null)
 
@@ -114,6 +117,8 @@ class LoopSheetScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun pumpLight() = shot("pump", false, content = body(pumpOff))
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun stoppedDark() = shot("stopped", true, content = body(stopped))
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun stoppedLight() = shot("stopped", false, content = body(stopped))
+    @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun noClosedDark() = shot("noclosed", true, content = body(noClosed))
+    @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun noClosedLight() = shot("noclosed", false, content = body(noClosed))
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun clientDark() = shot("client", true, content = body(client, allowed = false, autosens = ""))
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun clientLight() = shot("client", false, content = body(client, allowed = false, autosens = ""))
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun noRunDark() = shot("norun", true, content = body(noRun))

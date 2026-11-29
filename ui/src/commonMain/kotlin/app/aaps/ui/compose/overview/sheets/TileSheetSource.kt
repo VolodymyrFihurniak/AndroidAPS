@@ -424,18 +424,11 @@ class TileSheetSource(
                 smbText = if (it.smb > 0.0) insulin(it.smb) else ""
             )
         }
+        // A loop that is off with no end has no card: its tile "Off" is the one in effect
         val inEffect = when {
-            mode.isLoopRunning()          -> null
-            record.isTemporary()          -> {
-                val end = record.timestamp + record.duration
-                LoopInEffect(
-                    detailText = twoParts(rh.gs(UiStrings.sheet_left, dateUtil.untilString(end, rh, withParentheses = false)), rh.gs(UiStrings.sheet_loop_until, dateUtil.timeString(end))),
-                    leftFraction = ((end - now).toFloat() / record.duration).coerceIn(0f, 1f)
-                )
-            }
-
-            mode == RM.Mode.DISABLED_LOOP -> LoopInEffect(detailText = rh.gs(UiStrings.sheet_loop_off_sub))
-            else                          -> LoopInEffect()
+            mode.isLoopRunning() || mode == RM.Mode.DISABLED_LOOP -> null
+            record.isTemporary()                                  -> temporaryInEffect(record, now)
+            else                                                  -> LoopInEffect()
         }
         val stripStart = now - RUN_STRIP_MINUTES * 60_000L
         val runStrip = if (config.AAPSCLIENT) LoopRunStrip() else buildRunStrip(
@@ -460,6 +453,15 @@ class TileSheetSource(
             runStrip = runStrip,
             canRunNow = !config.AAPSCLIENT && mode.isLoopRunning(),
             apsClassName = if (config.AAPSCLIENT) null else activePlugin.activeAPS?.let { it::class.simpleName }
+        )
+    }
+
+    /** The card of a temporary running mode (a pause, a pump off): the time left and until when, and the share still to run. */
+    private fun temporaryInEffect(record: RM, now: Long): LoopInEffect {
+        val end = record.timestamp + record.duration
+        return LoopInEffect(
+            detailText = twoParts(rh.gs(UiStrings.sheet_left, dateUtil.untilString(end, rh, withParentheses = false)), rh.gs(UiStrings.sheet_loop_until, dateUtil.timeString(end))),
+            leftFraction = ((end - now).toFloat() / record.duration).coerceIn(0f, 1f)
         )
     }
 
@@ -489,13 +491,16 @@ class TileSheetSource(
             else                           -> ""
         }
         val last = persistenceLayer.getNewestBolus()
-        val mode = loop.runningMode()
+        val record = loop.runningModeRecord()
+        val mode = record.mode
+        val allowed = loop.allowedNextModes()
         return PumpSheetState(
             connectionText = if (lastData > 0) rh.gs(UiStrings.sheet_pump_connected, dateUtil.minAgo(rh, lastData)) else "",
             basalText = basal,
             lastBolusText = last?.let { twoParts(insulin(it.amount), dateUtil.minAgo(rh, it.timestamp)) }.orEmpty(),
             canRefresh = !config.AAPSCLIENT,
-            canDisconnect = RM.Mode.DISCONNECTED_PUMP in loop.allowedNextModes() && mode != RM.Mode.DISCONNECTED_PUMP
+            canDisconnect = RM.Mode.DISCONNECTED_PUMP in allowed && mode != RM.Mode.DISCONNECTED_PUMP,
+            disconnected = if (mode == RM.Mode.DISCONNECTED_PUMP && RM.Mode.RESUME in allowed && record.isTemporary()) temporaryInEffect(record, now) else null
         )
     }
 

@@ -19,8 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -62,25 +60,28 @@ import app.aaps.ui.compose.overview.chips.toIcon
 import kotlin.math.abs
 
 /*
- * autoISF build: the Loop sheet (the design the user approved). From the top: the mode that is in effect when it is not
- * a running loop (a pause, a pump that is off, a loop that is off), the three loop modes as tiles, a pause and a pump off
- * with chips, and the last run with the runs of the last hour. Every button asks for the PIN and the confirmation as
- * before (see TileSheetSource); "No end" is the running mode "Loop disabled", which has no duration.
+ * autoISF build: the Loop sheet (the design the user approved, version 3). From the top: what is in effect when it is a pause
+ * or a pump that is off, with the one button that cancels it; the modes in one row (closed, open, LGS, off); a card "Temporary"
+ * with one line for a pause and one for a pump off; and the last run with the runs of the last hour. Every button asks for the
+ * PIN and the confirmation as before (see TileSheetSource). "Off" is the running mode "Loop disabled", which has no end.
  */
 
 private val PAUSE_MINUTES = listOf(60, 120, 180)
 private val DISCONNECT_MINUTES = listOf(15, 30, 60)
 
 private val ICON_ROW = 18.dp
-private val ICON_GROUP = 20.dp
+private val ICON_LINE = 20.dp
 private val ICON_TILE = 28.dp
 private val ICON_BUTTON = 20.dp
 private val ICON_PLAY = 16.dp
-private val TILE_MIN_HEIGHT = 88.dp
+private val TILE_MIN_HEIGHT = 72.dp
+private val CHIP_WIDTH = 56.dp
+private val CHIP_HEIGHT = 36.dp
 
-/** From this font scale on the chips of a group are two in a row. */
+/** From this font scale on the mode tiles are two in a row, and the chips of a line go under its name. */
 private const val BIG_FONT_SCALE = 1.15f
-private const val CHIPS_BIG_FONT = 2
+private const val TILES_NORMAL = 4
+private const val TILES_BIG_FONT = 2
 
 /** A control the user may not use (a client without the right) is drawn like a disabled one. */
 private const val NOT_ALLOWED_ALPHA = 0.38f
@@ -89,9 +90,8 @@ private const val NOT_ALLOWED_ALPHA = 0.38f
 private const val OLD_RUN_ALPHA = 0.6f
 private const val OLD_STRIP_ALPHA = 0.45f
 
-/** The note under the title of the in-effect card, and the border of the chip "No end". */
+/** The note under the title of the in-effect card. */
 private const val NOTE_ALPHA = 0.75f
-private const val ACCENT_BORDER_ALPHA = 0.45f
 
 /** The strip of runs: the height, the profile line from the top, and the height of the bar for 50 % more or less. */
 private val STRIP_HEIGHT = 56.dp
@@ -120,13 +120,14 @@ private fun RM.Mode.label(): String = stringResource(
     }
 )
 
+/** The short name of a mode in its tile. */
 @Composable
-private fun RM.Mode?.description(): String = stringResource(
+private fun RM.Mode.shortLabel(): String = stringResource(
     when (this) {
-        RM.Mode.CLOSED_LOOP     -> UiStrings.sheet_loop_mode_closed
-        RM.Mode.OPEN_LOOP       -> UiStrings.sheet_loop_mode_open
-        RM.Mode.CLOSED_LOOP_LGS -> UiStrings.sheet_loop_mode_lgs
-        else                    -> UiStrings.sheet_loop_mode_pick
+        RM.Mode.CLOSED_LOOP     -> UiStrings.sheet_loop_short_closed
+        RM.Mode.OPEN_LOOP       -> UiStrings.sheet_loop_short_open
+        RM.Mode.CLOSED_LOOP_LGS -> UiStrings.sheet_loop_short_lgs
+        else                    -> UiStrings.sheet_loop_short_off
     }
 )
 
@@ -149,47 +150,32 @@ internal fun LoopSheetBody(
     ) {
         if (mode != null && state.inEffect != null)
             InEffectCard(mode, state.inEffect, state.canResume, commandsAllowed) { onMode(RM.Mode.RESUME, 0) }
-        if (state.loopModes.isNotEmpty())
+        if (state.loopModes.isNotEmpty() || state.canStop)
             SheetCard {
-                SheetTitle(stringResource(UiStrings.sheet_loop_mode), mode.description())
-                Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium), modifier = Modifier.height(IntrinsicSize.Min)) {
-                    state.loopModes.forEach { loopMode ->
-                        ModeTile(loopMode, selected = loopMode == mode, enabled = commandsAllowed, modifier = Modifier.weight(1f)) {
-                            if (loopMode != mode) onMode(loopMode, 0)
-                        }
-                    }
-                }
+                SheetTitle(stringResource(UiStrings.sheet_loop_mode))
+                ModeTiles(state, commandsAllowed, onMode)
             }
         if (state.canSuspend || state.canDisconnect)
             SheetCard {
-                Column(verticalArrangement = Arrangement.spacedBy(AapsSpacing.large)) {
-                    if (state.canSuspend) {
-                        val extend = mode == RM.Mode.SUSPENDED_BY_USER
-                        ChipGroup(
+                SheetTitle(stringResource(UiStrings.sheet_loop_temp))
+                Column(verticalArrangement = Arrangement.spacedBy(AapsSpacing.small)) {
+                    if (state.canSuspend)
+                        TempLine(
                             icon = IcLoopPaused, iconColor = RM.Mode.DISABLED_LOOP.toColor(),
-                            title = stringResource(if (extend) UiStrings.sheet_loop_pause_more else UiStrings.sheet_loop_pause_group),
-                            subtitle = stringResource(if (extend) UiStrings.sheet_loop_more_sub else UiStrings.sheet_loop_pause_sub),
+                            title = stringResource(if (mode == RM.Mode.SUSPENDED_BY_USER) UiStrings.sheet_loop_pause_more else UiStrings.sheet_loop_pause_group),
                             labels = PAUSE_MINUTES.map { stringResource(UiStrings.sheet_hours, it / 60) },
-                            endLabel = if (state.canStop) stringResource(UiStrings.sheet_loop_no_end) else null,
                             enabled = commandsAllowed,
-                            onPick = { onMode(RM.Mode.SUSPENDED_BY_USER, PAUSE_MINUTES[it]) },
-                            onEnd = { onMode(RM.Mode.DISABLED_LOOP, 0) }
+                            onPick = { onMode(RM.Mode.SUSPENDED_BY_USER, PAUSE_MINUTES[it]) }
                         )
-                    }
                     if (state.canSuspend && state.canDisconnect) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    if (state.canDisconnect) {
-                        val extend = mode == RM.Mode.DISCONNECTED_PUMP
-                        ChipGroup(
+                    if (state.canDisconnect)
+                        TempLine(
                             icon = IcLoopDisconnected, iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            title = stringResource(if (extend) UiStrings.sheet_loop_disconnect_more else UiStrings.sheet_loop_disconnect_group),
-                            subtitle = stringResource(if (extend) UiStrings.sheet_loop_more_sub else UiStrings.sheet_loop_disconnect_sub),
+                            title = stringResource(if (mode == RM.Mode.DISCONNECTED_PUMP) UiStrings.sheet_loop_disconnect_more else UiStrings.sheet_loop_disconnect_group),
                             labels = DISCONNECT_MINUTES.map { minutesText(it) },
-                            endLabel = null,
                             enabled = commandsAllowed,
-                            onPick = { onMode(RM.Mode.DISCONNECTED_PUMP, DISCONNECT_MINUTES[it]) },
-                            onEnd = {}
+                            onPick = { onMode(RM.Mode.DISCONNECTED_PUMP, DISCONNECT_MINUTES[it]) }
                         )
-                    }
                 }
             }
         if (state.lastRun != null || state.canRunNow)
@@ -202,9 +188,12 @@ internal fun LoopSheetBody(
 private fun minutesText(minutes: Int): String =
     if (minutes % 60 == 0) stringResource(UiStrings.sheet_hours, minutes / 60) else stringResource(CoreUiStrings.format_mins, minutes)
 
-/** What is in effect now instead of the loop: the mode, how long it lasts, and the button that ends it. */
+/**
+ * What is in effect now instead of the loop: the mode, how long it lasts, and the one button that cancels it. Also used by
+ * the Pump sheet while the pump is disconnected.
+ */
 @Composable
-private fun InEffectCard(mode: RM.Mode, inEffect: LoopInEffect, canResume: Boolean, commandsAllowed: Boolean, onResume: () -> Unit) {
+internal fun InEffectCard(mode: RM.Mode, inEffect: LoopInEffect, canResume: Boolean, commandsAllowed: Boolean, onResume: () -> Unit) {
     SheetCard(MaterialTheme.colorScheme.primaryContainer) {
         SheetTitle(mode.label(), inEffect.detailText, subtitleColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = NOTE_ALPHA))
         inEffect.leftFraction?.let { SheetBar(it, MaterialTheme.colorScheme.primary) }
@@ -214,16 +203,49 @@ private fun InEffectCard(mode: RM.Mode, inEffect: LoopInEffect, canResume: Boole
                 .padding(top = AapsSpacing.medium)) {
                 Icon(IcLoopReconnect, contentDescription = null, modifier = Modifier.size(ICON_BUTTON))
                 Spacer(Modifier.width(AapsSpacing.medium))
-                Text(stringResource(if (mode == RM.Mode.DISCONNECTED_PUMP) CoreUiStrings.pump_reconnect else CoreUiStrings.resumeloop))
+                Text(
+                    stringResource(
+                        when (mode) {
+                            RM.Mode.SUSPENDED_BY_USER -> UiStrings.sheet_loop_cancel_pause
+                            RM.Mode.DISCONNECTED_PUMP -> UiStrings.sheet_loop_cancel_disconnect
+                            else                      -> CoreUiStrings.resumeloop
+                        }
+                    )
+                )
             }
     }
 }
 
-/** One loop mode: its icon in the colour of the mode when it runs, and its name. */
+/**
+ * The modes in one row: closed, open, LGS and off. The one in effect is filled. A mode the loop does not allow now is dimmed.
+ * With a big font the tiles are two in a row, so no name has to break.
+ */
+@Composable
+private fun ModeTiles(state: LoopSheetState, commandsAllowed: Boolean, onMode: (RM.Mode, Int) -> Unit) {
+    val perRow = if (LocalDensity.current.fontScale > BIG_FONT_SCALE) TILES_BIG_FONT else TILES_NORMAL
+    Column(verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium - AapsSpacing.extraSmall)) {
+        TILE_MODES.chunked(perRow).forEach { line ->
+            Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium - AapsSpacing.extraSmall), modifier = Modifier.height(IntrinsicSize.Min)) {
+                line.forEach { mode ->
+                    val selected = mode == state.mode
+                    val allowed = if (mode == RM.Mode.DISABLED_LOOP) state.canStop else mode in state.loopModes
+                    ModeTile(mode, selected, commandsAllowed && (allowed || selected), Modifier.weight(1f)) { if (!selected) onMode(mode, 0) }
+                }
+                // The last row keeps the width of the tiles above it
+                repeat(perRow - line.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+private val TILE_MODES = listOf(RM.Mode.CLOSED_LOOP, RM.Mode.OPEN_LOOP, RM.Mode.CLOSED_LOOP_LGS, RM.Mode.DISABLED_LOOP)
+
+/** One mode: its icon (in the colour of the mode when it is in effect, and always for "off") and its short name. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ModeTile(mode: RM.Mode, selected: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val content = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+    val iconTint = if (selected || mode == RM.Mode.DISABLED_LOOP) mode.toColor() else content
     Surface(
         selected = selected,
         onClick = onClick,
@@ -240,74 +262,59 @@ private fun ModeTile(mode: RM.Mode, selected: Boolean, enabled: Boolean, modifie
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium - AapsSpacing.extraSmall),
-            modifier = Modifier.padding(start = AapsSpacing.small, end = AapsSpacing.small, top = AapsSpacing.large, bottom = AapsSpacing.medium + AapsSpacing.extraSmall)
+            modifier = Modifier.padding(horizontal = AapsSpacing.extraSmall, vertical = AapsSpacing.medium + AapsSpacing.extraSmall)
         ) {
-            Icon(mode.toIcon(), contentDescription = null, tint = if (selected) mode.toColor() else content, modifier = Modifier.size(ICON_TILE))
-            Text(mode.label(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+            Icon(mode.toIcon(), contentDescription = null, tint = iconTint, modifier = Modifier.size(ICON_TILE))
+            Text(mode.shortLabel(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
         }
     }
 }
 
-/** A group of chips with an icon and a title: pause the loop, or disconnect the pump. [endLabel] is the red chip for a pause with no end. */
+/**
+ * One line of the card "Temporary": the icon and the name on the left, the time chips on the right. With a big font the chips
+ * go under the name, in one row of equal width.
+ */
 @Composable
-private fun ChipGroup(
-    icon: ImageVector,
-    iconColor: Color,
-    title: String,
-    subtitle: String,
-    labels: List<String>,
-    endLabel: String?,
-    enabled: Boolean,
-    onPick: (Int) -> Unit,
-    onEnd: () -> Unit
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium - AapsSpacing.extraSmall)) {
-        // The icon is centred on the first line of the title, also with a big font
-        val titleLine = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() }
-        Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium), verticalAlignment = Alignment.Top) {
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.height(titleLine)) {
-                Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(ICON_GROUP))
+private fun TempLine(icon: ImageVector, iconColor: Color, title: String, labels: List<String>, enabled: Boolean, onPick: (Int) -> Unit) {
+    val gap = AapsSpacing.medium - AapsSpacing.extraSmall
+    if (LocalDensity.current.fontScale > BIG_FONT_SCALE)
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(ICON_LINE))
+                Text(title, style = MaterialTheme.typography.titleSmall)
             }
-            SheetTitle(title, subtitle, Modifier.weight(1f))
-        }
-        // One row of chips; with a big font two chips in a row, so no text has to wrap. A row is as high as its highest chip.
-        val perRow = if (LocalDensity.current.fontScale > BIG_FONT_SCALE) CHIPS_BIG_FONT else labels.size + (if (endLabel != null) 1 else 0)
-        val chips = labels.mapIndexed { index, text -> LoopChip(text, null) { onPick(index) } } + listOfNotNull(endLabel?.let { LoopChip(it, RM.Mode.DISABLED_LOOP.toColor(), onEnd) })
-        Column(verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
-            chips.chunked(perRow).forEach { line ->
-                Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium), modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min)) {
-                    line.forEach { chip -> TimeChip(chip.text, enabled, Modifier.weight(1f), chip.accent, chip.onClick) }
-                    // The last row keeps the width of the chips above it
-                    repeat(perRow - line.size) { Spacer(Modifier.weight(1f)) }
-                }
+            Row(horizontalArrangement = Arrangement.spacedBy(gap), modifier = Modifier.fillMaxWidth()) {
+                labels.forEachIndexed { index, text -> TimeChip(text, enabled, Modifier.weight(1f)) { onPick(index) } }
             }
         }
-    }
+    else
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+            Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(ICON_LINE))
+            Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                labels.forEachIndexed { index, text -> TimeChip(text, enabled, Modifier.width(CHIP_WIDTH)) { onPick(index) } }
+            }
+        }
 }
 
-/** One chip of a [ChipGroup]; [accent] colours the chip that turns the loop off. */
-private class LoopChip(val text: String, val accent: Color?, val onClick: () -> Unit)
-
-/** A chip that acts at once, as wide as its share of the row; [accent] colours the text and the border of the chip that turns the loop off. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** A chip that acts at once. It is plain (not a FilterChip), so that "15 min" fits in one line in a narrow chip. */
 @Composable
-private fun TimeChip(text: String, enabled: Boolean, modifier: Modifier, accent: Color? = null, onClick: () -> Unit) {
-    FilterChip(
-        selected = false,
+private fun TimeChip(text: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Surface(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.fillMaxHeight(),
-        label = { Text(text, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) },
-        colors = if (accent == null) FilterChipDefaults.filterChipColors()
-        else FilterChipDefaults.filterChipColors(labelColor = accent, disabledLabelColor = accent.copy(alpha = NOT_ALLOWED_ALPHA)),
-        border = FilterChipDefaults.filterChipBorder(
-            enabled = enabled,
-            selected = false,
-            borderColor = accent?.copy(alpha = ACCENT_BORDER_ALPHA) ?: MaterialTheme.colorScheme.outlineVariant
-        )
-    )
+        shape = MaterialTheme.shapes.small,
+        color = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier
+            .heightIn(min = CHIP_HEIGHT)
+            .alpha(if (enabled) 1f else NOT_ALLOWED_ALPHA)
+    ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = AapsSpacing.small)) {
+            Text(text, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 1)
+        }
+    }
 }
 
 /** The last run: what it asked for, the runs of the last hour, and the button to run now. The numbers are dimmed when the loop does not run. */

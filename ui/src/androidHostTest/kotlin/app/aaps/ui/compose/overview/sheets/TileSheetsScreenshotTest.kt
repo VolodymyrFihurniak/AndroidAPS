@@ -168,7 +168,16 @@ class TileSheetsScreenshotTest {
     }
 
     private fun pump(dark: Boolean) = shot("10_pump", dark) {
-        PumpSheetBody("Dana-i", null, status, PumpSheetState("connected 1 min ago", "0.94 U/h (temp basal)", "3.00 U · 2 h ago", true, true), true, {}, {}, {}, {})
+        PumpSheetBody("Dana-i", null, status, PumpSheetState("connected 1 min ago", "0.94 U/h (temp basal)", "3.00 U · 2 h ago", true, true), true, {}, {}, {}, {}, {})
+    }
+
+    /** The pump is disconnected: the card with the time left and the button that cancels it takes the place of "Disconnect pump" */
+    private fun pumpOff(dark: Boolean) = shot("10b_pump_disconnected", dark) {
+        PumpSheetBody(
+            "Dana-i", null, status,
+            PumpSheetState("connected 12 min ago", "0.00 U/h (temp basal)", "3.00 U · 2 h ago", true, false, LoopInEffect("12 min left · until 14:46", 0.4f)),
+            true, {}, {}, {}, {}, {}
+        )
     }
 
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun bgDark() = bg(true)
@@ -195,4 +204,6 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun profileLight() = profile(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun pumpDark() = pump(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun pumpLight() = pump(false)
+    @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun pumpOffDark() = pumpOff(true)
+    @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun pumpOffLight() = pumpOff(false)
 }

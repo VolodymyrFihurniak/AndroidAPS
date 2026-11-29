@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import app.aaps.core.data.model.GlucoseUnit
+import app.aaps.core.data.model.RM
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.overview.graph.BgInfoData
@@ -562,6 +563,7 @@ internal fun PumpSheetBody(
     onRefresh: () -> Unit,
     onHistory: () -> Unit,
     onDisconnect: () -> Unit,
+    onReconnect: () -> Unit,
     onPumpScreen: (() -> Unit)?
 ) {
     val insulinColor = ElementType.INSULIN.color()
@@ -584,7 +586,9 @@ internal fun PumpSheetBody(
             if (state.canRefresh) OutlinedButton(onClick = onRefresh, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_pump_refresh)) }
             OutlinedButton(onClick = onHistory, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_pump_history)) }
         }
-        if (state.canDisconnect)
+        if (state.disconnected != null)
+            InEffectCard(RM.Mode.DISCONNECTED_PUMP, state.disconnected, canResume = true, commandsAllowed = commandsAllowed, onResume = onReconnect)
+        else if (state.canDisconnect)
             SheetCard {
                 SheetTitleRow(stringResource(UiStrings.sheet_pump_disconnect), stringResource(UiStrings.sheet_pump_disconnect_sub)) {
                     OutlinedButton(onClick = onDisconnect, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.format_mins, PUMP_DISCONNECT_MINUTES)) }
