@@ -67,7 +67,6 @@ import kotlin.math.abs
  */
 
 private val PAUSE_MINUTES = listOf(60, 120, 180)
-private val DISCONNECT_MINUTES = listOf(15, 30, 60)
 
 private val ICON_ROW = 18.dp
 private val ICON_LINE = 20.dp
@@ -139,7 +138,8 @@ internal fun LoopSheetBody(
     commandsAllowed: Boolean,
     onMode: (RM.Mode, Int) -> Unit,
     onRunNow: () -> Unit,
-    onDetails: () -> Unit
+    onDetails: () -> Unit,
+    untilText: (Int) -> String = { "" }
 ) {
     val mode = state.mode
     TileSheetBody(
@@ -169,12 +169,13 @@ internal fun LoopSheetBody(
                         )
                     if (state.canSuspend && state.canDisconnect) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     if (state.canDisconnect)
-                        TempLine(
+                        DisconnectInput(
                             icon = IcLoopDisconnected, iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             title = stringResource(if (mode == RM.Mode.DISCONNECTED_PUMP) UiStrings.sheet_loop_disconnect_more else UiStrings.sheet_loop_disconnect_group),
-                            labels = DISCONNECT_MINUTES.map { minutesText(it) },
+                            extend = mode == RM.Mode.DISCONNECTED_PUMP,
                             enabled = commandsAllowed,
-                            onPick = { onMode(RM.Mode.DISCONNECTED_PUMP, DISCONNECT_MINUTES[it]) }
+                            untilText = untilText,
+                            onStart = { onMode(RM.Mode.DISCONNECTED_PUMP, it) }
                         )
                 }
             }
@@ -183,10 +184,6 @@ internal fun LoopSheetBody(
         SheetLink(stringResource(if (state.apsClassName != null) UiStrings.sheet_loop_details else UiStrings.sheet_loop_modes), onDetails)
     }
 }
-
-@Composable
-private fun minutesText(minutes: Int): String =
-    if (minutes % 60 == 0) stringResource(UiStrings.sheet_hours, minutes / 60) else stringResource(CoreUiStrings.format_mins, minutes)
 
 /**
  * What is in effect now instead of the loop: the mode, how long it lasts, and the one button that cancels it. Also used by
@@ -299,7 +296,7 @@ private fun TempLine(icon: ImageVector, iconColor: Color, title: String, labels:
 
 /** A chip that acts at once. It is plain (not a FilterChip), so that "15 min" fits in one line in a narrow chip. */
 @Composable
-private fun TimeChip(text: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+internal fun TimeChip(text: String, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         enabled = enabled,

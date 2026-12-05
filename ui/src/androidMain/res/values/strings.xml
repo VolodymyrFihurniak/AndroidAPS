@@ -642,6 +642,17 @@
     <string name="sheet_loop_pause_more">Extend the pause</string>
     <string name="sheet_loop_disconnect_group">Disconnect the pump</string>
     <string name="sheet_loop_disconnect_more">Extend the disconnect</string>
+    <string name="sheet_loop_dis_placeholder" comment="Hint inside the field where the user types for how long to disconnect the pump">For how long</string>
+    <string name="sheet_loop_dis_unit_min" comment="Switch of the unit of the field: minutes">min</string>
+    <string name="sheet_loop_dis_unit_h" comment="Switch of the unit of the field: hours">h</string>
+    <string name="sheet_loop_dis_hint">Type the time or tap a quick choice</string>
+    <string name="sheet_loop_dis_max">No longer than 24 h</string>
+    <string name="sheet_loop_dis_ends" comment="%1$s=clock time. Example: The pump will be off until 15:58">The pump will be off until %1$s</string>
+    <string name="sheet_loop_dis_ends_extend" comment="%1$s=clock time. Counted from now, not from the old end">Counted from now: off until %1$s</string>
+    <string name="sheet_loop_dis_go" comment="%1$s=time. Example: Disconnect for 1 h">Disconnect for %1$s</string>
+    <string name="sheet_loop_dis_go_empty">Disconnect</string>
+    <string name="sheet_loop_dis_go_extend" comment="%1$s=time. Example: Extend for 1 h">Extend for %1$s</string>
+    <string name="sheet_loop_dis_go_extend_empty">Extend</string>
     <string name="sheet_loop_until" comment="%1$s=clock time. Example: until 15:14">until %1$s</string>
     <string name="sheet_loop_last">Last run</string>
     <string name="sheet_loop_last_at" comment="%1$s=clock time of the run. Example: Last run · 14:32">Last run · %1$s</string>

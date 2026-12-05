@@ -610,6 +610,17 @@
     <string name="sheet_loop_pause_more">Подовжити паузу</string>
     <string name="sheet_loop_disconnect_group">Від’єднати помпу</string>
     <string name="sheet_loop_disconnect_more">Подовжити від’єднання</string>
+    <string name="sheet_loop_dis_placeholder">На скільки</string>
+    <string name="sheet_loop_dis_unit_min">хв</string>
+    <string name="sheet_loop_dis_unit_h">год</string>
+    <string name="sheet_loop_dis_hint">Введіть час або торкніться швидкого вибору</string>
+    <string name="sheet_loop_dis_max">Не довше 24 год</string>
+    <string name="sheet_loop_dis_ends">Помпа буде від’єднана до %1$s</string>
+    <string name="sheet_loop_dis_ends_extend">Від зараз: від’єднана до %1$s</string>
+    <string name="sheet_loop_dis_go">Від’єднати на %1$s</string>
+    <string name="sheet_loop_dis_go_empty">Від’єднати</string>
+    <string name="sheet_loop_dis_go_extend">Подовжити на %1$s</string>
+    <string name="sheet_loop_dis_go_extend_empty">Подовжити</string>
     <string name="sheet_loop_until">до %1$s</string>
     <string name="sheet_loop_last">Останній запуск</string>
     <string name="sheet_loop_last_at">Останній запуск · %1$s</string>

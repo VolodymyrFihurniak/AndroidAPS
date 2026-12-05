@@ -99,7 +99,8 @@ internal fun TileSheetHost(
                 state, sensitivityText, commandsAllowed(ElementType.RUNNING_MODE),
                 onMode = { mode, minutes -> onDismiss(); tileSheets.setRunningMode(mode, minutes) },
                 onRunNow = then { tileSheets.runLoopNow() },
-                onDetails = state.apsClassName?.let { name -> then { onNavigate(NavigationRequest.Plugin(name)) } } ?: go(ElementType.RUNNING_MODE)
+                onDetails = state.apsClassName?.let { name -> then { onNavigate(NavigationRequest.Plugin(name)) } } ?: go(ElementType.RUNNING_MODE),
+                untilText = tileSheets::timeAfterMinutes
             )
         }
 

@@ -9,6 +9,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
@@ -48,13 +52,15 @@ class LoopSheetScreenshotTest {
         screen = AapsScreenFixture()
     }
 
-    private fun shot(name: String, dark: Boolean, suffix: String = "", content: @Composable () -> Unit) {
+    private fun shot(name: String, dark: Boolean, suffix: String = "", act: () -> Unit = {}, content: @Composable () -> Unit) {
         if (dark) whenever(screen.preferences.observe(StringKey.GeneralDarkMode)).thenReturn(MutableStateFlow("dark"))
         compose.setAapsContent(screen) {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
                 Column(modifier = Modifier.padding(top = 24.dp)) { content() }
             }
         }
+        compose.waitForIdle()
+        act()
         compose.waitForIdle()
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         val dir = File("build/screenshots").apply { mkdirs() }
@@ -102,7 +108,7 @@ class LoopSheetScreenshotTest {
     private val noChange = running(RM.Mode.CLOSED_LOOP).copy(lastRun = LoopLastRun("14:32"), runStrip = LoopRunStrip())
 
     private fun body(state: LoopSheetState, allowed: Boolean = true, autosens: String = "95 %") = @Composable {
-        LoopSheetBody(state, autosens, allowed, { _, _ -> }, {}, {})
+        LoopSheetBody(state, autosens, allowed, { _, _ -> }, {}, {}, untilText = { "15:58" })
     }
 
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun closedDark() = shot("closed", true, content = body(running(RM.Mode.CLOSED_LOOP)))
@@ -128,21 +134,34 @@ class LoopSheetScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun noRightDark() = shot("noright", true, content = body(running(RM.Mode.CLOSED_LOOP), allowed = false))
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun noRightLight() = shot("noright", false, content = body(running(RM.Mode.CLOSED_LOOP), allowed = false))
 
-    @Test @Config(qualifiers = "w393dp-h1400dp-port-night-xxhdpi", fontScale = 1.5f) fun closedDark15() = shot("closed", true, "_fs15", body(running(RM.Mode.CLOSED_LOOP_LGS)))
-    @Test @Config(qualifiers = "w393dp-h1400dp-port-xxhdpi", fontScale = 1.5f) fun closedLight15() = shot("closed", false, "_fs15", body(running(RM.Mode.CLOSED_LOOP_LGS)))
-    @Test @Config(qualifiers = "w393dp-h1800dp-port-night-xxhdpi", fontScale = 2.0f) fun closedDark20() = shot("closed", true, "_fs20", body(running(RM.Mode.CLOSED_LOOP_LGS)))
-    @Test @Config(qualifiers = "w393dp-h1800dp-port-xxhdpi", fontScale = 2.0f) fun closedLight20() = shot("closed", false, "_fs20", body(running(RM.Mode.CLOSED_LOOP_LGS)))
-    @Test @Config(qualifiers = "w393dp-h1400dp-port-night-xxhdpi", fontScale = 1.5f) fun stoppedDark15() = shot("stopped", true, "_fs15", body(stopped))
-    @Test @Config(qualifiers = "w393dp-h1400dp-port-xxhdpi", fontScale = 1.5f) fun stoppedLight15() = shot("stopped", false, "_fs15", body(stopped))
-    @Test @Config(qualifiers = "w393dp-h1800dp-port-night-xxhdpi", fontScale = 2.0f) fun stoppedDark20() = shot("stopped", true, "_fs20", body(stopped))
-    @Test @Config(qualifiers = "w393dp-h1800dp-port-xxhdpi", fontScale = 2.0f) fun stoppedLight20() = shot("stopped", false, "_fs20", body(stopped))
-    @Test @Config(qualifiers = "w393dp-h1400dp-port-night-xxhdpi", fontScale = 1.5f) fun pausedDark15() = shot("paused", true, "_fs15", body(paused))
-    @Test @Config(qualifiers = "w393dp-h1800dp-port-night-xxhdpi", fontScale = 2.0f) fun pausedDark20() = shot("paused", true, "_fs20", body(paused))
+    @Test @Config(qualifiers = "w393dp-h1400dp-port-night-xxhdpi", fontScale = 1.5f) fun closedDark15() = shot("closed", true, "_fs15", content = body(running(RM.Mode.CLOSED_LOOP_LGS)))
+    @Test @Config(qualifiers = "w393dp-h1400dp-port-xxhdpi", fontScale = 1.5f) fun closedLight15() = shot("closed", false, "_fs15", content = body(running(RM.Mode.CLOSED_LOOP_LGS)))
+    @Test @Config(qualifiers = "w393dp-h1800dp-port-night-xxhdpi", fontScale = 2.0f) fun closedDark20() = shot("closed", true, "_fs20", content = body(running(RM.Mode.CLOSED_LOOP_LGS)))
+    @Test @Config(qualifiers = "w393dp-h1800dp-port-xxhdpi", fontScale = 2.0f) fun closedLight20() = shot("closed", false, "_fs20", content = body(running(RM.Mode.CLOSED_LOOP_LGS)))
+    @Test @Config(qualifiers = "w393dp-h1400dp-port-night-xxhdpi", fontScale = 1.5f) fun stoppedDark15() = shot("stopped", true, "_fs15", content = body(stopped))
+    @Test @Config(qualifiers = "w393dp-h1400dp-port-xxhdpi", fontScale = 1.5f) fun stoppedLight15() = shot("stopped", false, "_fs15", content = body(stopped))
+    @Test @Config(qualifiers = "w393dp-h1800dp-port-night-xxhdpi", fontScale = 2.0f) fun stoppedDark20() = shot("stopped", true, "_fs20", content = body(stopped))
+    @Test @Config(qualifiers = "w393dp-h1800dp-port-xxhdpi", fontScale = 2.0f) fun stoppedLight20() = shot("stopped", false, "_fs20", content = body(stopped))
+    @Test @Config(qualifiers = "w393dp-h1400dp-port-night-xxhdpi", fontScale = 1.5f) fun pausedDark15() = shot("paused", true, "_fs15", content = body(paused))
+    @Test @Config(qualifiers = "w393dp-h1800dp-port-night-xxhdpi", fontScale = 2.0f) fun pausedDark20() = shot("paused", true, "_fs20", content = body(paused))
 
     // Ukrainian: the long name of the LGS mode ("Зупинка базалу при низькому ГК") must wrap inside its tile
-    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun closedUkDark() = shot("closed", true, "_uk", body(running(RM.Mode.CLOSED_LOOP_LGS)))
-    @Test @Config(qualifiers = "uk-w393dp-h1400dp-port-xxhdpi", fontScale = 1.5f) fun closedUkLight15() = shot("closed", false, "_uk_fs15", body(running(RM.Mode.CLOSED_LOOP_LGS)))
-    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun pausedUkDark() = shot("paused", true, "_uk", body(paused))
-    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-xxhdpi") fun stoppedUkLight() = shot("stopped", false, "_uk", body(stopped))
-    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun pumpUkDark() = shot("pump", true, "_uk", body(pumpOff))
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun closedUkDark() = shot("closed", true, "_uk", content = body(running(RM.Mode.CLOSED_LOOP_LGS)))
+    @Test @Config(qualifiers = "uk-w393dp-h1400dp-port-xxhdpi", fontScale = 1.5f) fun closedUkLight15() = shot("closed", false, "_uk_fs15", content = body(running(RM.Mode.CLOSED_LOOP_LGS)))
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun pausedUkDark() = shot("paused", true, "_uk", content = body(paused))
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-xxhdpi") fun stoppedUkLight() = shot("stopped", false, "_uk", content = body(stopped))
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun pumpUkDark() = shot("pump", true, "_uk", content = body(pumpOff))
+
+    // The field of the pump disconnect: typed minutes, a tapped chip, the extend line, a value that is too long, big fonts
+    private val typeNinety: () -> Unit = { compose.onNode(hasSetTextAction()).performTextInput("90") }
+    private val typeTooLong: () -> Unit = { compose.onNode(hasSetTextAction()).performTextInput("1500") }
+    private val tapThreeHours: () -> Unit = { compose.onAllNodesWithText("3 h")[1].performClick(); Unit }
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun fieldEmptyDark() = shot("field_empty", true, content = body(running(RM.Mode.CLOSED_LOOP)))
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun fieldTypedDark() = shot("field_typed", true, act = typeNinety, content = body(running(RM.Mode.CLOSED_LOOP)))
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-xxhdpi") fun fieldTypedLight() = shot("field_typed", false, act = typeNinety, content = body(running(RM.Mode.CLOSED_LOOP)))
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun fieldChipDark() = shot("field_chip", true, act = tapThreeHours, content = body(running(RM.Mode.CLOSED_LOOP)))
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun fieldTooLongDark() = shot("field_toolong", true, act = typeTooLong, content = body(running(RM.Mode.CLOSED_LOOP)))
+    @Test @Config(qualifiers = "w393dp-h1100dp-port-night-xxhdpi") fun fieldExtendDark() = shot("field_extend", true, act = typeNinety, content = body(pumpOff))
+    @Test @Config(qualifiers = "w393dp-h1500dp-port-night-xxhdpi", fontScale = 1.5f) fun fieldTypedDark15() = shot("field_typed", true, "_fs15", typeNinety, body(running(RM.Mode.CLOSED_LOOP)))
+    @Test @Config(qualifiers = "uk-w393dp-h1100dp-port-night-xxhdpi") fun fieldTypedUkDark() = shot("field_typed", true, "_uk", typeNinety, body(running(RM.Mode.CLOSED_LOOP)))
 }

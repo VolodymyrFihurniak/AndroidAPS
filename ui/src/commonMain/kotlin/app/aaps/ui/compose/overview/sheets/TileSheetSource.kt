@@ -107,6 +107,9 @@ interface TileSheetActions {
     fun runLoopNow()
     fun switchProfile(name: String, percentage: Int, durationMinutes: Int)
     fun refreshPump()
+
+    /** The clock time that is [minutes] from now, as the user's clock shows it */
+    fun timeAfterMinutes(minutes: Int): String
 }
 
 @Inject
@@ -524,6 +527,8 @@ class TileSheetSource(
     }
 
     /** The card of a temporary running mode (a pause, a pump off): the time left and until when, and the share still to run. */
+    override fun timeAfterMinutes(minutes: Int): String = dateUtil.timeString(dateUtil.now() + T.mins(minutes.toLong()).msecs())
+
     private fun temporaryInEffect(record: RM, now: Long): LoopInEffect {
         val end = record.timestamp + record.duration
         return LoopInEffect(
