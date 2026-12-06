@@ -53,6 +53,9 @@ import androidx.compose.ui.graphics.Color
  * @property basalIncrease Fill of the basal graph where the basal given is above the profile (autoISF build)
  * @property basalDecrease Fill of the basal graph where the basal given is below the profile (autoISF build)
  * @property graphGrid Color for the grid lines on the overview graphs, translucent so a band drawn under them shows through
+ * @property graphBgInRange In-range readings on the BG graph: a softer green than [bgInRange], which stays for the big BG number
+ * @property graphBgHigh High readings and the HIGH band on the BG graph: as soft as [graphBgInRange], [bgHigh] stays for the big BG number
+ * @property graphBgLow Low readings and the LOW band on the BG graph: as soft as [graphBgInRange], [bgLow] stays for the big BG number
  */
 data class GeneralColors(
     val activeInsulinText: Color,
@@ -76,7 +79,6 @@ data class GeneralColors(
     val bgLow: Color,
     val bgVeryLow: Color,
     val bgVeryHigh: Color,
-    val bgTargetRangeArea: Color,
     val originalBgValue: Color,
     val iobPrediction: Color,
     val cobPrediction: Color,
@@ -89,6 +91,9 @@ data class GeneralColors(
     val basalIncrease: Color,
     val basalDecrease: Color,
     val graphGrid: Color,
+    val graphBgInRange: Color,
+    val graphBgHigh: Color,
+    val graphBgLow: Color,
     // Loop mode colors
     val loopClosed: Color,
     val loopOpened: Color,
@@ -147,7 +152,6 @@ val LightGeneralColors = GeneralColors(
     bgLow = Color(0xFFC8283E),               // pure red for low BG (matches @color/low)
     bgVeryLow = Color(0xFF8E1A2B),           // dark red for very low BG (Dexcom TIR 5-range)
     bgVeryHigh = Color(0xFFB8620A),          // deep orange-red for very high BG (Dexcom TIR 5-range)
-    bgTargetRangeArea = Color(0x201E8A50),   // green with ~16% alpha for target range area (matches @color/inRangeBackground)
     originalBgValue = Color(0xFFFFFFFF),     // white for regular CGM readings (matches originalBgValueColor attr)
     iobPrediction = Color(0xFF2F66D0),       // blue for IOB predictions (matches iobColor attr)
     cobPrediction = Color(0xFFB8620A),       // orange for COB predictions (matches cobColor attr)
@@ -158,7 +162,10 @@ val LightGeneralColors = GeneralColors(
     learnedPrediction = Color(0xFF7E57C2),   // deep purple for the personal prediction
     basalIncrease = Color(0x66B8620A),       // orange at 40%: more basal than the profile
     basalDecrease = Color(0x662F66D0),       // blue at 40%: less basal than the profile
-    graphGrid = Color(0x80CAC4D0),           // Material outlineVariant at 50%
+    graphGrid = Color(0x6679747E),           // Material outline at 40%, as in dark: outlineVariant at 50% left the grid dots almost invisible on white
+    graphBgInRange = Color(0xFF2E9E3E),      // darker soft green: pure green is hard to see on white
+    graphBgHigh = Color(0xFFE08A1E),         // soft orange
+    graphBgLow = Color(0xFFD84848),          // soft red
     // Loop mode colors
     loopClosed = Color(0xFF1E8A50),          // green for closed loop
     loopOpened = Color(0xFF2F66D0),          // blue for open loop
@@ -213,7 +220,6 @@ val DarkGeneralColors = GeneralColors(
     bgLow = Color(0xFFF2667A),               // pure red for low BG (matches @color/low - same in both modes)
     bgVeryLow = Color(0xFFC2445A),           // dark red for very low BG (dark mode, Dexcom TIR 5-range)
     bgVeryHigh = Color(0xFFEFA35E),          // orange for very high BG (dark mode, differentiates from yellow bgHigh)
-    bgTargetRangeArea = Color(0x245FD08E),   // green with ~25% alpha for target range area (matches @color/inRangeBackground in values-night)
     originalBgValue = Color(0xFFFFFFFF),     // white for regular CGM readings (same in both modes)
     iobPrediction = Color(0xFF79A8FF),       // lighter blue for IOB predictions (dark mode)
     cobPrediction = Color(0xFFEFA35E),       // lighter orange for COB predictions (dark mode)
@@ -224,7 +230,10 @@ val DarkGeneralColors = GeneralColors(
     learnedPrediction = Color(0xFFB39DDB),   // lighter purple for the personal prediction (dark mode)
     basalIncrease = Color(0x66EFA35E),       // lighter orange at 40% for dark mode
     basalDecrease = Color(0x6679A8FF),       // lighter blue at 40% for dark mode
-    graphGrid = Color(0x40938F99),           // Material outline at 25%: outlineVariant at 50% was barely visible on the dark surface
+    graphGrid = Color(0x66938F99),           // Material outline at 40%, about as strong as a Material divider on the dark surface: at 25% the grid almost disappeared
+    graphBgInRange = Color(0xFF5CD66A),      // soft green: pure green looks neon on the dark surface
+    graphBgHigh = Color(0xFFE3D45A),         // soft yellow
+    graphBgLow = Color(0xFFEF6060),          // soft red
     // Loop mode colors (same in both modes)
     loopClosed = Color(0xFF5FD08E),          // green for closed loop
     loopOpened = Color(0xFF79A8FF),          // blue for open loop

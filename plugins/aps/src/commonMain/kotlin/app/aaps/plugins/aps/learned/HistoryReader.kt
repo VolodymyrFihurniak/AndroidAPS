@@ -7,7 +7,8 @@ import app.aaps.core.data.model.TE
 import app.aaps.core.data.model.TT
 import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.objects.profile.ProfileSealed
-import app.aaps.core.utils.MidnightUtils
+import app.aaps.core.data.time.SystemTimeZone
+import app.aaps.core.interfaces.utils.MidnightTime
 import app.aaps.plugins.aps.learned.grid.ActivityReading
 import app.aaps.plugins.aps.learned.grid.BgReading
 import app.aaps.plugins.aps.learned.grid.CarbEntry
@@ -203,7 +204,7 @@ class HistoryReader(private val persistenceLayer: PersistenceLayer) {
             val index = low - 1
             if (index < 0) return@ProfileTimeline null
             val profile = profiles[index]
-            val seconds = MidnightUtils.secondsFromMidnight(timestamp)
+            val seconds = MidnightTime.secondsFromMidnight(timestamp, SystemTimeZone.current())
             val target = tempTarget?.takeIf { timestamp >= it.timestamp && timestamp < it.timestamp + it.duration }
                 ?.let { (it.lowTarget + it.highTarget) / 2.0 }
                 ?: ((profile.getTargetLowMgdl(timestamp) + profile.getTargetHighMgdl(timestamp)) / 2.0)

@@ -164,14 +164,7 @@ class ConfigurationViewModel(
                 )
             }
 
-            val enabledPlugins = pluginModels.filter { it.isEnabled }
-            val subtitle = when {
-                enabledPlugins.size == 1                     -> enabledPlugins.first().name
-                isMultiSelect && enabledPlugins.isNotEmpty() -> "${enabledPlugins.size}"
-                else                                         -> "-"
-            }
-
-            val singleEnabled = enabledPlugins.singleOrNull()
+            val singleEnabled = pluginModels.singleOrNull { it.isEnabled }
             val defaultIcon = when (type) {
                 PluginType.SYNC    -> Icons.Default.Sync
                 PluginType.GENERAL -> Icons.Default.Extension
@@ -185,7 +178,7 @@ class ConfigurationViewModel(
                     titleRes = titleRes,
                     plugins = pluginModels,
                     isMultiSelect = isMultiSelect,
-                    subtitle = subtitle,
+                    enabledRow = enabledPluginsRow(pluginModels),
                     categoryIcon = singleEnabled?.composeIcon ?: defaultIcon,
                     synced = clientSynced(type),
                     warningRes = if (type == PluginType.EXPERIMENTAL) CoreUiStrings.configbuilder_experimental_warning else null

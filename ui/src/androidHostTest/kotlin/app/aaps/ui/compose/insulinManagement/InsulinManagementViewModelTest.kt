@@ -125,7 +125,7 @@ internal class InsulinManagementViewModelTest {
 
     @Test
     fun `every trade name uses the peak AAPS tested, not a clinical one`() {
-        assertThat(INSULIN_BRANDS.associate { it.name to it.template.iCfg.peak })
+        assertThat(INSULIN_BRANDS.associate { it.name to it.template.peakMinutes })
             .containsExactly("NovoRapid", 75, "Humalog", 75, "Apidra", 75, "Fiasp", 55)
     }
 
