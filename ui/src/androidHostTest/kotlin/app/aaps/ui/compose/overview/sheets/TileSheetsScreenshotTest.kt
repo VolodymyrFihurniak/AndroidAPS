@@ -2,18 +2,21 @@ package app.aaps.ui.compose.overview.sheets
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
@@ -283,4 +286,27 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun pumpLight() = pump(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun pumpOffDark() = pumpOff(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun pumpOffLight() = pumpOff(false)
+
+    /**
+     * The whole basal sheet in a window as high as a phone sheet (700 dp), so it does not fit. Before the sheet scrolled, the card
+     * "Own temp basal" was cut off and could not be reached. [scrolled] is the picture after the swipe down to that card.
+     */
+    private fun basalWindow(name: String, dark: Boolean, scrolled: Boolean) {
+        val fixture = TileSheetSourceFixture(screen)
+        val state = runBlocking { fixture.source().basalSheet() }
+        shot("11_basal_window_$name", dark, after = {
+            if (scrolled) {
+                compose.onNodeWithText("Own temp basal").performScrollTo()
+                compose.waitForIdle()
+                compose.onNodeWithText("Own temp basal").assertIsDisplayed()
+            }
+        }) {
+            Column(modifier = Modifier.height(700.dp)) { BasalSheetBody(IcTbrHigh, state, true, { _, _ -> }, {}, {}) }
+        }
+    }
+
+    @Test @Config(qualifiers = "w393dp-h760dp-port-night-xxhdpi") fun basalWindowTopDark() = basalWindow("top", true, false)
+    @Test @Config(qualifiers = "w393dp-h760dp-port-night-xxhdpi") fun basalWindowScrolledDark() = basalWindow("scrolled", true, true)
+    @Test @Config(qualifiers = "w393dp-h760dp-port-xxhdpi") fun basalWindowScrolledLight() = basalWindow("scrolled", false, true)
+    @Test @Config(qualifiers = "w393dp-h760dp-port-night-xxhdpi", fontScale = 1.5f) fun basalWindowScrolledBigDark() = basalWindow("scrolled_font15", true, true)
 }

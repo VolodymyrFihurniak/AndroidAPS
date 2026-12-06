@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -76,7 +78,9 @@ internal fun TileSheetBody(
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
-        modifier = Modifier.padding(start = AapsSpacing.large, end = AapsSpacing.large, bottom = AapsSpacing.large)
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(start = AapsSpacing.large, end = AapsSpacing.large, bottom = AapsSpacing.large)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
             Icon(imageVector = icon, contentDescription = null, tint = iconColor)
