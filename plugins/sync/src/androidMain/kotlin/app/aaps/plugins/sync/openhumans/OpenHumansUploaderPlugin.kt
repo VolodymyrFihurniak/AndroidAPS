@@ -398,8 +398,6 @@ class OpenHumansUploaderPlugin internal constructor(
                 put("glucoseUnit", it.glucoseUnit.toString())
                 put("originalTimeshift", it.originalTimeshift)
                 put("originalPercentage", it.originalPercentage)
-                put("originalDuration", it.originalDuration)
-                put("originalEnd", it.originalEnd)
                 put("insulinEndTime", it.iCfg.insulinEndTime)
                 put("peak", it.iCfg.insulinPeakTime)
             }
