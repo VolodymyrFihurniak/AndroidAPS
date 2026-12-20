@@ -1,0 +1,6 @@
+commit: 025b322808995c54512e4794e47f618896f05097
+stage: quick compile
+BUILD FAILED in 1m 14s
+* What went wrong:
+Execution failed for task ':ui:compileAndroidMain' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
