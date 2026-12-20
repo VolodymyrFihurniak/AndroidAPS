@@ -675,4 +675,8 @@
     <string name="sheet_pump_disconnect_in_loop">Час обирається в шторці «Петля», розділ «Тимчасово»</string>
     <string name="sheet_open">Відкрити</string>
     <string name="sheet_target_own_and_all">Своя ціль, шаблони й історія</string>
+    <string name="sheet_basal_chart_and_changes">Графік і зміни</string>
+    <string name="own_step_duration">1 · Тривалість</string>
+    <string name="own_step_value">2 · Значення</string>
+    <string name="own_step_advice">3 · Порада петлі на цей час</string>
 </resources>

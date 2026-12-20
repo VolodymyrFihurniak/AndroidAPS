@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -18,6 +21,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -25,6 +29,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -478,27 +483,40 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
             }
             state.runningProgress?.let { SheetBar(it, basalColor) }
         }
-        // The last hours: given against the profile, and the sums of today
-        if (state.chart.profile.size > 1)
+        // autoISF build (Ф6 of the UI review): the chart and the last changes are folded to one line with the sums of
+        // today, so the sheet no longer takes two screens before the own temp basal. A tap opens them.
+        if (state.chart.profile.size > 1 || state.changes.isNotEmpty()) {
+            var open by rememberSaveable { mutableStateOf(false) }
             SheetCard {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
-                    SheetCaption(stringResource(UiStrings.sheet_basal_chart))
-                    Spacer(Modifier.weight(1f))
-                    SheetCaption(stringResource(UiStrings.sheet_basal_given), basalColor)
-                    SheetCaption(stringResource(UiStrings.sheet_basal_profile_line))
-                }
-                SheetBasalChart(state.chart, basalColor)
-                Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
                     BasalSum(stringResource(UiStrings.sheet_basal_today), state.todayGivenText, basalColor, Modifier.weight(1f))
                     BasalSum(stringResource(UiStrings.sheet_basal_today_profile), state.todayProfileText, null, Modifier.weight(1f))
-                    BasalSum(stringResource(UiStrings.sheet_basal_difference), state.todayDifferenceText, null, Modifier.weight(1f))
+                    TextButton(onClick = { open = !open }) {
+                        Text(stringResource(UiStrings.sheet_basal_chart_and_changes))
+                        Icon(
+                            imageVector = if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                            contentDescription = null
+                        )
+                    }
+                }
+                if (open) {
+                    if (state.chart.profile.size > 1) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                            SheetCaption(stringResource(UiStrings.sheet_basal_chart))
+                            Spacer(Modifier.weight(1f))
+                            SheetCaption(stringResource(UiStrings.sheet_basal_given), basalColor)
+                            SheetCaption(stringResource(UiStrings.sheet_basal_profile_line))
+                        }
+                        SheetBasalChart(state.chart, basalColor)
+                        BasalSum(stringResource(UiStrings.sheet_basal_difference), state.todayDifferenceText, null, Modifier.fillMaxWidth())
+                    }
+                    if (state.changes.isNotEmpty()) {
+                        SheetCaption(stringResource(UiStrings.sheet_basal_changes))
+                        state.changes.forEach { (change, duration) -> SheetValue(change, duration) }
+                    }
                 }
             }
-        if (state.changes.isNotEmpty())
-            SheetCard {
-                SheetCaption(stringResource(UiStrings.sheet_basal_changes))
-                state.changes.forEach { (change, duration) -> SheetValue(change, duration) }
-            }
+        }
         if (state.canSetTempBasal) OwnTempBasalCard(state, commandsAllowed, onStart)
         SheetLink(stringResource(UiStrings.sheet_basal_profile_link), onProfile)
     }

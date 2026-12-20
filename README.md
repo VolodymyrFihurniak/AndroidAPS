@@ -419,6 +419,10 @@ on a phone yet; the screenshot tests draw them.
 - **Target and Profile sheets (Ф11, Ф16).** "Custom…" and "All temp targets" opened the same screen; they are one
   link, "Own target, presets and history". When a percentage runs that is not one of the chips (70 %), it gets a chip
   of its own ("70 % · now") and is the one picked, instead of 100 %.
+- **Basal sheet (Ф6).** The chart and the last changes are folded to one line with the sums of today ("Chart and
+  changes"), so the own temp basal is not two screens down. The own temp basal is three steps in the order they
+  depend on each other: 1 time, 2 value, 3 the advice of the loop for that time. The quick percent chips stay
+  (0 % is kept as a fast way to stop the basal).
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

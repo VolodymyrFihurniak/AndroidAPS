@@ -185,6 +185,13 @@ class TileSheetsScreenshotTest {
 
     private fun basal(dark: Boolean) = basalReal("06_basal", dark)
 
+    /** autoISF build: the chart and the changes opened from their folded line */
+    private fun basalOpen(dark: Boolean) {
+        val fixture = TileSheetSourceFixture(screen)
+        val state = runBlocking { fixture.source().basalSheet() }
+        shot("06d_basal_open", dark, after = { click("Графік і зміни") }) { BasalSheetBody(IcTbrHigh, state, true, { _, _ -> }, {}, {}) }
+    }
+
     private fun click(text: String) {
         compose.onNodeWithText(text).performClick()
         compose.waitForIdle()
@@ -313,6 +320,8 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun suppliesLight() = supplies(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun profileDark() = profile(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun profileLight() = profile(false)
+    @Test @Config(qualifiers = "uk-w393dp-h1600dp-port-night-xxhdpi") fun basalUkDark() = basalReal("06e_basal_uk", true)
+    @Test @Config(qualifiers = "uk-w393dp-h1600dp-port-night-xxhdpi") fun basalOpenDark() = basalOpen(true)
     @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun profile70Dark() = profile70(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun pumpDark() = pump(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun pumpLight() = pump(false)

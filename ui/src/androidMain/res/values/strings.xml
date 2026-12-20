@@ -709,4 +709,8 @@
     <string name="sheet_pump_disconnect_in_loop">The time is chosen in the Loop sheet, card Temporary</string>
     <string name="sheet_open">Open</string>
     <string name="sheet_target_own_and_all">Own target, presets and history</string>
+    <string name="sheet_basal_chart_and_changes" comment="Opens the chart of the last hours and the last changes of the basal">Chart and changes</string>
+    <string name="own_step_duration" comment="First step of the own temp basal: how long it runs">1 · Time</string>
+    <string name="own_step_value">2 · Value</string>
+    <string name="own_step_advice">3 · Advice of the loop for this time</string>
 </resources>
