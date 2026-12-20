@@ -719,4 +719,5 @@
     <string name="tile_profile_temporary_left" comment="%1$s=time left. Example: temporary · 1h 20min">temporary · %1$s</string>
     <string name="tile_reservoir" comment="Short for reservoir on the pump tile. %1$s=insulin left. Example: Res. 142 U">Res. %1$s</string>
     <string name="tile_battery" comment="%1$s=battery level. Example: Battery 12 %">Battery %1$s</string>
+    <string name="notifications_dismiss_all" comment="Dismisses the routine notifications, not the urgent or important ones. %1$d=how many">Dismiss all (%1$d)</string>
 </resources>

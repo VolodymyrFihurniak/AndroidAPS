@@ -18,8 +18,10 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -42,6 +44,7 @@ import app.aaps.core.ui.compose.icons.IcPluginVirtualPump
 import app.aaps.core.ui.compose.icons.IcProfile
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
+import app.aaps.ui.UiStrings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,12 +64,26 @@ fun NotificationBottomSheet(
     ) {
         LazyColumn {
             item {
-                Text(
-                    text = stringResource(CoreUiStrings.notification),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
-                )
+                // autoISF build (П19 of the UI review): "Dismiss all" for the routine ones. A notification of the
+                // two levels that ask for attention, or one with its own action, is never dismissed by it.
+                val routine = notifications.filter { it.isRoutine() }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 24.dp, end = 16.dp, top = 4.dp, bottom = 4.dp)
+                ) {
+                    Text(
+                        text = stringResource(CoreUiStrings.notification),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (routine.size > 1)
+                        TextButton(onClick = { routine.forEach(onDismissNotification) }) {
+                            Text(stringResource(UiStrings.notifications_dismiss_all, routine.size))
+                        }
+                }
             }
 
             items(
@@ -152,6 +169,10 @@ private fun RowScope.ActionButton(text: TextRef, onClick: () -> Unit) {
         Text(text = stringResource(text))
     }
 }
+
+/** autoISF build: what "Dismiss all" may dismiss: not urgent, not important, and no action of its own */
+internal fun AapsNotification.isRoutine(): Boolean =
+    level != NotificationLevel.URGENT && level != NotificationLevel.IMPORTANT && actions.isEmpty()
 
 /**
  * How urgent a notification is, in words, for a screen reader. Kept beside [toColor] because the
