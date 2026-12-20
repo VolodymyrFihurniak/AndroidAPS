@@ -1,0 +1,56 @@
+name: UI screenshots (review)
+
+# One-off workflow for the UI review: runs the Robolectric screenshot tests of :ui
+# (OverviewScreenshotTest, TileSheetsScreenshotTest, LoopSheetScreenshotTest,
+# BottomChromeScreenshotTest) and uploads the PNGs they write to ui/build/screenshots.
+# It runs only on pushes to this branch and changes nothing else.
+on:
+  push:
+    branches:
+      - ui-screenshots-review
+  workflow_dispatch:
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Size the JVMs for a hosted runner
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/gradle.properties <<'PROPS'
+          org.gradle.jvmargs=-Xmx3g -XX:+UseParallelGC -Xss4m
+          org.gradle.workers.max=3
+          kotlin.daemon.jvm.options=-Xmx4g
+          PROPS
+
+      - name: Run the screenshot tests
+        run: |
+          ./gradlew --console=plain --no-daemon --continue :ui:testAndroidHostTest \
+            --tests '*ScreenshotTest*' > screenshots.log 2>&1 || echo "Gradle exit code $?"
+          grep -E "BUILD (SUCCESSFUL|FAILED)|tests completed|FAILED" screenshots.log | tail -40 || true
+          ls -la ui/build/screenshots || true
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: |
+            ui/build/screenshots/*.png
+            screenshots.log
+          retention-days: 7
