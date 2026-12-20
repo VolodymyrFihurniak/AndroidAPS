@@ -69,7 +69,8 @@ internal fun TileSheetHost(
             BolusSheetBody(
                 bolusRecommendation, state, commandsAllowed(ElementType.INSULIN),
                 onGive = { insulin, recordOnly -> onDismiss(); tileSheets.giveBolus(insulin, recordOnly) },
-                onCalculator = go(ElementType.BOLUS_WIZARD)
+                onCalculator = go(ElementType.BOLUS_WIZARD),
+                onFullDialog = go(ElementType.INSULIN)
             )
         }
 

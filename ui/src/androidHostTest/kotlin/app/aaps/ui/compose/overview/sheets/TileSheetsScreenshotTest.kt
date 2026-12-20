@@ -33,6 +33,8 @@ import app.aaps.core.ui.compose.icons.IcPumpBattery
 import app.aaps.core.ui.compose.icons.IcTbrHigh
 import app.aaps.ui.compose.overview.chips.BolusRecommendation
 import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
+import app.aaps.ui.compose.insulinDialog.ModelAdvice
+import app.aaps.ui.compose.insulinDialog.ModelAdviceKind
 import app.aaps.ui.compose.overview.statusLights.StatusItem
 import app.aaps.ui.compose.overview.statusLights.StatusUiState
 import app.aaps.ui.compose.testing.AapsScreenFixture
@@ -129,6 +131,18 @@ class TileSheetsScreenshotTest {
         BolusSheetBody(
             BolusRecommendation(kind = BolusRecommendationKind.SUGGEST, dose = 0.8, insulinNeeded = 0.8),
             BolusSheetState("3.0 U · 2 h ago", "BG 132 mg/dL, IOB 1.20 U, COB 22 g", 0.1, 10.0),
+            true, { _, _ -> }, {}
+        )
+    }
+
+    /** autoISF build: "Use" took over the advice, the model has its line, and record only is picked */
+    private fun bolusUsed(name: String, dark: Boolean, after: () -> Unit) = shot(name, dark, after = after) {
+        BolusSheetBody(
+            BolusRecommendation(kind = BolusRecommendationKind.SUGGEST, dose = 0.8, insulinNeeded = 0.8),
+            BolusSheetState(
+                "3.0 U · 2 h ago", "BG 132 mg/dL, IOB 1.20 U, COB 22 g", 0.1, 10.0,
+                ModelAdvice(ModelAdviceKind.MISSING, units = 0.4)
+            ),
             true, { _, _ -> }, {}
         )
     }
@@ -246,6 +260,9 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun targetLight() = target(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun bolusDark() = bolus(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun bolusLight() = bolus(false)
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun bolusUsedDark() = bolusUsed("03b_bolus_used", true) { click("Використати") }
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-xxhdpi") fun bolusRecordLight() =
+        bolusUsed("03c_bolus_record", false) { click("Використати"); click("Лише записати") }
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun carbsDark() = carbs(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun carbsLight() = carbs(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun iobDark() = iob(true)

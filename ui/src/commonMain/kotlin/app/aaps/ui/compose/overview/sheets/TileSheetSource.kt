@@ -58,6 +58,7 @@ import app.aaps.core.ui.compose.icons.IcCarbs
 import app.aaps.core.ui.compose.icons.IcProfile
 import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.overview.chips.BolusRecommendationSource
 import app.aaps.ui.compose.navigation.ElementAvailability
 import app.aaps.ui.compose.overview.chips.BasalSnapshot
 import app.aaps.ui.compose.overview.chips.BasalStatus
@@ -136,6 +137,8 @@ class TileSheetSource(
     private val automation: Automation,
     private val processedDeviceStatusData: ProcessedDeviceStatusData,
     private val constraintChecker: ConstraintsChecker,
+    /** autoISF build: the advice of the personal prediction for the bolus sheet */
+    private val bolusRecommendationSource: BolusRecommendationSource,
     // Unqualified, as in ChipsViewModel: the graph binds the application scope under this name too
     private val appScope: CoroutineScope
 ) : TileSheetActions {
@@ -223,7 +226,8 @@ class TileSheetSource(
                 cob?.let { rh.gs(InterfacesStrings.format_carbs, it.roundToInt()) } ?: rh.gs(UiStrings.basal_unknown)
             ),
             step = ch.bolusStep(1.0).takeIf { it > 0.0 } ?: 0.1,
-            maxBolus = preferences.get(DoubleKey.SafetyMaxBolus)
+            maxBolus = preferences.get(DoubleKey.SafetyMaxBolus),
+            modelAdvice = runCatching { bolusRecommendationSource.modelAdvice() }.getOrNull()
         )
     }
 

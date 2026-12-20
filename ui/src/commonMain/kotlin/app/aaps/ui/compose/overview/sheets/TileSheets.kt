@@ -1,5 +1,6 @@
 package app.aaps.ui.compose.overview.sheets
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,7 +8,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -28,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.RM
 import app.aaps.core.interfaces.InterfacesStrings
@@ -49,6 +53,8 @@ import app.aaps.core.ui.compose.statusLevelToColor
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.extensions.directionToIcon
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.insulinDialog.ModelAdviceKind
+import app.aaps.ui.compose.insulinDialog.modelAdviceHeadline
 import app.aaps.ui.compose.overview.chips.BolusRecommendation
 import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
 import app.aaps.ui.compose.overview.chips.isWarning
@@ -237,24 +243,33 @@ private const val PRESET_CARDS = 3
 
 // ----- Bolus
 
+/**
+ * autoISF build (Ф19, Ф2, Ф7, Ф4 of the UI review): one "Give" button. The advice of the loop no longer gives its dose
+ * at once: "Use" puts it into the amount, and the dose is given with the same button as a dose typed by hand (the user
+ * chose this extra tap on 2026-12-20). Record only is a segment over the button, not a chip that looks like another
+ * amount. The advice of the model is a line, as in the Insulin dialog. The highest amount is shown, and a link opens
+ * the full Insulin dialog.
+ */
 @Composable
 internal fun BolusSheetBody(
     advice: BolusRecommendation,
     state: BolusSheetState,
     commandsAllowed: Boolean,
     onGive: (Double, Boolean) -> Unit,
-    onCalculator: () -> Unit
+    onCalculator: () -> Unit,
+    onFullDialog: () -> Unit = {}
 ) {
     var amount by remember(state.step) { mutableDoubleStateOf(0.0) }
     var recordOnly by remember { mutableStateOf(false) }
     val warning = AapsTheme.generalColors.statusWarning
+    val units = stringResource(UiStrings.sheet_units)
     TileSheetBody(
         icon = ElementType.INSULIN.icon(),
         iconColor = ElementType.INSULIN.color(),
         title = stringResource(UiStrings.bolus_card),
         status = if (state.lastBolusText.isNotEmpty()) stringResource(UiStrings.sheet_last, state.lastBolusText) else ""
     ) {
-        // The advice of the loop. Only open loop (or a loop without SMB) gets a button: in closed loop the loop gives
+        // The advice of the loop. Only open loop (or a loop without SMB) gets "Use": in closed loop the loop gives
         // the insulin itself, and a manual bolus on top would be given twice.
         val suggest = advice.kind == BolusRecommendationKind.SUGGEST
         SheetCard(if (suggest) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh) {
@@ -268,32 +283,55 @@ internal fun BolusSheetBody(
                 BolusRecommendationKind.LOW_PREDICTED -> stringResource(UiStrings.bolus_rec_card_no_bolus) to stringResource(UiStrings.bolus_rec_card_low_predicted)
                 BolusRecommendationKind.NO_DATA       -> stringResource(UiStrings.bolus_rec_card_no_data) to ""
             }
-            SheetTitle(title, state.reasonText, titleColor = if (advice.kind.isWarning()) warning else Color.Unspecified)
-            SheetCaption(note, if (advice.kind.isWarning()) warning else MaterialTheme.colorScheme.primary)
             if (suggest)
-                Button(onClick = { onGive(advice.dose, false) }, enabled = commandsAllowed, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, advice.dose)))
+                SheetTitleRow(title, state.reasonText) {
+                    FilledTonalButton(onClick = { amount = advice.dose.coerceAtMost(state.maxBolus).roundTo(state.step) }, enabled = commandsAllowed) {
+                        Text(stringResource(UiStrings.sheet_use))
+                    }
                 }
+            else SheetTitle(title, state.reasonText, titleColor = if (advice.kind.isWarning()) warning else Color.Unspecified)
+            SheetCaption(note, if (advice.kind.isWarning()) warning else MaterialTheme.colorScheme.primary)
+            state.modelAdvice?.let { model ->
+                val modelWarns = model.kind == ModelAdviceKind.LOW_NOW || model.kind == ModelAdviceKind.LOW_PREDICTED ||
+                    model.kind == ModelAdviceKind.TOO_MUCH || model.kind == ModelAdviceKind.FALLING
+                SheetCaption(
+                    stringResource(UiStrings.sheet_model_line, modelAdviceHeadline(model)),
+                    if (modelWarns) warning else null
+                )
+            }
         }
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_other_dose))
             SheetStepper(
                 value = amount.text(state.step.coerceAtMost(0.01)),
-                unit = stringResource(UiStrings.sheet_units), enabled = commandsAllowed,
+                unit = units, enabled = commandsAllowed,
                 onMinus = { amount = (amount - state.step).coerceAtLeast(0.0).roundTo(state.step) },
                 onPlus = { amount = (amount + state.step).coerceAtMost(state.maxBolus).roundTo(state.step) }
             )
-            SheetChips(INSULIN_STEPS.map { "+" + (if (it % 1.0 == 0.0) it.roundToInt().toString() else it.text(0.1)) } + stringResource(UiStrings.sheet_record_only), if (recordOnly) INSULIN_STEPS.size else -1, commandsAllowed) { i ->
-                if (i < INSULIN_STEPS.size) amount = (amount + INSULIN_STEPS[i]).coerceAtMost(state.maxBolus).roundTo(state.step)
-                else recordOnly = !recordOnly
+            SheetCaption(stringResource(UiStrings.sheet_max, stringResource(InterfacesStrings.format_insulin_units, state.maxBolus)))
+            SheetChips(INSULIN_STEPS.map { "+" + (if (it % 1.0 == 0.0) it.roundToInt().toString() else it.text(0.1)) }, -1, commandsAllowed) { i ->
+                amount = (amount + INSULIN_STEPS[i]).coerceAtMost(state.maxBolus).roundTo(state.step)
             }
+            SheetSegments(
+                listOf(stringResource(UiStrings.insulin_mode_give), stringResource(UiStrings.insulin_mode_record)),
+                if (recordOnly) 1 else 0, commandsAllowed
+            ) { recordOnly = it == 1 }
         }
         SheetButtons {
             OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
-            OutlinedButton(onClick = { onGive(amount, recordOnly) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) {
-                Text(stringResource(if (recordOnly) UiStrings.sheet_record else UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, amount)))
-            }
+            val label = stringResource(if (recordOnly) UiStrings.sheet_record else UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, amount))
+            if (recordOnly)
+                OutlinedButton(
+                    onClick = { onGive(amount, true) },
+                    enabled = commandsAllowed && amount > 0.0,
+                    border = BorderStroke(2.dp, if (commandsAllowed && amount > 0.0) warning else MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = warning),
+                    modifier = Modifier.weight(1f)
+                ) { Text(label) }
+            else
+                Button(onClick = { onGive(amount, false) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) { Text(label) }
         }
+        SheetLink(stringResource(UiStrings.sheet_full_dialog), onFullDialog)
     }
 }
 

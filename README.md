@@ -405,6 +405,11 @@ on a phone yet; the screenshot tests draw them.
   segments, "Give with the pump" and "Record only", and the button says what happens: "Give 0.80 U with the pump" or
   "Record 2.00 U without the pump" (the screen reader reads the same text). A record-only dose has an outlined
   button in the warning colour. The eating soon switch shows its target and duration.
+- **Bolus sheet (Ф19, Ф2, Ф7, Ф4).** One "Give" button. The advice of the loop no longer gives its dose at once:
+  "Use" puts it into the amount, and the dose is given with the same button (one tap more, chosen on 2026-12-20).
+  "Record only" is a segment over the button, not a chip next to the amounts. The advice of the personal prediction
+  is one line under the advice of the loop, the highest amount is shown, and "Open full dialog" opens the Insulin
+  dialog.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

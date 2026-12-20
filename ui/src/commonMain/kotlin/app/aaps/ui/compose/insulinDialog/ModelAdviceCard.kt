@@ -43,18 +43,7 @@ internal fun ModelAdviceCard(advice: ModelAdvice, modifier: Modifier = Modifier,
     val profileUtil = LocalProfileUtil.current
     val dateUtil = LocalDateUtil.current
     val warning = advice.kind == ModelAdviceKind.LOW_NOW || advice.kind == ModelAdviceKind.LOW_PREDICTED || advice.kind == ModelAdviceKind.TOO_MUCH
-    val headline = when (advice.kind) {
-        ModelAdviceKind.NO_DATA       -> stringResource(UiStrings.model_adv_no_data)
-        ModelAdviceKind.LOW_NOW       -> stringResource(UiStrings.bolus_rec_low_now)
-        ModelAdviceKind.NOT_READY     -> stringResource(UiStrings.model_adv_not_ready)
-        ModelAdviceKind.LOW_PREDICTED -> stringResource(UiStrings.bolus_rec_low_predicted, profileUtil.fromMgdlToStringWithUnits(advice.minPredictedMgdl))
-        ModelAdviceKind.FALLING       -> stringResource(UiStrings.model_adv_falling)
-        ModelAdviceKind.MISSING       -> stringResource(UiStrings.model_adv_missing, stringResource(InterfacesStrings.format_insulin_units, advice.units))
-        ModelAdviceKind.TOO_MUCH      -> stringResource(
-            UiStrings.model_adv_too_much, stringResource(InterfacesStrings.format_insulin_units, advice.units), stringResource(InterfacesStrings.format_carbs, advice.carbs)
-        )
-        ModelAdviceKind.NONE          -> stringResource(UiStrings.model_adv_none)
-    }
+    val headline = modelAdviceHeadline(advice)
     val forecast = advice.forecast
     val details = buildList {
         if (advice.kind == ModelAdviceKind.MISSING && advice.loopMayGive) add(stringResource(UiStrings.model_adv_loop_may_give))
@@ -123,5 +112,23 @@ internal fun ModelAdviceCard(advice: ModelAdvice, modifier: Modifier = Modifier,
             }
             if (canFold) AdviceWhyButton(open) { open = !open }
         }
+    }
+}
+
+/** autoISF build: the one sentence of the advice of the model, also shown in the bolus sheet */
+@Composable
+internal fun modelAdviceHeadline(advice: ModelAdvice): String {
+    val profileUtil = LocalProfileUtil.current
+    return when (advice.kind) {
+        ModelAdviceKind.NO_DATA       -> stringResource(UiStrings.model_adv_no_data)
+        ModelAdviceKind.LOW_NOW       -> stringResource(UiStrings.bolus_rec_low_now)
+        ModelAdviceKind.NOT_READY     -> stringResource(UiStrings.model_adv_not_ready)
+        ModelAdviceKind.LOW_PREDICTED -> stringResource(UiStrings.bolus_rec_low_predicted, profileUtil.fromMgdlToStringWithUnits(advice.minPredictedMgdl))
+        ModelAdviceKind.FALLING       -> stringResource(UiStrings.model_adv_falling)
+        ModelAdviceKind.MISSING       -> stringResource(UiStrings.model_adv_missing, stringResource(InterfacesStrings.format_insulin_units, advice.units))
+        ModelAdviceKind.TOO_MUCH      -> stringResource(
+            UiStrings.model_adv_too_much, stringResource(InterfacesStrings.format_insulin_units, advice.units), stringResource(InterfacesStrings.format_carbs, advice.carbs)
+        )
+        ModelAdviceKind.NONE          -> stringResource(UiStrings.model_adv_none)
     }
 }

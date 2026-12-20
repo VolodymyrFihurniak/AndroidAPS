@@ -662,4 +662,8 @@
     <string name="insulin_confirm_give">Ввести %1$s помпою</string>
     <string name="insulin_confirm_record">Записати %1$s без помпи</string>
     <string name="eating_soon_tt_with_values">%1$s · %2$s · %3$s</string>
+    <string name="sheet_use">Використати</string>
+    <string name="sheet_model_line">Модель: %1$s</string>
+    <string name="sheet_max">макс. %1$s</string>
+    <string name="sheet_full_dialog">Відкрити повністю</string>
 </resources>

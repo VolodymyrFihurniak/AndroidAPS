@@ -696,4 +696,8 @@
     <string name="insulin_confirm_give" comment="%1$s=insulin with unit. Example: Give 0.80 U with the pump">Give %1$s with the pump</string>
     <string name="insulin_confirm_record" comment="%1$s=insulin with unit. Example: Record 2.00 U without the pump">Record %1$s without the pump</string>
     <string name="eating_soon_tt_with_values" comment="%1$s=Start Eating soon TT, %2$s=target with unit, %3$s=duration. Example: Start Eating soon TT · 80 mg/dL · 45 min">%1$s · %2$s · %3$s</string>
+    <string name="sheet_use" comment="Puts the advised dose into the amount field">Use</string>
+    <string name="sheet_model_line" comment="%1$s=the advice of the personal prediction. Example: Model: 0.40 U missing">Model: %1$s</string>
+    <string name="sheet_max" comment="The highest amount the field takes. %1$s=amount with unit. Example: max 10 U">max %1$s</string>
+    <string name="sheet_full_dialog">Open full dialog</string>
 </resources>

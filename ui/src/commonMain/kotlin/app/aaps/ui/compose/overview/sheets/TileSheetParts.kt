@@ -21,6 +21,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -39,6 +42,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.compose.AapsSpacing
 import kotlin.math.roundToInt
@@ -157,6 +161,26 @@ internal fun SheetChips(options: List<String>, selected: Int, enabled: Boolean =
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             )
+        }
+    }
+}
+
+/**
+ * autoISF build: segments to pick one of [options] that exclude each other (Give / Record only, the temp target of
+ * the carbs sheet). Unlike [SheetChips] one of them is always picked.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun SheetSegments(options: List<String>, selected: Int, enabled: Boolean = true, onSelect: (Int) -> Unit) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        options.forEachIndexed { index, text ->
+            SegmentedButton(
+                selected = index == selected,
+                onClick = { onSelect(index) },
+                enabled = enabled,
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+                icon = {}
+            ) { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
     }
 }
