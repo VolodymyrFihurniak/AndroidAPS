@@ -713,4 +713,10 @@
     <string name="own_step_duration" comment="First step of the own temp basal: how long it runs">1 · Time</string>
     <string name="own_step_value">2 · Value</string>
     <string name="own_step_advice">3 · Advice of the loop for this time</string>
+    <string name="tile_about" comment="%1$s=insulin with unit. Example: ≈1.20 U">≈%1$s</string>
+    <string name="tile_loop_gives_smb" comment="Bolus tile: the loop gives this insulin itself as small boluses">loop gives it (SMB)</string>
+    <string name="tile_profile_temporary" comment="The profile tile: a percentage or time shift runs">temporary</string>
+    <string name="tile_profile_temporary_left" comment="%1$s=time left. Example: temporary · 1h 20min">temporary · %1$s</string>
+    <string name="tile_reservoir" comment="Short for reservoir on the pump tile. %1$s=insulin left. Example: Res. 142 U">Res. %1$s</string>
+    <string name="tile_battery" comment="%1$s=battery level. Example: Battery 12 %">Battery %1$s</string>
 </resources>

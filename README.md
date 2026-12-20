@@ -423,6 +423,9 @@ on a phone yet; the screenshot tests draw them.
   changes"), so the own temp basal is not two screens down. The own temp basal is three steps in the order they
   depend on each other: 1 time, 2 value, 3 the advice of the loop for that time. The quick percent chips stay
   (0 % is kept as a fast way to stop the basal).
+- **Main screen tiles (Ф15, П5, П6).** When the loop gives the insulin itself, the Bolus tile says "≈1.20 U, loop
+  gives it (SMB)" in a muted colour, so it does not read as a dose to give. The pump tile says "Res. 142 U" and, when
+  low, "Battery 12 %" in words. A changed profile says "temporary · 1h 20min" in words, not only by its colour.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

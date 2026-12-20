@@ -679,4 +679,10 @@
     <string name="own_step_duration">1 · Тривалість</string>
     <string name="own_step_value">2 · Значення</string>
     <string name="own_step_advice">3 · Порада петлі на цей час</string>
+    <string name="tile_about">≈%1$s</string>
+    <string name="tile_loop_gives_smb">петля дасть сама (SMB)</string>
+    <string name="tile_profile_temporary">тимчасово</string>
+    <string name="tile_profile_temporary_left">тимчасово · %1$s</string>
+    <string name="tile_reservoir">Резерв. %1$s</string>
+    <string name="tile_battery">Батарея %1$s</string>
 </resources>
