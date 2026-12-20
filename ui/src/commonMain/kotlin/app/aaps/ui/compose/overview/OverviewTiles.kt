@@ -804,16 +804,22 @@ private fun StatusLightsSheet(statusLightsDef: PreferenceSubScreenDef, onDismiss
     }
 }
 
-/** A tap and a long press on a tile, with the click feel of the phone. */
+/**
+ * A tap and a long press on a tile, with the click feel of the phone. autoISF build (Ф4 of the UI review): the long
+ * press says what it does to a screen reader, "Open full screen".
+ */
 @Composable
-private fun Modifier.tileClicks(onClick: (() -> Unit)?, onLongClick: (() -> Unit)?, haptic: HapticFeedback): Modifier =
-    if (onClick == null && onLongClick == null) this
-    else this
+private fun Modifier.tileClicks(onClick: (() -> Unit)?, onLongClick: (() -> Unit)?, haptic: HapticFeedback): Modifier {
+    if (onClick == null && onLongClick == null) return this
+    val longClickLabel = stringResource(UiStrings.tile_long_click_label)
+    return this
         .clip(CardDefaults.elevatedShape)
         .combinedClickable(
+            onLongClickLabel = if (onClick != null && onLongClick != null) longClickLabel else null,
             onClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onClick?.invoke() ?: onLongClick?.invoke() },
             onLongClick = onLongClick?.let { { haptic.performHapticFeedback(HapticFeedbackType.LongPress); it() } }
         )
+}
 
 /** How strongly a state colours its tile. */
 private const val TILE_TINT_ALPHA = 0.18f

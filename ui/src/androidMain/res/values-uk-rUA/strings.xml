@@ -696,4 +696,5 @@
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>
     <string name="wizard_carbs_type_fatty">Жирна</string>
+    <string name="tile_long_click_label">Відкрити повністю</string>
 </resources>

@@ -426,6 +426,7 @@ on a phone yet; the screenshot tests draw them.
 - **Main screen tiles (Ф15, П5, П6).** When the loop gives the insulin itself, the Bolus tile says "≈1.20 U, loop
   gives it (SMB)" in a muted colour, so it does not read as a dose to give. The pump tile says "Res. 142 U" and, when
   low, "Battery 12 %" in words. A changed profile says "temporary · 1h 20min" in words, not only by its colour.
+  A screen reader names the long press of a tile ("Open full screen").
 - **Notifications (П19).** "Dismiss all (3)" over the list closes the routine notifications. An urgent or important
   one, and one with its own action, stays.
 - **Personal prediction screen (Ф14).** The buttons come first, over the cards. "Reset model" asks first and says

@@ -730,4 +730,5 @@
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>
     <string name="wizard_carbs_type_fatty" comment="Carb type: more of the carbs later (pizza)">Fatty</string>
+    <string name="tile_long_click_label" comment="What a long press on a tile of the main screen does, read by a screen reader">Open full screen</string>
 </resources>
