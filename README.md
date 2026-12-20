@@ -430,6 +430,7 @@ on a phone yet; the screenshot tests draw them.
   one, and one with its own action, stays.
 - **Personal prediction screen (Ф14).** The buttons come first, over the cards. "Reset model" asks first and says
   that the Insulin dialog shows no advice of the model until it has learned again. "Copy report" says "Report copied".
+- **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
