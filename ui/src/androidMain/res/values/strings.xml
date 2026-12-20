@@ -722,4 +722,12 @@
     <string name="notifications_dismiss_all" comment="Dismisses the routine notifications, not the urgent or important ones. %1$d=how many">Dismiss all (%1$d)</string>
     <string name="profile_reset_title">Discard unsaved changes?</string>
     <string name="profile_reset_message">The changes made since the last save are lost.</string>
+    <string name="wizard_toggle_bg" comment="Short word under the BG toggle of the bolus wizard">BG</string>
+    <string name="wizard_toggle_tt" comment="Short word under the temp target toggle of the bolus wizard">TT</string>
+    <string name="wizard_toggle_trend">Trend</string>
+    <string name="wizard_toggle_iob">IOB</string>
+    <string name="wizard_toggle_cob">COB</string>
+    <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
+    <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>
+    <string name="wizard_carbs_type_fatty" comment="Carb type: more of the carbs later (pizza)">Fatty</string>
 </resources>

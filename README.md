@@ -430,6 +430,8 @@ on a phone yet; the screenshot tests draw them.
   one, and one with its own action, stays.
 - **Personal prediction screen (Ф14).** The buttons come first, over the cards. "Reset model" asks first and says
   that the Insulin dialog shows no advice of the model until it has learned again. "Copy report" says "Report copied".
+- **Bolus wizard (П5).** The toggles of what the calculation uses have a word under their icons (BG, TT, Trend, IOB,
+  COB), and so do the carb types (Normal, Some fat, Fatty). The calculation is not changed.
 - **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
 
 ### Fixes compared to AAPS 4.0

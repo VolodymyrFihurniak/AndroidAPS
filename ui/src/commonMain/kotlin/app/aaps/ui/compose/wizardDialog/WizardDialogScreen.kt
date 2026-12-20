@@ -86,6 +86,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -458,10 +459,10 @@ internal fun WizardDialogContent(
                                 shape = SegmentedButtonDefaults.itemShape(0, 5),
                                 icon = {}
                             ) {
-                                Icon(
+                                ToggleIcon(
                                     imageVector = ElementType.BG_CHECK.icon(),
-                                    contentDescription = stringResource(CoreUiStrings.wizard_include_bg),
-                                    modifier = Modifier.size(24.dp)
+                                    description = stringResource(CoreUiStrings.wizard_include_bg),
+                                    label = stringResource(UiStrings.wizard_toggle_bg)
                                 )
                             }
                             // TT
@@ -472,10 +473,10 @@ internal fun WizardDialogContent(
                                 enabled = uiState.hasTempTarget && uiState.useBg,
                                 icon = {}
                             ) {
-                                Icon(
+                                ToggleIcon(
                                     imageVector = IcTtManual,
-                                    contentDescription = stringResource(CoreUiStrings.wizard_include_tt),
-                                    modifier = Modifier.size(24.dp)
+                                    description = stringResource(CoreUiStrings.wizard_include_tt),
+                                    label = stringResource(UiStrings.wizard_toggle_tt)
                                 )
                             }
                             // Trend
@@ -485,10 +486,10 @@ internal fun WizardDialogContent(
                                 shape = SegmentedButtonDefaults.itemShape(2, 5),
                                 icon = {}
                             ) {
-                                Icon(
+                                ToggleIcon(
                                     imageVector = Icons.AutoMirrored.Filled.TrendingUp,
-                                    contentDescription = stringResource(CoreUiStrings.wizard_include_trend),
-                                    modifier = Modifier.size(24.dp)
+                                    description = stringResource(CoreUiStrings.wizard_include_trend),
+                                    label = stringResource(UiStrings.wizard_toggle_trend)
                                 )
                             }
                             // IOB
@@ -498,10 +499,10 @@ internal fun WizardDialogContent(
                                 shape = SegmentedButtonDefaults.itemShape(3, 5),
                                 icon = {}
                             ) {
-                                Icon(
+                                ToggleIcon(
                                     imageVector = ElementType.INSULIN.icon(),
-                                    contentDescription = stringResource(CoreUiStrings.wizard_include_iob),
-                                    modifier = Modifier.size(24.dp)
+                                    description = stringResource(CoreUiStrings.wizard_include_iob),
+                                    label = stringResource(UiStrings.wizard_toggle_iob)
                                 )
                             }
                             // COB
@@ -511,10 +512,10 @@ internal fun WizardDialogContent(
                                 shape = SegmentedButtonDefaults.itemShape(4, 5),
                                 icon = {}
                             ) {
-                                Icon(
+                                ToggleIcon(
                                     imageVector = ElementType.COB.icon(),
-                                    contentDescription = stringResource(CoreUiStrings.wizard_include_cob),
-                                    modifier = Modifier.size(24.dp)
+                                    description = stringResource(CoreUiStrings.wizard_include_cob),
+                                    label = stringResource(UiStrings.wizard_toggle_cob)
                                 )
                             }
                         }
@@ -707,7 +708,8 @@ internal fun WizardDialogContent(
                                         shape = SegmentedButtonDefaults.itemShape(index, CarbsType.entries.size),
                                         icon = {}
                                     ) {
-                                        Icon(
+                                        // autoISF build (П5 of the UI review): a word under each icon
+                                        ToggleIcon(
                                             imageVector = when (type) {
                                                 CarbsType.BREAD -> IcBread
                                                 CarbsType.CAKE  -> IcCake
@@ -715,8 +717,14 @@ internal fun WizardDialogContent(
                                             },
                                             // Was the enum name ("BREAD"), untranslated and saying
                                             // nothing about what the choice does to the carbs.
-                                            contentDescription = carbsTypeEffect(type),
-                                            modifier = Modifier.size(24.dp)
+                                            description = carbsTypeEffect(type),
+                                            label = stringResource(
+                                                when (type) {
+                                                    CarbsType.BREAD -> UiStrings.wizard_carbs_type_normal
+                                                    CarbsType.CAKE  -> UiStrings.wizard_carbs_type_some_fat
+                                                    CarbsType.PIZZA -> UiStrings.wizard_carbs_type_fatty
+                                                }
+                                            )
                                         )
                                     }
                                 }
@@ -1057,6 +1065,18 @@ private fun ProfileRow(
 }
 
 /** What a carbs type does to the entered carbs, said on its button and shown in the info tooltip. */
+/**
+ * autoISF build (П5 of the UI review): an icon with a short word under it, for the toggles of the wizard. The icons
+ * alone (a drop, a flag, an arrow) had to be learned. [description] is what a screen reader says.
+ */
+@Composable
+private fun ToggleIcon(imageVector: ImageVector, description: String, label: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(imageVector = imageVector, contentDescription = description, modifier = Modifier.size(20.dp))
+        Text(text = label, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
 @Composable
 private fun carbsTypeEffect(type: CarbsType): String =
     if (type == CarbsType.BREAD) stringResource(UiStrings.wizard_carbs_type_bread_desc)
