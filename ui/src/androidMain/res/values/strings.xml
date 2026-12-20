@@ -700,4 +700,10 @@
     <string name="sheet_model_line" comment="%1$s=the advice of the personal prediction. Example: Model: 0.40 U missing">Model: %1$s</string>
     <string name="sheet_max" comment="The highest amount the field takes. %1$s=amount with unit. Example: max 10 U">max %1$s</string>
     <string name="sheet_full_dialog">Open full dialog</string>
+    <string name="sheet_carbs_target">Temp target</string>
+    <string name="sheet_tt_none" comment="No temp target with the carbs">None</string>
+    <string name="sheet_tt_hypo" comment="Short name of the hypo temp target">Hypo</string>
+    <string name="sheet_tt_eating_soon" comment="Short name of the eating soon temp target">Eating soon</string>
+    <string name="sheet_tt_activity" comment="Short name of the activity temp target">Activity</string>
+    <string name="sheet_meal_calculator">Meal calculator</string>
 </resources>

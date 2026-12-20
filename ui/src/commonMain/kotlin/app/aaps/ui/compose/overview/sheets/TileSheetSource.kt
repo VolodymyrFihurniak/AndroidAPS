@@ -101,7 +101,8 @@ interface TileSheetActions {
     fun startTempTarget(presetId: String)
     fun cancelTempTarget()
     fun giveBolus(insulin: Double, recordOnly: Boolean)
-    fun enterCarbs(grams: Int, timeOffsetMinutes: Int, hypoTarget: Boolean)
+    /** autoISF build: [target] is the temp target preset to start with the carbs, null for none */
+    fun enterCarbs(grams: Int, timeOffsetMinutes: Int, target: TT.Reason?)
     fun startTempBasal(percent: Int, durationMinutes: Int)
     fun cancelTempBasal()
     fun setRunningMode(mode: RM.Mode, durationMinutes: Int)
@@ -231,6 +232,10 @@ class TileSheetSource(
         )
     }
 
+    /** "80 mg/dL · 45 min" of a temp target preset */
+    private fun presetText(reason: TT.Reason): String =
+        rh.gs(UiStrings.activity_target_preset, profileUtil.fromMgdlToStringWithUnits(preferences.ttTargetMgdl(reason)), minutes(preferences.ttDurationMinutes(reason)))
+
     override suspend fun carbsSheet(): CarbsSheetState {
         val cob = iobCobCalculator.getCobInfo("Carbs sheet").displayCob
         val lastMeal = persistenceLayer.getNewestCarbs()
@@ -244,7 +249,9 @@ class TileSheetSource(
                 profileUtil.fromMgdlToStringWithUnits(preferences.ttTargetMgdl(TT.Reason.HYPOGLYCEMIA)),
                 minutes(preferences.ttDurationMinutes(TT.Reason.HYPOGLYCEMIA))
             ),
-            maxCarbs = preferences.get(IntKey.SafetyMaxCarbs)
+            maxCarbs = preferences.get(IntKey.SafetyMaxCarbs),
+            eatingSoonTargetText = presetText(TT.Reason.EATING_SOON),
+            activityTargetText = presetText(TT.Reason.ACTIVITY)
         )
     }
 
@@ -618,12 +625,12 @@ class TileSheetSource(
         })
     }
 
-    override fun enterCarbs(grams: Int, timeOffsetMinutes: Int, hypoTarget: Boolean) {
+    override fun enterCarbs(grams: Int, timeOffsetMinutes: Int, target: TT.Reason?) {
         if (grams <= 0) return
         val actions = buildList {
-            if (hypoTarget) {
-                val mgdl = preferences.ttTargetMgdl(TT.Reason.HYPOGLYCEMIA)
-                add(BatchAction.TempTarget(TT.Reason.HYPOGLYCEMIA.text, mgdl, mgdl, preferences.ttDurationMinutes(TT.Reason.HYPOGLYCEMIA), 0))
+            if (target != null) {
+                val mgdl = preferences.ttTargetMgdl(target)
+                add(BatchAction.TempTarget(target.text, mgdl, mgdl, preferences.ttDurationMinutes(target), 0))
             }
             add(
                 BatchAction.Bolus(

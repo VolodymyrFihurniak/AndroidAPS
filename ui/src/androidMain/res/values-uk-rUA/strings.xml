@@ -666,4 +666,10 @@
     <string name="sheet_model_line">Модель: %1$s</string>
     <string name="sheet_max">макс. %1$s</string>
     <string name="sheet_full_dialog">Відкрити повністю</string>
+    <string name="sheet_carbs_target">Тимчасова ціль</string>
+    <string name="sheet_tt_none">Немає</string>
+    <string name="sheet_tt_hypo">Гіпо</string>
+    <string name="sheet_tt_eating_soon">Скоро їжа</string>
+    <string name="sheet_tt_activity">Активність</string>
+    <string name="sheet_meal_calculator">Калькулятор їжі</string>
 </resources>

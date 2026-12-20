@@ -410,6 +410,9 @@ on a phone yet; the screenshot tests draw them.
   "Record only" is a segment over the button, not a chip next to the amounts. The advice of the personal prediction
   is one line under the advice of the loop, the highest amount is shown, and "Open full dialog" opens the Insulin
   dialog.
+- **Carbs sheet (П7, Ф2, Ф7).** The temp target with the carbs is one choice of None, Hypo, Eating soon and Activity,
+  the same three targets as in the Carbs dialog (before, the sheet had the hypo target only). The highest amount is
+  shown, and "Meal calculator" opens the Carbs dialog with its meal calculator.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

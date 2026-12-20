@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.RM
+import app.aaps.core.data.model.TT
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.overview.graph.BgInfoData
@@ -337,11 +338,22 @@ internal fun BolusSheetBody(
 
 // ----- Carbs
 
+/**
+ * autoISF build (П7, Ф2, Ф7 of the UI review): the temp target is one chip of None / Hypo / Eating soon / Activity, the same
+ * three targets as the Carbs dialog (there they are three switches that turn each other off). Only one or none is
+ * set. The highest amount is shown, and the meal calculator of the Carbs dialog is one tap away.
+ */
 @Composable
-internal fun CarbsSheetBody(state: CarbsSheetState, commandsAllowed: Boolean, onEnter: (Int, Int, Boolean) -> Unit, onCalculator: () -> Unit) {
+internal fun CarbsSheetBody(
+    state: CarbsSheetState,
+    commandsAllowed: Boolean,
+    onEnter: (Int, Int, TT.Reason?) -> Unit,
+    onCalculator: () -> Unit,
+    onMealCalculator: () -> Unit = {}
+) {
     var grams by remember(state.maxCarbs) { mutableIntStateOf(0) }
     var offset by remember { mutableIntStateOf(0) }
-    var hypo by remember { mutableStateOf(false) }
+    var target by remember { mutableIntStateOf(0) }
     val carbsColor = ElementType.CARBS.color()
     TileSheetBody(
         icon = ElementType.CARBS.icon(),
@@ -366,19 +378,41 @@ internal fun CarbsSheetBody(state: CarbsSheetState, commandsAllowed: Boolean, on
                 onMinus = { grams = (grams - 1).coerceAtLeast(0) },
                 onPlus = { grams = (grams + 1).coerceAtMost(state.maxCarbs) }
             )
+            SheetCaption(stringResource(UiStrings.sheet_max, stringResource(InterfacesStrings.format_carbs, state.maxCarbs)))
             SheetChips(CARB_STEPS.map { "+$it" }, -1, commandsAllowed) { grams = (grams + CARB_STEPS[it]).coerceAtMost(state.maxCarbs) }
             SheetCaption(stringResource(UiStrings.sheet_when))
             SheetChips(CARB_TIMES.map { offsetText(it) }, CARB_TIMES.indexOf(offset), commandsAllowed) { offset = CARB_TIMES[it] }
-            SheetSwitch(stringResource(UiStrings.sheet_carbs_hypo), state.hypoTargetText, hypo, commandsAllowed) { hypo = it }
+        }
+        SheetCard {
+            SheetTitle(stringResource(UiStrings.sheet_carbs_target))
+            // Chips, not segments: four names do not fit in one row of segments in every language
+            SheetChips(
+                listOf(
+                    stringResource(UiStrings.sheet_tt_none), stringResource(UiStrings.sheet_tt_hypo),
+                    stringResource(UiStrings.sheet_tt_eating_soon), stringResource(UiStrings.sheet_tt_activity)
+                ),
+                target, commandsAllowed
+            ) { target = it }
+            val targetText = when (target) {
+                1    -> state.hypoTargetText
+                2    -> state.eatingSoonTargetText
+                3    -> state.activityTargetText
+                else -> ""
+            }
+            if (targetText.isNotEmpty()) SheetCaption(targetText)
         }
         SheetButtons {
-            Button(onClick = { onEnter(grams, offset, hypo) }, enabled = commandsAllowed && grams > 0, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onEnter(grams, offset, CARB_TARGETS[target]) }, enabled = commandsAllowed && grams > 0, modifier = Modifier.weight(1f)) {
                 Text(stringResource(UiStrings.sheet_carbs_save, stringResource(InterfacesStrings.format_carbs, grams)))
             }
             OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
         }
+        SheetLink(stringResource(UiStrings.sheet_meal_calculator), onMealCalculator)
     }
 }
+
+/** The temp target of each segment of the carbs sheet; the first is none */
+private val CARB_TARGETS = listOf(null, TT.Reason.HYPOGLYCEMIA, TT.Reason.EATING_SOON, TT.Reason.ACTIVITY)
 
 // ----- IOB
 

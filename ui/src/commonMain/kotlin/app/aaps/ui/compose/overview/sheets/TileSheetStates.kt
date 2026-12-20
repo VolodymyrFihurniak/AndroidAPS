@@ -76,7 +76,11 @@ data class CarbsSheetState(
     val lastMealText: String = "",
     /** "120 mg/dL · 60 min" of the hypo preset */
     val hypoTargetText: String = "",
-    val maxCarbs: Int = 200
+    val maxCarbs: Int = 200,
+    /** autoISF build: "80 mg/dL · 45 min" of the eating soon preset */
+    val eatingSoonTargetText: String = "",
+    /** autoISF build: "140 mg/dL · 60 min" of the activity preset */
+    val activityTargetText: String = ""
 )
 
 @Immutable

@@ -77,8 +77,9 @@ internal fun TileSheetHost(
         TileSheetKind.CARBS    -> LoadingSheet(tileSheets::carbsSheet, onDismiss) { state ->
             CarbsSheetBody(
                 state, commandsAllowed(ElementType.CARBS),
-                onEnter = { grams, offset, hypo -> onDismiss(); tileSheets.enterCarbs(grams, offset, hypo) },
-                onCalculator = go(ElementType.BOLUS_WIZARD)
+                onEnter = { grams, offset, target -> onDismiss(); tileSheets.enterCarbs(grams, offset, target) },
+                onCalculator = go(ElementType.BOLUS_WIZARD),
+                onMealCalculator = go(ElementType.CARBS)
             )
         }
 

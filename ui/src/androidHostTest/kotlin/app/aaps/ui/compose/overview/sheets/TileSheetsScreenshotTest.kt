@@ -151,6 +151,14 @@ class TileSheetsScreenshotTest {
         CarbsSheetBody(CarbsSheetState("22 g", 22.0, 45, "45 g · 1 h 10 min ago", "120 mg/dL · 60 min", 120), true, { _, _, _ -> }, {})
     }
 
+    /** autoISF build: the eating soon target picked with the carbs */
+    private fun carbsTarget(dark: Boolean) = shot("04b_carbs_target", dark, after = { click("Скоро їжа") }) {
+        CarbsSheetBody(
+            CarbsSheetState("22 g", 22.0, 45, "45 g · 1 h 10 min ago", "120 mg/dL · 60 min", 120, "80 mg/dL · 45 min", "140 mg/dL · 60 min"),
+            true, { _, _, _ -> }, {}
+        )
+    }
+
     private fun iob(dark: Boolean) = shot("05_iob", dark) {
         IobSheetBody(
             IobSheetState(
@@ -260,6 +268,7 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun targetLight() = target(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun bolusDark() = bolus(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun bolusLight() = bolus(false)
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun carbsTargetDark() = carbsTarget(true)
     @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun bolusUsedDark() = bolusUsed("03b_bolus_used", true) { click("Використати") }
     @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-xxhdpi") fun bolusRecordLight() =
         bolusUsed("03c_bolus_record", false) { click("Використати"); click("Лише записати") }
