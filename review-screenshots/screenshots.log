@@ -1,0 +1,380 @@
+
+Welcome to Gradle 9.9.2!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :buildSrc:checkKotlinCompilerVersion
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders FROM-CACHE
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins FROM-CACHE
+> Task :buildSrc:compilePluginsBlocks FROM-CACHE
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors FROM-CACHE
+> Task :buildSrc:generateScriptPluginAdapters FROM-CACHE
+> Task :buildSrc:compileKotlin FROM-CACHE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources
+> Task :buildSrc:classes
+> Task :buildSrc:jar
+
+> Configure project :app
+-------------------
+isMaster: false
+gitAvailable: true
+allCommitted: true
+-------------------
+
+> Configure project :appshell
+Using the enum type KotlinNativeBundleArtifactsTypes as an attribute value type has been deprecated. This will fail with an error in Gradle 10. This enum does not implement Named. All Enums used as Attribute values should implement Named. This enum type is used by Kotlin Gradle Plugin 2.0.0 through 2.4.x. Upgrade to KGP 2.5.0 or later, in which the plugin no longer uses a plain enum for this attribute. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_9.html#kgp_native_bundle_attribute_enum
+
+> Configure project :implementation
+The Configuration.setVisible(boolean) method has been deprecated. This is scheduled to be removed in Gradle 11. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_9.html#deprecate-visible-property
+Using type 'org.jetbrains.compose.reload.gradle.HotReloadUsageType' as a value type for attribute 'org.jetbrains.compose.reload.usageType' has been deprecated. This will fail with an error in Gradle 10. Attribute values must be of type String, Boolean, a subtype of Number, or implement org.gradle.api.Named. Using an unsupported type may cause failures during dependency resolution, publishing, or configuration cache serialization. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_9.html#unsupported_attribute_value_type
+
+> Task :core:data:kmpPartiallyResolvedDependenciesChecker
+> Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:nssdk:kmpPartiallyResolvedDependenciesChecker
+> Task :core:nssdk:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:compileKotlinJvm FROM-CACHE
+> Task :core:data:compileJvmMainJava NO-SOURCE
+> Task :core:data:jvmProcessResources NO-SOURCE
+> Task :core:data:processJvmMainResources SKIPPED
+> Task :core:data:jvmMainClasses UP-TO-DATE
+> Task :core:nssdk:compileKotlinJvm FROM-CACHE
+> Task :core:nssdk:compileJvmMainJava NO-SOURCE
+> Task :core:data:jvmJar
+> Task :core:nssdk:jvmProcessResources NO-SOURCE
+> Task :core:nssdk:processJvmMainResources SKIPPED
+> Task :core:nssdk:jvmMainClasses UP-TO-DATE
+> Task :core:nssdk:jvmJar
+> Task :core:keys:kmpPartiallyResolvedDependenciesChecker
+> Task :core:keys:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:keys:androidPreBuild UP-TO-DATE
+> Task :core:keys:preAndroidMainBuild UP-TO-DATE
+> Task :core:keys:generateAndroidMainEmptyResourceFiles
+> Task :core:interfaces:kmpPartiallyResolvedDependenciesChecker
+> Task :core:interfaces:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:interfaces:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:interfaces:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:interfaces:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:interfaces:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :core:interfaces:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:interfaces:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:interfaces:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:interfaces:generateResourceAccessorsForCommonMain SKIPPED
+> Task :core:interfaces:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :core:interfaces:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :core:interfaces:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :core:interfaces:generateResourceAccessorsForJvmSharedMain SKIPPED
+> Task :core:interfaces:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :core:interfaces:androidPreBuild UP-TO-DATE
+> Task :core:interfaces:preAndroidMainBuild UP-TO-DATE
+> Task :core:interfaces:generateAndroidMainEmptyResourceFiles
+> Task :core:interfaces:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :core:keys:packageAndroidMainResources FROM-CACHE
+> Task :implementation:kmpPartiallyResolvedDependenciesChecker
+> Task :implementation:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :implementation:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :implementation:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:interfaces:packageAndroidMainResources FROM-CACHE
+> Task :implementation:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :implementation:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :implementation:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :implementation:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :implementation:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :implementation:generateResourceAccessorsForCommonMain SKIPPED
+> Task :implementation:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :implementation:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :implementation:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :implementation:generateResourceAccessorsForJvmSharedMain SKIPPED
+> Task :implementation:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :implementation:androidPreBuild UP-TO-DATE
+> Task :implementation:preAndroidMainBuild UP-TO-DATE
+> Task :implementation:generateAndroidMainEmptyResourceFiles
+> Task :implementation:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :implementation:packageAndroidMainResources FROM-CACHE
+> Task :implementation:parseAndroidMainLocalResources FROM-CACHE
+> Task :implementation:generateAndroidMainRFile FROM-CACHE
+> Task :implementation:generateComposeResClass SKIPPED
+> Task :implementation:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:interfaces:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:interfaces:generateAndroidMainRFile FROM-CACHE
+> Task :core:interfaces:generateComposeResClass SKIPPED
+> Task :core:interfaces:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:keys:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:keys:generateAndroidMainRFile FROM-CACHE
+> Task :implementation:generateImplementationStrings
+
+> Task :core:interfaces:generateInterfacesStrings
+generateInterfacesStrings: 31 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/reports/interfacesStrings/translations.txt
+
+> Task :core:objects:kmpPartiallyResolvedDependenciesChecker
+> Task :core:utils:kmpPartiallyResolvedDependenciesChecker
+> Task :core:objects:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:utils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:objects:androidPreBuild UP-TO-DATE
+> Task :core:objects:preAndroidMainBuild UP-TO-DATE
+> Task :core:objects:generateAndroidMainEmptyResourceFiles
+> Task :core:objects:packageAndroidMainResources FROM-CACHE
+> Task :core:objects:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:objects:generateAndroidMainRFile FROM-CACHE
+
+> Task :core:keys:generateKeysStrings
+generateKeysStrings: 30 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/core/keys/build/reports/keysStrings/translations.txt
+
+> Task :core:ui:kmpPartiallyResolvedDependenciesChecker
+> Task :core:ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:ui:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:ui:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:ui:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:ui:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :core:ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:ui:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:ui:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:ui:generateResourceAccessorsForCommonMain SKIPPED
+> Task :core:ui:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :core:ui:androidPreBuild UP-TO-DATE
+> Task :core:ui:preAndroidMainBuild UP-TO-DATE
+> Task :core:ui:generateAndroidMainEmptyResourceFiles
+> Task :core:ui:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :core:utils:compileAndroidMain FROM-CACHE
+> Task :core:utils:androidPreBuild UP-TO-DATE
+> Task :core:utils:preAndroidMainBuild UP-TO-DATE
+> Task :core:keys:compileAndroidMain FROM-CACHE
+> Task :core:ui:packageAndroidMainResources FROM-CACHE
+> Task :core:ui:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:ui:generateAndroidMainRFile FROM-CACHE
+> Task :core:ui:generateComposeResClass SKIPPED
+> Task :core:utils:bundleAndroidMainClassesToCompileJar
+> Task :core:keys:bundleAndroidMainClassesToCompileJar
+> Task :shared:impl:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:impl:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:impl:androidPreBuild UP-TO-DATE
+> Task :shared:impl:preAndroidMainBuild UP-TO-DATE
+> Task :shared:impl:generateAndroidMainEmptyResourceFiles
+> Task :shared:impl:packageAndroidMainResources FROM-CACHE
+> Task :shared:impl:parseAndroidMainLocalResources FROM-CACHE
+> Task :shared:impl:generateAndroidMainRFile FROM-CACHE
+> Task :ui:kmpPartiallyResolvedDependenciesChecker
+> Task :ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ui:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForCommonMain SKIPPED
+> Task :ui:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :ui:generateResourceAccessorsForJvmSharedMain SKIPPED
+> Task :ui:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :ui:androidPreBuild UP-TO-DATE
+> Task :ui:preAndroidMainBuild UP-TO-DATE
+> Task :ui:generateAndroidMainEmptyResourceFiles
+> Task :ui:copyAndroidMainComposeResourcesToAndroidAssets
+
+> Task :core:ui:generateCoreUiStrings
+generateCoreUiStrings: 31 partial and 3 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/core/ui/build/reports/coreUiStrings/translations.txt
+
+> Task :core:ui:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :ui:packageAndroidMainResources FROM-CACHE
+> Task :ui:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:graph:kmpPartiallyResolvedDependenciesChecker
+> Task :core:graph:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:graph:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:graph:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :ui:generateAndroidMainRFile FROM-CACHE
+> Task :ui:generateComposeResClass SKIPPED
+> Task :ui:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:graph:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:graph:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :core:graph:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:graph:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:interfaces:compileAndroidMain FROM-CACHE
+> Task :core:graph:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:graph:generateResourceAccessorsForCommonMain SKIPPED
+> Task :core:graph:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :core:graph:androidPreBuild UP-TO-DATE
+> Task :core:graph:preAndroidMainBuild UP-TO-DATE
+> Task :core:graph:generateAndroidMainEmptyResourceFiles
+> Task :core:graph:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :core:graph:packageAndroidMainResources FROM-CACHE
+> Task :core:graph:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:graph:generateAndroidMainRFile FROM-CACHE
+> Task :core:graph:generateComposeResClass SKIPPED
+> Task :core:graph:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :implementation:generateAndroidMainAssets UP-TO-DATE
+> Task :core:interfaces:bundleAndroidMainClassesToCompileJar
+> Task :implementation:mergeAndroidMainAssets
+
+> Task :ui:generateUiStrings
+generateUiStrings: 31 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/ui/build/reports/uiStrings/translations.txt
+
+> Task :core:objects:compileAndroidMain FROM-CACHE
+> Task :core:objects:bundleAndroidMainClassesToCompileJar
+> Task :ui:androidJar
+> Task :ui:preAndroidHostTestBuild UP-TO-DATE
+> Task :ui:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :ui:generateAndroidHostTestAssets UP-TO-DATE
+> Task :ui:generateAndroidMainAssets UP-TO-DATE
+> Task :ui:mergeAndroidMainAssets
+> Task :core:graph:generateAndroidMainAssets UP-TO-DATE
+> Task :shared:impl:compileAndroidMain FROM-CACHE
+> Task :core:graph:mergeAndroidMainAssets
+> Task :core:interfaces:generateAndroidMainAssets UP-TO-DATE
+> Task :core:interfaces:mergeAndroidMainAssets
+> Task :core:keys:generateAndroidMainAssets UP-TO-DATE
+> Task :shared:impl:bundleAndroidMainClassesToCompileJar
+> Task :core:objects:generateAndroidMainAssets UP-TO-DATE
+> Task :core:objects:mergeAndroidMainAssets
+> Task :core:keys:mergeAndroidMainAssets
+> Task :shared:impl:generateAndroidMainAssets UP-TO-DATE
+> Task :plugins:aps:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :plugins:aps:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:impl:mergeAndroidMainAssets
+> Task :plugins:aps:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :plugins:aps:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :plugins:aps:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :plugins:aps:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :plugins:aps:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :plugins:aps:generateAndroidMainAssets UP-TO-DATE
+> Task :plugins:aps:androidPreBuild UP-TO-DATE
+> Task :plugins:aps:preAndroidMainBuild UP-TO-DATE
+> Task :implementation:mapAndroidMainSourceSetPaths
+> Task :plugins:aps:mergeAndroidMainAssets
+> Task :implementation:compileAndroidMainLibraryResources FROM-CACHE
+> Task :implementation:writeAndroidMainAarMetadata
+> Task :ui:writeAndroidMainAarMetadata
+> Task :core:graph:writeAndroidMainAarMetadata
+> Task :core:interfaces:writeAndroidMainAarMetadata
+> Task :core:keys:writeAndroidMainAarMetadata
+> Task :core:objects:writeAndroidMainAarMetadata
+> Task :core:utils:writeAndroidMainAarMetadata
+> Task :plugins:aps:writeAndroidMainAarMetadata
+> Task :shared:tests:androidPreBuild UP-TO-DATE
+> Task :shared:tests:preAndroidMainBuild UP-TO-DATE
+> Task :shared:impl:writeAndroidMainAarMetadata
+> Task :ui:mapAndroidMainSourceSetPaths
+> Task :shared:tests:writeAndroidMainAarMetadata
+> Task :core:utils:generateAndroidMainEmptyResourceFiles
+> Task :ui:compileAndroidMainLibraryResources FROM-CACHE
+> Task :ui:mapAndroidHostTestSourceSetPaths
+> Task :ui:generateAndroidHostTestResources FROM-CACHE
+> Task :shared:tests:generateAndroidMainEmptyResourceFiles
+> Task :implementation:processAndroidMainManifest FROM-CACHE
+> Task :ui:processAndroidMainManifest FROM-CACHE
+> Task :core:graph:processAndroidMainManifest FROM-CACHE
+> Task :plugins:aps:packageAndroidMainResources FROM-CACHE
+> Task :core:interfaces:processAndroidMainManifest FROM-CACHE
+> Task :core:keys:processAndroidMainManifest FROM-CACHE
+> Task :core:objects:processAndroidMainManifest FROM-CACHE
+> Task :core:utils:processAndroidMainManifest FROM-CACHE
+> Task :plugins:aps:processAndroidMainManifest FROM-CACHE
+> Task :shared:impl:processAndroidMainManifest FROM-CACHE
+> Task :shared:tests:processAndroidMainManifest FROM-CACHE
+> Task :core:graph:mapAndroidMainSourceSetPaths
+> Task :core:graph:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:interfaces:mapAndroidMainSourceSetPaths
+> Task :core:interfaces:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:keys:mapAndroidMainSourceSetPaths
+> Task :core:keys:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:objects:mapAndroidMainSourceSetPaths
+> Task :core:objects:compileAndroidMainLibraryResources FROM-CACHE
+> Task :plugins:aps:generateAndroidMainEmptyResourceFiles
+> Task :plugins:aps:mapAndroidMainSourceSetPaths
+> Task :plugins:aps:compileAndroidMainLibraryResources FROM-CACHE
+> Task :plugins:aps:parseAndroidMainLocalResources FROM-CACHE
+> Task :plugins:aps:generateAndroidMainRFile FROM-CACHE
+> Task :shared:impl:mapAndroidMainSourceSetPaths
+> Task :shared:impl:compileAndroidMainLibraryResources FROM-CACHE
+> Task :plugins:aps:kmpPartiallyResolvedDependenciesChecker
+> Task :plugins:aps:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :plugins:aps:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :plugins:aps:generateResourceAccessorsForCommonMain SKIPPED
+> Task :plugins:aps:generateActualResourceCollectorsForAndroidMain SKIPPED
+
+> Task :plugins:aps:generateApsStrings
+generateApsStrings: 31 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/plugins/aps/build/reports/apsStrings/translations.txt
+
+> Task :plugins:aps:generateComposeResClass SKIPPED
+> Task :plugins:aps:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :shared:tests:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:tests:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:ui:compileAndroidMain FROM-CACHE
+> Task :core:ui:bundleAndroidMainClassesToCompileJar
+> Task :core:interfaces:bundleAndroidMainClassesToRuntimeJar
+> Task :core:graph:compileAndroidMain FROM-CACHE
+> Task :core:graph:bundleAndroidMainClassesToCompileJar
+> Task :core:ui:generateAndroidMainAssets UP-TO-DATE
+> Task :core:ui:mergeAndroidMainAssets
+> Task :core:ui:writeAndroidMainAarMetadata
+> Task :core:ui:processAndroidMainManifest FROM-CACHE
+> Task :core:ui:mapAndroidMainSourceSetPaths
+> Task :core:ui:compileAndroidMainLibraryResources FROM-CACHE
+> Task :implementation:compileAndroidMain FROM-CACHE
+> Task :implementation:bundleAndroidMainClassesToRuntimeJar
+> Task :implementation:compressAndroidMainJavaRes FROM-CACHE
+> Task :ui:mergeAndroidHostTestResources FROM-CACHE
+> Task :implementation:bundleAndroidMainClassesToCompileJar
+> Task :core:graph:bundleAndroidMainClassesToRuntimeJar
+> Task :core:graph:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:interfaces:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:keys:bundleAndroidMainClassesToRuntimeJar
+> Task :core:keys:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:objects:bundleAndroidMainClassesToRuntimeJar
+> Task :core:objects:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:ui:bundleAndroidMainClassesToRuntimeJar
+> Task :core:ui:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:utils:bundleAndroidMainClassesToRuntimeJar
+> Task :core:utils:compressAndroidMainJavaRes FROM-CACHE
+> Task :shared:impl:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:impl:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:aps:compileAndroidMain FROM-CACHE
+> Task :plugins:aps:bundleAndroidMainClassesToCompileJar
+> Task :plugins:aps:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:aps:compressAndroidMainJavaRes FROM-CACHE
+> Task :shared:tests:compileAndroidMain FROM-CACHE
+> Task :shared:tests:bundleAndroidMainClassesToCompileJar
+> Task :shared:tests:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:tests:compressAndroidMainJavaRes FROM-CACHE
+> Task :ui:compileAndroidMain FROM-CACHE
+> Task :ui:bundleAndroidMainClassesToRuntimeJar
+> Task :ui:bundleAndroidMainClassesToCompileJar
+> Task :ui:mergeAndroidHostTestAssets
+> Task :ui:checkAndroidHostTestAarMetadata
+> Task :ui:mergeAndroidHostTestManifest
+> Task :ui:processAndroidHostTestManifest
+> Task :ui:processAndroidHostTestResources FROM-CACHE
+> Task :ui:packageAndroidHostTestForUnitTest
+> Task :ui:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :ui:generateAndroidHostTestConfig
+> Task :ui:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :ui:generateResourceAccessorsForCommonTest SKIPPED
+> Task :ui:compileAndroidHostTest FROM-CACHE
+> Task :ui:compressAndroidMainJavaRes FROM-CACHE
+> Task :ui:extractAndroidHostTestJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :ui:testAndroidHostTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 22s
+184 actionable tasks: 103 executed, 81 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
