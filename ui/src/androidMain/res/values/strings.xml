@@ -688,4 +688,12 @@
     <string name="sheet_pump_disconnect">Disconnect pump</string>
     <string name="sheet_pump_disconnect_sub">For a shower or a swim: the loop pauses</string>
     <string name="sheet_pump_screen">Pump screen</string>
+    <string name="advice_why" comment="Opens the numbers an advice comes from">Why?</string>
+    <string name="advice_hide">Hide</string>
+    <string name="insulin_mode_title">What to do with the dose</string>
+    <string name="insulin_mode_give">Give with the pump</string>
+    <string name="insulin_mode_record">Record only</string>
+    <string name="insulin_confirm_give" comment="%1$s=insulin with unit. Example: Give 0.80 U with the pump">Give %1$s with the pump</string>
+    <string name="insulin_confirm_record" comment="%1$s=insulin with unit. Example: Record 2.00 U without the pump">Record %1$s without the pump</string>
+    <string name="eating_soon_tt_with_values" comment="%1$s=Start Eating soon TT, %2$s=target with unit, %3$s=duration. Example: Start Eating soon TT · 80 mg/dL · 45 min">%1$s · %2$s · %3$s</string>
 </resources>

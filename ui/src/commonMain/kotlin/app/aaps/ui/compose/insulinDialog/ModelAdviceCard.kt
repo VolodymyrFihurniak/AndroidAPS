@@ -14,6 +14,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -30,9 +34,12 @@ import app.aaps.ui.UiStrings
 /**
  * autoISF build: the advice of the personal prediction (experimental) in the Insulin dialog, under the advice of the
  * loop: one sentence, then the numbers it comes from. It has no button: the model is a test, a dose is typed by hand.
+ *
+ * With [foldable] the numbers are behind "Why?". A low now, a low predicted, too much insulin and a falling BG are
+ * never folded.
  */
 @Composable
-internal fun ModelAdviceCard(advice: ModelAdvice, modifier: Modifier = Modifier) {
+internal fun ModelAdviceCard(advice: ModelAdvice, modifier: Modifier = Modifier, foldable: Boolean = false) {
     val profileUtil = LocalProfileUtil.current
     val dateUtil = LocalDateUtil.current
     val warning = advice.kind == ModelAdviceKind.LOW_NOW || advice.kind == ModelAdviceKind.LOW_PREDICTED || advice.kind == ModelAdviceKind.TOO_MUCH
@@ -80,6 +87,9 @@ internal fun ModelAdviceCard(advice: ModelAdvice, modifier: Modifier = Modifier)
         }
     }
 
+    val canFold = foldable && !warning && advice.kind != ModelAdviceKind.FALLING && details.isNotEmpty()
+    var open by rememberSaveable { mutableStateOf(false) }
+
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
@@ -108,9 +118,10 @@ internal fun ModelAdviceCard(advice: ModelAdvice, modifier: Modifier = Modifier)
                 fontWeight = FontWeight.Medium,
                 color = if (warning) AapsTheme.generalColors.statusWarning else MaterialTheme.colorScheme.onSurface
             )
-            details.forEach {
+            if (!canFold || open) details.forEach {
                 Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (canFold) AdviceWhyButton(open) { open = !open }
         }
     }
 }

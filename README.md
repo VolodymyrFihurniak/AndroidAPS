@@ -393,6 +393,19 @@ Ideas and code from [iAPS](https://github.com/Artificial-Pancreas/iAPS) (MIT) an
 * **Insulin curves from the studies:** [docs/insulin-curve-evidence.md](docs/insulin-curve-evidence.md),
   a short reading aid from JugglucoNG.
 
+### Screens from the UI review (not tested on a phone)
+
+Changes from the UI review of 2026-12-20 (findings П1–П26 and Ф1–Ф19 of the review, mockups "before / after").
+They change the screens only: no dose calculation, limit, PIN or confirmation is changed. Nothing here is tested
+on a phone yet; the screenshot tests draw them.
+
+- **Insulin dialog (Ф1, П8).** The amount field comes first. The advice of the loop and of the personal prediction
+  come under it, folded to two lines; "Why?" opens the numbers. An advice that warns (low now, low predicted, carbs
+  needed, BG falling, too much insulin) is never folded and stays above the field. "Record only" is one of two
+  segments, "Give with the pump" and "Record only", and the button says what happens: "Give 0.80 U with the pump" or
+  "Record 2.00 U without the pump" (the screen reader reads the same text). A record-only dose has an outlined
+  button in the warning colour. The eating soon switch shows its target and duration.
+
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
   password was set, and the bolus protection while the settings had none, without telling. Now each

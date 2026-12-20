@@ -1,5 +1,6 @@
 package app.aaps.ui.compose.insulinDialog
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -15,8 +16,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,7 +28,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -44,11 +51,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.format.NumberFormat
+import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.ICfg
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.DateTimeSection
 import app.aaps.core.ui.compose.InsulinSelector
@@ -73,7 +82,9 @@ import app.aaps.ui.compose.components.RecordOnlyBanner
 import app.aaps.ui.compose.components.SmbBeingDeliveredBanner
 import app.aaps.ui.compose.overview.chips.CobUiState
 import app.aaps.ui.compose.overview.chips.IobUiState
+import app.aaps.ui.compose.overview.chips.isWarning
 import app.aaps.ui.compose.overview.graphs.BgInfoUiState
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -266,32 +277,51 @@ internal fun InsulinDialogContent(
             }
         },
         bottomBar = {
-            // One text for both the visible label and the screen reader, so the two cannot drift apart.
-            // A Button merges its children, so a bare "Confirm" would hide the amount. Carry the amount in it.
-            val confirmLabel =
-                if (uiState.insulin > 0.0) stringResource(InterfacesStrings.format_insulin_units, uiState.insulin)
-                else stringResource(CoreUiStrings.ok)
-            val confirmDescription =
-                stringResource(CoreUiStrings.confirm)
-            Button(
-                onClick = {
-                    focusManager.clearFocus()
-                    onConfirmClick()
-                },
-                enabled = uiState.confirmEnabled,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .bottomBarSafeArea()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { contentDescription = confirmDescription }
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Check,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(confirmLabel)
+            // autoISF build: the button says what happens, "Give 0.80 U with the pump" or "Record 2.00 U without
+            // the pump", and the screen reader reads the same text (a bare "Confirm" said neither the dose nor the
+            // mode). A record-only dose has an outlined button in the warning colour, so the two do not look alike.
+            val amountText = stringResource(InterfacesStrings.format_insulin_units, uiState.insulin)
+            val confirmLabel = when {
+                uiState.insulin <= 0.0     -> stringResource(CoreUiStrings.ok)
+                uiState.recordOnlyChecked  -> stringResource(UiStrings.insulin_confirm_record, amountText)
+                else                       -> stringResource(UiStrings.insulin_confirm_give, amountText)
+            }
+            val buttonModifier = Modifier
+                .fillMaxWidth()
+                .bottomBarSafeArea()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .semantics { contentDescription = confirmLabel }
+            val onClick = {
+                focusManager.clearFocus()
+                onConfirmClick()
+            }
+            if (uiState.recordOnlyChecked && uiState.insulin > 0.0) {
+                val warning = AapsTheme.generalColors.statusWarning
+                OutlinedButton(
+                    onClick = onClick,
+                    enabled = uiState.confirmEnabled,
+                    border = BorderStroke(2.dp, if (uiState.confirmEnabled) warning else MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = warning),
+                    modifier = buttonModifier
+                ) {
+                    Icon(imageVector = Icons.Filled.Edit, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(confirmLabel)
+                }
+            } else {
+                Button(
+                    onClick = onClick,
+                    enabled = uiState.confirmEnabled,
+                    modifier = buttonModifier
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(confirmLabel)
+                }
             }
         }
     ) { paddingValues ->
@@ -308,36 +338,15 @@ internal fun InsulinDialogContent(
             // --- Status Bar ---
             DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
 
-            // autoISF build: the advice of the loop, from its last run
-            uiState.recommendation?.let { BolusRecommendationCard(advice = it, onUse = onUseRecommendation) }
-            uiState.modelAdvice?.let { ModelAdviceCard(advice = it) }
+            // autoISF build: the amount field comes first. An advice that warns (low now, low predicted, carbs
+            // needed, falling, too much) stays a full card above it, so it is read before a dose is typed. Any other
+            // advice comes under the field, folded to two lines: "Why?" opens the same numbers as before.
+            val loopWarns = uiState.recommendation?.kind?.isWarning() == true
+            val modelWarns = uiState.modelAdvice?.let { it.isWarning() } == true
+            if (loopWarns) uiState.recommendation?.let { BolusRecommendationCard(advice = it, onUse = onUseRecommendation) }
+            if (modelWarns) uiState.modelAdvice?.let { ModelAdviceCard(advice = it) }
 
-            // --- Card 1: Switches ---
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    if (uiState.canSetTempTarget) LabeledSwitch(
-                        label = stringResource(UiStrings.start_eating_soon_tt),
-                        checked = uiState.eatingSoonTtChecked,
-                        onCheckedChange = onEatingSoonChange
-                    )
-                    LabeledSwitch(
-                        label = stringResource(InterfacesStrings.bolus_recorded_only),
-                        checked = uiState.recordOnlyChecked,
-                        onCheckedChange = onRecordOnlyChange,
-                        enabled = uiState.recordOnlyEnabled,
-                        labelColor = if (uiState.forcedRecordOnly) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            }
-
-            // --- Card 2: Insulin amount ---
+            // --- Card 1: Insulin amount ---
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
@@ -359,6 +368,49 @@ internal fun InsulinDialogContent(
                         formatAmount = formatAmount,
                         onAddInsulin = onAddInsulin
                     )
+                }
+            }
+
+            if (!loopWarns) uiState.recommendation?.let { BolusRecommendationCard(advice = it, onUse = onUseRecommendation, foldable = true) }
+            if (!modelWarns) uiState.modelAdvice?.let { ModelAdviceCard(advice = it, foldable = true) }
+
+            // --- Card 2: What to do with the dose, and the eating soon temp target ---
+            // autoISF build: "Record only" was a switch next to the eating soon switch, easy to miss. It is now one
+            // of two segments, and the chosen one is also named on the button. A forced record-only (the pump
+            // cannot give it) selects "Record only" and locks both segments, as the switch was locked before.
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
+                ) {
+                    Text(
+                        text = stringResource(UiStrings.insulin_mode_title),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    DeliveryModeSegments(
+                        recordOnly = uiState.recordOnlyChecked,
+                        enabled = uiState.recordOnlyEnabled,
+                        onRecordOnlyChange = onRecordOnlyChange
+                    )
+                    if (uiState.canSetTempTarget) {
+                        val unit = stringResource(if (uiState.units == GlucoseUnit.MGDL) CoreUiStrings.mgdl else CoreUiStrings.mmol)
+                        val target = if (uiState.units == GlucoseUnit.MGDL) uiState.eatingSoonTtTarget.roundToInt().toString()
+                        else NumberFormat.withDecimals(1).format(uiState.eatingSoonTtTarget)
+                        LabeledSwitch(
+                            label = stringResource(
+                                UiStrings.eating_soon_tt_with_values,
+                                stringResource(UiStrings.start_eating_soon_tt),
+                                "$target $unit",
+                                stringResource(CoreUiStrings.format_mins, uiState.eatingSoonTtDuration)
+                            ),
+                            checked = uiState.eatingSoonTtChecked,
+                            onCheckedChange = onEatingSoonChange
+                        )
+                    }
                 }
             }
 
@@ -487,3 +539,27 @@ private fun InsulinButtonSettingsSheet(
         )
     }
 }
+
+/** autoISF build: "Give with the pump" / "Record only", in place of the record-only switch. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DeliveryModeSegments(recordOnly: Boolean, enabled: Boolean, onRecordOnlyChange: (Boolean) -> Unit) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        SegmentedButton(
+            selected = !recordOnly,
+            onClick = { onRecordOnlyChange(false) },
+            enabled = enabled,
+            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
+        ) { Text(stringResource(UiStrings.insulin_mode_give)) }
+        SegmentedButton(
+            selected = recordOnly,
+            onClick = { onRecordOnlyChange(true) },
+            enabled = enabled,
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
+        ) { Text(stringResource(UiStrings.insulin_mode_record)) }
+    }
+}
+
+/** autoISF build: an advice of the model that is read before a dose is typed, so it is never folded */
+internal fun ModelAdvice.isWarning(): Boolean =
+    kind == ModelAdviceKind.LOW_NOW || kind == ModelAdviceKind.LOW_PREDICTED || kind == ModelAdviceKind.TOO_MUCH || kind == ModelAdviceKind.FALLING
