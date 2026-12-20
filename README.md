@@ -428,6 +428,8 @@ on a phone yet; the screenshot tests draw them.
   low, "Battery 12 %" in words. A changed profile says "temporary · 1h 20min" in words, not only by its colour.
 - **Notifications (П19).** "Dismiss all (3)" over the list closes the routine notifications. An urgent or important
   one, and one with its own action, stays.
+- **Personal prediction screen (Ф14).** The buttons come first, over the cards. "Reset model" asks first and says
+  that the Insulin dialog shows no advice of the model until it has learned again. "Copy report" says "Report copied".
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

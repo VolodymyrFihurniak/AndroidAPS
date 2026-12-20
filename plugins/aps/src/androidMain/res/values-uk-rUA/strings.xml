@@ -153,4 +153,6 @@
     <string name="libre_special_settings_title">Спеціальні налаштування Libre</string>
     <string name="permission_activity_title">Фізична активність</string>
     <string name="need_step_count_permission">AutoISF потрібен дозвіл на фізичну активність, щоб читати кроки, які рахує телефон.</string>
+    <string name="learned_reset_confirm">Модель навчатиметься заново. Доки навчання не скінчиться, порада моделі в діалозі «Інсулін» буде недоступна.</string>
+    <string name="learned_report_copied">Звіт скопійовано</string>
 </resources>
