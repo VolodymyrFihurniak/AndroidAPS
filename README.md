@@ -416,6 +416,9 @@ on a phone yet; the screenshot tests draw them.
 - **Pump sheet (Ф11).** The pump is disconnected in one place, the card "Temporary" of the Loop sheet, where the time
   is chosen and the button says "Disconnect for 30 min". The pump sheet has a row that opens it (before, it had its
   own "30 min" button).
+- **Target and Profile sheets (Ф11, Ф16).** "Custom…" and "All temp targets" opened the same screen; they are one
+  link, "Own target, presets and history". When a percentage runs that is not one of the chips (70 %), it gets a chip
+  of its own ("70 % · now") and is the one picked, instead of 100 %.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

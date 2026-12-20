@@ -196,6 +196,7 @@ internal fun BgSheetBody(
 // ----- Target
 
 @Composable
+@Suppress("UNUSED_PARAMETER") // autoISF build: onCustom is now the same link as onAll
 internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, onStart: (String) -> Unit, onCancel: () -> Unit, onCustom: () -> Unit, onAll: () -> Unit) {
     TileSheetBody(
         icon = IcTarget,
@@ -211,9 +212,9 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
             }
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_target_temp), stringResource(UiStrings.sheet_target_temp_sub))
-            // Two cards in a row: the first three presets and "Custom"
-            val cards: List<Triple<String, String, () -> Unit>> = state.presets.take(PRESET_CARDS).map { Triple(it.name, it.text, { onStart(it.id) }) } +
-                Triple(stringResource(UiStrings.sheet_target_custom), stringResource(UiStrings.sheet_target_custom_sub), onCustom)
+            // Two cards in a row: the first three presets. autoISF build (Ф11 of the UI review): "Custom" and
+            // "All temp targets" opened the same screen, so they are one link at the end.
+            val cards: List<Triple<String, String, () -> Unit>> = state.presets.take(PRESET_CARDS).map { Triple(it.name, it.text, { onStart(it.id) }) }
             val running = state.presets.take(PRESET_CARDS).indexOfFirst { it.running }
             cards.chunked(2).forEachIndexed { row, pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small), modifier = Modifier.fillMaxWidth()) {
@@ -236,7 +237,7 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
                 if (state.nextChangeTime != null && state.nextChangeText != null)
                     SheetValue(stringResource(UiStrings.sheet_target_from, state.nextChangeTime), state.nextChangeText)
             }
-        SheetLink(stringResource(UiStrings.sheet_target_all), onAll)
+        SheetLink(stringResource(UiStrings.sheet_target_own_and_all), onAll)
     }
 }
 
@@ -570,7 +571,10 @@ private fun SupplyCard(item: StatusItem, icon: ImageVector, onChange: (() -> Uni
 @Composable
 internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean, onSwitch: (String, Int, Int) -> Unit, onView: () -> Unit) {
     var name by remember(state.names) { mutableStateOf(state.activeName) }
-    var percent by remember(state.names) { mutableIntStateOf(PROFILE_PERCENT.indexOf(state.percentage).takeIf { it >= 0 } ?: PROFILE_PERCENT.indexOf(100)) }
+    // autoISF build (Ф16 of the UI review): a running percentage that is not one of the chips (70 %) gets a chip of
+    // its own and is the one picked, so the sheet no longer shows 100 % while 70 % runs.
+    val percents = remember(state.percentage) { (PROFILE_PERCENT + state.percentage).distinct().sorted() }
+    var percent by remember(state.names, state.percentage) { mutableIntStateOf(percents.indexOf(state.percentage)) }
     var minutes by remember { mutableIntStateOf(0) }
     TileSheetBody(
         icon = ElementType.PROFILE_MANAGEMENT.icon(),
@@ -590,12 +594,16 @@ internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean
         }
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_profile_percent), stringResource(UiStrings.sheet_profile_percent_sub))
-            SheetChips(PROFILE_PERCENT.map { stringResource(UiStrings.sheet_percent, it) }, percent, commandsAllowed) { percent = it }
+            val now = stringResource(UiStrings.sheet_now)
+            SheetChips(
+                percents.map { p -> stringResource(UiStrings.sheet_percent, p).let { if (p == state.percentage) stringResource(UiStrings.sheet_two_parts, it, now) else it } },
+                percent, commandsAllowed
+            ) { percent = it }
             SheetChips(PROFILE_MINUTES.map { durationText(it) }, minutes, commandsAllowed) { minutes = it }
         }
         SheetButtons {
             Button(
-                onClick = { onSwitch(name, PROFILE_PERCENT[percent], PROFILE_MINUTES[minutes]) },
+                onClick = { onSwitch(name, percents[percent], PROFILE_MINUTES[minutes]) },
                 enabled = commandsAllowed && name.isNotEmpty(),
                 modifier = Modifier.weight(1f)
             ) { Text(stringResource(UiStrings.sheet_switch)) }

@@ -674,4 +674,5 @@
     <string name="sheet_meal_calculator">Калькулятор їжі</string>
     <string name="sheet_pump_disconnect_in_loop">Час обирається в шторці «Петля», розділ «Тимчасово»</string>
     <string name="sheet_open">Відкрити</string>
+    <string name="sheet_target_own_and_all">Своя ціль, шаблони й історія</string>
 </resources>
