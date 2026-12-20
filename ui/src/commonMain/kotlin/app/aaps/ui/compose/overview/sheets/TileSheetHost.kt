@@ -37,7 +37,9 @@ internal fun TileSheetHost(
     onNavigate: (NavigationRequest) -> Unit,
     onIobDetails: () -> Unit,
     onStatusLights: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    /** autoISF build: opens another sheet in place of this one */
+    onOpenSheet: (TileSheetKind) -> Unit = {}
 ) {
     // Close first, then act
     fun then(action: () -> Unit): () -> Unit = { onDismiss(); action() }
@@ -135,7 +137,8 @@ internal fun TileSheetHost(
                 pumpName, pumpIcon, statusState, state, commandsAllowed(ElementType.RUNNING_MODE),
                 onRefresh = then { tileSheets.refreshPump() },
                 onHistory = go(ElementType.TREATMENTS),
-                onDisconnect = then { tileSheets.setRunningMode(RM.Mode.DISCONNECTED_PUMP, PUMP_DISCONNECT_MINUTES) },
+                // autoISF build: the disconnect is chosen in the card "Temporary" of the Loop sheet
+                onDisconnect = then { onOpenSheet(TileSheetKind.LOOP) },
                 onReconnect = then { tileSheets.setRunningMode(RM.Mode.RESUME, 0) },
                 onPumpScreen = if (showPump) go(ElementType.PUMP) else null
             )

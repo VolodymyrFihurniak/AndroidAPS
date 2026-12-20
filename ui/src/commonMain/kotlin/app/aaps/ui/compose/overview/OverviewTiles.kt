@@ -279,7 +279,8 @@ fun OverviewTiles(
         onNavigate = onNavigate,
         onIobDetails = onIobClick,
         onStatusLights = { showStatusLights = true },
-        onDismiss = { sheet = null }
+        onDismiss = { sheet = null },
+        onOpenSheet = { sheet = it }
     )
     if (showStatusLights) StatusLightsSheet(statusLightsDef, onDismiss = { showStatusLights = false })
     if (showActivitySheet && exerciseModeUiState.visible) {

@@ -706,4 +706,6 @@
     <string name="sheet_tt_eating_soon" comment="Short name of the eating soon temp target">Eating soon</string>
     <string name="sheet_tt_activity" comment="Short name of the activity temp target">Activity</string>
     <string name="sheet_meal_calculator">Meal calculator</string>
+    <string name="sheet_pump_disconnect_in_loop">The time is chosen in the Loop sheet, card Temporary</string>
+    <string name="sheet_open">Open</string>
 </resources>

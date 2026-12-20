@@ -642,13 +642,14 @@ internal fun PumpSheetBody(
         if (state.disconnected != null)
             InEffectCard(RM.Mode.DISCONNECTED_PUMP, state.disconnected, canResume = true, commandsAllowed = commandsAllowed, onResume = onReconnect)
         else if (state.canDisconnect)
+            // autoISF build (Ф11 of the UI review): the disconnect lives in one place, the card "Temporary" of the
+            // Loop sheet, with the time to choose. This row leads there and says so.
             SheetCard {
-                SheetTitleRow(stringResource(UiStrings.sheet_pump_disconnect), stringResource(UiStrings.sheet_pump_disconnect_sub)) {
-                    OutlinedButton(onClick = onDisconnect, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.format_mins, PUMP_DISCONNECT_MINUTES)) }
+                SheetTitleRow(stringResource(UiStrings.sheet_pump_disconnect), stringResource(UiStrings.sheet_pump_disconnect_in_loop)) {
+                    OutlinedButton(onClick = onDisconnect, enabled = commandsAllowed) { Text(stringResource(UiStrings.sheet_open)) }
                 }
             }
         if (onPumpScreen != null) SheetLink(stringResource(UiStrings.sheet_pump_screen), onPumpScreen)
     }
 }
 
-internal const val PUMP_DISCONNECT_MINUTES = 30

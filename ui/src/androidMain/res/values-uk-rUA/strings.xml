@@ -672,4 +672,6 @@
     <string name="sheet_tt_eating_soon">Скоро їжа</string>
     <string name="sheet_tt_activity">Активність</string>
     <string name="sheet_meal_calculator">Калькулятор їжі</string>
+    <string name="sheet_pump_disconnect_in_loop">Час обирається в шторці «Петля», розділ «Тимчасово»</string>
+    <string name="sheet_open">Відкрити</string>
 </resources>
