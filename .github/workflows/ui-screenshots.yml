@@ -10,6 +10,11 @@ on:
       - ui-screenshots-review
   workflow_dispatch:
 
+# The artifact store is not reachable from the review session, so the PNGs are also committed to
+# review-screenshots/ on this same branch. A push made with GITHUB_TOKEN starts no new run.
+permissions:
+  contents: write
+
 jobs:
   screenshots:
     runs-on: ubuntu-latest
@@ -54,3 +59,14 @@ jobs:
             ui/build/screenshots/*.png
             screenshots.log
           retention-days: 7
+
+      - name: Commit the screenshots to this branch
+        run: |
+          mkdir -p review-screenshots
+          cp ui/build/screenshots/*.png review-screenshots/ 2>/dev/null || true
+          cp screenshots.log review-screenshots/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review-screenshots
+          git commit -m "Screenshots of the UI tests (review only)" || echo "nothing to commit"
+          git push origin HEAD:ui-screenshots-review
