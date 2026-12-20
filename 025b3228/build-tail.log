@@ -1,0 +1,400 @@
+> Task :core:ui:generateAndroidHostTestConfig
+> Task :core:ui:compileAndroidHostTest FROM-CACHE
+> Task :core:utils:testAndroidHostTest
+> Task :database:impl:androidJar
+> Task :database:impl:preAndroidHostTestBuild UP-TO-DATE
+> Task :database:impl:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :database:impl:generateAndroidHostTestAssets UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :core:objects:testAndroidHostTest
+> Task :core:ui:testAndroidHostTest
+> Task :database:impl:mergeAndroidHostTestAssets
+> Task :database:impl:checkAndroidHostTestAarMetadata
+> Task :database:impl:mapAndroidHostTestSourceSetPaths
+> Task :database:impl:generateAndroidHostTestResources FROM-CACHE
+> Task :database:impl:mergeAndroidHostTestResources FROM-CACHE
+> Task :database:persistence:androidJar
+> Task :database:persistence:preAndroidHostTestBuild UP-TO-DATE
+> Task :database:persistence:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :database:persistence:generateAndroidHostTestAssets UP-TO-DATE
+> Task :database:impl:mergeAndroidHostTestManifest
+> Task :database:impl:processAndroidHostTestManifest
+> Task :database:impl:processAndroidHostTestResources FROM-CACHE
+> Task :database:impl:packageAndroidHostTestForUnitTest
+> Task :database:persistence:mergeAndroidHostTestAssets
+> Task :database:impl:generateAndroidHostTestConfig
+> Task :database:impl:kspAndroidHostTest FROM-CACHE
+> Task :database:impl:compileAndroidHostTest FROM-CACHE
+> Task :database:impl:extractAndroidHostTestJavaRes
+> Task :database:persistence:checkAndroidHostTestAarMetadata
+> Task :database:persistence:mapAndroidHostTestSourceSetPaths
+> Task :database:persistence:generateAndroidHostTestResources FROM-CACHE
+> Task :database:persistence:mergeAndroidHostTestResources FROM-CACHE
+> Task :database:persistence:mergeAndroidHostTestManifest
+> Task :database:persistence:processAndroidHostTestManifest
+> Task :database:persistence:processAndroidHostTestResources FROM-CACHE
+> Task :database:persistence:packageAndroidHostTestForUnitTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :database:impl:testAndroidHostTest
+> Task :database:persistence:generateAndroidHostTestConfig
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :database:persistence:compileAndroidHostTest FROM-CACHE
+> Task :database:persistence:extractAndroidHostTestJavaRes
+> Task :plugins:automation:androidJar
+> Task :plugins:automation:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:automation:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:automation:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:automation:mergeAndroidHostTestAssets
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:automation:checkAndroidHostTestAarMetadata
+> Task :plugins:automation:mapAndroidHostTestSourceSetPaths
+> Task :plugins:automation:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:automation:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:automation:mergeAndroidHostTestManifest
+> Task :plugins:automation:processAndroidHostTestManifest
+> Task :plugins:automation:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:automation:packageAndroidHostTestForUnitTest
+> Task :plugins:automation:generateAndroidHostTestConfig
+> Task :plugins:automation:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:automation:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:automation:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:automation:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:automation:compileAndroidHostTest FROM-CACHE
+> Task :plugins:automation:extractAndroidHostTestJavaRes
+> Task :database:persistence:testAndroidHostTest
+> Task :plugins:calibration:androidJar
+> Task :plugins:calibration:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:calibration:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:calibration:generateAndroidHostTestAssets UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:calibration:mergeAndroidHostTestAssets
+> Task :plugins:automation:testAndroidHostTest
+> Task :plugins:calibration:mapAndroidHostTestSourceSetPaths
+> Task :plugins:calibration:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:calibration:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:calibration:mergeAndroidHostTestManifest
+> Task :plugins:calibration:processAndroidHostTestManifest
+> Task :plugins:calibration:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:calibration:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:calibration:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:calibration:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:calibration:extractAndroidHostTestJavaRes
+> Task :plugins:configuration:androidJar
+> Task :plugins:configuration:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:configuration:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:configuration:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:calibration:checkAndroidHostTestAarMetadata
+> Task :plugins:configuration:mergeAndroidHostTestAssets
+> Task :plugins:calibration:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:calibration:packageAndroidHostTestForUnitTest
+> Task :plugins:configuration:checkAndroidHostTestAarMetadata
+> Task :plugins:calibration:generateAndroidHostTestConfig
+> Task :plugins:configuration:mapAndroidHostTestSourceSetPaths
+> Task :plugins:configuration:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:calibration:compileAndroidHostTest FROM-CACHE
+> Task :plugins:configuration:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:configuration:mergeAndroidHostTestManifest
+> Task :plugins:configuration:processAndroidHostTestManifest
+> Task :plugins:configuration:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:configuration:packageAndroidHostTestForUnitTest
+> Task :plugins:calibration:testAndroidHostTest
+> Task :plugins:configuration:generateAndroidHostTestConfig
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :plugins:configuration:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:configuration:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:configuration:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:configuration:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:configuration:compileAndroidHostTest FROM-CACHE
+> Task :plugins:configuration:extractAndroidHostTestJavaRes
+> Task :plugins:constraints:androidJar
+> Task :plugins:constraints:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:constraints:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:constraints:generateAndroidHostTestAssets UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:constraints:mergeAndroidHostTestAssets
+> Task :plugins:main:androidJar
+> Task :plugins:constraints:mapAndroidHostTestSourceSetPaths
+> Task :plugins:constraints:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:constraints:checkAndroidHostTestAarMetadata
+> Task :plugins:constraints:mergeAndroidHostTestManifest
+> Task :plugins:constraints:processAndroidHostTestManifest
+> Task :plugins:constraints:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:constraints:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:constraints:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:constraints:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:constraints:extractAndroidHostTestJavaRes
+> Task :plugins:main:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:main:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:main:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:main:mergeAndroidHostTestAssets
+
+> Task :plugins:constraints:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:main:checkAndroidHostTestAarMetadata
+> Task :plugins:main:mapAndroidHostTestSourceSetPaths
+> Task :plugins:main:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:main:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:main:mergeAndroidHostTestManifest
+> Task :plugins:main:processAndroidHostTestManifest
+> Task :plugins:main:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:main:packageAndroidHostTestForUnitTest
+> Task :plugins:main:generateAndroidHostTestConfig
+> Task :plugins:main:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:main:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:main:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:main:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:main:compileAndroidHostTest FROM-CACHE
+> Task :plugins:main:extractAndroidHostTestJavaRes
+> Task :plugins:configuration:testAndroidHostTest
+
+warn: removing resource app.aaps.plugins.constraints.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/cleanup_db_confirm without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/delta_minutes without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/nav_home without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/no_temp_basal_running without required default value.
+
+
+> Task :plugins:constraints:processAndroidHostTestResources
+> Task :plugins:constraints:packageAndroidHostTestForUnitTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:constraints:generateAndroidHostTestConfig
+> Task :plugins:sensitivity:androidJar
+> Task :plugins:sensitivity:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:sensitivity:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:sensitivity:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:sensitivity:mergeAndroidHostTestAssets
+> Task :plugins:sensitivity:checkAndroidHostTestAarMetadata
+> Task :plugins:sensitivity:mapAndroidHostTestSourceSetPaths
+> Task :plugins:sensitivity:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:sensitivity:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:sensitivity:mergeAndroidHostTestManifest
+> Task :plugins:sensitivity:processAndroidHostTestManifest
+> Task :plugins:smoothing:androidJar
+> Task :plugins:smoothing:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:smoothing:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:smoothing:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:sensitivity:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:sensitivity:packageAndroidHostTestForUnitTest
+> Task :plugins:sensitivity:generateAndroidHostTestConfig
+> Task :plugins:sensitivity:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:sensitivity:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:sensitivity:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:sensitivity:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:smoothing:mergeAndroidHostTestAssets
+> Task :plugins:smoothing:checkAndroidHostTestAarMetadata
+> Task :plugins:smoothing:mapAndroidHostTestSourceSetPaths
+> Task :plugins:smoothing:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:sensitivity:compileAndroidHostTest FROM-CACHE
+> Task :plugins:sensitivity:extractAndroidHostTestJavaRes
+> Task :plugins:smoothing:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:smoothing:mergeAndroidHostTestManifest
+> Task :plugins:smoothing:processAndroidHostTestManifest
+> Task :plugins:smoothing:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:smoothing:packageAndroidHostTestForUnitTest
+> Task :plugins:main:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :plugins:smoothing:generateAndroidHostTestConfig
+> Task :plugins:smoothing:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:smoothing:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:smoothing:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:smoothing:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:smoothing:compileAndroidHostTest FROM-CACHE
+> Task :plugins:smoothing:extractAndroidHostTestJavaRes
+> Task :plugins:sensitivity:testAndroidHostTest
+> Task :plugins:source:androidJar
+> Task :plugins:source:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:source:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:source:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:source:mergeAndroidHostTestAssets
+> Task :plugins:source:checkAndroidHostTestAarMetadata
+> Task :plugins:source:mapAndroidHostTestSourceSetPaths
+> Task :plugins:source:generateAndroidHostTestResources FROM-CACHE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :plugins:source:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:smoothing:testAndroidHostTest
+> Task :plugins:source:mergeAndroidHostTestManifest
+> Task :plugins:source:processAndroidHostTestManifest
+> Task :plugins:source:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:source:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:source:extractAndroidHostTestJavaRes
+> Task :plugins:sync:androidJar
+> Task :plugins:sync:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:sync:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:sync:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:sync:mergeAndroidHostTestAssets
+> Task :plugins:sync:checkAndroidHostTestAarMetadata
+> Task :plugins:sync:mapAndroidHostTestSourceSetPaths
+> Task :plugins:sync:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:sync:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:sync:mergeAndroidHostTestManifest
+> Task :plugins:sync:processAndroidHostTestManifest
+> Task :plugins:sync:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:sync:packageAndroidHostTestForUnitTest
+> Task :plugins:sync:generateAndroidHostTestConfig
+> Task :plugins:sync:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:sync:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:sync:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:sync:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:sync:compileAndroidHostTest FROM-CACHE
+> Task :plugins:sync:extractAndroidHostTestJavaRes
+> Task :pump:virtual:androidJar
+> Task :pump:virtual:preAndroidHostTestBuild UP-TO-DATE
+> Task :pump:virtual:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :pump:virtual:generateAndroidHostTestAssets UP-TO-DATE
+> Task :pump:virtual:mergeAndroidHostTestAssets
+> Task :pump:virtual:checkAndroidHostTestAarMetadata
+> Task :pump:virtual:mapAndroidHostTestSourceSetPaths
+> Task :pump:virtual:generateAndroidHostTestResources FROM-CACHE
+> Task :pump:virtual:mergeAndroidHostTestResources FROM-CACHE
+> Task :pump:virtual:mergeAndroidHostTestManifest
+> Task :pump:virtual:processAndroidHostTestManifest
+> Task :pump:virtual:processAndroidHostTestResources FROM-CACHE
+> Task :pump:virtual:packageAndroidHostTestForUnitTest
+warn: removing resource app.aaps.plugins.source.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/cleanup_db_confirm without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/delta_minutes without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/nav_home without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/no_temp_basal_running without required default value.
+
+> Task :pump:virtual:generateAndroidHostTestConfig
+> Task :pump:virtual:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :pump:virtual:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :pump:virtual:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :pump:virtual:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :pump:virtual:compileAndroidHostTest FROM-CACHE
+> Task :pump:virtual:extractAndroidHostTestJavaRes
+> Task :plugins:source:processAndroidHostTestResources
+> Task :plugins:source:packageAndroidHostTestForUnitTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:source:generateAndroidHostTestConfig
+> Task :shared:impl:androidJar
+> Task :shared:impl:preAndroidHostTestBuild UP-TO-DATE
+> Task :shared:impl:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :shared:impl:generateAndroidHostTestAssets UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:sync:testAndroidHostTest
+> Task :pump:virtual:testAndroidHostTest
+> Task :shared:impl:mergeAndroidHostTestAssets
+> Task :shared:impl:checkAndroidHostTestAarMetadata
+> Task :shared:impl:mapAndroidHostTestSourceSetPaths
+> Task :shared:impl:generateAndroidHostTestResources FROM-CACHE
+> Task :desktop:shell:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:shell:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:shell:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:shell:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:shell:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:shell:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:shell:generateComposeResClass SKIPPED
+> Task :desktop:shell:generateDesktopBuildInfo
+> Task :plugins:aps:androidJar
+> Task :plugins:aps:preAndroidHostTestBuild UP-TO-DATE
+> Task :desktop:shell:generateDesktopStringOwners
+> Task :plugins:aps:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:aps:generateAndroidHostTestAssets UP-TO-DATE
+> Task :desktop:shell:assembleMainResources
+> Task :desktop:shell:copyDesktopAppIcon
+> Task :desktop:shell:processResources
+> Task :desktop:shell:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:shell:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:shell:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:shell:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:shell:assembleTestResources
+> Task :desktop:shell:processTestResources
+> Task :plugins:aps:mergeAndroidHostTestAssets
+> Task :plugins:aps:mapAndroidHostTestSourceSetPaths
+> Task :plugins:aps:generateAndroidHostTestResources FROM-CACHE
+> Task :shared:impl:mergeAndroidHostTestResources FROM-CACHE
+> Task :shared:impl:mergeAndroidHostTestManifest
+> Task :shared:impl:processAndroidHostTestManifest
+> Task :shared:impl:processAndroidHostTestResources FROM-CACHE
+> Task :shared:impl:packageAndroidHostTestForUnitTest
+> Task :plugins:aps:checkAndroidHostTestAarMetadata
+> Task :shared:impl:extractAndroidHostTestJavaRes
+> Task :shared:impl:generateAndroidHostTestConfig
+> Task :shared:impl:compileAndroidHostTest FROM-CACHE
+> Task :plugins:aps:mergeAndroidHostTestResources FROM-CACHE
+> Task :plugins:aps:mergeAndroidHostTestManifest
+> Task :plugins:aps:processAndroidHostTestManifest
+> Task :plugins:aps:processAndroidHostTestResources FROM-CACHE
+> Task :plugins:aps:packageAndroidHostTestForUnitTest
+> Task :plugins:aps:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:aps:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:aps:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:aps:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:aps:extractAndroidHostTestJavaRes
+> Task :plugins:aps:generateAndroidHostTestConfig
+> Task :plugins:aps:compileAndroidHostTest FROM-CACHE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :shared:impl:testAndroidHostTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:aps:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':ui:compileAndroidMain' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: REPEATED_ANNOTATION
+       Kotlin compiler error
+         This annotation is not repeatable.
+         Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewTiles.kt:810
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':ui:compileKotlinJvm' (registered by plugin 'kmp-android-library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: REPEATED_ANNOTATION
+       Kotlin compiler error
+         This annotation is not repeatable.
+         Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewTiles.kt:810
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 22m 21s
+1795 actionable tasks: 976 executed, 764 from cache, 55 up-to-date

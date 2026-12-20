@@ -1,0 +1,17 @@
+commit: 025b322808995c54512e4794e47f618896f05097
+gradle exit: 1
+
+== result
+BUILD FAILED in 22m 21s
+
+== compile errors
+
+== failed tasks
+> Task :ui:compileAndroidMain FAILED
+> Task :ui:compileKotlinJvm FAILED
+Execution failed for task ':ui:compileAndroidMain' (registered by plugin 'com.android.internal.kotlin.multiplatform.library').
+Execution failed for task ':ui:compileKotlinJvm' (registered by plugin 'kmp-android-library').
+
+== failed tests
+> Task :ui:compileAndroidMain FAILED
+> Task :ui:compileKotlinJvm FAILED
