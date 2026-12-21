@@ -3,16 +3,25 @@ package app.aaps.ui.compose.insulinDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -30,12 +39,15 @@ import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
 import app.aaps.ui.compose.overview.chips.isWarning
 
 /**
- * autoISF build: the advice of the loop at the top of the Insulin dialog (see [BolusRecommendation]): one sentence,
- * then the numbers it comes from. In open loop a button puts the dose into the amount field; the user still confirms
- * with OK. In closed loop with SMB there is no button, so the same insulin is not given twice.
+ * autoISF build: the advice of the loop in the Insulin dialog (see [BolusRecommendation]): one sentence, then the
+ * numbers it comes from. In open loop a button puts the dose into the amount field; the user still confirms with OK.
+ * In closed loop with SMB there is no button, so the same insulin is not given twice.
+ *
+ * With [foldable] the numbers are behind "Why?", so the card takes two lines. A warning (low now, low predicted,
+ * carbs needed) is never folded: it must be read before a dose is given.
  */
 @Composable
-internal fun BolusRecommendationCard(advice: BolusRecommendation, onUse: (Double) -> Unit, modifier: Modifier = Modifier) {
+internal fun BolusRecommendationCard(advice: BolusRecommendation, onUse: (Double) -> Unit, modifier: Modifier = Modifier, foldable: Boolean = false) {
     val profileUtil = LocalProfileUtil.current
     val warning = advice.kind.isWarning()
     val headline = when (advice.kind) {
@@ -60,6 +72,9 @@ internal fun BolusRecommendationCard(advice: BolusRecommendation, onUse: (Double
         advice.isfMgdl?.let { stringResource(UiStrings.bolus_rec_isf, profileUtil.fromMgdlToStringWithUnits(it)) },
         stringResource(UiStrings.bolus_rec_run_age, stringResource(CoreUiStrings.format_mins, (advice.resultAgeMs / 60_000L).toInt()))
     )
+
+    val canFold = foldable && !warning && details.isNotEmpty()
+    var open by rememberSaveable { mutableStateOf(false) }
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -89,14 +104,32 @@ internal fun BolusRecommendationCard(advice: BolusRecommendation, onUse: (Double
                 fontWeight = FontWeight.Medium,
                 color = if (warning) AapsTheme.generalColors.statusWarning else MaterialTheme.colorScheme.onSurface
             )
-            details.forEach {
+            if (!canFold || open) details.forEach {
                 Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (advice.kind == BolusRecommendationKind.SUGGEST) {
-                FilledTonalButton(onClick = { onUse(advice.dose) }, modifier = Modifier.align(Alignment.End)) {
-                    Text(stringResource(UiStrings.bolus_rec_use, stringResource(InterfacesStrings.format_insulin_units, advice.dose)))
+            if (canFold || advice.kind == BolusRecommendationKind.SUGGEST) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    if (canFold) AdviceWhyButton(open) { open = !open }
+                    Spacer(Modifier.weight(1f))
+                    if (advice.kind == BolusRecommendationKind.SUGGEST)
+                        FilledTonalButton(onClick = { onUse(advice.dose) }) {
+                            Text(stringResource(UiStrings.bolus_rec_use, stringResource(InterfacesStrings.format_insulin_units, advice.dose)))
+                        }
                 }
             }
         }
+    }
+}
+
+/** autoISF build: "Why?" / "Hide" under a folded advice. It opens the numbers the advice comes from. */
+@Composable
+internal fun AdviceWhyButton(open: Boolean, onClick: () -> Unit) {
+    TextButton(onClick = onClick) {
+        Text(stringResource(if (open) UiStrings.advice_hide else UiStrings.advice_why))
+        Icon(
+            imageVector = if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+            contentDescription = null,
+            modifier = Modifier.size(AapsSpacing.chipIconSize)
+        )
     }
 }

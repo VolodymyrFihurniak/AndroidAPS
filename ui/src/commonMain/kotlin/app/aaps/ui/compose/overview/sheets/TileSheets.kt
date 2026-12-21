@@ -1,13 +1,19 @@
 package app.aaps.ui.compose.overview.sheets
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -15,6 +21,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -22,14 +29,17 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.RM
+import app.aaps.core.data.model.TT
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.overview.graph.BgInfoData
@@ -49,6 +59,8 @@ import app.aaps.core.ui.compose.statusLevelToColor
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.extensions.directionToIcon
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.insulinDialog.ModelAdviceKind
+import app.aaps.ui.compose.insulinDialog.modelAdviceHeadline
 import app.aaps.ui.compose.overview.chips.BolusRecommendation
 import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
 import app.aaps.ui.compose.overview.chips.isWarning
@@ -189,6 +201,7 @@ internal fun BgSheetBody(
 // ----- Target
 
 @Composable
+@Suppress("UNUSED_PARAMETER") // autoISF build: onCustom is now the same link as onAll
 internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, onStart: (String) -> Unit, onCancel: () -> Unit, onCustom: () -> Unit, onAll: () -> Unit) {
     TileSheetBody(
         icon = IcTarget,
@@ -204,9 +217,9 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
             }
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_target_temp), stringResource(UiStrings.sheet_target_temp_sub))
-            // Two cards in a row: the first three presets and "Custom"
-            val cards: List<Triple<String, String, () -> Unit>> = state.presets.take(PRESET_CARDS).map { Triple(it.name, it.text, { onStart(it.id) }) } +
-                Triple(stringResource(UiStrings.sheet_target_custom), stringResource(UiStrings.sheet_target_custom_sub), onCustom)
+            // Two cards in a row: the first three presets. autoISF build (Ф11 of the UI review): "Custom" and
+            // "All temp targets" opened the same screen, so they are one link at the end.
+            val cards: List<Triple<String, String, () -> Unit>> = state.presets.take(PRESET_CARDS).map { Triple(it.name, it.text, { onStart(it.id) }) }
             val running = state.presets.take(PRESET_CARDS).indexOfFirst { it.running }
             cards.chunked(2).forEachIndexed { row, pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small), modifier = Modifier.fillMaxWidth()) {
@@ -229,7 +242,7 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
                 if (state.nextChangeTime != null && state.nextChangeText != null)
                     SheetValue(stringResource(UiStrings.sheet_target_from, state.nextChangeTime), state.nextChangeText)
             }
-        SheetLink(stringResource(UiStrings.sheet_target_all), onAll)
+        SheetLink(stringResource(UiStrings.sheet_target_own_and_all), onAll)
     }
 }
 
@@ -237,24 +250,33 @@ private const val PRESET_CARDS = 3
 
 // ----- Bolus
 
+/**
+ * autoISF build (Ф19, Ф2, Ф7, Ф4 of the UI review): one "Give" button. The advice of the loop no longer gives its dose
+ * at once: "Use" puts it into the amount, and the dose is given with the same button as a dose typed by hand (the user
+ * chose this extra tap on 2026-12-20). Record only is a segment over the button, not a chip that looks like another
+ * amount. The advice of the model is a line, as in the Insulin dialog. The highest amount is shown, and a link opens
+ * the full Insulin dialog.
+ */
 @Composable
 internal fun BolusSheetBody(
     advice: BolusRecommendation,
     state: BolusSheetState,
     commandsAllowed: Boolean,
     onGive: (Double, Boolean) -> Unit,
-    onCalculator: () -> Unit
+    onCalculator: () -> Unit,
+    onFullDialog: () -> Unit = {}
 ) {
     var amount by remember(state.step) { mutableDoubleStateOf(0.0) }
     var recordOnly by remember { mutableStateOf(false) }
     val warning = AapsTheme.generalColors.statusWarning
+    val units = stringResource(UiStrings.sheet_units)
     TileSheetBody(
         icon = ElementType.INSULIN.icon(),
         iconColor = ElementType.INSULIN.color(),
         title = stringResource(UiStrings.bolus_card),
         status = if (state.lastBolusText.isNotEmpty()) stringResource(UiStrings.sheet_last, state.lastBolusText) else ""
     ) {
-        // The advice of the loop. Only open loop (or a loop without SMB) gets a button: in closed loop the loop gives
+        // The advice of the loop. Only open loop (or a loop without SMB) gets "Use": in closed loop the loop gives
         // the insulin itself, and a manual bolus on top would be given twice.
         val suggest = advice.kind == BolusRecommendationKind.SUGGEST
         SheetCard(if (suggest) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh) {
@@ -268,42 +290,76 @@ internal fun BolusSheetBody(
                 BolusRecommendationKind.LOW_PREDICTED -> stringResource(UiStrings.bolus_rec_card_no_bolus) to stringResource(UiStrings.bolus_rec_card_low_predicted)
                 BolusRecommendationKind.NO_DATA       -> stringResource(UiStrings.bolus_rec_card_no_data) to ""
             }
-            SheetTitle(title, state.reasonText, titleColor = if (advice.kind.isWarning()) warning else Color.Unspecified)
-            SheetCaption(note, if (advice.kind.isWarning()) warning else MaterialTheme.colorScheme.primary)
             if (suggest)
-                Button(onClick = { onGive(advice.dose, false) }, enabled = commandsAllowed, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, advice.dose)))
+                SheetTitleRow(title, state.reasonText) {
+                    FilledTonalButton(onClick = { amount = advice.dose.coerceAtMost(state.maxBolus).roundTo(state.step) }, enabled = commandsAllowed) {
+                        Text(stringResource(UiStrings.sheet_use))
+                    }
                 }
+            else SheetTitle(title, state.reasonText, titleColor = if (advice.kind.isWarning()) warning else Color.Unspecified)
+            SheetCaption(note, if (advice.kind.isWarning()) warning else MaterialTheme.colorScheme.primary)
+            state.modelAdvice?.let { model ->
+                val modelWarns = model.kind == ModelAdviceKind.LOW_NOW || model.kind == ModelAdviceKind.LOW_PREDICTED ||
+                    model.kind == ModelAdviceKind.TOO_MUCH || model.kind == ModelAdviceKind.FALLING
+                SheetCaption(
+                    stringResource(UiStrings.sheet_model_line, modelAdviceHeadline(model)),
+                    if (modelWarns) warning else null
+                )
+            }
         }
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_other_dose))
             SheetStepper(
                 value = amount.text(state.step.coerceAtMost(0.01)),
-                unit = stringResource(UiStrings.sheet_units), enabled = commandsAllowed,
+                unit = units, enabled = commandsAllowed,
                 onMinus = { amount = (amount - state.step).coerceAtLeast(0.0).roundTo(state.step) },
                 onPlus = { amount = (amount + state.step).coerceAtMost(state.maxBolus).roundTo(state.step) }
             )
-            SheetChips(INSULIN_STEPS.map { "+" + (if (it % 1.0 == 0.0) it.roundToInt().toString() else it.text(0.1)) } + stringResource(UiStrings.sheet_record_only), if (recordOnly) INSULIN_STEPS.size else -1, commandsAllowed) { i ->
-                if (i < INSULIN_STEPS.size) amount = (amount + INSULIN_STEPS[i]).coerceAtMost(state.maxBolus).roundTo(state.step)
-                else recordOnly = !recordOnly
+            SheetCaption(stringResource(UiStrings.sheet_max, stringResource(InterfacesStrings.format_insulin_units, state.maxBolus)))
+            SheetChips(INSULIN_STEPS.map { "+" + (if (it % 1.0 == 0.0) it.roundToInt().toString() else it.text(0.1)) }, -1, commandsAllowed) { i ->
+                amount = (amount + INSULIN_STEPS[i]).coerceAtMost(state.maxBolus).roundTo(state.step)
             }
+            SheetSegments(
+                listOf(stringResource(UiStrings.insulin_mode_give), stringResource(UiStrings.insulin_mode_record)),
+                if (recordOnly) 1 else 0, commandsAllowed
+            ) { recordOnly = it == 1 }
         }
         SheetButtons {
             OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
-            OutlinedButton(onClick = { onGive(amount, recordOnly) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) {
-                Text(stringResource(if (recordOnly) UiStrings.sheet_record else UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, amount)))
-            }
+            val label = stringResource(if (recordOnly) UiStrings.sheet_record else UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, amount))
+            if (recordOnly)
+                OutlinedButton(
+                    onClick = { onGive(amount, true) },
+                    enabled = commandsAllowed && amount > 0.0,
+                    border = BorderStroke(2.dp, if (commandsAllowed && amount > 0.0) warning else MaterialTheme.colorScheme.outline),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = warning),
+                    modifier = Modifier.weight(1f)
+                ) { Text(label) }
+            else
+                Button(onClick = { onGive(amount, false) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) { Text(label) }
         }
+        SheetLink(stringResource(UiStrings.sheet_full_dialog), onFullDialog)
     }
 }
 
 // ----- Carbs
 
+/**
+ * autoISF build (П7, Ф2, Ф7 of the UI review): the temp target is one chip of None / Hypo / Eating soon / Activity, the same
+ * three targets as the Carbs dialog (there they are three switches that turn each other off). Only one or none is
+ * set. The highest amount is shown, and the meal calculator of the Carbs dialog is one tap away.
+ */
 @Composable
-internal fun CarbsSheetBody(state: CarbsSheetState, commandsAllowed: Boolean, onEnter: (Int, Int, Boolean) -> Unit, onCalculator: () -> Unit) {
+internal fun CarbsSheetBody(
+    state: CarbsSheetState,
+    commandsAllowed: Boolean,
+    onEnter: (Int, Int, TT.Reason?) -> Unit,
+    onCalculator: () -> Unit,
+    onMealCalculator: () -> Unit = {}
+) {
     var grams by remember(state.maxCarbs) { mutableIntStateOf(0) }
     var offset by remember { mutableIntStateOf(0) }
-    var hypo by remember { mutableStateOf(false) }
+    var target by remember { mutableIntStateOf(0) }
     val carbsColor = ElementType.CARBS.color()
     TileSheetBody(
         icon = ElementType.CARBS.icon(),
@@ -328,19 +384,41 @@ internal fun CarbsSheetBody(state: CarbsSheetState, commandsAllowed: Boolean, on
                 onMinus = { grams = (grams - 1).coerceAtLeast(0) },
                 onPlus = { grams = (grams + 1).coerceAtMost(state.maxCarbs) }
             )
+            SheetCaption(stringResource(UiStrings.sheet_max, stringResource(InterfacesStrings.format_carbs, state.maxCarbs)))
             SheetChips(CARB_STEPS.map { "+$it" }, -1, commandsAllowed) { grams = (grams + CARB_STEPS[it]).coerceAtMost(state.maxCarbs) }
             SheetCaption(stringResource(UiStrings.sheet_when))
             SheetChips(CARB_TIMES.map { offsetText(it) }, CARB_TIMES.indexOf(offset), commandsAllowed) { offset = CARB_TIMES[it] }
-            SheetSwitch(stringResource(UiStrings.sheet_carbs_hypo), state.hypoTargetText, hypo, commandsAllowed) { hypo = it }
+        }
+        SheetCard {
+            SheetTitle(stringResource(UiStrings.sheet_carbs_target))
+            // Chips, not segments: four names do not fit in one row of segments in every language
+            SheetChips(
+                listOf(
+                    stringResource(UiStrings.sheet_tt_none), stringResource(UiStrings.sheet_tt_hypo),
+                    stringResource(UiStrings.sheet_tt_eating_soon), stringResource(UiStrings.sheet_tt_activity)
+                ),
+                target, commandsAllowed
+            ) { target = it }
+            val targetText = when (target) {
+                1    -> state.hypoTargetText
+                2    -> state.eatingSoonTargetText
+                3    -> state.activityTargetText
+                else -> ""
+            }
+            if (targetText.isNotEmpty()) SheetCaption(targetText)
         }
         SheetButtons {
-            Button(onClick = { onEnter(grams, offset, hypo) }, enabled = commandsAllowed && grams > 0, modifier = Modifier.weight(1f)) {
+            Button(onClick = { onEnter(grams, offset, CARB_TARGETS[target]) }, enabled = commandsAllowed && grams > 0, modifier = Modifier.weight(1f)) {
                 Text(stringResource(UiStrings.sheet_carbs_save, stringResource(InterfacesStrings.format_carbs, grams)))
             }
             OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
         }
+        SheetLink(stringResource(UiStrings.sheet_meal_calculator), onMealCalculator)
     }
 }
+
+/** The temp target of each segment of the carbs sheet; the first is none */
+private val CARB_TARGETS = listOf(null, TT.Reason.HYPOGLYCEMIA, TT.Reason.EATING_SOON, TT.Reason.ACTIVITY)
 
 // ----- IOB
 
@@ -405,27 +483,40 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
             }
             state.runningProgress?.let { SheetBar(it, basalColor) }
         }
-        // The last hours: given against the profile, and the sums of today
-        if (state.chart.profile.size > 1)
+        // autoISF build (Ф6 of the UI review): the chart and the last changes are folded to one line with the sums of
+        // today, so the sheet no longer takes two screens before the own temp basal. A tap opens them.
+        if (state.chart.profile.size > 1 || state.changes.isNotEmpty()) {
+            var open by rememberSaveable { mutableStateOf(false) }
             SheetCard {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
-                    SheetCaption(stringResource(UiStrings.sheet_basal_chart))
-                    Spacer(Modifier.weight(1f))
-                    SheetCaption(stringResource(UiStrings.sheet_basal_given), basalColor)
-                    SheetCaption(stringResource(UiStrings.sheet_basal_profile_line))
-                }
-                SheetBasalChart(state.chart, basalColor)
-                Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
                     BasalSum(stringResource(UiStrings.sheet_basal_today), state.todayGivenText, basalColor, Modifier.weight(1f))
                     BasalSum(stringResource(UiStrings.sheet_basal_today_profile), state.todayProfileText, null, Modifier.weight(1f))
-                    BasalSum(stringResource(UiStrings.sheet_basal_difference), state.todayDifferenceText, null, Modifier.weight(1f))
+                    TextButton(onClick = { open = !open }) {
+                        Text(stringResource(UiStrings.sheet_basal_chart_and_changes))
+                        Icon(
+                            imageVector = if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                            contentDescription = null
+                        )
+                    }
+                }
+                if (open) {
+                    if (state.chart.profile.size > 1) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                            SheetCaption(stringResource(UiStrings.sheet_basal_chart))
+                            Spacer(Modifier.weight(1f))
+                            SheetCaption(stringResource(UiStrings.sheet_basal_given), basalColor)
+                            SheetCaption(stringResource(UiStrings.sheet_basal_profile_line))
+                        }
+                        SheetBasalChart(state.chart, basalColor)
+                        BasalSum(stringResource(UiStrings.sheet_basal_difference), state.todayDifferenceText, null, Modifier.fillMaxWidth())
+                    }
+                    if (state.changes.isNotEmpty()) {
+                        SheetCaption(stringResource(UiStrings.sheet_basal_changes))
+                        state.changes.forEach { (change, duration) -> SheetValue(change, duration) }
+                    }
                 }
             }
-        if (state.changes.isNotEmpty())
-            SheetCard {
-                SheetCaption(stringResource(UiStrings.sheet_basal_changes))
-                state.changes.forEach { (change, duration) -> SheetValue(change, duration) }
-            }
+        }
         if (state.canSetTempBasal) OwnTempBasalCard(state, commandsAllowed, onStart)
         SheetLink(stringResource(UiStrings.sheet_basal_profile_link), onProfile)
     }
@@ -498,7 +589,10 @@ private fun SupplyCard(item: StatusItem, icon: ImageVector, onChange: (() -> Uni
 @Composable
 internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean, onSwitch: (String, Int, Int) -> Unit, onView: () -> Unit) {
     var name by remember(state.names) { mutableStateOf(state.activeName) }
-    var percent by remember(state.names) { mutableIntStateOf(PROFILE_PERCENT.indexOf(state.percentage).takeIf { it >= 0 } ?: PROFILE_PERCENT.indexOf(100)) }
+    // autoISF build (Ф16 of the UI review): a running percentage that is not one of the chips (70 %) gets a chip of
+    // its own and is the one picked, so the sheet no longer shows 100 % while 70 % runs.
+    val percents = remember(state.percentage) { (PROFILE_PERCENT + state.percentage).distinct().sorted() }
+    var percent by remember(state.names, state.percentage) { mutableIntStateOf(percents.indexOf(state.percentage)) }
     var minutes by remember { mutableIntStateOf(0) }
     TileSheetBody(
         icon = ElementType.PROFILE_MANAGEMENT.icon(),
@@ -518,12 +612,16 @@ internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean
         }
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_profile_percent), stringResource(UiStrings.sheet_profile_percent_sub))
-            SheetChips(PROFILE_PERCENT.map { stringResource(UiStrings.sheet_percent, it) }, percent, commandsAllowed) { percent = it }
+            val now = stringResource(UiStrings.sheet_now)
+            SheetChips(
+                percents.map { p -> stringResource(UiStrings.sheet_percent, p).let { if (p == state.percentage) stringResource(UiStrings.sheet_two_parts, it, now) else it } },
+                percent, commandsAllowed
+            ) { percent = it }
             SheetChips(PROFILE_MINUTES.map { durationText(it) }, minutes, commandsAllowed) { minutes = it }
         }
         SheetButtons {
             Button(
-                onClick = { onSwitch(name, PROFILE_PERCENT[percent], PROFILE_MINUTES[minutes]) },
+                onClick = { onSwitch(name, percents[percent], PROFILE_MINUTES[minutes]) },
                 enabled = commandsAllowed && name.isNotEmpty(),
                 modifier = Modifier.weight(1f)
             ) { Text(stringResource(UiStrings.sheet_switch)) }
@@ -570,13 +668,14 @@ internal fun PumpSheetBody(
         if (state.disconnected != null)
             InEffectCard(RM.Mode.DISCONNECTED_PUMP, state.disconnected, canResume = true, commandsAllowed = commandsAllowed, onResume = onReconnect)
         else if (state.canDisconnect)
+            // autoISF build (Ф11 of the UI review): the disconnect lives in one place, the card "Temporary" of the
+            // Loop sheet, with the time to choose. This row leads there and says so.
             SheetCard {
-                SheetTitleRow(stringResource(UiStrings.sheet_pump_disconnect), stringResource(UiStrings.sheet_pump_disconnect_sub)) {
-                    OutlinedButton(onClick = onDisconnect, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.format_mins, PUMP_DISCONNECT_MINUTES)) }
+                SheetTitleRow(stringResource(UiStrings.sheet_pump_disconnect), stringResource(UiStrings.sheet_pump_disconnect_in_loop)) {
+                    OutlinedButton(onClick = onDisconnect, enabled = commandsAllowed) { Text(stringResource(UiStrings.sheet_open)) }
                 }
             }
         if (onPumpScreen != null) SheetLink(stringResource(UiStrings.sheet_pump_screen), onPumpScreen)
     }
 }
 
-internal const val PUMP_DISCONNECT_MINUTES = 30

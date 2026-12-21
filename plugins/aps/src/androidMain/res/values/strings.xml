@@ -171,4 +171,6 @@
     <string name="autoisf_overview" comment="AutoISF factors of the last loop run. %1$.0f=final factor in percent, %2$.2f..%5$.2f=acce, bg, pp and dura factor. Example: AutoISF: 125% (acce 1.10, bg 1.25, pp 1.00, dura 1.00)">AutoISF: %1$.0f%% (acce %2$.2f, bg %3$.2f, pp %4$.2f, dura %5$.2f)</string>
     <string name="permission_activity_title">Physical activity</string>
     <string name="need_step_count_permission">AutoISF needs the physical activity permission to read the steps that the phone counts.</string>
+    <string name="learned_reset_confirm">The model learns again from the start. Until it has learned, the Insulin dialog shows no advice of the model.</string>
+    <string name="learned_report_copied">Report copied</string>
 </resources>

@@ -279,7 +279,8 @@ fun OverviewTiles(
         onNavigate = onNavigate,
         onIobDetails = onIobClick,
         onStatusLights = { showStatusLights = true },
-        onDismiss = { sheet = null }
+        onDismiss = { sheet = null },
+        onOpenSheet = { sheet = it }
     )
     if (showStatusLights) StatusLightsSheet(statusLightsDef, onDismiss = { showStatusLights = false })
     if (showActivitySheet && exerciseModeUiState.visible) {
@@ -499,7 +500,10 @@ private fun TargetTile(
 private fun BolusTile(advice: BolusRecommendation, onClick: (() -> Unit)?, onLongClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val (value, label) = when (advice.kind) {
         BolusRecommendationKind.SUGGEST       -> stringResource(InterfacesStrings.format_insulin_units, advice.dose) to stringResource(UiStrings.bolus_rec_card_suggest)
-        BolusRecommendationKind.LOOP_GIVES    -> stringResource(InterfacesStrings.format_insulin_units, advice.insulinNeeded) to stringResource(UiStrings.bolus_rec_card_loop_gives)
+        // autoISF build (Ф15 of the UI review): what the loop gives by itself is "about", and muted below, so it is
+        // not read as a dose to give
+        BolusRecommendationKind.LOOP_GIVES    ->
+            stringResource(UiStrings.tile_about, stringResource(InterfacesStrings.format_insulin_units, advice.insulinNeeded)) to stringResource(UiStrings.tile_loop_gives_smb)
         BolusRecommendationKind.NONE          -> stringResource(UiStrings.bolus_rec_card_none) to stringResource(UiStrings.bolus_rec_card_in_range)
         BolusRecommendationKind.CARBS         -> stringResource(InterfacesStrings.format_carbs, advice.carbs) to stringResource(UiStrings.bolus_rec_card_carbs)
         BolusRecommendationKind.LOW_NOW       -> stringResource(UiStrings.bolus_rec_card_no_bolus) to stringResource(UiStrings.bolus_rec_card_low_now)
@@ -511,7 +515,7 @@ private fun BolusTile(advice: BolusRecommendation, onClick: (() -> Unit)?, onLon
         title = stringResource(UiStrings.bolus_card),
         onClick = onClick, onLongClick = onLongClick, modifier = modifier
     ) {
-        TileValue(value)
+        TileValue(value, if (advice.kind == BolusRecommendationKind.LOOP_GIVES) MaterialTheme.colorScheme.onSurfaceVariant else null)
         TileLine(label, if (advice.kind.isWarning()) AapsTheme.generalColors.statusWarning else null)
     }
 }
@@ -552,7 +556,15 @@ private fun ProfileTile(name: String, isModified: Boolean, progress: Float, scen
     ) {
         // "No profile" in normal letters: the all-caps "NO PROFILE SET" filled the whole tile
         TileValue(value.ifEmpty { stringResource(UiStrings.basal_no_profile) }, stateColor)
-        TileLine(left)
+        // autoISF build (П6 of the UI review): a changed profile is said in words, not only by the colour
+        TileLine(
+            when {
+                isModified && left.isNotEmpty() -> stringResource(UiStrings.tile_profile_temporary_left, left)
+                isModified                      -> stringResource(UiStrings.tile_profile_temporary)
+                else                            -> left
+            },
+            stateColor
+        )
         if (progress > 0f) TileProgress(progress, stateColor ?: MaterialTheme.colorScheme.primary)
     }
 }
@@ -574,7 +586,11 @@ private fun PumpTile(
         title = name.ifEmpty { stringResource(CoreUiStrings.pump) },
         onClick = onClick, onLongClick = onLongClick, modifier = modifier
     ) {
-        StatusLine(IcPumpCartridge, insulin?.level ?: stringResource(UiStrings.basal_unknown), insulin?.let { statusColor(it.levelStatus) }, big = true)
+        // autoISF build (П5 of the UI review): the reservoir and the battery in words, not only as icons
+        StatusLine(
+            IcPumpCartridge, stringResource(UiStrings.tile_reservoir, insulin?.level ?: stringResource(UiStrings.basal_unknown)),
+            insulin?.let { statusColor(it.levelStatus) }, big = true
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
             cannula?.let { StatusLine(IcCannulaChange, it.age, statusColor(it.ageStatus)) }
             insulin?.let { StatusLine(IcPluginInsulin, it.age, statusColor(it.ageStatus)) }
@@ -583,7 +599,7 @@ private fun PumpTile(
         val batteryLow = battery != null && (battery.levelStatus == StatusLevel.CRITICAL || battery.ageStatus == StatusLevel.CRITICAL)
         if (batteryLow) {
             val status = if (battery.levelStatus == StatusLevel.CRITICAL) battery.levelStatus else battery.ageStatus
-            StatusLine(IcPumpBattery, battery.level ?: battery.age, statusColor(status))
+            StatusLine(IcPumpBattery, stringResource(UiStrings.tile_battery, battery.level ?: battery.age), statusColor(status))
         }
     }
 }
@@ -788,16 +804,22 @@ private fun StatusLightsSheet(statusLightsDef: PreferenceSubScreenDef, onDismiss
     }
 }
 
-/** A tap and a long press on a tile, with the click feel of the phone. */
+/**
+ * A tap and a long press on a tile, with the click feel of the phone. autoISF build (Ф4 of the UI review): the long
+ * press says what it does to a screen reader, "Open full screen".
+ */
 @Composable
-private fun Modifier.tileClicks(onClick: (() -> Unit)?, onLongClick: (() -> Unit)?, haptic: HapticFeedback): Modifier =
-    if (onClick == null && onLongClick == null) this
-    else this
+private fun Modifier.tileClicks(onClick: (() -> Unit)?, onLongClick: (() -> Unit)?, haptic: HapticFeedback): Modifier {
+    if (onClick == null && onLongClick == null) return this
+    val longClickLabel = stringResource(UiStrings.tile_long_click_label)
+    return this
         .clip(CardDefaults.elevatedShape)
         .combinedClickable(
+            onLongClickLabel = if (onClick != null && onLongClick != null) longClickLabel else null,
             onClick = { haptic.performHapticFeedback(HapticFeedbackType.LongPress); onClick?.invoke() ?: onLongClick?.invoke() },
             onLongClick = onLongClick?.let { { haptic.performHapticFeedback(HapticFeedbackType.LongPress); it() } }
         )
+}
 
 /** How strongly a state colours its tile. */
 private const val TILE_TINT_ALPHA = 0.18f

@@ -24,7 +24,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +46,7 @@ import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalProfileUtil
 import app.aaps.core.ui.compose.ScreenAction
 import app.aaps.core.ui.compose.ToolbarConfig
+import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.log.syncLogItems
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.plugins.aps.ApsStrings
@@ -56,6 +60,7 @@ import app.aaps.plugins.aps.learned.model.LowCheck
 import app.aaps.plugins.aps.learned.model.Metrics
 import app.aaps.plugins.aps.learned.train.Samples
 import app.aaps.plugins.aps.learned.train.Trainer
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -127,10 +132,49 @@ internal fun LearnedPredictionContent(
         verticalArrangement = Arrangement.spacedBy(AapsSpacing.extraSmall)
     ) {
         item(key = TOP_KEY) {
+            // autoISF build (Ф14 of the UI review): the buttons come first, over the cards that are taller than a
+            // screen. "Reset model" asks first and says that the advice of the model is gone until it learns again;
+            // "Copy report" says that it copied.
+            var confirmReset by remember { mutableStateOf(false) }
+            var copied by remember { mutableStateOf(false) }
+            if (copied) LaunchedEffect(Unit) {
+                delay(COPIED_SHOWN_MS)
+                copied = false
+            }
+            if (confirmReset)
+                OkCancelDialog(
+                    title = stringResource(ApsStrings.learned_reset),
+                    message = stringResource(ApsStrings.learned_reset_confirm),
+                    onConfirm = {
+                        confirmReset = false
+                        onReset()
+                    },
+                    onDismiss = { confirmReset = false }
+                )
             Column(
                 modifier = Modifier.padding(bottom = AapsSpacing.small),
                 verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
             ) {
+                ActionButtons(
+                    listOf(
+                        ScreenAction(stringResource(ApsStrings.learned_train_now), Icons.Default.PlayArrow, enabled = !training, onClick = onTrain),
+                        ScreenAction(stringResource(ApsStrings.learned_stop), Icons.Default.Stop, visible = training, onClick = onStop),
+                        ScreenAction(
+                            stringResource(ApsStrings.learned_reset), Icons.Default.DeleteOutline, visible = status.model != null && !training,
+                            onClick = { confirmReset = true }
+                        ),
+                        ScreenAction(stringResource(ApsStrings.learned_copy_report), Icons.Default.ContentCopy, onClick = {
+                            onCopyReport()
+                            copied = true
+                        })
+                    )
+                )
+                if (copied)
+                    Text(
+                        text = stringResource(ApsStrings.learned_report_copied),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
                 StatusCard(status, autoIsfCopyDays, liveScore)
                 status.model?.let { model ->
                     parts60?.let { PartsCard(it) }
@@ -138,20 +182,15 @@ internal fun LearnedPredictionContent(
                     ErrorsCard(model)
                     LearnedCard(model)
                 }
-                ActionButtons(
-                    listOf(
-                        ScreenAction(stringResource(ApsStrings.learned_train_now), Icons.Default.PlayArrow, enabled = !training, onClick = onTrain),
-                        ScreenAction(stringResource(ApsStrings.learned_stop), Icons.Default.Stop, visible = training, onClick = onStop),
-                        ScreenAction(stringResource(ApsStrings.learned_reset), Icons.Default.DeleteOutline, visible = status.model != null && !training, onClick = onReset),
-                        ScreenAction(stringResource(ApsStrings.learned_copy_report), Icons.Default.ContentCopy, onClick = onCopyReport)
-                    )
-                )
                 HorizontalDivider()
             }
         }
         syncLogItems(log, dateUtil)
     }
 }
+
+/** How long "Report copied" stays */
+private const val COPIED_SHOWN_MS = 3_000L
 
 /** The key of the cards and buttons above the log; the log lines use their own number as the key */
 private const val TOP_KEY = "top"

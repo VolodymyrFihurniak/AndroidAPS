@@ -167,7 +167,7 @@ internal class TileSheetSourceFixture(val screen: AapsScreenFixture = AapsScreen
         overview.iobCobCalculator, overview.processedTbrEbData, screen.preferences, screen.dateUtil,
         generatedTextResolver(overview.rh, "ui" to UiStringsValues::textOf), screen.decimalFormatter, overview.batchExecutor,
         mock(), overview.rxBus, screen.config, mock(), mock(), mock(), mock(), overview.processedDeviceStatusData, overview.constraintChecker,
-        CoroutineScope(UnconfinedTestDispatcher())
+        mock(), CoroutineScope(UnconfinedTestDispatcher())
     )
 
     companion object {

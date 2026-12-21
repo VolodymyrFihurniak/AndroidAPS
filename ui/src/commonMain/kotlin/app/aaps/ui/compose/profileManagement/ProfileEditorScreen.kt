@@ -58,8 +58,10 @@ import app.aaps.core.interfaces.profile.ProfileErrorType
 import app.aaps.core.objects.profile.ProfileSealed
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsTopAppBar
+import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.profileManagement.viewmodels.ProfileEditorViewModel
 import app.aaps.ui.compose.profileManagement.viewmodels.ProfileUiState
 import app.aaps.ui.compose.profileManagement.viewmodels.SingleProfileState
@@ -94,6 +96,20 @@ fun ProfileEditorScreen(
         )
     }
 
+    // autoISF build (П25 of the UI review): the reset button next to save dropped every change at one tap
+    var showResetDialog by remember { mutableStateOf(false) }
+    if (showResetDialog) {
+        OkCancelDialog(
+            title = stringResource(UiStrings.profile_reset_title),
+            message = stringResource(UiStrings.profile_reset_message),
+            onConfirm = {
+                showResetDialog = false
+                viewModel.resetProfile()
+            },
+            onDismiss = { showResetDialog = false }
+        )
+    }
+
     // Handle back navigation with unsaved changes check
     val handleBack: () -> Unit = {
         if (state.isEdited) {
@@ -120,7 +136,7 @@ fun ProfileEditorScreen(
                         // Reset button
                         IconButton(onClick = {
                             focusManager.clearFocus()
-                            viewModel.resetProfile()
+                            showResetDialog = true
                         }) {
                             Icon(
                                 Icons.Default.Refresh,

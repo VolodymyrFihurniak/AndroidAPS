@@ -393,6 +393,48 @@ Ideas and code from [iAPS](https://github.com/Artificial-Pancreas/iAPS) (MIT) an
 * **Insulin curves from the studies:** [docs/insulin-curve-evidence.md](docs/insulin-curve-evidence.md),
   a short reading aid from JugglucoNG.
 
+### Screens from the UI review (not tested on a phone)
+
+Changes from the UI review of 2026-12-20 (findings П1–П26 and Ф1–Ф19 of the review, mockups "before / after").
+They change the screens only: no dose calculation, limit, PIN or confirmation is changed. Nothing here is tested
+on a phone yet; the screenshot tests draw them.
+
+- **Insulin dialog (Ф1, П8).** The amount field comes first. The advice of the loop and of the personal prediction
+  come under it, folded to two lines; "Why?" opens the numbers. An advice that warns (low now, low predicted, carbs
+  needed, BG falling, too much insulin) is never folded and stays above the field. "Record only" is one of two
+  segments, "Give with the pump" and "Record only", and the button says what happens: "Give 0.80 U with the pump" or
+  "Record 2.00 U without the pump" (the screen reader reads the same text). A record-only dose has an outlined
+  button in the warning colour. The eating soon switch shows its target and duration.
+- **Bolus sheet (Ф19, Ф2, Ф7, Ф4).** One "Give" button. The advice of the loop no longer gives its dose at once:
+  "Use" puts it into the amount, and the dose is given with the same button (one tap more, chosen on 2026-12-20).
+  "Record only" is a segment over the button, not a chip next to the amounts. The advice of the personal prediction
+  is one line under the advice of the loop, the highest amount is shown, and "Open full dialog" opens the Insulin
+  dialog.
+- **Carbs sheet (П7, Ф2, Ф7).** The temp target with the carbs is one choice of None, Hypo, Eating soon and Activity,
+  the same three targets as in the Carbs dialog (before, the sheet had the hypo target only). The highest amount is
+  shown, and "Meal calculator" opens the Carbs dialog with its meal calculator.
+- **Pump sheet (Ф11).** The pump is disconnected in one place, the card "Temporary" of the Loop sheet, where the time
+  is chosen and the button says "Disconnect for 30 min". The pump sheet has a row that opens it (before, it had its
+  own "30 min" button).
+- **Target and Profile sheets (Ф11, Ф16).** "Custom…" and "All temp targets" opened the same screen; they are one
+  link, "Own target, presets and history". When a percentage runs that is not one of the chips (70 %), it gets a chip
+  of its own ("70 % · now") and is the one picked, instead of 100 %.
+- **Basal sheet (Ф6).** The chart and the last changes are folded to one line with the sums of today ("Chart and
+  changes"), so the own temp basal is not two screens down. The own temp basal is three steps in the order they
+  depend on each other: 1 time, 2 value, 3 the advice of the loop for that time. The quick percent chips stay
+  (0 % is kept as a fast way to stop the basal).
+- **Main screen tiles (Ф15, П5, П6).** When the loop gives the insulin itself, the Bolus tile says "≈1.20 U, loop
+  gives it (SMB)" in a muted colour, so it does not read as a dose to give. The pump tile says "Res. 142 U" and, when
+  low, "Battery 12 %" in words. A changed profile says "temporary · 1h 20min" in words, not only by its colour.
+  A screen reader names the long press of a tile ("Open full screen").
+- **Notifications (П19).** "Dismiss all (3)" over the list closes the routine notifications. An urgent or important
+  one, and one with its own action, stays.
+- **Personal prediction screen (Ф14).** The buttons come first, over the cards. "Reset model" asks first and says
+  that the Insulin dialog shows no advice of the model until it has learned again. "Copy report" says "Report copied".
+- **Bolus wizard (П5).** The toggles of what the calculation uses have a word under their icons (BG, TT, Trend, IOB,
+  COB), and so do the carb types (Normal, Some fat, Fatty). The calculation is not changed.
+- **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
+
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
   password was set, and the bolus protection while the settings had none, without telling. Now each

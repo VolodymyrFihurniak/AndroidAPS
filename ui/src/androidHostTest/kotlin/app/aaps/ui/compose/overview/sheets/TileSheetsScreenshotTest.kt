@@ -33,6 +33,8 @@ import app.aaps.core.ui.compose.icons.IcPumpBattery
 import app.aaps.core.ui.compose.icons.IcTbrHigh
 import app.aaps.ui.compose.overview.chips.BolusRecommendation
 import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
+import app.aaps.ui.compose.insulinDialog.ModelAdvice
+import app.aaps.ui.compose.insulinDialog.ModelAdviceKind
 import app.aaps.ui.compose.overview.statusLights.StatusItem
 import app.aaps.ui.compose.overview.statusLights.StatusUiState
 import app.aaps.ui.compose.testing.AapsScreenFixture
@@ -133,8 +135,28 @@ class TileSheetsScreenshotTest {
         )
     }
 
+    /** autoISF build: "Use" took over the advice, the model has its line, and record only is picked */
+    private fun bolusUsed(name: String, dark: Boolean, after: () -> Unit) = shot(name, dark, after = after) {
+        BolusSheetBody(
+            BolusRecommendation(kind = BolusRecommendationKind.SUGGEST, dose = 0.8, insulinNeeded = 0.8),
+            BolusSheetState(
+                "3.0 U · 2 h ago", "BG 132 mg/dL, IOB 1.20 U, COB 22 g", 0.1, 10.0,
+                ModelAdvice(ModelAdviceKind.MISSING, units = 0.4)
+            ),
+            true, { _, _ -> }, {}
+        )
+    }
+
     private fun carbs(dark: Boolean) = shot("04_carbs", dark) {
         CarbsSheetBody(CarbsSheetState("22 g", 22.0, 45, "45 g · 1 h 10 min ago", "120 mg/dL · 60 min", 120), true, { _, _, _ -> }, {})
+    }
+
+    /** autoISF build: the eating soon target picked with the carbs */
+    private fun carbsTarget(dark: Boolean) = shot("04b_carbs_target", dark, after = { click("Скоро їжа") }) {
+        CarbsSheetBody(
+            CarbsSheetState("22 g", 22.0, 45, "45 g · 1 h 10 min ago", "120 mg/dL · 60 min", 120, "80 mg/dL · 45 min", "140 mg/dL · 60 min"),
+            true, { _, _, _ -> }, {}
+        )
     }
 
     private fun iob(dark: Boolean) = shot("05_iob", dark) {
@@ -162,6 +184,13 @@ class TileSheetsScreenshotTest {
     }
 
     private fun basal(dark: Boolean) = basalReal("06_basal", dark)
+
+    /** autoISF build: the chart and the changes opened from their folded line */
+    private fun basalOpen(dark: Boolean) {
+        val fixture = TileSheetSourceFixture(screen)
+        val state = runBlocking { fixture.source().basalSheet() }
+        shot("06d_basal_open", dark, after = { click("Графік і зміни") }) { BasalSheetBody(IcTbrHigh, state, true, { _, _ -> }, {}, {}) }
+    }
 
     private fun click(text: String) {
         compose.onNodeWithText(text).performClick()
@@ -223,6 +252,11 @@ class TileSheetsScreenshotTest {
         SuppliesSheetBody(status, {}, {}, {}, {}, {})
     }
 
+    /** autoISF build: 70 % runs, which is not one of the chips */
+    private fun profile70(dark: Boolean) = shot("09b_profile_70", dark) {
+        ProfileSheetBody(ProfileSheetState(listOf("Profile A", "Weekend", "Sick day"), "Profile A", 70, "70 % · 1 h 20 min left"), true, { _, _, _ -> }, {})
+    }
+
     private fun profile(dark: Boolean) = shot("09_profile", dark) {
         ProfileSheetBody(ProfileSheetState(listOf("Profile A", "Weekend", "Sick day"), "Profile A", 100, "100 %"), true, { _, _, _ -> }, {})
     }
@@ -246,6 +280,10 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun targetLight() = target(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun bolusDark() = bolus(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun bolusLight() = bolus(false)
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun carbsTargetDark() = carbsTarget(true)
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun bolusUsedDark() = bolusUsed("03b_bolus_used", true) { click("Використати") }
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-xxhdpi") fun bolusRecordLight() =
+        bolusUsed("03c_bolus_record", false) { click("Використати"); click("Лише записати") }
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun carbsDark() = carbs(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun carbsLight() = carbs(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun iobDark() = iob(true)
@@ -282,6 +320,9 @@ class TileSheetsScreenshotTest {
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun suppliesLight() = supplies(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun profileDark() = profile(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun profileLight() = profile(false)
+    @Test @Config(qualifiers = "uk-w393dp-h1600dp-port-night-xxhdpi") fun basalUkDark() = basalReal("06e_basal_uk", true)
+    @Test @Config(qualifiers = "uk-w393dp-h1600dp-port-night-xxhdpi") fun basalOpenDark() = basalOpen(true)
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-night-xxhdpi") fun profile70Dark() = profile70(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun pumpDark() = pump(true)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-xxhdpi") fun pumpLight() = pump(false)
     @Test @Config(qualifiers = "w393dp-h1000dp-port-night-xxhdpi") fun pumpOffDark() = pumpOff(true)

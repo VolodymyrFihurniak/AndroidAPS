@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.model.TT
+import app.aaps.ui.compose.insulinDialog.ModelAdvice
 
 /*
  * autoISF build: what the sheets of the overview tiles show. Each sheet reads its state when it opens and again every
@@ -60,7 +61,9 @@ data class BolusSheetState(
     /** The step of the pump for the amount field */
     val step: Double = 0.1,
     /** The largest amount the field takes (the max bolus of the settings) */
-    val maxBolus: Double = 10.0
+    val maxBolus: Double = 10.0,
+    /** autoISF build: the advice of the personal prediction, null while that plugin is off */
+    val modelAdvice: ModelAdvice? = null
 )
 
 @Immutable
@@ -73,7 +76,11 @@ data class CarbsSheetState(
     val lastMealText: String = "",
     /** "120 mg/dL · 60 min" of the hypo preset */
     val hypoTargetText: String = "",
-    val maxCarbs: Int = 200
+    val maxCarbs: Int = 200,
+    /** autoISF build: "80 mg/dL · 45 min" of the eating soon preset */
+    val eatingSoonTargetText: String = "",
+    /** autoISF build: "140 mg/dL · 60 min" of the activity preset */
+    val activityTargetText: String = ""
 )
 
 @Immutable

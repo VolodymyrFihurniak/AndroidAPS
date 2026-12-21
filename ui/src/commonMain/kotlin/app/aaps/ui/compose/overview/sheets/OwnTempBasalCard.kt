@@ -109,9 +109,12 @@ internal fun OwnTempBasalCard(state: BasalSheetState, commandsAllowed: Boolean, 
 
     SheetCard {
         SheetTitle(stringResource(UiStrings.sheet_basal_own), if (state.loopMayChange) stringResource(UiStrings.sheet_basal_own_sub) else "")
-        if (facts != null) AdviceBox(advice, facts, minutes, commandsAllowed) { put(textOf(advice.percent, asRate)) }
+        // autoISF build (Ф6 of the UI review): three steps in the order they depend on each other. The time comes
+        // first, because the advice is worked out for it, then the value, then the advice for that time.
+        SheetCaption(stringResource(UiStrings.own_step_duration))
+        SheetChips(TBR_MINUTES.map { durationText(it) }, minutesIndex, commandsAllowed) { minutesIndex = it }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SheetCaption(stringResource(UiStrings.own_value))
+            SheetCaption(stringResource(UiStrings.own_step_value))
             Spacer(Modifier.weight(1f))
             UnitSwitch(asRate, commandsAllowed && profileRate > 0.0) { rate ->
                 if (rate != asRate) {
@@ -142,8 +145,10 @@ internal fun OwnTempBasalCard(state: BasalSheetState, commandsAllowed: Boolean, 
             OutlinedButton(onClick = { put(textOf(tbrStep(currentPercent(), 1, profileRate, limits), asRate)) }, enabled = commandsAllowed) { Text("+") }
         }
         InputHelp(input, asRate, hours, minutes, profileRate, limits, facts, advice)
-        SheetCaption(stringResource(UiStrings.sheet_for))
-        SheetChips(TBR_MINUTES.map { durationText(it) }, minutesIndex, commandsAllowed) { minutesIndex = it }
+        if (facts != null) {
+            SheetCaption(stringResource(UiStrings.own_step_advice))
+            AdviceBox(advice, facts, minutes, commandsAllowed) { put(textOf(advice.percent, asRate)) }
+        }
         Button(onClick = { ok?.let { onStart(it.percent, minutes) } }, enabled = commandsAllowed && ok != null, modifier = Modifier.fillMaxWidth()) {
             Text(
                 when {

@@ -58,6 +58,7 @@ import app.aaps.core.ui.compose.icons.IcCarbs
 import app.aaps.core.ui.compose.icons.IcProfile
 import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.overview.chips.BolusRecommendationSource
 import app.aaps.ui.compose.navigation.ElementAvailability
 import app.aaps.ui.compose.overview.chips.BasalSnapshot
 import app.aaps.ui.compose.overview.chips.BasalStatus
@@ -100,7 +101,8 @@ interface TileSheetActions {
     fun startTempTarget(presetId: String)
     fun cancelTempTarget()
     fun giveBolus(insulin: Double, recordOnly: Boolean)
-    fun enterCarbs(grams: Int, timeOffsetMinutes: Int, hypoTarget: Boolean)
+    /** autoISF build: [target] is the temp target preset to start with the carbs, null for none */
+    fun enterCarbs(grams: Int, timeOffsetMinutes: Int, target: TT.Reason?)
     fun startTempBasal(percent: Int, durationMinutes: Int)
     fun cancelTempBasal()
     fun setRunningMode(mode: RM.Mode, durationMinutes: Int)
@@ -136,6 +138,8 @@ class TileSheetSource(
     private val automation: Automation,
     private val processedDeviceStatusData: ProcessedDeviceStatusData,
     private val constraintChecker: ConstraintsChecker,
+    /** autoISF build: the advice of the personal prediction for the bolus sheet */
+    private val bolusRecommendationSource: BolusRecommendationSource,
     // Unqualified, as in ChipsViewModel: the graph binds the application scope under this name too
     private val appScope: CoroutineScope
 ) : TileSheetActions {
@@ -223,9 +227,14 @@ class TileSheetSource(
                 cob?.let { rh.gs(InterfacesStrings.format_carbs, it.roundToInt()) } ?: rh.gs(UiStrings.basal_unknown)
             ),
             step = ch.bolusStep(1.0).takeIf { it > 0.0 } ?: 0.1,
-            maxBolus = preferences.get(DoubleKey.SafetyMaxBolus)
+            maxBolus = preferences.get(DoubleKey.SafetyMaxBolus),
+            modelAdvice = runCatching { bolusRecommendationSource.modelAdvice() }.getOrNull()
         )
     }
+
+    /** "80 mg/dL · 45 min" of a temp target preset */
+    private fun presetText(reason: TT.Reason): String =
+        rh.gs(UiStrings.activity_target_preset, profileUtil.fromMgdlToStringWithUnits(preferences.ttTargetMgdl(reason)), minutes(preferences.ttDurationMinutes(reason)))
 
     override suspend fun carbsSheet(): CarbsSheetState {
         val cob = iobCobCalculator.getCobInfo("Carbs sheet").displayCob
@@ -240,7 +249,9 @@ class TileSheetSource(
                 profileUtil.fromMgdlToStringWithUnits(preferences.ttTargetMgdl(TT.Reason.HYPOGLYCEMIA)),
                 minutes(preferences.ttDurationMinutes(TT.Reason.HYPOGLYCEMIA))
             ),
-            maxCarbs = preferences.get(IntKey.SafetyMaxCarbs)
+            maxCarbs = preferences.get(IntKey.SafetyMaxCarbs),
+            eatingSoonTargetText = presetText(TT.Reason.EATING_SOON),
+            activityTargetText = presetText(TT.Reason.ACTIVITY)
         )
     }
 
@@ -614,12 +625,12 @@ class TileSheetSource(
         })
     }
 
-    override fun enterCarbs(grams: Int, timeOffsetMinutes: Int, hypoTarget: Boolean) {
+    override fun enterCarbs(grams: Int, timeOffsetMinutes: Int, target: TT.Reason?) {
         if (grams <= 0) return
         val actions = buildList {
-            if (hypoTarget) {
-                val mgdl = preferences.ttTargetMgdl(TT.Reason.HYPOGLYCEMIA)
-                add(BatchAction.TempTarget(TT.Reason.HYPOGLYCEMIA.text, mgdl, mgdl, preferences.ttDurationMinutes(TT.Reason.HYPOGLYCEMIA), 0))
+            if (target != null) {
+                val mgdl = preferences.ttTargetMgdl(target)
+                add(BatchAction.TempTarget(target.text, mgdl, mgdl, preferences.ttDurationMinutes(target), 0))
             }
             add(
                 BatchAction.Bolus(
