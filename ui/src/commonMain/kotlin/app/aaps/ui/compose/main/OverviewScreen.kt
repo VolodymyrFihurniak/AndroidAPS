@@ -170,6 +170,7 @@ fun OverviewScreen(
     )
 
     MainScreen(
+        appName = appName,
         mainViewModel = mainViewModel,
         uiState = state,
         aboutDialogData = if (state.showAboutDialog) mainViewModel.buildAboutDialogData(appName) else null,

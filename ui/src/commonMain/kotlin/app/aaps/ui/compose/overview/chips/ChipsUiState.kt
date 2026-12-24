@@ -13,14 +13,18 @@ import app.aaps.core.interfaces.overview.IsfStep
 @Immutable
 data class IobUiState(
     val text: String = "",
-    val iobTotal: Double = 0.0
+    val iobTotal: Double = 0.0,
+    /** autoISF build: the part of [iobTotal] that comes from boluses, for the IOB tile */
+    val bolusText: String = ""
 )
 
 @Immutable
 data class CobUiState(
     val text: String = "",
     val carbsReq: Int = 0,
-    val cobValue: Double = 0.0
+    val cobValue: Double = 0.0,
+    /** autoISF build: [text] without the carbs that are needed, for the carbs tile */
+    val activeText: String = ""
 )
 
 /**

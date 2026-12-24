@@ -95,7 +95,8 @@ class ChipsViewModel(
         val total = bolusIob.iob + basalIob.basaliob
         IobUiState(
             text = rh.gs(InterfacesStrings.format_insulin_units, total),
-            iobTotal = total
+            iobTotal = total,
+            bolusText = rh.gs(InterfacesStrings.format_insulin_units, bolusIob.iob)
         )
     }.stateIn(
         scope = viewModelScope,
@@ -108,6 +109,7 @@ class ChipsViewModel(
         var cobText = cobInfo.displayText(rh, decimalFormatter)
             ?: rh.gs(CoreUiStrings.value_unavailable_short)
         var carbsReq = 0
+        val activeText = cobText
 
         val constraintsProcessed = loop.lastRun?.constraintsProcessed
         val lastRun = loop.lastRun
@@ -121,7 +123,7 @@ class ChipsViewModel(
             }
         }
 
-        CobUiState(text = cobText, carbsReq = carbsReq, cobValue = cobInfo.displayCob ?: 0.0)
+        CobUiState(text = cobText, carbsReq = carbsReq, cobValue = cobInfo.displayCob ?: 0.0, activeText = activeText)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),

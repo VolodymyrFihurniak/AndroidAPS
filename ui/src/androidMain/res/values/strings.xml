@@ -409,9 +409,8 @@
     <string name="today_percent_whole" comment="%1$d=percent. Example: 51%">%1$d%%</string>
     <string name="today_percent_one_decimal" comment="%1$.1f=percent with one decimal. Example: 39.5%">%1$.1f%%</string>
     <string name="nav_history" comment="Bottom menu: opens the history browser. Keep it short.">History</string>
-    <string name="graph_card_title">Glucose and insulin</string>
-    <string name="graph_card_history" comment="Spoken name of the button that opens the history browser from the graph card">History</string>
     <string name="graph_range_hours" comment="Button that shows the last hours on the graph. %1$d=hours. Example: 6 h">%1$d h</string>
+    <string name="graph_layers" comment="Button of the graph card that opens the menu with the switches of the layers, keep it short">Layers</string>
     <string name="graph_layer_predictions" comment="Switch of a graph layer, keep it short: the predictions of the loop">Predictions</string>
     <string name="graph_layer_parabola" comment="Switch of a graph layer, keep it short: the BG parabola of autoISF">Parabola</string>
     <string name="graph_layer_gru" comment="Switch of a graph layer, keep it short: the GRU model of the personal prediction. GRU is a name, do not translate">GRU</string>
@@ -500,8 +499,15 @@
     <string name="food_per_100" comment="%1$s=carbs with unit, %2$s=unit of the food. Example: 12 g carbs per 100 g">%1$s carbs per 100 %2$s</string>
     <string name="food_row_detail" comment="%1$s=carbs per 100, %2$s=where the food comes from. Example: 12 g carbs per 100 g · Common foods">%1$s · %2$s</string>
     <string name="target_tile" comment="Name of the overview tile that shows the BG target the loop works toward now (the temp target, or the target of the profile)">Target</string>
-    <string name="bg_tile_age" comment="Line under the trend on the BG tile of the overview. %1$s=age of the reading, %2$s=the BG changes (bg_tile_deltas). Example: 5 min · Δ +4 / +3.5 / +2.0">%1$s · %2$s</string>
     <string name="bg_tile_deltas" comment="The BG changes over 5, 15 and 40 minutes on the BG tile. %1$s, %2$s, %3$s=the changes. Example: Δ +4 / +3.5 / +2.0">Δ %1$s / %2$s / %3$s</string>
+    <string name="bg_tile_delta_5m" comment="The BG change over 5 minutes on the BG tile. %1$s=the change. Example: 5 min: -0.2">5 min: %1$s</string>
+    <string name="tile_target_profile">from profile</string>
+    <string name="tile_iob_bolus" comment="The part of the insulin on board that comes from boluses. %1$s=amount with unit. Example: bolus 1.80 U">bolus %1$s</string>
+    <string name="tile_carbs_active">active</string>
+    <string name="tile_carbs_needed" comment="Carbs the loop asks for. %1$s=amount with unit. Example: 15 g needed">%1$s needed</string>
+    <string name="tile_low_insulin">low insulin</string>
+    <string name="tile_change_cannula">change cannula</string>
+    <string name="tile_cannula_age" comment="Age of the cannula. %1$s=age. Example: cannula 2d3h">cannula %1$s</string>
     <string name="graph_target_label" comment="Label of the target line on the BG graph. %1$s=target value. Example: target 100">target %1$s</string>
     <string name="activity_tile" comment="Name of the overview tile for the autoISF exercise mode and the activity temp target">Activity</string>
     <string name="activity_waiting" comment="Activity tile: the exercise mode is on, but no high temp target runs">waits for an activity target</string>
@@ -719,7 +725,6 @@
     <string name="tile_loop_gives_smb" comment="Bolus tile: the loop gives this insulin itself as small boluses">loop gives it (SMB)</string>
     <string name="tile_profile_temporary" comment="The profile tile: a percentage or time shift runs">temporary</string>
     <string name="tile_profile_temporary_left" comment="%1$s=time left. Example: temporary · 1h 20min">temporary · %1$s</string>
-    <string name="tile_reservoir" comment="Short for reservoir on the pump tile. %1$s=insulin left. Example: Res. 142 U">Res. %1$s</string>
     <string name="tile_battery" comment="%1$s=battery level. Example: Battery 12 %">Battery %1$s</string>
     <string name="notifications_dismiss_all" comment="Dismisses the routine notifications, not the urgent or important ones. %1$d=how many">Dismiss all (%1$d)</string>
     <string name="profile_reset_title">Discard unsaved changes?</string>

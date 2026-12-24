@@ -30,13 +30,11 @@ import app.aaps.core.data.model.TDD
 import app.aaps.core.data.model.TE
 import app.aaps.core.interfaces.aps.APS
 import app.aaps.core.interfaces.aps.APSResult
-import app.aaps.core.interfaces.plugin.PluginDescription
 import app.aaps.core.interfaces.utils.TimeDiff
 import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.StringNonKey
 import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
-import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
 import app.aaps.ui.compose.testing.AapsScreenFixture
@@ -66,7 +64,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import app.aaps.core.ui.R as CoreUiR
-import app.aaps.ui.R as UiR
 
 /**
  * The overview at every window size from a small phone to a big tablet, in every shape from very wide
@@ -123,10 +120,9 @@ class OverviewSizeSweepTest {
         assertNoProblems(sweep(expandStatus = true))
     }
 
-    /** A long model name was cut in the title of the tile, so the title is one word and the name has its own line. */
+    /** A long model name was cut in the title of the tile. The title is one word, the sheet of the tile names the model. */
     @Test
-    fun `the pump tile is titled Pump and names the model on its own line`() {
-        whenever(viewModels.pumpPlugin.pluginDescription).thenReturn(PluginDescription().pluginName(UiStrings.sheet_calculator))
+    fun `the pump tile is titled Pump`() {
         val status = viewModels.awaitStatusItems()
         compose.setContent {
             AtWindowSize(Window(widthDp = 400, heightDp = 800, fontScale = 1f)) {
@@ -137,7 +133,6 @@ class OverviewSizeSweepTest {
 
         val context = RuntimeEnvironment.getApplication()
         compose.onNodeWithText(context.getString(CoreUiR.string.pump), useUnmergedTree = true).assertExists()
-        compose.onNodeWithText(context.getString(UiR.string.sheet_calculator), useUnmergedTree = true).assertExists()
     }
 
     private fun assertNoProblems(problems: List<String>) {

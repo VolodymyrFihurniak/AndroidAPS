@@ -377,9 +377,8 @@
     <string name="today_cv_short">КВ</string>
     <string name="nav_home">Головна</string>
     <string name="nav_history">Історія</string>
-    <string name="graph_card_title">Глюкоза та інсулін</string>
-    <string name="graph_card_history">Історія</string>
     <string name="graph_range_hours">%1$d год</string>
+    <string name="graph_layers">Шари</string>
     <string name="graph_layer_predictions">Прогнози</string>
     <string name="graph_layer_parabola">Парабола</string>
     <string name="graph_layer_gru">GRU</string>
@@ -467,8 +466,15 @@
     <string name="food_per_100">%1$s вуглеводів на 100 %2$s</string>
     <string name="food_row_detail">%1$s · %2$s</string>
     <string name="target_tile">Ціль</string>
-    <string name="bg_tile_age">%1$s · %2$s</string>
     <string name="bg_tile_deltas">Δ %1$s / %2$s / %3$s</string>
+    <string name="bg_tile_delta_5m">за 5 хв %1$s</string>
+    <string name="tile_target_profile">із профілю</string>
+    <string name="tile_iob_bolus">болюс %1$s</string>
+    <string name="tile_carbs_active">активні</string>
+    <string name="tile_carbs_needed">потрібно %1$s</string>
+    <string name="tile_low_insulin">мало інсуліну</string>
+    <string name="tile_change_cannula">замінити канюлю</string>
+    <string name="tile_cannula_age">канюля %1$s</string>
     <string name="graph_target_label">ціль %1$s</string>
     <string name="activity_tile">Активність</string>
     <string name="activity_waiting">чекає цілі активності</string>
@@ -685,7 +691,6 @@
     <string name="tile_loop_gives_smb">петля дасть сама (SMB)</string>
     <string name="tile_profile_temporary">тимчасово</string>
     <string name="tile_profile_temporary_left">тимчасово · %1$s</string>
-    <string name="tile_reservoir">Резерв. %1$s</string>
     <string name="tile_battery">Батарея %1$s</string>
     <string name="notifications_dismiss_all">Закрити всі (%1$d)</string>
     <string name="profile_reset_title">Скинути незбережені зміни?</string>

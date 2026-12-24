@@ -13,10 +13,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import app.aaps.core.interfaces.navigation.ElementType
-import app.aaps.core.interfaces.notifications.NotificationLevel
 import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.ui.compose.main.MainNavigationBar
-import app.aaps.ui.compose.notificationsSheet.NotificationFab
 import app.aaps.ui.compose.quickLaunch.QuickLaunchAction
 import app.aaps.ui.compose.quickLaunch.QuickLaunchToolbar
 import app.aaps.ui.compose.quickLaunch.ResolvedQuickLaunchItem
@@ -323,10 +321,10 @@ class OverviewScreenshotTest {
 
     /**
      * autoISF build: the overview with the chrome of the real main screen over it, as MainScreen builds it: the bottom
-     * bar, the quick launch pill 8 dp over the bar and the notification button at the right. [scrolled] shows the end of
+     * bar and the quick launch pill 8 dp over the bar. [scrolled] shows the end of
      * the content, where the last card meets the bars.
      */
-    private fun renderChrome(name: String, scrolled: Boolean, pill: Boolean, notifications: Int) {
+    private fun renderChrome(name: String, scrolled: Boolean, pill: Boolean) {
         val graph = vm.graphViewModel
         val chips = vm.chipsViewModel
         val manage = vm.manageViewModel
@@ -343,10 +341,6 @@ class OverviewScreenshotTest {
                     isSimpleMode = false,
                     graphViewModel = graph, chipsViewModel = chips, manageViewModel = manage, statusViewModel = status,
                     statusLightsDef = statusLightsDef, onNavigate = {}, onIobChipClick = {}, paddingValues = PaddingValues(bottom = barHeight)
-                )
-                if (notifications > 0) NotificationFab(
-                    notificationCount = notifications, highestLevel = NotificationLevel.NORMAL, onClick = {},
-                    modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 72.dp + barHeight)
                 )
                 if (pill) QuickLaunchToolbar(
                     items = listOf(
@@ -373,10 +367,10 @@ class OverviewScreenshotTest {
     }
 
     @Test @Config(qualifiers = "uk-w393dp-h852dp-port-xxhdpi", fontScale = 1.0f)
-    fun chromeTopLight() { fill(false); renderChrome("20_chrome_top_light", scrolled = false, pill = true, notifications = 2) }
+    fun chromeTopLight() { fill(false); renderChrome("20_chrome_top_light", scrolled = false, pill = true) }
 
     @Test @Config(qualifiers = "uk-w393dp-h852dp-port-night-xxhdpi", fontScale = 1.0f)
-    fun chromeEndDark() { fill(false); dark(); renderChrome("21_chrome_end_dark", scrolled = true, pill = true, notifications = 2) }
+    fun chromeEndDark() { fill(false); dark(); renderChrome("21_chrome_end_dark", scrolled = true, pill = true) }
 
     @Test @Config(qualifiers = "w393dp-h852dp-port-xxhdpi")
     fun portraitDefaultLight() { fill(false); render("01_portrait_default_light", false) }

@@ -87,11 +87,7 @@ import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.StatusLevel
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.icons.IcActivity
-import app.aaps.core.ui.compose.icons.IcCannulaChange
 import app.aaps.core.ui.compose.icons.IcCgmInsert
-import app.aaps.core.ui.compose.icons.IcPluginInsulin
-import app.aaps.core.ui.compose.icons.IcPumpBattery
-import app.aaps.core.ui.compose.icons.IcPumpCartridge
 import app.aaps.core.ui.compose.icons.IcQuestion
 import app.aaps.core.ui.compose.icons.IcSmb
 import app.aaps.core.ui.compose.icons.IcTarget
@@ -120,6 +116,7 @@ import app.aaps.ui.compose.overview.chips.toIcon
 import app.aaps.ui.compose.overview.chips.toTbrState
 import app.aaps.ui.compose.overview.chips.ttReasonIcon
 import app.aaps.ui.compose.overview.chips.ttReasonIconColor
+import app.aaps.ui.compose.overview.sheets.shortLabel
 import app.aaps.ui.compose.overview.sheets.TileSheetActions
 import app.aaps.ui.compose.overview.sheets.TileSheetHost
 import app.aaps.ui.compose.overview.sheets.TileSheetKind
@@ -202,16 +199,9 @@ fun OverviewTiles(
                 modifier = Modifier.weight(1f)
             )
         }
+        // autoISF build: the rows of the redesign: insulin, then food and activity, then the devices and the profile
         TileRow {
             BolusTile(bolusRecommendation, onClick = { sheet = TileSheetKind.BOLUS }, onLongClick = open(ElementType.INSULIN), modifier = Modifier.weight(1f))
-            Tile(
-                icon = ElementType.CARBS.icon(), iconColor = ElementType.CARBS.color(),
-                title = stringResource(InterfacesStrings.carbs),
-                onClick = { sheet = TileSheetKind.CARBS }, onLongClick = open(ElementType.CARBS), modifier = Modifier.weight(1f)
-            ) {
-                TileValue(cobUiState.text.ifEmpty { stringResource(UiStrings.basal_unknown) })
-                TileLine(stringResource(CoreUiStrings.cob))
-            }
             Tile(
                 // The insulin drop: the syringe is the Bolus tile
                 icon = IcSmb, iconColor = AapsTheme.generalColors.iobPrediction,
@@ -219,9 +209,8 @@ fun OverviewTiles(
                 onClick = { sheet = TileSheetKind.IOB }, onLongClick = onIobClick, modifier = Modifier.weight(1f)
             ) {
                 TileValue(iobUiState.text.ifEmpty { stringResource(UiStrings.basal_unknown) })
+                if (iobUiState.bolusText.isNotEmpty()) TileLine(stringResource(UiStrings.tile_iob_bolus, iobUiState.bolusText))
             }
-        }
-        TileRow {
             if (basalUiState.visible) {
                 Tile(
                     icon = basalUiState.direction.toTbrState().toIcon(), iconColor = AapsTheme.elementColors.tempBasal,
@@ -235,29 +224,41 @@ fun OverviewTiles(
                     TileLine(basalUiState.shortText, if (basalUiState.isWarning) warning else null)
                 }
             }
-            Tile(
-                icon = runningMode?.toIcon() ?: IcQuestion, iconColor = runningMode?.toColor() ?: MaterialTheme.colorScheme.outline,
-                title = stringResource(CoreUiStrings.loop),
-                onClick = { sheet = TileSheetKind.LOOP },
-                onLongClick = open(ElementType.RUNNING_MODE),
-                sceneManaged = runningModeSceneManaged,
-                modifier = Modifier.weight(1f)
-            ) {
-                TileValue(
-                    loopUiState.lastRunText.ifEmpty { stringResource(UiStrings.basal_unknown) },
-                    if (loopUiState.isOld) warning else runningMode?.toColor()
-                )
-                TileLine(runningModeText)
-                if (sensitivityUiState.asText.isNotEmpty()) {
-                    TileLine(
-                        sensitivityUiState.asText,
-                        modifier = if (sensitivityUiState.dialogText.isNotEmpty()) Modifier.clickable { showSensitivityDialog = true } else Modifier
-                    )
-                }
-            }
-            SensorTile(statusState.sensorStatus, onClick = { sheet = TileSheetKind.SUPPLIES }, modifier = Modifier.weight(1f))
         }
         TileRow {
+            Tile(
+                icon = ElementType.CARBS.icon(), iconColor = ElementType.CARBS.color(),
+                title = stringResource(InterfacesStrings.carbs),
+                onClick = { sheet = TileSheetKind.CARBS }, onLongClick = open(ElementType.CARBS), modifier = Modifier.weight(1f)
+            ) {
+                TileValue(cobUiState.activeText.ifEmpty { stringResource(UiStrings.basal_unknown) })
+                if (cobUiState.carbsReq > 0)
+                    TileLine(stringResource(UiStrings.tile_carbs_needed, stringResource(InterfacesStrings.format_carbs, cobUiState.carbsReq)), warning)
+                else TileLine(stringResource(UiStrings.tile_carbs_active))
+            }
+            // The exercise mode as a tile of its own, only where the algorithm reads it (the master with AutoISF or SMB)
+            if (exerciseModeUiState.visible) ActivityTile(exerciseModeUiState, onClick = { showActivitySheet = true }, modifier = Modifier.weight(1f))
+            LoopTile(
+                runningMode = runningMode,
+                runningModeText = runningModeText,
+                loop = loopUiState,
+                sceneManaged = runningModeSceneManaged,
+                onClick = { sheet = TileSheetKind.LOOP },
+                onLongClick = open(ElementType.RUNNING_MODE),
+                modifier = Modifier.weight(1f)
+            )
+        }
+        TileRow {
+            PumpTile(
+                icon = pumpIcon,
+                insulin = statusState.insulinStatus,
+                cannula = statusState.cannulaStatus,
+                battery = statusState.batteryStatus,
+                onClick = { sheet = TileSheetKind.PUMP },
+                onLongClick = if (showPump) ({ onNavigate(NavigationRequest.Element(ElementType.PUMP)) }) else null,
+                modifier = Modifier.weight(1f)
+            )
+            SensorTile(statusState.sensorStatus, onClick = { sheet = TileSheetKind.SUPPLIES }, modifier = Modifier.weight(1f))
             ProfileTile(
                 name = profileName,
                 isModified = isProfileModified,
@@ -268,18 +269,6 @@ fun OverviewTiles(
                 onLongClick = { onNavigate(NavigationRequest.Element(ElementType.PROFILE_MANAGEMENT)) },
                 modifier = Modifier.weight(1f)
             )
-            PumpTile(
-                name = pumpName,
-                icon = pumpIcon,
-                insulin = statusState.insulinStatus,
-                cannula = statusState.cannulaStatus,
-                battery = statusState.batteryStatus,
-                onClick = { sheet = TileSheetKind.PUMP },
-                onLongClick = if (showPump) ({ onNavigate(NavigationRequest.Element(ElementType.PUMP)) }) else null,
-                modifier = Modifier.weight(1f)
-            )
-            // The exercise mode as a tile of its own, only where the algorithm reads it (the master with AutoISF or SMB)
-            if (exerciseModeUiState.visible) ActivityTile(exerciseModeUiState, onClick = { showActivitySheet = true }, modifier = Modifier.weight(1f))
         }
     }
 
@@ -300,7 +289,8 @@ fun OverviewTiles(
         onIobDetails = onIobClick,
         onStatusLights = { showStatusLights = true },
         onDismiss = { sheet = null },
-        onOpenSheet = { sheet = it }
+        onOpenSheet = { sheet = it },
+        onSensitivity = if (sensitivityUiState.dialogText.isNotEmpty()) ({ showSensitivityDialog = true }) else null
     )
     if (showStatusLights) StatusLightsSheet(statusLightsDef, onDismiss = { showStatusLights = false })
     if (showActivitySheet && exerciseModeUiState.visible) {
@@ -435,7 +425,7 @@ private fun TextLayoutResult.breaksAWord(): Boolean {
  */
 @Composable
 private fun SideBySideOrUnder(content: @Composable () -> Unit) {
-    val gap = AapsSpacing.medium
+    val gap = AapsSpacing.small
     Layout(content = content, measurePolicy = remember(gap) { SideBySideOrUnderPolicy(gap) })
 }
 
@@ -517,31 +507,20 @@ private fun BgTile(bgInfo: BgInfoData?, timeAgoText: String, onClick: (() -> Uni
                 if (bgInfo == null) {
                     FitText(text = stringResource(CoreUiStrings.no_data), style = MaterialTheme.typography.titleSmall, color = color)
                 } else {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // autoISF build: a long trend goes under its arrow and onto a second line, it is not cut
+                    SideBySideOrUnder {
                         bgInfo.trendArrow?.let {
                             Icon(imageVector = it.directionToIcon(), contentDescription = null, tint = color, modifier = Modifier.size(AapsSpacing.chipIconSize))
                         }
-                        FitText(
+                        WordsText(
                             text = bgInfo.trendDescription,
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
-                            color = color,
-                            modifier = Modifier.padding(start = AapsSpacing.small)
+                            color = color
                         )
                     }
-                    WordsText(
-                        text = stringResource(
-                            UiStrings.bg_tile_age,
-                            timeAgoText,
-                            stringResource(
-                                UiStrings.bg_tile_deltas,
-                                bgInfo.deltaText ?: unknown,
-                                bgInfo.shortAvgDeltaText ?: unknown,
-                                bgInfo.longAvgDeltaText ?: unknown
-                            )
-                        ),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    // autoISF build: two short lines. The changes over 15 and 40 minutes are in the sheet.
+                    TileLine(timeAgoText)
+                    TileLine(stringResource(UiStrings.bg_tile_delta_5m, bgInfo.deltaText ?: unknown))
                 }
             }
             if (onClick != null) Chevron(modifier = Modifier.align(Alignment.Top))
@@ -591,7 +570,7 @@ private fun TargetTile(
         modifier = modifier
     ) {
         TileValue(value.ifEmpty { stringResource(UiStrings.basal_unknown) }, stateColor)
-        TileLine(left)
+        TileLine(if (state == TempTargetChipState.None && value.isNotEmpty()) stringResource(UiStrings.tile_target_profile) else left)
         if (progress > 0f) TileProgress(progress, stateColor ?: MaterialTheme.colorScheme.primary)
     }
 }
@@ -617,6 +596,43 @@ private fun BolusTile(advice: BolusRecommendation, onClick: (() -> Unit)?, onLon
     ) {
         TileValue(value, if (advice.kind == BolusRecommendationKind.LOOP_GIVES) MaterialTheme.colorScheme.onSurfaceVariant else null)
         TileLine(label, if (advice.kind.isWarning()) AapsTheme.generalColors.statusWarning else null)
+    }
+}
+
+/** autoISF build: the mode of the loop, and under it what is left of a temporary mode, or else when the loop ran. */
+@Composable
+private fun LoopTile(
+    runningMode: RM.Mode?,
+    runningModeText: String,
+    loop: LoopUiState,
+    sceneManaged: Boolean,
+    onClick: () -> Unit,
+    onLongClick: (() -> Unit)?,
+    modifier: Modifier = Modifier
+) {
+    // "Suspended (45 min)": the mode on the first line, the time left (in brackets) on the second
+    val bracket = runningModeText.indexOf(" (")
+    val mode = if (bracket > 0) runningModeText.substring(0, bracket) else runningModeText
+    val left = if (bracket > 0) runningModeText.substring(bracket + 2).removeSuffix(")") else ""
+    Tile(
+        icon = runningMode?.toIcon() ?: IcQuestion, iconColor = runningMode?.toColor() ?: MaterialTheme.colorScheme.outline,
+        title = stringResource(CoreUiStrings.loop),
+        onClick = onClick,
+        onLongClick = onLongClick,
+        sceneManaged = sceneManaged,
+        modifier = modifier
+    ) {
+        // The short name of the sheet ("Closed", not "Closed Loop": the title says Loop). It wraps and is never cut.
+        val name = when (runningMode) {
+            RM.Mode.CLOSED_LOOP, RM.Mode.OPEN_LOOP, RM.Mode.CLOSED_LOOP_LGS, RM.Mode.DISABLED_LOOP -> runningMode.shortLabel()
+            else                                                                                   -> mode
+        }
+        WordsText(
+            text = name.ifEmpty { stringResource(UiStrings.basal_unknown) },
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
+            color = runningMode?.toColor() ?: MaterialTheme.colorScheme.onSurface
+        )
+        TileLine(left.ifEmpty { loop.lastRunText }, if (left.isEmpty() && loop.isOld) AapsTheme.generalColors.statusWarning else null)
     }
 }
 
@@ -661,7 +677,8 @@ private fun ProfileTile(name: String, isModified: Boolean, progress: Float, scen
             when {
                 isModified && left.isNotEmpty() -> stringResource(UiStrings.tile_profile_temporary_left, left)
                 isModified                      -> stringResource(UiStrings.tile_profile_temporary)
-                else                            -> left
+                noProfile || left.isNotEmpty()  -> left
+                else                            -> stringResource(UiStrings.sheet_percent, PERCENT_UNCHANGED)
             },
             stateColor
         )
@@ -669,10 +686,12 @@ private fun ProfileTile(name: String, isModified: Boolean, progress: Float, scen
     }
 }
 
-/** The pump: reservoir, age of cannula and insulin. The battery only when it is critical, as a warning. */
+/**
+ * autoISF build: the pump: what is left in the reservoir, and one line under it: what needs a hand (insulin, cannula,
+ * battery), or else the age of the cannula. The model of the pump and all ages are in the sheet the tile opens.
+ */
 @Composable
 private fun PumpTile(
-    name: String,
     icon: ImageVector?,
     insulin: StatusItem?,
     cannula: StatusItem?,
@@ -683,41 +702,23 @@ private fun PumpTile(
 ) {
     Tile(
         icon = icon ?: ElementType.PUMP.icon(), iconColor = ElementType.PUMP.color(),
-        // autoISF build: "Pump", as a long model name was cut in the title. The model has the last line.
         title = stringResource(CoreUiStrings.pump),
         onClick = onClick, onLongClick = onLongClick, modifier = modifier
     ) {
-        // autoISF build (П5 of the UI review): the reservoir and the battery in words, not only as icons
-        StatusLine(
-            IcPumpCartridge, stringResource(UiStrings.tile_reservoir, insulin?.level ?: stringResource(UiStrings.basal_unknown)),
-            insulin?.let { statusColor(it.levelStatus) }, big = true
-        )
-        // autoISF build: the second age goes under the first one when both do not fit on a line
-        SideBySideOrUnder {
-            cannula?.let { StatusLine(IcCannulaChange, it.age, statusColor(it.ageStatus)) }
-            insulin?.let { StatusLine(IcPluginInsulin, it.age, statusColor(it.ageStatus)) }
-        }
+        TileValue(insulin?.level ?: stringResource(UiStrings.basal_unknown), insulin?.let { statusColor(it.levelStatus) })
         // Only a critical battery: the AAPS warning level is 51 %, so a half full battery was always on the tile
         val batteryLow = battery != null && (battery.levelStatus == StatusLevel.CRITICAL || battery.ageStatus == StatusLevel.CRITICAL)
-        if (batteryLow) {
-            val status = if (battery.levelStatus == StatusLevel.CRITICAL) battery.levelStatus else battery.ageStatus
-            StatusLine(IcPumpBattery, stringResource(UiStrings.tile_battery, battery.level ?: battery.age), statusColor(status))
-        }
-        TileLine(name)
-    }
-}
+        when {
+            insulin?.levelStatus?.isAlarm() == true -> TileLine(stringResource(UiStrings.tile_low_insulin), statusColor(insulin.levelStatus))
+            cannula?.ageStatus?.isAlarm() == true   -> TileLine(stringResource(UiStrings.tile_change_cannula), statusColor(cannula.ageStatus))
+            batteryLow                              -> TileLine(
+                stringResource(UiStrings.tile_battery, battery!!.level ?: battery.age),
+                statusColor(if (battery.levelStatus == StatusLevel.CRITICAL) battery.levelStatus else battery.ageStatus)
+            )
 
-@Composable
-private fun StatusLine(icon: ImageVector, text: String, color: Color?, big: Boolean = false) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = color ?: MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(if (big) AapsSpacing.chipIconSize else STATUS_ICON_SIZE)
-        )
-        Spacer(Modifier.width(AapsSpacing.small))
-        if (big) TileValue(text, color) else TileLine(text, color)
+            // No age ("-") while no cannula change was recorded: then there is nothing to say
+            cannula != null && cannula.age.any { it.isDigit() } -> TileLine(stringResource(UiStrings.tile_cannula_age, cannula.age))
+        }
     }
 }
 
@@ -949,6 +950,9 @@ private fun Modifier.tileClicks(onClick: (() -> Unit)?, onLongClick: (() -> Unit
 /** How strongly a state colours its tile. */
 private const val TILE_TINT_ALPHA = 0.18f
 
+/** The percentage of a profile that runs as it is stored. */
+private const val PERCENT_UNCHANGED = 100
+
 /** How small a [FitText] or a [WordsText] may get, as a share of its normal size. */
 private const val FIT_MIN_SHARE = 0.5f
 
@@ -956,6 +960,5 @@ private const val FIT_MIN_SHARE = 0.5f
 private const val FIT_STEP = 0.1f
 
 private val BG_MIN_SIZE = 24.sp
-private val STATUS_ICON_SIZE = AapsSpacing.chipIconSize * 0.8f
 private val TITLE_ICON_SIZE = AapsSpacing.chipIconSize * 0.75f
 private val TILE_PADDING = PaddingValues(horizontal = AapsSpacing.medium, vertical = AapsSpacing.small)

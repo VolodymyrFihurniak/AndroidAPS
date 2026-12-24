@@ -84,6 +84,8 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun MainScreen(
+    /** autoISF build: the name of the app, the title of the header */
+    appName: String,
     mainViewModel: MainViewModel,
     uiState: MainUiState,
     aboutDialogData: AboutDialogData?,
@@ -162,6 +164,8 @@ fun MainScreen(
     var showTreatmentSheet by remember { mutableStateOf(false) }
     var showAutomationSheet by remember { mutableStateOf(false) }
     var showLoopActionSheet by remember { mutableStateOf(false) }
+    // autoISF build: set by the bell of the header
+    var openNotifications by remember { mutableStateOf(false) }
     val automationState by scenesViewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = LocalSnackbarHostState.current
 
@@ -286,8 +290,11 @@ fun MainScreen(
                         notifications = notifications,
                         onDismissNotification = onDismissNotification,
                         onNotificationActionClick = onNotificationActionClick,
-                        autoShowNotificationSheet = autoShowNotificationSheet,
-                        onAutoShowConsumed = onAutoShowConsumed,
+                        autoShowNotificationSheet = autoShowNotificationSheet || openNotifications,
+                        onAutoShowConsumed = {
+                            openNotifications = false
+                            onAutoShowConsumed()
+                        },
                         activeSceneState = activeSceneState,
                         sceneExpired = sceneExpired,
                         activeSceneChainTargetName = activeSceneChainTargetName,
@@ -401,7 +408,12 @@ fun MainScreen(
                             .padding(top = scaffoldPadding.calculateTopPadding())
                     ) {
                         MainTopBar(
+                            title = appName,
                             searchUiState = searchUiState,
+                            // autoISF build: the bell; the sheet with the notifications is drawn by the overview
+                            notificationCount = notifications.size,
+                            highestLevel = notifications.minByOrNull { it.level.ordinal }?.level,
+                            onNotificationsClick = { openNotifications = true },
                             onMenuClick = {
                                 scope.launch {
                                     drawerState.open()

@@ -571,6 +571,11 @@ internal fun SuppliesSheetBody(
     }
 }
 
+/** The colour of a value that needs a hand, null for the normal text colour. */
+@Composable
+private fun alarmColor(level: StatusLevel): Color? =
+    level.takeIf { it == StatusLevel.WARNING || it == StatusLevel.CRITICAL }?.let { statusLevelToColor(it) }
+
 /** One supply: its age (and level), a bar toward the time to change, and "Change". What is due is in the warning colour. */
 @Composable
 private fun SupplyCard(item: StatusItem, icon: ImageVector, onChange: (() -> Unit)?) {
@@ -672,6 +677,9 @@ internal fun PumpSheetBody(
                 status.insulinStatus.levelPercent.takeIf { it >= 0f }?.let { SheetBar(1f - it, insulinColor) }
             }
             status.batteryStatus?.let { battery -> SheetValue(stringResource(UiStrings.sheet_pump_battery), battery.level ?: battery.age) }
+            // autoISF build: the pump tile on the home screen has no place for these two ages
+            status.cannulaStatus?.let { SheetValue(it.label, it.age, alarmColor(it.ageStatus)) }
+            status.insulinStatus?.let { SheetValue(it.label, it.age, alarmColor(it.ageStatus)) }
             if (state.basalText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_basal), state.basalText)
             if (state.lastBolusText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_last_bolus), state.lastBolusText)
         }

@@ -38,16 +38,18 @@ drawing and the way to reach a screen change.
 
 ## Stage 2: home and header
 
-- [ ] Header: title, search, bell with a count. No round bell button over the graph.
-- [ ] Tiles: three lines each (icon and name, value, short line), grouped as insulin / food and
+- [x] Header: title, search, bell with a count. No round bell button over the graph.
+- [x] Tiles: three lines each (icon and name, value, short line), grouped as insulin / food and
       activity / system. BG wide, target beside it.
-- [ ] Graph right under the tiles; range and "Layers" in one row.
+- [x] Graph right under the tiles; range and "Layers" in one row.
 
 ## Stage 3: "Add" and "Manage"
 
 - [ ] "+" opens all actions: bolus, carbs, calculator, temp target, pump actions, care records,
       quick launch shortcuts.
 - [ ] "Manage" is the only menu: therapy, devices, app (the side drawer and the header gear go away).
+- [ ] "Manage" has History: the graph card has no calendar button, and the changing place of the bottom menu
+      does not always show it.
 
 ## Stage 4: carbs dialog and bolus calculator
 
