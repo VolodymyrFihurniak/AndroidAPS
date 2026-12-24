@@ -102,10 +102,26 @@ private fun <T> loaded(load: suspend () -> T): T? = produceState<T?>(null) {
     }
 }.value
 
+/** How long a sheet waits for its first state before it opens empty. */
+internal const val SHEET_MAX_WAIT_MS = 1_500L
+
+/**
+ * A bottom sheet with a state that is read when it opens.
+ *
+ * The sheet opens when the first state is there. It used to open empty at once and got its content while it was still
+ * sliding in; then it could stay at the height of the empty sheet, with only its title over the lower edge of the
+ * screen. When the read takes longer than [SHEET_MAX_WAIT_MS] or fails, the empty sheet opens, so a tap always does
+ * something.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun <T> LoadingSheet(load: suspend () -> T, onDismiss: () -> Unit, body: @Composable (T) -> Unit) {
     val state = loaded(load)
+    val waitedEnough by produceState(false) {
+        delay(SHEET_MAX_WAIT_MS)
+        value = true
+    }
+    if (state == null && !waitedEnough) return
     ModalBottomSheet(onDismissRequest = onDismiss) {
         state?.let { body(it) }
     }
