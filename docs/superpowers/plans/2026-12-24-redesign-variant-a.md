@@ -53,8 +53,8 @@ drawing and the way to reach a screen change.
 
 ## Stage 4: carbs dialog and bolus calculator
 
-- [ ] Carbs: big number, meal list, time and duration chips, temp target as one choice.
-- [ ] Calculator: result card with its three main parts, toggles with words, the rest folded,
+- [x] Carbs: big number, meal list, time and duration chips, temp target as one choice.
+- [x] Calculator: result card with its three main parts, toggles with words, the rest folded,
       the button names the dose. Tests that the dose is the same as before for the same input.
 
 ## Stage 5: settings, journal, history, statistics

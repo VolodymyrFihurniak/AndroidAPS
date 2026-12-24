@@ -483,6 +483,22 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed. The sa
   crossed gear, which is not a button now.
 - **Narrow screen or big font:** cards go from two columns to one, so no word is broken.
 
+### Redesign, part 4: carbs and calculator (not tested on a phone)
+
+Screens only: no dose calculation, limit, PIN or confirmation is changed. A test checks that the same input asks
+the calculator for the same dose as before.
+
+- **Carbs.** The grams are a large number with *−* and *+*. *When* is one choice: now, +15 min, +30 min or another time.
+  *Duration* is one choice: 0 to 3 h, or *More*. The temp target is one choice (none, hypo, eating soon, activity).
+  With a meal, the number is the sum of the meal, and *Clear meal* empties it. The button says what it records
+  ("Record 24 g").
+- **Calculator.** The dose is in a card with the parts that make it (carbs, BG, IOB and so on). *All calculation steps*
+  shows the full calculation. What the calculation uses is switched by words. Correction, percentage, BG, carb time,
+  profile and notes are folded under one row, which opens by itself when the BG is old or missing. *From meal* adds the
+  carbs of a food. It adds no fat and protein, for that use the Carbs screen. The button says what it does
+  ("Deliver 1.90 U, record 24 g").
+- **Food type** (Normal, Some fat, Fatty) is chosen by words; the icons are gone.
+
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
   password was set, and the bolus protection while the settings had none, without telling. Now each

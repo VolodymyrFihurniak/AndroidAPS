@@ -24,7 +24,6 @@ import org.junit.Test
 import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import java.util.regex.Pattern
-import app.aaps.core.ui.R as CoreUiR
 import app.aaps.ui.R as UiR
 
 /**
@@ -128,7 +127,7 @@ class SetupWizardE2ETest {
             assertVisible("1.00 U", timeout = 40_000)               // UI: IOB on the overview
             assertDbInsert("Bolus", "amount=1\\.0,")                // DB: the bolus row was persisted
 
-            deliverCarbs(grams = "20", confirmButtonLabel = "20 g")
+            deliverCarbs(grams = "20", confirmButtonLabel = "Record 20 g")
             // Returning to the overview (active-profile chip present) confirms the carb dialog flow
             // completed; COB on the overview lags a full calc cycle, so it isn't asserted directly here.
             assertVisible("LocalProfile1")                          // UI: back on the overview
@@ -307,7 +306,7 @@ class SetupWizardE2ETest {
         openVia("Add", expect = "Calculator")          // the + button → "Add" sheet
         openVia("no insulin", expect = "+$grams")      // the Carbs card → carbs dialog
         click("+$grams")                               // quick-add (e.g. +20)
-        openVia(confirmButtonLabel, expect = "OK")     // confirm button (e.g. "20 g") → confirmation
+        openVia(confirmButtonLabel, expect = "OK")     // confirm button (e.g. "Record 20 g") → confirmation
         click("OK")                                    // "Carbs: 20 g" confirmation
     }
 
@@ -395,20 +394,15 @@ class SetupWizardE2ETest {
     /** Add → Calculator: open the bolus wizard, add a quick-carb preset, then CANCEL (no delivery). */
     private fun openAndCancelBolusWizard() {
         openVia("Add", expect = "Calculator")
-        openVia("Calculator", expect = correctionHeader()) // → wizard dialog (calculator)
+        openVia("Calculator", expect = moreHeader())   // → wizard dialog (calculator)
         click(cakeCarbsTypeLabel())                    // a quick-carb preset → exercises the calculation
         device.waitForIdle(IDLE_MS)
         click("Close")                                 // dismiss WITHOUT delivering — the cancel path
         returnToOverview()
     }
 
-    /**
-     * The correction row opens closed, and a closed row shows its label with a colon ("Correction:"). Built from the
-     * same resources the row uses, so the test follows the real text.
-     */
-    private fun correctionHeader(): String = with(instrumentation.targetContext) {
-        getString(CoreUiR.string.label_with_colon, getString(CoreUiR.string.wizard_correction))
-    }
+    /** autoISF build: the calculator folds correction, percentage and BG under this row. */
+    private fun moreHeader(): String = instrumentation.targetContext.getString(UiR.string.wizard_more)
 
     /**
      * The CAKE carbs-type button's description. It was the enum name "CAKE"; it now says what the

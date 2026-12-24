@@ -3,6 +3,7 @@ package app.aaps.ui.compose.carbsDialog
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -72,7 +73,16 @@ internal fun MealCard(
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(UiStrings.meal_title), style = MaterialTheme.typography.titleSmall)
+        FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(stringResource(UiStrings.meal_title), style = MaterialTheme.typography.titleSmall)
+            if (uiState.mealParts.isNotEmpty()) {
+                Text(
+                    stringResource(UiStrings.carbs_meal_total, stringResource(InterfacesStrings.format_carbs, uiState.mealTotal.carbs.roundToInt())),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
         uiState.mealParts.forEachIndexed { index, part ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
@@ -92,7 +102,8 @@ internal fun MealCard(
                 }
             }
         }
-        if (uiState.mealParts.isNotEmpty()) {
+        // The carbs of the meal are at the heading. Fat and protein matter only with their setting.
+        if (uiState.mealParts.isNotEmpty() && uiState.fpuEnabled) {
             val total = uiState.mealTotal
             Text(
                 stringResource(
@@ -104,7 +115,7 @@ internal fun MealCard(
                 style = MaterialTheme.typography.bodySmall
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(onClick = onAddFood) {
                 Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
