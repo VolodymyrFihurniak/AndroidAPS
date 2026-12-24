@@ -17,7 +17,7 @@ if [ "$SHARD" = modules ]; then
   done
   echo "tasks: $TASKS" | tee -a $S
   mkdir -p ~/.gradle; printf 'org.gradle.jvmargs=-Xmx3g -Xss4m\norg.gradle.workers.max=2\nkotlin.daemon.jvm.options=-Xmx3g\n' > ~/.gradle/gradle.properties
-  ./gradlew --console=plain --no-daemon --continue $TASKS; RC=$?
+  bash .github/mock-devices/gradle.sh --continue $TASKS; RC=$?; tail -c 200000 build.log
   { echo "gradle exit: $RC"; python3 -I .github/mock-devices/summary.py; } >> $S
   exit $RC
 fi

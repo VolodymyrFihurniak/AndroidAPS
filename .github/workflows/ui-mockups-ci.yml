@@ -61,9 +61,9 @@ jobs:
           [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           set +e
-          ./gradlew --console=plain --no-daemon :app:assembleFullRelease -PaapsTestApp \
+          bash .github/mock-devices/gradle.sh :app:assembleFullRelease -PaapsTestApp \
             -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android \
-            -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android > build.log 2>&1
+            -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
           RC=$?
           grep -E "^e: |BUILD (SUCCESSFUL|FAILED)|What went wrong" -A3 build.log | head -200 > out/build.txt; tail -60 build.log >> out/build.txt
           if [ $RC = 0 ]; then
@@ -99,7 +99,7 @@ jobs:
           mkdir -p ~/.gradle out/screenshots
           printf 'org.gradle.jvmargs=-Xmx4g -XX:+UseParallelGC -Xss4m\norg.gradle.workers.max=4\nkotlin.daemon.jvm.options=-Xmx4g\n' > ~/.gradle/gradle.properties
           set +e
-          ./gradlew --console=plain --no-daemon --continue ${{ matrix.tasks }} > build.log 2>&1
+          bash .github/mock-devices/gradle.sh --continue ${{ matrix.tasks }}
           RC=$?
           { echo "gradle exit: $RC"; grep -E "BUILD (SUCCESSFUL|FAILED)" build.log | tail -1; grep -E "^e: |^> Task .* FAILED" build.log | head -100;
             python3 -I .github/mock-devices/summary.py; } > out/summary.txt
@@ -153,7 +153,7 @@ jobs:
           mkdir -p ~/.gradle out
           printf 'org.gradle.jvmargs=-Xmx5g -XX:+UseParallelGC -Xss4m\norg.gradle.workers.max=4\nkotlin.daemon.jvm.options=-Xmx5g\n' > ~/.gradle/gradle.properties
           set +e
-          ./gradlew --console=plain --no-daemon :app:assembleFullDebug :app:assembleFullDebugAndroidTest > build.log 2>&1
+          bash .github/mock-devices/gradle.sh :app:assembleFullDebug :app:assembleFullDebugAndroidTest
           RC=$?
           { grep -E "^e: |BUILD (SUCCESSFUL|FAILED)|What went wrong" -A3 build.log | head -200; tail -40 build.log; } > out/build.txt
           bash .github/mock-devices/push.sh device-apk
