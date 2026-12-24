@@ -30,6 +30,7 @@ jobs:
     outputs:
       parts: ${{ steps.p.outputs.parts }}
       shards: ${{ steps.p.outputs.shards }}
+      base: ${{ steps.p.outputs.base }}
     steps:
       - id: p
         env:
@@ -44,6 +45,8 @@ jobs:
           echo "parts= $P " >> "$GITHUB_OUTPUT"
           S=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[shards: \([A-Za-z0-9 -]*\)\].*/\1/p' | head -1)
           [ -n "$S" ] || S="A B C modules pumps-1 pumps-2 pumps-3 pumps-4"
+          # [base: commit] runs the part device on that older commit, to compare. The results get the ending -base.
+          echo "base=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[base: \([0-9a-f]*\)\].*/\1/p' | head -1)" >> "$GITHUB_OUTPUT"
           echo "shards=$(printf '%s\n' $S | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
   apk:
@@ -171,6 +174,10 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: "${{ needs.plan.outputs.base && '0' || '1' }}" }
+      - name: Go to the older commit
+        if: ${{ needs.plan.outputs.base }}
+        run: git checkout -q ${{ needs.plan.outputs.base }} && git checkout -q $GITHUB_SHA -- .github
       - uses: actions/setup-java@v5
         with: { java-version: 21, distribution: temurin, cache: gradle }
       - name: Build the debug APK and its tests
@@ -181,11 +188,11 @@ jobs:
           bash .github/mock-devices/gradle.sh :app:assembleFullDebug :app:assembleFullDebugAndroidTest
           RC=$?
           { grep -E "^e: |BUILD (SUCCESSFUL|FAILED)|What went wrong" -A3 build.log | head -200; tail -40 build.log; } > out/build.txt
-          bash .github/mock-devices/push.sh device-apk
+          bash .github/mock-devices/push.sh device-apk${{ needs.plan.outputs.base && '-base' || '' }}
           exit $RC
       - uses: actions/upload-artifact@v4
         with:
-          name: device-apks
+          name: device-apks${{ needs.plan.outputs.base && '-base' || '' }}
           retention-days: 3
           path: |
             app/build/outputs/apk/full/debug/app-full-debug.apk
@@ -202,14 +209,18 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: "${{ needs.plan.outputs.base && '0' || '1' }}" }
+      - name: Go to the older commit
+        if: ${{ needs.plan.outputs.base }}
+        run: git checkout -q ${{ needs.plan.outputs.base }} && git checkout -q $GITHUB_SHA -- .github
       - uses: actions/setup-java@v5
         if: ${{ matrix.shard == 'modules' }}
         with: { java-version: 21, distribution: temurin, cache: gradle }
       - name: Get the APKs of this run or of the last build
         run: |
           RUN=${{ github.run_id }}
-          [ "${{ needs.device-apk.result }}" = "success" ] || RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=device-apks&per_page=1" --jq '.artifacts[0].workflow_run.id')
-          gh run download "$RUN" -n device-apks -D app/build/outputs/apk -R "$GITHUB_REPOSITORY"
+          [ "${{ needs.device-apk.result }}" = "success" ] || RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=device-apks${{ needs.plan.outputs.base && '-base' || '' }}&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$RUN" -n device-apks${{ needs.plan.outputs.base && '-base' || '' }} -D app/build/outputs/apk -R "$GITHUB_REPOSITORY"
       - name: Start the emulator
         run: bash .github/mock-devices/emulator.sh "system-images;android-31;google_apis_playstore;x86_64"
       - name: Run the tests
@@ -220,7 +231,7 @@ jobs:
           RC=$?
           tail -c 300000 out/run.log > out/run-tail.log; rm out/run.log
           cat out/summary.txt
-          bash .github/mock-devices/push.sh device-${{ matrix.shard }}
+          bash .github/mock-devices/push.sh device-${{ matrix.shard }}${{ needs.plan.outputs.base && '-base' || '' }}
           exit $RC
 
   # The test app next to an app with the id of the real AAPS and another signature, as on the phone of the user
