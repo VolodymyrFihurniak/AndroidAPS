@@ -435,6 +435,17 @@ on a phone yet; the screenshot tests draw them.
   COB), and so do the carb types (Normal, Some fat, Fatty). The calculation is not changed.
 - **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
 
+### Layout fixes of 2026-12-24 (seen on an emulator, not tested on a phone)
+Found on pictures of every menu with the test devices, in Ukrainian, light and dark, with a big font and a small screen.
+- **Tile sheets** open when their content is there, and in full height. The BG, target and carbs sheets could stay a
+  strip at the lower edge, because they opened empty and got their content while they were still sliding in.
+- **BG tile.** The age and the changes have a line each. On one line they shrank to the smallest text of the screen, or
+  were cut in the middle of a number with a big font.
+- **Units** in the calculator and in the care, temp target and calibration dialogs are in the language of the app.
+- **Maintenance.** The chips *Local* and *Cloud* are under the text and not beside it.
+- **Other cut texts.** The basal sums, the title of the *Activity* tile, long words in *Manage*, the carbs column of the
+  daily doses, the unit in the *Average* card, the word *Active* on the insulin card.
+
 ### Test devices (not tested on a phone)
 For trying the app on a phone without a sensor and a pump. They are temporary.
 * **Test pump** in Configuration > Pump: a virtual pump whose reservoir and battery go down and fill up
