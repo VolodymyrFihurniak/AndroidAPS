@@ -112,12 +112,26 @@ def tap_node(n):
     time.sleep(0.8)
 
 
+PERMISSIONS = ("Потрібні дозволи", "Permissions Required")
+
+
+def close_permissions(nodes):
+    """The sheet with the permissions comes by itself a moment after the main screen, as no AAPS folder is chosen."""
+    if any(match(nodes, p) for p in PERMISSIONS):
+        back()
+        return True
+    return False
+
+
 def wait(label, timeout=20, contains=False):
     end = time.time() + timeout
     while time.time() < end:
-        hits = match(tree(), label, contains)
+        nodes = tree()
+        hits = match(nodes, label, contains)
         if hits:
             return hits
+        if close_permissions(nodes):
+            continue
         time.sleep(0.4)
     return []
 
@@ -216,6 +230,8 @@ def home():
         if match(nodes, L("open_navigation")) or match(nodes, "Open navigation"):
             if not match(nodes, "Close sheet") and not match(nodes, "Закрити аркуш"):
                 return True
+            back()
+            continue
         if nodes and not any(n.pkg == PKG for n in nodes):
             launch()
             continue
@@ -271,9 +287,12 @@ def type_in(index, value):
 
 def scroll_find(label, contains=False, tries=14):
     for _ in range(tries):
-        hits = match(tree(), label, contains)
+        nodes = tree()
+        hits = match(nodes, label, contains)
         if hits:
             return hits[0]
+        if close_permissions(nodes):
+            continue
         swipe_up(0.4)
     raise RuntimeError(f"not found by scrolling: {label!r}")
 
