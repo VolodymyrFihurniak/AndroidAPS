@@ -557,7 +557,7 @@
     <string name="sheet_minutes_left_of">ще %1$d хв з %2$d</string>
     <string name="sheet_basal_profile">профіль %1$s</string>
     <string name="sheet_basal_own">Свій тимчасовий базал</string>
-    <string name="sheet_basal_own_sub">У закритій петлі петля може його змінити</string>
+    <string name="sheet_basal_own_sub">У режимі закритої петлі алгоритм може його змінити</string>
     <string name="sheet_for">На</string>
     <string name="sheet_basal_profile_link">Базал профілю</string>
     <string name="sheet_basal_pump_old">Останні дані помпи %1$d хв тому</string>
