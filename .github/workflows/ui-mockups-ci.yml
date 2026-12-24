@@ -3,7 +3,8 @@ name: Mock devices CI
 # Build, full unit suite and a walk through the screens on an emulator, for the branch claude/mock-devices.
 # The results go to the branch claude/mock-devices-ci, because the cloud chat cannot read the artifact store.
 # A push runs everything, or only the parts named in its commit message, for example [parts: apk walk].
-# Parts: apk, unit, walk (needs an APK of this or an older run), device (the instrumented tests, as in .circleci/config.yml).
+# Parts: apk, unit, walk (needs an APK of this or an older run), device (the instrumented tests, as in .circleci/config.yml),
+# side (next to another AAPS), reuse (device with the APKs of the last build).
 # For the review only. Drop this file and .github/mock-devices before a merge.
 # The file has the name of an older review workflow, because GitHub starts by hand only a workflow it already knows.
 on:
@@ -141,7 +142,7 @@ jobs:
   # The instrumented tests of the app and of the modules, split as in .circleci/config.yml, one emulator per machine
   device-apk:
     needs: plan
-    if: ${{ contains(needs.plan.outputs.parts, ' device ') }}
+    if: ${{ contains(needs.plan.outputs.parts, ' device ') && !contains(needs.plan.outputs.parts, ' reuse ') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -167,7 +168,8 @@ jobs:
             app/build/outputs/apk/androidTest/full/debug/app-full-debug-androidTest.apk
 
   device:
-    needs: device-apk
+    needs: [plan, device-apk]
+    if: ${{ always() && contains(needs.plan.outputs.parts, ' device ') && (needs.device-apk.result == 'success' || needs.device-apk.result == 'skipped') }}
     strategy:
       fail-fast: false
       matrix:
@@ -179,8 +181,11 @@ jobs:
       - uses: actions/setup-java@v5
         if: ${{ matrix.shard == 'modules' }}
         with: { java-version: 21, distribution: temurin, cache: gradle }
-      - uses: actions/download-artifact@v4
-        with: { name: device-apks, path: app/build/outputs/apk }
+      - name: Get the APKs of this run or of the last build
+        run: |
+          RUN=${{ github.run_id }}
+          [ "${{ needs.device-apk.result }}" = "success" ] || RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=device-apks&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$RUN" -n device-apks -D app/build/outputs/apk -R "$GITHUB_REPOSITORY"
       - name: Start the emulator
         run: bash .github/mock-devices/emulator.sh "system-images;android-31;google_apis_playstore;x86_64"
       - name: Run the tests
@@ -197,14 +202,16 @@ jobs:
   # The test app next to an app with the id of the real AAPS and another signature, as on the phone of the user
   side:
     needs: [plan, apk]
-    if: ${{ contains(needs.plan.outputs.parts, ' side ') }}
+    if: ${{ always() && contains(needs.plan.outputs.parts, ' side ') && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
       - name: Get the APKs
         run: |
-          gh run download ${{ github.run_id }} -n aaps-test-apk -R "$GITHUB_REPOSITORY"
+          RUN=${{ github.run_id }}
+          [ "${{ needs.apk.result }}" = "success" ] || RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=aaps-test-apk&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$RUN" -n aaps-test-apk -R "$GITHUB_REPOSITORY"
           RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=device-apks&per_page=1" --jq '.artifacts[0].workflow_run.id')
           gh run download "$RUN" -n device-apks -D real -R "$GITHUB_REPOSITORY"
       - name: Start the emulator
