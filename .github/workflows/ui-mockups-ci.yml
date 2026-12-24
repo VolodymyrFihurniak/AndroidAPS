@@ -30,6 +30,7 @@ jobs:
     outputs:
       parts: ${{ steps.p.outputs.parts }}
       shards: ${{ steps.p.outputs.shards }}
+      walks: ${{ steps.p.outputs.walks }}
       base: ${{ steps.p.outputs.base }}
     steps:
       - id: p
@@ -48,6 +49,10 @@ jobs:
           # [base: commit] runs the part device on that older commit, to compare. The results get the ending -base.
           echo "base=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[base: \([0-9a-f]*\)\].*/\1/p' | head -1)" >> "$GITHUB_OUTPUT"
           echo "shards=$(printf '%s\n' $S | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+          # [walks: menu-light tiles-small] runs only these sections of the part walk
+          W=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[walks: \([a-z -]*\)\].*/\1/p' | head -1)
+          [ -n "$W" ] || W="menu-light manage-light treatments-light tiles-light settings-light config-light guard-light loop-light sizes-light tiles-small manage-small treatments-small"
+          echo "walks=$(printf '%s\n' $W | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
   apk:
     needs: plan
@@ -143,7 +148,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [menu-light, manage-light, treatments-light, tiles-light, settings-light, config-light, guard-light, loop-light, sizes-light, tiles-small, manage-small, treatments-small]
+        variant: ${{ fromJSON(needs.plan.outputs.walks) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

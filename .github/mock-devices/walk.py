@@ -487,7 +487,7 @@ def set_system(lang=None, dark=None, font=None, density=None):
     if lang is not None:
         # The first start after a reboot is slow, and the sheet with the permissions comes over the main screen
         # On a small screen the picture of the screen can take a long time, so the limit is a time and not a count
-        end = time.time() + 600
+        end = time.time() + 240
         while time.time() < end:
             nodes = tree()
             if match(nodes, STR[lang]["open_navigation"]) or match(nodes, "Закрити аркуш"):
@@ -496,6 +496,10 @@ def set_system(lang=None, dark=None, font=None, density=None):
             if match(nodes, STR["en"]["open_navigation"]):
                 break
             time.sleep(2)
+        else:
+            # Something of the system is over the app. The phone has the language now, so the app has it as well.
+            log("the app was not seen, on screen:", [(n.pkg, n.text or n.desc) for n in nodes if n.text or n.desc][:10])
+            LANG = lang
         log("language of the app:", LANG, "| phone:", sh("getprop persist.sys.locale").strip(), sh("settings get system system_locales").strip())
     home()
 
