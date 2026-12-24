@@ -83,3 +83,44 @@ jobs:
           cat out/summary.txt | head -150
           bash .github/mock-devices/push.sh ${{ matrix.name }}
           exit $RC
+
+  walk:
+    needs: apk
+    if: ${{ always() && !contains(github.event.head_commit.message, '[tests-only]') && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [uk-light, uk-dark-small]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the APK of this run or of the last build
+        run: |
+          RUN=${{ github.run_id }}
+          if [ "${{ needs.apk.result }}" = "skipped" ]; then
+            RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=aaps-test-apk&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          fi
+          gh run download "$RUN" -n aaps-test-apk -R "$GITHUB_REPOSITORY"
+          ls -l aaps-test.apk
+      - name: Start the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SDK="$ANDROID_HOME"; BIN=$(ls -d "$SDK"/cmdline-tools/*/bin | tail -1)
+          IMG="system-images;android-35;google_apis;x86_64"
+          yes | "$BIN/sdkmanager" "$IMG" emulator platform-tools > sdk.log 2>&1 || tail -20 sdk.log
+          echo no | "$BIN/avdmanager" create avd -n walk -k "$IMG" -d pixel_6 --force
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          nohup "$SDK/emulator/emulator" -avd walk -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim \
+            -camera-back none -memory 4096 -cores 3 > emulator.log 2>&1 &
+          "$SDK/platform-tools/adb" wait-for-device
+          for i in $(seq 1 120); do [ "$("$SDK/platform-tools/adb" shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
+          "$SDK/platform-tools/adb" shell getprop ro.build.version.release
+      - name: Walk through the screens
+        run: timeout 75m python3 .github/mock-devices/walk.py aaps-test.apk out ${{ matrix.variant }}
+      - name: Push the pictures
+        if: always()
+        run: |
+          mkdir -p out; tail -50 emulator.log > out/emulator-tail.txt || true
+          bash .github/mock-devices/push.sh walk-${{ matrix.variant }}
