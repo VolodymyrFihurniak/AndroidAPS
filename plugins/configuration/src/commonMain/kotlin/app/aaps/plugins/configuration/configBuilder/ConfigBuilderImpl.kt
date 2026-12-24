@@ -19,6 +19,7 @@ import app.aaps.core.interfaces.plugin.EnforcedState
 import app.aaps.core.interfaces.plugin.PluginBase
 import app.aaps.core.interfaces.pump.Pump
 import app.aaps.core.interfaces.pump.PumpSync
+import app.aaps.core.interfaces.pump.VirtualPump
 import app.aaps.core.interfaces.resources.TextResolver
 import app.aaps.core.interfaces.rx.bus.RxBus
 import app.aaps.core.interfaces.rx.events.EventAppExit
@@ -245,7 +246,8 @@ class ConfigBuilderImpl(
 
     override fun requestPluginSwitch(plugin: PluginBase, enabled: Boolean, type: PluginType): String? {
         return when {
-            plugin.getType() == PluginType.PUMP && plugin.name != rh.gs(CoreUiStrings.virtual_pump) -> {
+            // autoISF build: the test pump is a VirtualPump too, it needs no "allow a real pump" question
+            plugin.getType() == PluginType.PUMP && plugin.name != rh.gs(CoreUiStrings.virtual_pump) && plugin !is VirtualPump -> {
                 val allowHardwarePump = preferences.get(BooleanNonKey.AllowHardwarePump)
                 if (allowHardwarePump) {
                     performPluginSwitch(plugin, enabled, type)

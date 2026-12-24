@@ -52,4 +52,13 @@
     <string name="aidex_sensor_replace">Потрібна заміна сенсора, якнайшвидше замініть його новим</string>
     <string name="aidex_signal_lost">Сигнал сенсора втрачено, перевірте з’єднання</string>
     <string name="a11y_bg_duplicate" comment="Screen-reader state of a glucose reading in the BG source list that has the same time as another one; on screen it is only a coloured background.">дубльоване значення</string>
+    <string name="test_sensor">Тестовий сенсор (вигадані дані)</string>
+    <string name="description_test_sensor">Кожні 5 хвилин вигадує значення ГК для перевірки застосунку. Працює лише з тестовою або віртуальною помпою. Значення не надсилаються в Nightscout, xDrip+ чи Tidepool.</string>
+    <string name="test_sensor_scenario">Що показує тестовий сенсор</string>
+    <string name="test_sensor_scenario_summary">Новий вибір діє з наступного значення.</string>
+    <string name="test_sensor_day">День з їжею: норма, високий і низький цукор за 6 годин</string>
+    <string name="test_sensor_stable">Стабільно в нормі</string>
+    <string name="test_sensor_high">Високий цукор</string>
+    <string name="test_sensor_low">Низький цукор</string>
+    <string name="test_sensor_lost">Сигнал втрачено: нових значень немає</string>
 </resources>

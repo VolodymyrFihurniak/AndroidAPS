@@ -58,6 +58,10 @@ androidComponents {
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateAppStringOwners, GenerateStringOwnerRegistryTask::outputDir)
     }
 }
+// autoISF build: `-PaapsTestApp` builds the full app under its own id and name, so that it installs next to the real
+// AAPS and cannot replace it or touch its data. For testing with the test pump and the test sensor.
+val testApp = providers.gradleProperty("aapsTestApp").isPresent
+
 android {
 
     namespace = "app.aaps"
@@ -80,9 +84,9 @@ android {
     productFlavors {
         create("full") {
             isDefault = true
-            applicationId = "info.nightscout.androidaps"
+            applicationId = if (testApp) "info.nightscout.androidaps.test" else "info.nightscout.androidaps"
             dimension = "standard"
-            resValue("string", "app_name", "AAPS")
+            resValue("string", "app_name", if (testApp) "AAPS Test" else "AAPS")
             versionName = Versions.appVersion
             manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
             manifestPlaceholders["appIconRound"] = "@mipmap/ic_launcher_round"
