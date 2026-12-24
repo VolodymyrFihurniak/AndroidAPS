@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.dp
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.plugin.PluginBase
@@ -651,7 +652,8 @@ private fun ManageGridItem(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = text,
-                    style = MaterialTheme.typography.bodyMedium,
+                    // autoISF build: with a big font a long word was cut anywhere ("Automati" + "on"), now by its syllables
+                    style = MaterialTheme.typography.bodyMedium.copy(hyphens = Hyphens.Auto),
                     color = if (coloredText) color else Color.Unspecified
                 )
             }

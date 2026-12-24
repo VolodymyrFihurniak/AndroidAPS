@@ -88,9 +88,13 @@ internal fun TileSheetBody(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
             Icon(imageVector = icon, contentDescription = null, tint = iconColor)
-            Text(text = title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            if (status.isNotEmpty())
-                Text(text = status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
+            // The status goes under the title when both do not fit in one line. In a plain row it squeezed a long pump
+            // name into four lines.
+            FlowRow(horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Text(text = title, style = MaterialTheme.typography.titleLarge)
+                if (status.isNotEmpty())
+                    Text(text = status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         content()
     }
@@ -180,7 +184,7 @@ internal fun SheetSegments(options: List<String>, selected: Int, enabled: Boolea
                 enabled = enabled,
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
                 icon = {}
-            ) { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(text, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center) }
         }
     }
 }
