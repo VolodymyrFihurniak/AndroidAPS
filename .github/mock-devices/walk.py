@@ -451,6 +451,60 @@ def open_drawer():
     time.sleep(0.6)
 
 
+def open_category(key):
+    open_drawer()
+    tap(L("nav_configuration"))
+    time.sleep(1)
+    tap_node(scroll_find(L(key)))
+    time.sleep(1)
+
+
+def switch_to(name):
+    tap_node(scroll_find(name))
+    for _ in range(3):  # the swap question, and the "real pump" question the first time
+        time.sleep(1)
+        ok = match(tree(), L("ok")) or match(tree(), "OK")
+        if not ok:
+            break
+        shot(f"захист питання {name}")
+        tap_node(ok[0])
+    time.sleep(3)
+
+
+def guard_check():
+    """A real pump picked while the test sensor is on: the sensor must go off and the loop must stay off."""
+    log("== guard check")
+    try:
+        home()
+        open_category("configbuilder_pump")
+        shot_all("захист список помп", 3)
+        scroll_top()
+        switch_to("Dana-i/RS")
+        shot("захист вибрано справжню помпу")
+        home()
+        open_category("configbuilder_bgsource")
+        nodes = tree()
+        log("guard: test sensor still listed with a real pump:", bool(match(nodes, L("test_sensor"))))
+        shot_all("захист джерела ГК зі справжньою помпою", 3)
+        home()
+        time.sleep(75)
+        scroll_top()
+        log("guard: main screen with a real pump:", [n.text or n.desc for n in tree() if n.text or n.desc])
+        shot_all("захист головний екран зі справжньою помпою", 3)
+        home()
+        open_category("configbuilder_pump")
+        switch_to(L("test_pump"))
+        home()
+        open_category("configbuilder_bgsource")
+        switch_to(L("test_sensor"))
+        shot("захист повернули тестові пристрої")
+        home()
+    except Exception as e:
+        log("!! guard check failed:", repr(e))
+        log(traceback.format_exc())
+        shot("FAILED захист")
+
+
 def main():
     setup()
     dark, font, density = {"uk-light": (False, 1.0, None), "uk-dark-small": (True, 1.3, 540)}[VARIANT]
@@ -461,6 +515,8 @@ def main():
     log("main screen texts:", [n.text or n.desc for n in tree() if n.text or n.desc])
     shot_all("головний екран", 8)
     home()
+    if VARIANT == "uk-light":
+        guard_check()
     explore("меню", open_drawer, pages=1)
     explore("керування", lambda: tap(L("manage"), lowest=True), pages=3)
     explore("лікування", lambda: tap(L("treatments"), lowest=True), pages=2)
