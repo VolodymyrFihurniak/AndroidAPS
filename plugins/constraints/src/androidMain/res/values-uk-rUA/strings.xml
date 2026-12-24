@@ -42,4 +42,6 @@
     <string name="objectives_button_unfinish">Скинути стан «завершено»</string>
     <string name="objectives_button_unstart">Скинути стан «розпочато»</string>
     <string name="bg_doubled_lgs">Режим LGS через подвоєні значення в джерелі ГК</string>
+    <string name="test_data_loop_disabled" comment="Reason why the loop is off. Test sensor = the made up glucose source for testing the app.">Петлю вимкнено на справжній помпі: за останні 24 години є вигадані дані тестового сенсора.</string>
+    <string name="test_data_bolus_disabled" comment="Reason why a bolus is limited to 0. Test sensor = the made up glucose source for testing the app.">Болюс на справжній помпі заборонено: поточне значення ГК вигадав тестовий сенсор.</string>
 </resources>

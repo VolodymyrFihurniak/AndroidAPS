@@ -29,6 +29,7 @@ import app.aaps.core.interfaces.resources.ResourceHelper
 import app.aaps.core.interfaces.source.BgSource
 import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.IntKey
+import app.aaps.core.keys.LongNonKey
 import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.compose.icons.IcPluginRandomBg
@@ -174,6 +175,8 @@ class RandomBgPlugin(
         runBlocking {
             persistenceLayer.insertCgmSourceData(Sources.Random, glucoseValues, emptyList(), null)
         }
+        // autoISF build: TestDataGuardPlugin reads it
+        preferences.put(LongNonKey.LastTestBgTime, timestamp)
 
         //  Generate carbs around once in 4 hours (skipped in deterministic mode)
         if (randomize && SecureRandom().nextDouble() <= 0.02) {
