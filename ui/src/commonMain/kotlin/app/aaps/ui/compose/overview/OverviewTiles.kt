@@ -13,9 +13,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
@@ -641,6 +643,9 @@ private fun statusColor(level: StatusLevel): Color? = if (level.isAlarm()) statu
 /**
  * A text that always stays on one line and gets smaller when it does not fit, down to half of its size. With a big
  * system font on a narrow screen (Samsung "font size" and "display size") texts broke into several lines before.
+ *
+ * The box keeps the height of the full size. A row of tiles asks its texts how high they want to be, and a text that
+ * was small a moment ago answers with that size: after a change of the system font the captions were cut off.
  */
 @Composable
 internal fun FitText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
@@ -661,6 +666,8 @@ internal fun FitText(text: String, style: TextStyle, color: Color, modifier: Mod
             stepSize = 1.sp
         ),
         modifier = modifier
+            .heightIn(min = with(LocalDensity.current) { (style.fontSize * FIT_LINE_HEIGHT).toDp() })
+            .wrapContentHeight()
     )
 }
 
@@ -836,6 +843,9 @@ private const val TILE_TINT_ALPHA = 0.18f
 
 /** How small a [FitText] may get, as a share of its normal size. */
 private const val FIT_MIN_SHARE = 0.5f
+
+/** The height of a line of text, as a share of its font size. */
+private const val FIT_LINE_HEIGHT = 1.2f
 
 private val BG_MIN_SIZE = 24.sp
 private val STATUS_ICON_SIZE = AapsSpacing.chipIconSize * 0.8f
