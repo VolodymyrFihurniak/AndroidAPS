@@ -1,6 +1,6 @@
 #!/bin/bash
 # Puts out/ into the folder $1 of the branch claude/mock-devices-ci. The branch always has one commit, so the
-# public repo does not keep old APKs. Used by mock-devices-ci.yml only, drop it before a merge.
+# public repo does not keep old APKs. Used by ui-mockups-ci.yml only, drop it before a merge.
 set -e
 DIR="$1"; WS="$GITHUB_WORKSPACE"; BRANCH=claude/mock-devices-ci
 for attempt in 1 2 3 4 5 6; do

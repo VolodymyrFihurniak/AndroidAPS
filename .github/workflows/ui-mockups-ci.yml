@@ -2,12 +2,20 @@ name: Mock devices CI
 
 # Build, full unit suite and a walk through the screens on an emulator, for the branch claude/mock-devices.
 # The results go to the branch claude/mock-devices-ci, because the cloud chat cannot read the artifact store.
-# [walk-only] in the commit message runs only the walk, with the APK of the last build.
+# [walk-only] or [tests-only] in the commit message of a push runs only that part.
 # For the review only. Drop this file and .github/mock-devices before a merge.
+# The file has the name of an older review workflow, because GitHub starts by hand only a workflow it already knows.
 on:
   push:
     branches:
       - claude/mock-devices
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'What to run: all, walk (with the APK of the last build) or tests'
+        default: all
+        type: choice
+        options: [all, walk, tests]
 
 permissions:
   contents: write
@@ -18,7 +26,7 @@ env:
 
 jobs:
   apk:
-    if: ${{ !contains(github.event.head_commit.message, '[walk-only]') && !contains(github.event.head_commit.message, '[tests-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[walk-only]') && !contains(github.event.head_commit.message, '[tests-only]') && inputs.parts != 'walk' && inputs.parts != 'tests' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -55,7 +63,7 @@ jobs:
         with: { name: aaps-test-apk, path: aaps-test.apk, retention-days: 30 }
 
   unit:
-    if: ${{ !contains(github.event.head_commit.message, '[walk-only]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[walk-only]') && inputs.parts != 'walk' }}
     strategy:
       fail-fast: false
       matrix:
@@ -86,7 +94,7 @@ jobs:
 
   walk:
     needs: apk
-    if: ${{ always() && !contains(github.event.head_commit.message, '[tests-only]') && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
+    if: ${{ always() && !contains(github.event.head_commit.message, '[tests-only]') && inputs.parts != 'tests' && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
     strategy:
       fail-fast: false
       matrix:
