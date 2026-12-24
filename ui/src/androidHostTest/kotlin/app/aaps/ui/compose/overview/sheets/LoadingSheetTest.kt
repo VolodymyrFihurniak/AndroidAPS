@@ -51,7 +51,9 @@ class LoadingSheetTest {
         compose.onAllNodes(isRoot()).assertCountEquals(1)
 
         answer.complete("content")
-        compose.mainClock.advanceTimeBy(1_000)
+        // The sheet slides in over several layouts, so the clock runs by itself from here
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
 
         compose.onNodeWithText("content").assertIsDisplayed()
     }
