@@ -1,7 +1,7 @@
 """Walks through the screens of the test APK on an emulator and saves a picture and the UI tree of each.
 
 The setup follows app/src/androidTest/.../SetupWizardE2ETest.kt, but it drives the real APK from outside, with the test
-sensor and the test pump. Usage: walk.py <apk> <out dir> <variant>. For the review only, drop it before a merge.
+sensor and the test pump. Usage: walk.py <apk> <out dir> <section>-<light|small>. For the review only, drop it before a merge.
 """
 import pathlib
 import re
@@ -11,11 +11,12 @@ import time
 import traceback
 import xml.etree.ElementTree as ET
 
-APK, OUT, VARIANT = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3]
+APK, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
+SECTION, LOOK = sys.argv[3].rsplit("-", 1)
 PKG = "info.nightscout.androidaps.test"
 OUT.mkdir(parents=True, exist_ok=True)
 START = time.time()
-BUDGET = 55 * 60
+BUDGET = 45 * 60
 counter = 0
 seen_texts = {}
 
@@ -167,13 +168,27 @@ def texts(nodes):
     return tuple((n.text, n.desc) for n in nodes if (n.text or n.desc) and n.pkg == PKG)
 
 
+def settle(limit=8):
+    """Waits until the screen says the same twice, so that an opening sheet is not caught half way."""
+    before = None
+    end = time.time() + limit
+    while time.time() < end:
+        now = [(n.text, n.desc, n.b) for n in tree() if n.text or n.desc]
+        if now and now == before:
+            return
+        before = now
+        time.sleep(0.5)
+
+
 def shot_all(name, max_pages=6):
     """The whole screen: a picture, then scroll until nothing new shows up."""
+    settle()
     before = texts(tree())
     shot(name)
     pages = 1
     while pages < max_pages and any(n.scrollable for n in tree()):
         swipe_up()
+        settle(4)
         now = texts(tree())
         if now == before:
             break
@@ -357,7 +372,12 @@ def setup():
 
 
 # ---- walk ----
-SKIP = re.compile(r"(вийти|вихід|exit|майстер налаштувань|setup wizard|скинути|reset|видалити|delete|clear)", re.I)
+SKIP = re.compile(r"(^search|^пошук|^clear|documentation|glucose graph|графік глюкози|whole range|увесь діапазон|вийти|вихід|exit|майстер налаштувань|setup wizard|скинути|reset|видалити|delete|clear)", re.I)
+
+
+def sign(label):
+    """A label without its numbers: "4m ago" and "5m ago" are the same item."""
+    return re.sub(r"[-+]?[0-9][0-9.,:]*", "#", label)
 
 
 def items_on(nodes, top=0, bottom=10 ** 6):
@@ -387,12 +407,12 @@ def explore(name, open_surface, pages=4, deep_pages=5, skip=SKIP, only=None):
                 for _ in range(page):
                     swipe_up()
                 nodes = tree()
-                todo = [n for n in items_on(nodes) if n.label() not in done and (only is None or only(n))]
+                todo = [n for n in items_on(nodes) if sign(n.label()) not in done and (only is None or only(n))]
                 if not todo:
                     break
                 n = todo[0]
                 label = n.label()
-                done.add(label)
+                done.add(sign(label))
                 if skip and skip.search(label):
                     log("skip", label)
                     continue
@@ -426,23 +446,29 @@ def set_system(lang=None, dark=None, font=None, density=None):
     if density is not None:
         sh(f"wm density {density}")
     if lang is not None:
-        LANG = lang
-        adb("root")
+        tag = "uk-UA" if lang == "uk" else "en-US"
+        log("root:", adb("root").strip())
         time.sleep(3)
-        sh(f"setprop persist.sys.locale {'uk-UA' if lang == 'uk' else 'en-US'}")
-        sh("stop")
-        time.sleep(4)
-        sh("start")
         adb("wait-for-device")
-        for _ in range(90):
+        sh(f"settings put system system_locales {tag}")
+        sh(f"setprop persist.sys.locale {tag}")
+        sh("setprop persist.sys.language ''; setprop persist.sys.country ''")
+        adb("reboot")
+        time.sleep(15)
+        adb("wait-for-device", timeout=180)
+        for _ in range(120):
             if sh("getprop sys.boot_completed").strip() == "1" and "package:" in sh("pm list packages android"):
                 break
             time.sleep(2)
-        time.sleep(12)
+        time.sleep(15)
         sh("input keyevent 82")
         sh("wm dismiss-keyguard")
     launch()
     time.sleep(8)
+    if lang is not None:
+        time.sleep(10)
+        LANG = lang if match(tree(), STR[lang]["open_navigation"]) else "en"
+        log("language of the app:", LANG, "| phone:", sh("getprop persist.sys.locale").strip(), sh("settings get system system_locales").strip())
     home()
 
 
@@ -505,34 +531,139 @@ def guard_check():
         shot("FAILED захист")
 
 
-def main():
-    setup()
-    dark, font, density = {"uk-light": (False, 1.0, None), "uk-dark-small": (True, 1.3, 540)}[VARIANT]
-    set_system(lang="uk", dark=dark, font=font, density=density)
-    # The first readings and the first loop run
-    time.sleep(45)
-    scroll_top()
-    log("main screen texts:", [n.text or n.desc for n in tree() if n.text or n.desc])
-    shot_all("головний екран", 8)
+def tap_any(*labels, timeout=15, contains=False):
+    end = time.time() + timeout
+    while time.time() < end:
+        nodes = tree()
+        for label in labels:
+            hits = match(nodes, label, contains)
+            if hits:
+                tap_node(hits[0])
+                return label
+        time.sleep(0.5)
+    raise RuntimeError(f"none of {labels}: {[n.text or n.desc for n in tree() if n.text or n.desc][:40]}")
+
+
+def tile(title):
     home()
-    if VARIANT == "uk-light":
-        guard_check()
-    explore("меню", open_drawer, pages=1)
-    explore("керування", lambda: tap(L("manage"), lowest=True), pages=3)
-    explore("лікування", lambda: tap(L("treatments"), lowest=True), pages=2)
-    explore("головний екран плитка", scroll_top, pages=3)
-    explore("налаштування", lambda: tap(L("settings")), pages=5, deep_pages=3)
-    explore("конфігурація", lambda: (open_drawer(), tap(L("nav_configuration") if "nav_configuration" in STR["uk"] else L("configuration"))), pages=2)
-    for extra_font, label in ((2.0, "шрифт 200"),):
-        set_system(font=extra_font)
+    scroll_top()
+    tap_node(scroll_find(title))
+    settle()
+
+
+def main_texts():
+    home()
+    scroll_top()
+    return [n.text or n.desc for n in tree() if n.text or n.desc][:60]
+
+
+def step(name, block):
+    try:
+        log("==", name)
+        block()
+    except Exception as e:
+        log("!!", name, "failed:", repr(e))
+        log(traceback.format_exc())
+        shot(f"FAILED {name}")
+
+
+def loop_check():
+    """The loop closed on the test devices, a bolus, a temp target, and each scenario of the test sensor."""
+    def close_loop():
+        tile(L("loop") if STR[LANG].get("loop") else "Loop")
+        tap(L("sheet_loop_short_closed"))
+        settle()
+        shot("петля закрити питання")
+        hits = match(tree(), "OK")
+        if hits:
+            tap_node(hits[0])
+        time.sleep(20)
+        shot("петля після закриття")
+        log("closed loop:", main_texts())
+
+    def bolus():
+        tile(L("bolus_card"))
+        tap("+1")
+        settle()
+        shot("болюс обрано 1")
+        tap(L("sheet_give").replace("%1$s", ""), contains=True, lowest=True)
+        settle()
+        shot("болюс підтвердження")
+        hits = match(tree(), "OK")
+        if hits:
+            tap_node(hits[0])
+        time.sleep(12)
+        shot("болюс подається")
+        time.sleep(15)
+        log("after the bolus:", main_texts())
+
+    def scenario(key):
+        home()
+        tap(L("settings"))
+        settle()
+        tap_node(scroll_find(L("test_sensor")))
+        settle()
+        tap_node(scroll_find(L("test_sensor_scenario")))
+        settle()
+        shot("тестовий сенсор вибір")
+        tap(L(key))
+        time.sleep(1)
+        hits = match(tree(), "OK")
+        if hits:
+            tap_node(hits[0])
+        time.sleep(2)
+        shot(f"тестовий сенсор обрано {key}")
+
+    step("closed loop", close_loop)
+    step("bolus", bolus)
+    step("scenario high", lambda: scenario("test_sensor_high"))
+    time.sleep(6 * 60)
+    log("high:", main_texts())
+    shot_all("петля високий цукор", 4)
+    for title in ("loop", "bolus_card", "iob", "test_pump"):
+        step(f"sheet {title}", lambda: (tile(L(title)), shot_all(f"петля вікно {title}", 4)))
+    step("scenario low", lambda: scenario("test_sensor_low"))
+    time.sleep(6 * 60)
+    log("low:", main_texts())
+    shot_all("петля низький цукор", 3)
+    step("scenario lost", lambda: scenario("test_sensor_lost"))
+    time.sleep(12 * 60)
+    log("lost:", main_texts())
+    shot_all("петля сигнал втрачено", 3)
+
+
+def sizes():
+    for font, label in ((1.0, "звичайний"), (1.3, "шрифт 130"), (2.0, "шрифт 200")):
+        set_system(font=font)
         scroll_top()
         shot_all(f"головний екран {label}", 8)
-    set_system(font=font)
+    set_system(font=1.0)
     sh("settings put system accelerometer_rotation 0")
     sh("settings put system user_rotation 1")
-    time.sleep(3)
+    time.sleep(5)
     shot_all("головний екран альбомна", 5)
     sh("settings put system user_rotation 0")
+
+
+def main():
+    setup()
+    dark, font, density = {"light": (False, 1.0, None), "small": (True, 1.3, 540)}[LOOK]
+    set_system(lang="uk", dark=dark, font=font, density=density)
+    # The first readings and the first loop run
+    time.sleep(30)
+    scroll_top()
+    log("main screen texts:", [n.text or n.desc for n in tree() if n.text or n.desc])
+    {
+        "menu": lambda: explore("меню", open_drawer, pages=2),
+        "manage": lambda: explore("керування", lambda: tap(L("manage"), lowest=True), pages=3),
+        "treatments": lambda: explore("лікування", lambda: tap(L("treatments"), lowest=True), pages=2),
+        "tiles": lambda: explore("плитка", scroll_top, pages=1),
+        "settings": lambda: explore("налаштування", lambda: tap(L("settings")), pages=5, deep_pages=3),
+        "config": lambda: explore("конфігурація", lambda: (open_drawer(), tap(L("nav_configuration"))), pages=2),
+        "guard": guard_check,
+        "loop": loop_check,
+        "sizes": sizes,
+    }[SECTION]()
 
 
 try:

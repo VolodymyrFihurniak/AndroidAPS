@@ -143,7 +143,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [uk-light, uk-dark-small]
+        variant: [menu-light, manage-light, treatments-light, tiles-light, settings-light, config-light, guard-light, loop-light, sizes-light, tiles-small, manage-small, treatments-small]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
