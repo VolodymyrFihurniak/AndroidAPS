@@ -509,6 +509,8 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed.
   mean glucose, GMI and insulin per day. It says when the glucose readings cover only part of the period. The old
   four tabs are now pages linked from it: time in range by day, insulin by day, daily profile (AGP) and cycle by
   weeks. The screen remembers the chosen number of days.
+- **History** has the day between two arrows, and *Now* in the top bar. Under it are three numbers for that day:
+  time in range, mean glucose and insulin. It says when the glucose readings cover only part of the day.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

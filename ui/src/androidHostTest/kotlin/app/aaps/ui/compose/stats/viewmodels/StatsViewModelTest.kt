@@ -151,7 +151,8 @@ internal class StatsViewModelTest {
 
         viewModel.onStart()
 
-        val state = withTimeout(10_000) { viewModel.uiState.first { !it.periodGlucoseLoading } }
+        // Both loads are waited for, so no coroutine of this test is still running when the next test starts
+        val state = withTimeout(10_000) { viewModel.uiState.first { !it.periodGlucoseLoading && !it.periodTddLoading } }
         assertThat(state.periodGlucoseError).isTrue()
     }
 

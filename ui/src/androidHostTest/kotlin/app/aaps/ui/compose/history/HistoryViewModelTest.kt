@@ -1,8 +1,15 @@
 package app.aaps.ui.compose.history
 
+import androidx.lifecycle.viewModelScope
+import app.aaps.core.data.model.GV
+import app.aaps.core.data.model.SourceSensor
+import app.aaps.core.data.model.TDD
+import app.aaps.core.data.model.TrendArrow
 import app.aaps.core.data.time.SystemTimeZone
+import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.interfaces.overview.OverviewData
 import app.aaps.core.interfaces.overview.graph.OverviewDataCache
+import app.aaps.core.interfaces.stats.TddCalculator
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.interfaces.workflow.CalculationSignalsEmitter
 import app.aaps.core.interfaces.workflow.CalculationWorkflow
@@ -10,13 +17,19 @@ import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -43,6 +56,8 @@ internal class HistoryViewModelTest {
     @Mock private lateinit var signals: CalculationSignalsEmitter
     @Mock private lateinit var overviewData: OverviewData
     @Mock private lateinit var cache: OverviewDataCache
+    @Mock private lateinit var persistenceLayer: PersistenceLayer
+    @Mock private lateinit var tddCalculator: TddCalculator
 
     private val dispatcher = StandardTestDispatcher()
     private lateinit var sut: HistoryViewModel
@@ -59,7 +74,25 @@ internal class HistoryViewModelTest {
         whenever(historyScope.overviewData).thenReturn(overviewData)
         // runCalculation() clears the cache first, so the old window is not drawn under the new date.
         whenever(historyScope.cache).thenReturn(cache)
-        sut = HistoryViewModel(historyScope, calculationWorkflow, dateUtil, graphViewModelFactory)
+        sut = newViewModel()
+    }
+
+    private val created = mutableListOf<HistoryViewModel>()
+
+    private fun newViewModel() =
+        HistoryViewModel(historyScope, calculationWorkflow, dateUtil, graphViewModelFactory, persistenceLayer, tddCalculator)
+            .also { created += it }
+
+    /** The day summary is counted on a real thread. It must be over before the test Main dispatcher goes away. */
+    private fun finishViewModels() = created.forEach { viewModel ->
+        val job = viewModel.viewModelScope.coroutineContext.job
+        viewModel.viewModelScope.cancel()
+        val deadline = System.nanoTime() + 10_000_000_000L
+        while (!job.isCompleted && System.nanoTime() < deadline) {
+            dispatcher.scheduler.advanceUntilIdle()
+            Thread.sleep(1)
+        }
+        check(job.isCompleted) { "A coroutine of the view model did not end" }
     }
 
     // Some tests below pin a zone with daylight saving time. MidnightTime reads the JVM default.
@@ -67,6 +100,7 @@ internal class HistoryViewModelTest {
 
     @AfterEach
     fun tearDown() {
+        finishViewModels()
         Dispatchers.resetMain()
         TimeZone.setDefault(originalZone)
         SystemTimeZone.invalidate()
@@ -94,7 +128,7 @@ internal class HistoryViewModelTest {
         whenever(historyScope.overviewData).thenReturn(window)
         whenever(dateUtil.now()).thenReturn(now)
         whenever(dateUtil.dateString(any())).thenReturn("date")
-        return HistoryViewModel(historyScope, calculationWorkflow, dateUtil, graphViewModelFactory)
+        return newViewModel()
     }
 
     /** Where a window for [date] must start: its local midnight plus the nudge. */
@@ -204,6 +238,74 @@ internal class HistoryViewModelTest {
         advanceUntilIdle()
 
         verify(cache).reset()
+    }
+
+    private fun midnightIn(date: LocalDate): Long = date.atStartOfDay(ZoneId.of(PRAGUE)).toInstant().toEpochMilli()
+
+    private fun reading(timestamp: Long, mgdl: Double) = GV(
+        timestamp = timestamp,
+        raw = null,
+        value = mgdl,
+        trendArrow = TrendArrow.NONE,
+        noise = null,
+        sourceSensor = SourceSensor.UNKNOWN
+    )
+
+    private fun loadedSummary(vm: HistoryViewModel): HistoryDaySummary =
+        runBlocking { withTimeout(10_000) { vm.summary.filterNotNull().first() } }
+
+    @Test
+    fun `the summary of a past day counts the whole day`() {
+        pinPrague()
+        val day = LocalDate.of(2026, 10, 13)
+        runBlocking {
+            whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any()))
+                .thenReturn(listOf(reading(midnightIn(day), 100.0), reading(midnightIn(day) + 300_000, 250.0)))
+            whenever(tddCalculator.calculateInterval(any(), any(), any()))
+                .thenReturn(TDD(timestamp = midnightIn(day), totalAmount = 31.2))
+        }
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        val vm = viewModelAt(noonIn(day.plusDays(1)), FakeOverviewData())
+
+        vm.previousWindow()
+        val summary = loadedSummary(vm)
+
+        verifyBlocking(tddCalculator) { calculateInterval(midnightIn(day), midnightIn(day.plusDays(1)), true) }
+        assertThat(summary.insulin).isEqualTo(31.2)
+        assertThat(summary.glucose.tir.inRange).isWithin(0.1).of(50.0)
+        assertThat(summary.glucose.averageMgdl).isEqualTo(175.0)
+        assertThat(summary.hours).isEqualTo(24)
+    }
+
+    @Test
+    fun `the summary of today ends now`() {
+        pinPrague()
+        val today = LocalDate.of(2026, 10, 14)
+        runBlocking { whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any())).thenReturn(emptyList()) }
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        val vm = viewModelAt(noonIn(today), FakeOverviewData())
+
+        val summary = loadedSummary(vm)
+
+        verifyBlocking(tddCalculator) { calculateInterval(midnightIn(today), noonIn(today), true) }
+        assertThat(summary.insulin).isNull()
+        assertThat(summary.glucose.readingCount).isEqualTo(0)
+        assertThat(summary.hours).isEqualTo(12)
+    }
+
+    @Test
+    fun `a database error leaves the summary empty`() {
+        pinPrague()
+        runBlocking {
+            whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any()))
+                .thenThrow(IllegalStateException("Database unavailable"))
+        }
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+
+        val summary = loadedSummary(viewModelAt(noonIn(LocalDate.of(2026, 10, 14)), FakeOverviewData()))
+
+        assertThat(summary.glucose.readingCount).isEqualTo(0)
+        assertThat(summary.insulin).isNull()
     }
 
     private companion object {

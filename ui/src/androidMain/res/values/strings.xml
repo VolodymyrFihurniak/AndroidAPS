@@ -290,6 +290,10 @@
     <string name="history_now">Now</string>
     <string name="a11y_history_previous_window">Previous window</string>
     <string name="a11y_history_next_window">Next window</string>
+    <!-- autoISF build: the day summary on the History screen -->
+    <string name="history_no_value" translatable="false">—</string>
+    <string name="history_loading_value" translatable="false">…</string>
+    <string name="history_coverage" comment="Warning that readings cover only part of the shown day. %1$d=hours with readings, %2$d=hours of the day that have passed">Glucose data for only %1$d of %2$d hours</string>
     <string name="additional_ecarbs">Add eCarbs</string>
     <string name="calculator_options">Calculator Options</string>
     <string name="use_bg">Use BG</string>
