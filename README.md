@@ -435,6 +435,21 @@ on a phone yet; the screenshot tests draw them.
   COB), and so do the carb types (Normal, Some fat, Fatty). The calculation is not changed.
 - **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
 
+### Test devices (not tested on a phone)
+For trying the app on a phone without a sensor and a pump. They are temporary.
+* **Test pump (no insulin)** in Configuration > Pump: a virtual pump whose reservoir and battery go down and fill up
+  again on their own.
+* **Test sensor (made up data)** in Configuration > BG Source: a reading every 5 minutes and, on the first start, the
+  24 hours before. Its settings choose what it shows: a day with meals, stable, high, low or signal lost. The curve does
+  not react to insulin or carbs.
+* The test sensor is in the list only while the test pump or the virtual pump is selected. With a real pump it is off.
+  After a switch to a real pump the loop stays off for 24 hours after the last made up reading, and a bolus is not
+  possible for 15 minutes.
+* Made up readings are not sent to Nightscout, xDrip+ and Tidepool. Boluses, carbs and temp basals of the test pump are
+  sent like those of the virtual pump, so do not connect the test app to your real Nightscout site.
+* `./gradlew :app:assembleFullRelease -PaapsTestApp` builds the app as "AAPS Test" with its own id
+  `info.nightscout.androidaps.test`. It installs next to the real AAPS and does not touch its data.
+
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
   password was set, and the bolus protection while the settings had none, without telling. Now each
