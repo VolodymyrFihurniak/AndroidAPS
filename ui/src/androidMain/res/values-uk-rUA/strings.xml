@@ -309,6 +309,28 @@
     <string name="permission_nav_label">Дозволи</string>
     <!--    TDD Cycle Pattern -->
     <string name="stats_tab_cycle" comment="Short tab label on the Statistics screen. The tab shows daily insulin totals laid over 28-day cycles (TDD Cycle Pattern).">Цикл</string>
+    <!-- autoISF build: statistics on one page -->
+    <string name="stats_period_days" comment="%1$d=number of days shown on the Statistics page: 7, 14, 30 or 90">%1$d днів</string>
+    <string name="stats_for_days" comment="Line under a card title on the Statistics page. %1$d=number of days: 7, 14, 30 or 90">за %1$d днів</string>
+    <string name="stats_in_range_title" comment="Card title. %1$s=lower glucose value, %2$s=upper glucose value. Example: Time in range 3.9–10.0">Час у діапазоні %1$s–%2$s</string>
+    <string name="stats_percent_whole" comment="%1$d=share of glucose readings in range, a whole number. Example: 74%">%1$d%%</string>
+    <string name="stats_band_very_high" comment="Name of a glucose band, the highest one">Дуже високо</string>
+    <string name="stats_band_high" comment="Name of a glucose band above the range">Високо</string>
+    <string name="stats_band_in_range" comment="Name of the glucose band that is the target range">У діапазоні</string>
+    <string name="stats_band_low" comment="Name of a glucose band below the range">Низько</string>
+    <string name="stats_band_very_low" comment="Name of a glucose band, the lowest one">Дуже низько</string>
+    <string name="stats_coverage" comment="Warning that readings cover only part of the period. %1$d=days with readings, %2$d=days of the period">Дані глюкози є лише за %1$d з %2$d днів</string>
+    <string name="stats_load_failed">Не вдалося завантажити дані глюкози.</string>
+    <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Середня ГК, %1$s</string>
+    <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
+    <string name="stats_insulin_per_day">Інсулін на добу</string>
+    <string name="stats_insulin_average" comment="%1$s=average insulin a day with its unit, for example 36.80 U. %2$d=number of days that have data">У середньому %1$s, днів із даними: %2$d</string>
+    <string name="stats_insulin_chart" comment="Spoken description of a bar chart">Графік інсуліну по днях</string>
+    <string name="stats_no_insulin">Немає даних інсуліну за цей період.</string>
+    <string name="stats_link_tir_days" comment="Link and page title">Час у діапазоні по днях</string>
+    <string name="stats_link_insulin_days" comment="Link and page title">Інсулін по днях</string>
+    <string name="stats_link_agp" comment="Link and page title. AGP=Ambulatory Glucose Profile">Профіль доби (AGP)</string>
+    <string name="stats_link_cycle" comment="Link and page title: daily insulin totals laid over 28-day cycles">Цикл за тижнями</string>
     <string name="cycle_offset">Зсув циклу</string>
     <string name="raw_tdd">Необроблена TDD</string>
     <string name="cleaned_tdd">Очищена TDD</string>

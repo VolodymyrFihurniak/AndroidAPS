@@ -2,6 +2,7 @@ package app.aaps.ui.compose.stats
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -20,25 +19,23 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsCard
 import app.aaps.core.ui.compose.AapsSpacing
@@ -46,18 +43,16 @@ import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
-import app.aaps.ui.compose.stats.viewmodels.StatsTab
+import app.aaps.ui.compose.stats.viewmodels.StatsDetail
 import app.aaps.ui.compose.stats.viewmodels.StatsUiState
 import app.aaps.ui.compose.stats.viewmodels.StatsViewModel
-import kotlinx.coroutines.launch
 
 /**
- * Composable screen displaying statistics in four tabs: Insulin (TDD), Time in range (TIR and Dexcom TIR),
- * Glucose (AGP and the glucose pentagon) and Cycle (the TDD cycle pattern).
+ * Composable screen displaying statistics. It opens on an overview of the last days (autoISF build), with
+ * links to four pages: insulin (TDD), time in range (TIR and Dexcom TIR), glucose (AGP and the glucose
+ * pentagon) and the TDD cycle pattern.
  *
- * Tabs, not one long list: the sections are read one at a time, and only the tab on screen is
- * calculated. Four, not one per section: Material says to avoid more than four fixed tabs, and the
- * sections in one tab are read together. The screen opens on the tab used last.
+ * Only the page on screen is calculated.
  *
  * @param viewModel ViewModel containing all statistics state and business logic
  * @param onNavigateBack Callback when back navigation is requested
@@ -75,19 +70,19 @@ fun StatsScreen(
         }
     }
 
-    val pagerState = rememberPagerState(initialPage = state.selectedTab.ordinal) { StatsTab.entries.size }
-    val scope = rememberCoroutineScope()
-    // A swipe and a tap on a tab both end on a settled page
-    LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.settledPage }.collect { viewModel.selectTab(StatsTab.entries[it]) }
-    }
+    val detail = state.detail
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = detail != null,
+        onBackCompleted = viewModel::closeDetail
+    )
 
     Scaffold(
         topBar = {
             AapsTopAppBar(
-                title = { Text(stringResource(CoreUiStrings.statistics)) },
+                title = { Text(detail?.title() ?: stringResource(CoreUiStrings.statistics)) },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(onClick = if (detail == null) onNavigateBack else viewModel::closeDetail) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(CoreUiStrings.back)
@@ -97,30 +92,25 @@ fun StatsScreen(
             )
         }
     ) { paddingValues ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            PrimaryTabRow(selectedTabIndex = pagerState.currentPage) {
-                StatsTab.entries.forEachIndexed { index, tab ->
-                    Tab(
-                        selected = pagerState.currentPage == index,
-                        onClick = { scope.launch { pagerState.animateScrollToPage(index) } },
-                        text = { Text(text = tab.label(), maxLines = 2, textAlign = TextAlign.Center) }
+            when (detail) {
+                null                      -> StatsPage {
+                    StatsOverview(
+                        state = state,
+                        onSelectPeriod = viewModel::selectPeriod,
+                        onOpen = viewModel::openDetail,
+                        onRetry = viewModel::retryOverview
                     )
                 }
-            }
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize()
-            ) { page ->
-                when (StatsTab.entries[page]) {
-                    StatsTab.INSULIN       -> InsulinTab(state, viewModel)
-                    StatsTab.TIME_IN_RANGE -> TimeInRangeTab(state)
-                    StatsTab.GLUCOSE       -> GlucoseTab(state, viewModel)
-                    StatsTab.CYCLE         -> CycleTab(state, viewModel)
-                }
+
+                StatsDetail.INSULIN       -> InsulinPage(state, viewModel)
+                StatsDetail.TIME_IN_RANGE -> TimeInRangePage(state)
+                StatsDetail.GLUCOSE       -> GlucosePage(state, viewModel)
+                StatsDetail.CYCLE         -> CyclePage(state, viewModel)
             }
         }
     }
@@ -134,16 +124,17 @@ fun StatsScreen(
     }
 }
 
+/** The title of a page is the text of the link that opens it. */
 @Composable
-private fun StatsTab.label(): String = when (this) {
-    StatsTab.INSULIN       -> stringResource(CoreUiStrings.insulin_label)
-    StatsTab.TIME_IN_RANGE -> stringResource(CoreUiStrings.tir)
-    StatsTab.GLUCOSE       -> stringResource(CoreUiStrings.glucose)
-    StatsTab.CYCLE         -> stringResource(UiStrings.stats_tab_cycle)
+private fun StatsDetail.title(): String = when (this) {
+    StatsDetail.INSULIN       -> stringResource(UiStrings.stats_link_insulin_days)
+    StatsDetail.TIME_IN_RANGE -> stringResource(UiStrings.stats_link_tir_days)
+    StatsDetail.GLUCOSE       -> stringResource(UiStrings.stats_link_agp)
+    StatsDetail.CYCLE         -> stringResource(UiStrings.stats_link_cycle)
 }
 
 @Composable
-private fun InsulinTab(state: StatsUiState, viewModel: StatsViewModel) {
+private fun InsulinPage(state: StatsUiState, viewModel: StatsViewModel) {
     StatsPage {
         StatsSection(
             title = stringResource(CoreUiStrings.tdd),
@@ -177,9 +168,9 @@ private fun InsulinTab(state: StatsUiState, viewModel: StatsViewModel) {
     }
 }
 
-/** A tab of its own: 168 days of TDD, so it is calculated only when this tab is opened. */
+/** A page of its own: 168 days of TDD, so it is calculated only when this page is opened. */
 @Composable
-private fun CycleTab(state: StatsUiState, viewModel: StatsViewModel) {
+private fun CyclePage(state: StatsUiState, viewModel: StatsViewModel) {
     StatsPage {
         StatsSection(title = stringResource(CoreUiStrings.tdd_cycle_pattern)) {
             // Progress indicator (visible while still loading)
@@ -228,7 +219,7 @@ private fun CycleTab(state: StatsUiState, viewModel: StatsViewModel) {
 }
 
 @Composable
-private fun TimeInRangeTab(state: StatsUiState) {
+private fun TimeInRangePage(state: StatsUiState) {
     StatsPage {
         StatsSection(title = stringResource(CoreUiStrings.tir)) {
             Crossfade(
@@ -274,7 +265,7 @@ private fun TimeInRangeTab(state: StatsUiState) {
 }
 
 @Composable
-private fun GlucoseTab(state: StatsUiState, viewModel: StatsViewModel) {
+private fun GlucosePage(state: StatsUiState, viewModel: StatsViewModel) {
     StatsPage {
         StatsSection(title = stringResource(UiStrings.agp)) {
             AGPStats(
@@ -300,7 +291,7 @@ private fun GlucoseTab(state: StatsUiState, viewModel: StatsViewModel) {
     }
 }
 
-/** One tab: its sections, scrolling on their own. */
+/** One page: its sections, scrolling on their own. */
 @Composable
 private fun StatsPage(content: @Composable ColumnScope.() -> Unit) {
     Column(

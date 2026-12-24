@@ -62,4 +62,4 @@ drawing and the way to reach a screen change.
 - [x] Settings grouped, each row shows its current value.
 - [ ] Journal as one list with filter chips; delete and "show removed" keep working.
 - [ ] History with a date bar and a day summary.
-- [ ] Statistics as one page with a period choice; AGP and cycle open from it.
+- [x] Statistics as one page with a period choice; AGP and cycle open from it.

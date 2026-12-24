@@ -505,6 +505,10 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed.
 
 - **Settings** stand in three groups: *Treatment*, *Devices and data*, *App*. Under most headings is the current value,
   for example the highest bolus and carbs, or the kind of bolus protection.
+- **Statistics** is one page for the last 7, 14, 30 or 90 days: time in range (3.9 to 10 mmol/l) with five bands,
+  mean glucose, GMI and insulin per day. It says when the glucose readings cover only part of the period. The old
+  four tabs are now pages linked from it: time in range by day, insulin by day, daily profile (AGP) and cycle by
+  weeks. The screen remembers the chosen number of days.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

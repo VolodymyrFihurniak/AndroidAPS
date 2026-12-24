@@ -12,6 +12,7 @@ import app.aaps.core.data.model.EB
 import app.aaps.core.data.model.EPS
 import app.aaps.core.data.model.TB
 import app.aaps.core.data.model.TDD
+import app.aaps.core.data.time.T
 import app.aaps.core.data.ue.Action
 import app.aaps.core.data.ue.Sources
 import app.aaps.core.interfaces.concurrent.aapsIoDispatcher
@@ -25,7 +26,6 @@ import app.aaps.core.interfaces.stats.TddCalculator
 import app.aaps.core.interfaces.stats.TirCalculator
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.keys.IntNonKey
-import app.aaps.core.keys.StringNonKey
 import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.ui.compose.stats.AgpStatsData
@@ -102,59 +102,118 @@ class StatsViewModel(
     private var tddLoadJob: Job? = null
 
     /**
-     * Tabs whose numbers were calculated since the screen was last started. Only the tab on screen is
-     * calculated: the screen used to compute everything on open, 90 days of AGP included.
+     * Pages whose numbers were calculated since the screen was last started, `null` for the overview.
+     * Only the page on screen is calculated: the screen used to compute everything on open, 90 days of
+     * AGP included.
      */
-    private val loadedTabs = mutableSetOf<StatsTab>()
+    private val loaded = mutableSetOf<StatsDetail?>()
+
+    private var periodGlucoseJob: Job? = null
+    private var periodTddJob: Job? = null
 
     init {
-        val savedTab = StatsTab.entries.firstOrNull { it.name == preferences.get(StringNonKey.StatsTab) } ?: StatsTab.entries.first()
+        val savedPeriod = preferences.get(IntNonKey.StatsPeriodDays).takeIf { it in STATS_PERIOD_DAYS }
         _uiState.update {
             it.copy(
-                selectedTab = savedTab,
+                periodDays = savedPeriod ?: IntNonKey.StatsPeriodDays.defaultValue,
                 tddCycleOffset = preferences.get(IntNonKey.TddCycleOffset)
             )
         }
         observeTddInputs()
     }
 
-    /** The screen is shown again: recalculate the tab on screen, and the others when they are opened. */
+    /** The screen is shown again: recalculate the page on screen, and the others when they are opened. */
     fun onStart() {
-        loadedTabs.clear()
-        loadTab(uiState.value.selectedTab)
+        loaded.clear()
+        load(uiState.value.detail)
     }
 
-    /** The user opened [tab]. It is remembered, so the screen opens on it next time. */
-    fun selectTab(tab: StatsTab) {
-        if (tab != uiState.value.selectedTab) {
-            preferences.put(StringNonKey.StatsTab, tab.name)
-            _uiState.update { it.copy(selectedTab = tab) }
-        }
-        if (tab !in loadedTabs) loadTab(tab)
+    /** The user chose how many [days] the overview shows. It is remembered for the next time. */
+    fun selectPeriod(days: Int) {
+        if (days == uiState.value.periodDays && null in loaded) return
+        preferences.put(IntNonKey.StatsPeriodDays, days)
+        _uiState.update { it.copy(periodDays = days) }
+        load(null)
     }
 
-    private fun loadTab(tab: StatsTab) {
-        loadedTabs += tab
-        when (tab) {
-            StatsTab.INSULIN       -> loadTddStats()
+    /** The user opened one of the pages linked from the overview. */
+    fun openDetail(detail: StatsDetail) {
+        _uiState.update { it.copy(detail = detail) }
+        if (detail !in loaded) load(detail)
+    }
 
-            // 168 days of TDD: calculated once, the first time the tab is opened, and kept after that
-            StatsTab.CYCLE         ->
+    /** Back from a page to the overview. */
+    fun closeDetail() {
+        _uiState.update { it.copy(detail = null) }
+        if (null !in loaded) load(null)
+    }
+
+    fun retryOverview() = load(null)
+
+    private fun load(detail: StatsDetail?) {
+        loaded += detail
+        when (detail) {
+            null                      -> {
+                loadPeriodGlucose(uiState.value.periodDays)
+                loadPeriodTdd(uiState.value.periodDays)
+            }
+
+            StatsDetail.INSULIN       -> loadTddStats()
+
+            // 168 days of TDD: calculated once, the first time the page is opened, and kept after that
+            StatsDetail.CYCLE         ->
                 if (uiState.value.tddCycleEntries.isEmpty() && cycleLoadJob?.isActive != true) {
                     _uiState.update { it.copy(tddCycleLoading = true, tddCycleProgress = 0f) }
                     loadCyclePatternData()
                 }
 
-            StatsTab.TIME_IN_RANGE -> {
+            StatsDetail.TIME_IN_RANGE -> {
                 loadTirStats()
                 loadDexcomTirStats()
             }
 
             // The glucose pentagon is drawn from the Dexcom TIR numbers
-            StatsTab.GLUCOSE       -> {
+            StatsDetail.GLUCOSE       -> {
                 loadAgpStats(uiState.value.agpRange)
                 loadDexcomTirStats()
             }
+        }
+    }
+
+    /** Time in range, mean glucose and GMI of the last [days], counted 3.9 to 10 mmol/l. */
+    private fun loadPeriodGlucose(days: Int) {
+        periodGlucoseJob?.cancel()
+        _uiState.update { it.copy(periodGlucose = null, periodGlucoseLoading = true, periodGlucoseError = false) }
+        periodGlucoseJob = viewModelScope.launch {
+            try {
+                val data = withContext(aapsIoDispatcher) {
+                    val endTime = dateUtil.now()
+                    val readings = persistenceLayer.getBgReadingsDataFromTimeToTime(endTime - T.days(days.toLong()).msecs(), endTime, true)
+                    calculateAgpStatsData(
+                        readings = readings,
+                        lowMgdl = Constants.STATS_RANGE_LOW_MMOL * Constants.MMOLL_TO_MGDL,
+                        highMgdl = Constants.STATS_RANGE_HIGH_MMOL * Constants.MMOLL_TO_MGDL
+                    )
+                }
+                _uiState.update { it.copy(periodGlucose = data, periodGlucoseLoading = false) }
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (_: Exception) {
+                _uiState.update { it.copy(periodGlucoseLoading = false, periodGlucoseError = true) }
+            }
+        }
+    }
+
+    /** Insulin of each day in the last [days] that has data, and their average. */
+    private fun loadPeriodTdd(days: Int) {
+        periodTddJob?.cancel()
+        _uiState.update { it.copy(periodTddLoading = true) }
+        periodTddJob = viewModelScope.launch {
+            val data = withContext(aapsIoDispatcher) {
+                val tdds = tddCalculator.calculate(days.toLong(), allowMissingDays = true)
+                TddStatsData(tdds = tdds, averageTdd = tddCalculator.averageTDD(tdds), todayTdd = null)
+            }
+            _uiState.update { it.copy(periodTdd = data, periodTddLoading = false) }
         }
     }
 
@@ -184,9 +243,23 @@ class StatsViewModel(
         )
             .debounce(TDD_RELOAD_DEBOUNCE_MS)
             .onEach {
-                // Recalculated now only when on screen; otherwise when the Insulin tab is opened next time
-                if (uiState.value.selectedTab == StatsTab.INSULIN) loadTddStats()
-                else loadedTabs -= StatsTab.INSULIN
+                // Recalculated now only when on screen; otherwise when the overview or the insulin page is shown next
+                when (uiState.value.detail) {
+                    null                -> {
+                        loadPeriodTdd(uiState.value.periodDays)
+                        loaded -= StatsDetail.INSULIN
+                    }
+
+                    StatsDetail.INSULIN -> {
+                        loadTddStats()
+                        loaded -= null
+                    }
+
+                    else                -> {
+                        loaded -= null
+                        loaded -= StatsDetail.INSULIN
+                    }
+                }
             }
             .launchIn(viewModelScope)
     }
@@ -390,15 +463,19 @@ class StatsViewModel(
         uel.log(Action.STAT_RESET, Sources.Stats)
         viewModelScope.launch {
             persistenceLayer.clearCachedTddData(0)
+            loaded -= null
             loadTddStats()
         }
     }
 }
 
+/** autoISF build: how many days the overview of the Statistics screen can show. */
+internal val STATS_PERIOD_DAYS = listOf(7, 14, 30, 90)
+
 /**
- * The tabs of the Statistics screen. Each one groups the sections about one subject.
+ * autoISF build: the pages linked from the overview of the Statistics screen. Each one groups the sections about one subject.
  */
-enum class StatsTab {
+enum class StatsDetail {
 
     INSULIN,
     TIME_IN_RANGE,
@@ -411,7 +488,14 @@ enum class StatsTab {
  */
 @Immutable
 data class StatsUiState(
-    val selectedTab: StatsTab = StatsTab.INSULIN,
+    /** The page on screen, `null` for the overview. */
+    val detail: StatsDetail? = null,
+    val periodDays: Int = 14,
+    val periodGlucose: AgpStatsData? = null,
+    val periodGlucoseLoading: Boolean = true,
+    val periodGlucoseError: Boolean = false,
+    val periodTdd: TddStatsData? = null,
+    val periodTddLoading: Boolean = true,
     val tddStatsData: TddStatsData? = null,
     val agpStatsData: AgpStatsData? = null,
     val agpRange: AgpStatsRange = AgpStatsRange.TODAY,
