@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: 'What to run: all, or some of apk unit walk device'
+        description: 'What to run: all, or some of apk unit walk device side'
         default: all
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
         run: |
           P="$INPUT"
           [ -n "$P" ] || P=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[parts: \([a-z ]*\)\].*/\1/p' | head -1)
-          case "$P" in ''|all) P="apk unit walk device" ;; esac
+          case "$P" in ''|all) P="apk unit walk device side" ;; esac
           P=$(printf '%s' "$P" | tr -cd 'a-z ')
           echo "parts= $P " >> "$GITHUB_OUTPUT"
 
@@ -192,4 +192,28 @@ jobs:
           tail -c 300000 out/run.log > out/run-tail.log; rm out/run.log
           cat out/summary.txt
           bash .github/mock-devices/push.sh device-${{ matrix.shard }}
+          exit $RC
+
+  # The test app next to an app with the id of the real AAPS and another signature, as on the phone of the user
+  side:
+    needs: [plan, apk]
+    if: ${{ contains(needs.plan.outputs.parts, ' side ') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the APKs
+        run: |
+          gh run download ${{ github.run_id }} -n aaps-test-apk -R "$GITHUB_REPOSITORY"
+          RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=device-apks&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$RUN" -n device-apks -D real -R "$GITHUB_REPOSITORY"
+      - name: Start the emulator
+        run: bash .github/mock-devices/emulator.sh "system-images;android-35;google_apis;x86_64"
+      - name: Install both
+        run: |
+          mkdir -p out
+          set +e
+          bash .github/mock-devices/side.sh real/full/debug/app-full-debug.apk aaps-test.apk > out/summary.txt 2>&1; RC=$?
+          cat out/summary.txt
+          bash .github/mock-devices/push.sh side
           exit $RC

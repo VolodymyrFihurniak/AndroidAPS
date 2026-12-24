@@ -135,6 +135,9 @@ android {
 
 
     sourceSets {
+        // autoISF build: the test app gives up the permission that the real AAPS on the phone owns
+        if (testApp) getByName("release") { manifest.srcFile("src/testApp/AndroidManifest.xml") }
+
         getByName("aapsclient2") { kotlin.directories.add("src/aapsclient/kotlin") }
         getByName("aapsclient3") { kotlin.directories.add("src/aapsclient/kotlin") }
 

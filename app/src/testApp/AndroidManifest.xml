@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  autoISF build: only for -PaapsTestApp, on top of the manifest of the full app. The real AAPS on the same phone owns this
+  signature permission. Android does not install a second app that declares it with another signature. It protects only
+  the receiver for watch data from AAPSClient, and that data is for the real AAPS, so the test app has neither.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="app.aaps.weardata.permission"
+        tools:node="remove" />
+
+    <permission
+        android:name="app.aaps.weardata.permission"
+        tools:node="remove" />
+
+    <application>
+        <receiver
+            android:name="app.aaps.plugins.sync.wear.receivers.WearDataReceiver"
+            tools:node="remove" />
+    </application>
+</manifest>
