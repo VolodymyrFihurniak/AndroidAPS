@@ -138,7 +138,8 @@ class ScreenDriver(private val device: UiDevice) {
             // Back, not a scrim tap: the tap goes to the scrim node centre, which is ON the sheet once it is
             // tall enough (see AbstractDanaEmulatorUiTest). The find guards it, so Back needs a sheet to be up.
             runCatching { if (device.findObject(byDesc("Close sheet")) != null) device.pressBack() }
-            if (device.findObject(byDesc("Open navigation")) != null) return
+            // autoISF build: the overview is the bottom bar with no Back arrow over it
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return
             device.waitForIdle(IDLE_MS)
         }
         error("Overview never appeared within ${timeout}ms")

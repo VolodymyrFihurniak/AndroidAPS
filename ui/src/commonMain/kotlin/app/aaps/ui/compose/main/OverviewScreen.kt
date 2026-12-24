@@ -29,7 +29,7 @@ import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.loopSheet.LoopActionViewModel
 import app.aaps.ui.compose.maintenance.ImportSource
 import app.aaps.ui.compose.maintenance.MaintenanceViewModel
-import app.aaps.ui.compose.manageSheet.ManageSheetHost
+import app.aaps.ui.compose.manageSheet.ManageActionsHost
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
@@ -160,10 +160,8 @@ fun OverviewScreen(
     }
     val bgQualityBadgeDescription = if (showBgSetup) bgQualityCheck.stateDescription() else null
 
-    val manageSheetState = ManageSheetHost(
+    ManageActionsHost(
         manageViewModel = manageViewModel,
-        isSimpleMode = state.isSimpleMode,
-        onNavigate = onNavigate,
         onActionsError = { comment, title ->
             uiInteraction.runAlarm(comment, title, AlarmSound.BOLUS_ERROR)
         },
@@ -174,7 +172,6 @@ fun OverviewScreen(
         mainViewModel = mainViewModel,
         uiState = state,
         aboutDialogData = if (state.showAboutDialog) mainViewModel.buildAboutDialogData(appName) else null,
-        manageSheetState = manageSheetState,
         manageViewModel = manageViewModel,
         maintenanceViewModel = maintenanceViewModel,
         statusViewModel = statusViewModel,
@@ -201,9 +198,7 @@ fun OverviewScreen(
         onDismissSearchPluginSwitch = { searchViewModel.dismissPluginSwitch() },
         onConfirmSearchHardwarePump = { searchViewModel.confirmHardwarePump() },
         onDismissSearchHardwarePump = { searchViewModel.dismissHardwarePump() },
-        onMenuClick = { mainViewModel.openDrawer() },
         onNavigate = onNavigate,
-        onDrawerClosed = { mainViewModel.closeDrawer() },
         onAboutDialogDismiss = { mainViewModel.setShowAboutDialog(false) },
         onOpenBatteryHelp = if (mainViewModel.showBatteryHelp) ({ mainViewModel.openBatteryHelp() }) else null,
         onMaintenanceSheetDismiss = { mainViewModel.setShowMaintenanceSheet(false) },
@@ -230,7 +225,8 @@ fun OverviewScreen(
         objectivesProgressDescription = objectivesProgressDescription,
         permissionsMissing = permState.hasAnyMissing,
         onPermissionsClick = { permissionsViewModel.showSheet() },
-        // Toolbar
+        bgSourcePlugin = bgSourcePlugin?.takeIf { it.hasComposeContent() },
+        // autoISF build: the glucose source for "Manage", and the shortcuts for the "Add" sheet
         quickLaunchItems = quickLaunchItems,
         onQuickLaunchActionClick = onQuickLaunchActionClick,
         calcProgress = calcProgress,

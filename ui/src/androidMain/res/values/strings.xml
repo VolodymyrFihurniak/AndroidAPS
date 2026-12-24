@@ -505,6 +505,21 @@
     <string name="tile_iob_bolus" comment="The part of the insulin on board that comes from boluses. %1$s=amount with unit. Example: bolus 1.80 U">bolus %1$s</string>
     <string name="tile_carbs_active">active</string>
     <string name="tile_carbs_needed" comment="Carbs the loop asks for. %1$s=amount with unit. Example: 15 g needed">%1$s needed</string>
+    <!-- autoISF build: the Add sheet -->
+    <string name="add_bolus_sub" comment="Under the Bolus card of the Add sheet, a few words">enter a dose</string>
+    <string name="add_carbs_sub" comment="Under the Carbs card of the Add sheet: carbs are only recorded, no insulin is given">no insulin</string>
+    <string name="add_calculator" comment="Card of the Add sheet that opens the bolus wizard, keep it short">Calculator</string>
+    <string name="add_calculator_sub" comment="Under the Calculator card of the Add sheet">work out a dose</string>
+    <string name="add_temp_target" comment="Card of the Add sheet, keep it short">Temp target</string>
+    <string name="add_temp_target_sub" comment="Under the Temp target card of the Add sheet: the usual reasons for a temporary target">meal, sport, hypo</string>
+    <string name="add_care">Care and records</string>
+    <string name="add_fill" comment="Card of the Add sheet: fill the tube or the cannula of the pump, keep it short, without a slash">Fill cannula</string>
+    <string name="add_shortcuts">My shortcuts</string>
+    <!-- autoISF build: the Manage page and the header -->
+    <string name="a11y_simple_mode">Simple mode</string>
+    <string name="manage_therapy" comment="Title of a group of the Manage page">Therapy</string>
+    <string name="manage_devices" comment="Title of a group of the Manage page">Devices</string>
+    <string name="manage_app" comment="Title of a group of the Manage page: the application itself">App</string>
     <string name="tile_low_insulin">low insulin</string>
     <string name="tile_change_cannula">change cannula</string>
     <string name="tile_cannula_age" comment="Age of the cannula. %1$s=age. Example: cannula 2d3h">cannula %1$s</string>

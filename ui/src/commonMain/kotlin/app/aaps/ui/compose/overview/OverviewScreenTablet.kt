@@ -136,8 +136,8 @@ fun OverviewScreenTablet(
                     onIobChipClick = onIobChipClick,
                     commandsAllowed = commandsAllowed
                 )
-                // The QuickLaunch toolbar is centred over both columns, so this one needs space at its end too,
-                // like the graphs column has
+                // Room at the end, like the graphs column has, so the last card can be scrolled clear of the
+                // buttons that float over the content
                 Spacer(Modifier.height(AapsSpacing.fabClearance + overlaidBarsHeight))
             }
 

@@ -201,7 +201,6 @@ internal class MainViewModelTest {
         // uiState is WhileSubscribed with no collector → stays at the MainUiState() initialValue.
         val state = sut.uiState.value
         assertThat(state.isSimpleMode).isTrue()
-        assertThat(state.isDrawerOpen).isFalse()
         // Null, not DISABLED_LOOP: until something is read from the database the running mode is
         // unknown, and the chip draws that as a question mark rather than claiming the loop is off.
         assertThat(state.runningMode).isNull()

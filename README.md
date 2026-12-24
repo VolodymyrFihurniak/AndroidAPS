@@ -203,7 +203,7 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   its icon), the BG graph and a strip under it. The menu of *Layers* has a switch for each layer (*Predictions*,
   *Parabola*, *GRU*, *Linear*, *IOB*, *COB*, *Basal*, *Activity*) with the colour and the line of the layer, so it is
   the legend too. It stays open while you switch (in simple mode the switches only show what is drawn). The history
-  browser is in the bottom menu. The predictions of the loop are dashed lines in the
+  browser is in the bottom menu and in *Manage*. The predictions of the loop are dashed lines in the
   usual AAPS colours (IOB blue, COB orange, UAM yellow, zero-temp cyan) instead of dots, so the COB
   prediction is no longer mixed up with high readings. The strip under BG holds IOB (U, left axis),
   COB (g, right axis, in its colour), the SMBs and boluses, the insulin activity and, at the bottom,
@@ -229,12 +229,13 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   the graph gets the height. Before, a turned phone showed the old screen with the BG circle and the
   chips. The status (sensor, insulin, cannula, battery) opens from the *Sensor* tile.
 * The bottom menu has **five places that never move**: *Log* (the treatment history), *Statistics*, a *+* in the
-  middle (the treatments sheet, a pill of 56 x 32 dp like the Material indicator), one changing place and *Manage*.
+  middle (the *Add* sheet, a pill of 56 x 32 dp like the Material indicator), one changing place and *Manage* (the
+  menu of the app, see "Redesign, part 3").
   The changing place shows the first of these that applies: a loop request waits, the BG source has a problem,
   permissions are missing, the pump needs setup, objectives are not finished (*Objectives 3/12*), scenes exist; when
   none applies it shows *History*. When the first one goes away, the next one shows up, and nothing else moves. Before,
   the number of buttons depended on how many setup buttons were visible, so the menu rearranged itself when for
-  example the objectives were finished. All of them are in the side menu too. There is no *Home*: the menu belongs to the
+  example the objectives were finished. There is no *Home*: the menu belongs to the
   home screen, so Home did nothing. Every label has one line and one size, and the labels do not follow a system font
   bigger than 100 %, five buttons do not fit then. A label that is still too long gets smaller instead of breaking in the
   middle of a word. The *+* is painted behind a normal icon slot, so its label is on the same line as the others.
@@ -458,12 +459,29 @@ confirmation is changed. The screenshot and size tests draw them.
 Screens only: no dose calculation, limit, PIN or confirmation is changed.
 
 - **Header.** The name of the app, search, and a bell with the number of notifications. The round bell button over the
-  graph is gone. The menu and the settings button stay until part 3.
+  graph is gone. The menu and the settings button go away in part 3.
 - **Tiles** have the same three lines and are grouped: insulin; food, activity and the loop; pump, sensor and profile.
   What left the tiles is in their sheets: the autosens ratio (Loop sheet), the pump model and the age of the insulin
   (pump sheet), the changes over 15 and 40 minutes (BG sheet).
 - **Graph card.** The ranges and *Layers* are in one row, the layer switches are in its menu. The calendar button is
-  gone: the history browser is in the bottom menu, or in the side menu while another item takes its place there.
+  gone: the history browser is in the bottom menu, and in *Manage* when another item takes its place there.
+
+### Redesign, part 3: "Add" and "Manage" (not tested on a phone)
+
+Screens only: no dose calculation, limit, PIN or confirmation is changed. The same actions open the same screens.
+
+- **The + is "Add".** Its sheet has everything that gives insulin or writes a record: your shortcuts and quick
+  wizards at the top, then *Bolus*, *Carbs*, *Calculator* and *Temp target* as large cards, then the pump (temp basal,
+  extended bolus, their cancel buttons, actions of the pump) and *Care and records* (sensor, cannula, battery, BG check,
+  exercise, note, question, announcement). The floating row of shortcuts over the home screen is gone: the shortcuts
+  are in this sheet, and *Change* opens their settings. A long press on a shortcut says what it does.
+- **"Manage" is the only menu.** It is a page over the home screen with *Therapy* (profile, insulin, temp target,
+  quick wizard, automation, scenes, food, profile helper, history browser), *Devices* (pump, BG source, site rotation,
+  clients) and *App* (settings, configuration, maintenance, setup wizard, about, exit). Back, the arrow in the header,
+  or *Manage* again goes back to the home screen.
+- **Gone:** the side menu, its button in the header and the settings button. In simple mode the header still shows the
+  crossed gear, which is not a button now.
+- **Narrow screen or big font:** cards go from two columns to one, so no word is broken.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

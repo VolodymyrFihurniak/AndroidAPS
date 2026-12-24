@@ -142,15 +142,15 @@ class SetupWizardE2ETest {
 
             // ---- additional screens/dialogs: coverage for management surfaces not on the core path ----
             // Done BEFORE enabling the loop, on purpose: once the loop runs, the APS recomputes and churns
-            // the overview, and on the slow CI emulator the "Manage"/quick-launch buttons couldn't be caught
+            // the overview, and on the slow CI emulator the buttons of the bottom bar couldn't be caught
             // in a stable frame within the find timeout. With the loop still off the overview is quiet.
             returnToOverview()            // settle on a clean overview before navigating away
             visitInsulinManagement()      // Manage → Insulin (InsulinManagementScreen/ViewModel/Carousel)
             visitProfileManagement()      // Manage → Profile (profile management screen)
-            openAndCancelBolusWizard()    // Treatments → Bolus wizard → add carbs → CANCEL (edge: no delivery)
-            visitPreferences()            // toolbar Settings → preferences screen + expand a category
-            visitStatistics()             // drawer → Statistics (StatsScreen/ViewModel)
-            visitHistoryBrowser()         // drawer → History browser (treatment history list)
+            openAndCancelBolusWizard()    // Add → Calculator → add carbs → CANCEL (edge: no delivery)
+            visitPreferences()            // Manage → Settings → preferences screen + expand a category
+            visitStatistics()             // bottom bar → Statistics (StatsScreen/ViewModel)
+            visitHistoryBrowser()         // Manage → History browser (treatment history list)
             visitScenes()                 // Manage → Scenes: create via wizard, run, then end it
 
             // Enable Open Loop LAST — after this the loop churns the overview, so do no more navigation.
@@ -296,23 +296,23 @@ class SetupWizardE2ETest {
     // ---- treatments ---------------------------------------------------------------------------
 
     private fun deliverManualBolus(units: String, confirmButtonLabel: String) {
-        openVia("Treatments", expect = "Insulin")      // overview quick-launch → action sheet
-        openVia("Insulin", expect = "+$units")         // "Deliver bolus manually" → bolus dialog
+        openVia("Add", expect = "Calculator")          // the + button → "Add" sheet
+        openVia("enter a dose", expect = "+$units")    // the Bolus card (the home screen has "Bolus" too) → dialog
         click("+$units")                               // quick-add (e.g. +1.0)
         openVia(confirmButtonLabel, expect = "OK")     // confirm button (e.g. "1.00 U") → confirmation
         click("OK")                                    // "Bolus: 1.0 U" confirmation
     }
 
     private fun deliverCarbs(grams: String, confirmButtonLabel: String) {
-        openVia("Treatments", expect = "Carbs")        // overview quick-launch → action sheet
-        openVia("Carbs", expect = "+$grams")           // "Record carbs without insulin" → carbs dialog
+        openVia("Add", expect = "Calculator")          // the + button → "Add" sheet
+        openVia("no insulin", expect = "+$grams")      // the Carbs card → carbs dialog
         click("+$grams")                               // quick-add (e.g. +20)
         openVia(confirmButtonLabel, expect = "OK")     // confirm button (e.g. "20 g") → confirmation
         click("OK")                                    // "Carbs: 20 g" confirmation
     }
 
     private fun activateTempTarget() {
-        openVia("Manage", expect = "Temp Target")      // overview quick-launch → manage sheet
+        openVia("Manage", expect = "Site Rotation")    // bottom bar → Manage page
         openVia("Temp Target", expect = "Activate")    // → temp-target screen
         // The real app seeds default presets (Eating Soon = 90 …) on first run; the test app
         // doesn't, so the screen has no presets and "Activate" applies a temp target at the profile
@@ -333,7 +333,7 @@ class SetupWizardE2ETest {
 
     /** Manage → Insulin: the insulin-management screen (carousel + nickname/peak/DIA editors). */
     private fun visitInsulinManagement() {
-        openVia("Manage", expect = "Site Rotation")    // open the Manage sheet (distinctive marker)
+        openVia("Manage", expect = "Site Rotation")    // open the Manage page (distinctive marker)
         openVia("Insulin settings", expect = "Add new insulin") // → insulin management screen
         returnToOverview()
     }
@@ -392,10 +392,10 @@ class SetupWizardE2ETest {
         returnToOverview()
     }
 
-    /** Treatments → Bolus wizard: open the calculator, add a quick-carb preset, then CANCEL (no delivery). */
+    /** Add → Calculator: open the bolus wizard, add a quick-carb preset, then CANCEL (no delivery). */
     private fun openAndCancelBolusWizard() {
-        openVia("Treatments", expect = "Bolus wizard")
-        openVia("Bolus wizard", expect = correctionHeader()) // → wizard dialog (calculator)
+        openVia("Add", expect = "Calculator")
+        openVia("Calculator", expect = correctionHeader()) // → wizard dialog (calculator)
         click(cakeCarbsTypeLabel())                    // a quick-carb preset → exercises the calculation
         device.waitForIdle(IDLE_MS)
         click("Close")                                 // dismiss WITHOUT delivering — the cancel path
@@ -423,11 +423,12 @@ class SetupWizardE2ETest {
     }
 
     /**
-     * Toolbar Settings → the preferences screen, then sweep top-to-bottom expanding every category and
+     * Manage → Settings, the preferences screen, then sweep top-to-bottom expanding every category and
      * scrolling — this renders all the per-plugin preference controls, the single largest UI surface.
      */
     private fun visitPreferences() {
-        openVia("Settings", expect = "Protection")     // toolbar Settings (desc) → all-preferences screen
+        clickOnManage("Settings")                      // → all-preferences screen
+        assertVisible("Protection")
         repeat(PREF_SWEEPS) {
             runCatching { device.findObject(byDesc("Expand"))?.click() } // expand the topmost collapsed category
             device.waitForIdle(IDLE_MS)
@@ -437,17 +438,16 @@ class SetupWizardE2ETest {
         returnToOverview()
     }
 
-    /** Nav drawer → Statistics (StatsScreen/ViewModel). */
+    /** Bottom bar → Statistics (StatsScreen/ViewModel). */
     private fun visitStatistics() {
-        click("Open navigation"); device.waitForIdle(IDLE_MS) // open the nav drawer
         openVia("Statistics", expect = "Back")                // → statistics screen
         returnToOverview()
     }
 
-    /** Nav drawer → History browser (treatment-history list). */
+    /** Manage → History browser (treatment-history list). */
     private fun visitHistoryBrowser() {
-        click("Open navigation"); device.waitForIdle(IDLE_MS)
-        openVia("History browser", expect = "Back")           // → history browser
+        clickOnManage("History browser")
+        check(device.wait(Until.gone(byText("Site Rotation")), STEP_TIMEOUT)) { "The history browser did not open" }
         returnToOverview()
     }
 
@@ -697,14 +697,32 @@ class SetupWizardE2ETest {
     /** Returns to the overview from any sub-screen/bottom sheet: close a sheet, press Back, until it shows. */
     private fun returnToOverview() {
         repeat(6) {
-            // "Open navigation" is unique to the overview toolbar (sub-screens show "Back"). Don't match
-            // on "LocalProfile1" — the profile/insulin management screens display it too.
-            if (waitForVisible("Open navigation", 1200)) return
+            if (waitForOverview(1200)) return
             dismissBlockingSheetIfPresent()
             device.pressBack()
             device.waitForIdle(IDLE_MS)
         }
-        assertVisible("Open navigation")
+        if (!waitForOverview(STEP_TIMEOUT)) error("The overview did not come back")
+    }
+
+    /**
+     * autoISF build: the overview is the bottom bar with no Back arrow over it (screens and the Manage page have one).
+     * Don't match on "LocalProfile1" — the profile/insulin management screens display it too.
+     */
+    private fun waitForOverview(timeout: Long): Boolean {
+        val end = SystemClock.uptimeMillis() + timeout
+        do {
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return true
+            device.waitForIdle(IDLE_MS)
+        } while (SystemClock.uptimeMillis() < end)
+        return false
+    }
+
+    /** autoISF build: Manage → [card]. Scrolls the page down when the card is below the fold. */
+    private fun clickOnManage(card: String) {
+        openVia("Manage", expect = "Site Rotation")
+        if (!waitForVisible(card, 1500)) runCatching { device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 1f) }
+        click(card)
     }
 
     /** Logs every on-screen text/content-desc under [tag] (chunked; logcat truncates long lines). */

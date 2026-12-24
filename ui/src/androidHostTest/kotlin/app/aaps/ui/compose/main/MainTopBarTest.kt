@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** autoISF build: the header of the main screen: the name of the app, search and the bell. */
+/** autoISF build: the header of the main screen: the name of the app, search and the bell; over a page, Back. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w393dp-h800dp")
@@ -28,20 +28,21 @@ class MainTopBarTest {
 
     private var searchOpened = false
     private var notificationsOpened = 0
+    private var wentBack = 0
 
-    private fun header(searchActive: Boolean = false, notifications: Int = 0) {
+    private fun header(searchActive: Boolean = false, notifications: Int = 0, simple: Boolean = false, page: String? = null) {
         compose.setAapsContent(AapsScreenFixture()) {
             MainTopBar(
-                title = "AAPS",
+                title = page ?: "AAPS",
                 searchUiState = SearchUiState(isSearchActive = searchActive),
-                onMenuClick = {},
-                onPreferencesClick = {},
                 onSearchQueryChange = {},
                 onSearchClear = {},
                 onSearchActiveChange = { searchOpened = it },
                 notificationCount = notifications,
                 highestLevel = if (notifications > 0) NotificationLevel.URGENT else null,
-                onNotificationsClick = { notificationsOpened++ }
+                onNotificationsClick = { notificationsOpened++ },
+                isSimpleMode = simple,
+                onBack = if (page != null) ({ wentBack++ }) else null
             )
         }
     }
@@ -76,5 +77,30 @@ class MainTopBarTest {
         header()
 
         compose.onNodeWithContentDescription("Notifications: 0").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the home screen has no menu button and no settings button`() {
+        header()
+
+        compose.onNodeWithContentDescription("Open navigation").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Settings").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Back").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a page over the home screen has its name and a Back arrow`() {
+        header(page = "Manage")
+
+        compose.onNodeWithText("Manage").assertExists()
+        compose.onNodeWithContentDescription("Back").performClick()
+        assertEquals(1, wentBack)
+    }
+
+    @Test
+    fun `simple mode is marked in the header`() {
+        header(simple = true)
+
+        compose.onNodeWithContentDescription("Simple mode").assertExists()
     }
 }

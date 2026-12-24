@@ -12,12 +12,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
-import app.aaps.core.interfaces.navigation.ElementType
-import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.ui.compose.main.MainNavigationBar
-import app.aaps.ui.compose.quickLaunch.QuickLaunchAction
-import app.aaps.ui.compose.quickLaunch.QuickLaunchToolbar
-import app.aaps.ui.compose.quickLaunch.ResolvedQuickLaunchItem
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
@@ -321,10 +316,9 @@ class OverviewScreenshotTest {
 
     /**
      * autoISF build: the overview with the chrome of the real main screen over it, as MainScreen builds it: the bottom
-     * bar and the quick launch pill 8 dp over the bar. [scrolled] shows the end of
-     * the content, where the last card meets the bars.
+     * bar. [scrolled] shows the end of the content, where the last card meets the bar.
      */
-    private fun renderChrome(name: String, scrolled: Boolean, pill: Boolean) {
+    private fun renderChrome(name: String, scrolled: Boolean) {
         val graph = vm.graphViewModel
         val chips = vm.chipsViewModel
         val manage = vm.manageViewModel
@@ -341,14 +335,6 @@ class OverviewScreenshotTest {
                     isSimpleMode = false,
                     graphViewModel = graph, chipsViewModel = chips, manageViewModel = manage, statusViewModel = status,
                     statusLightsDef = statusLightsDef, onNavigate = {}, onIobChipClick = {}, paddingValues = PaddingValues(bottom = barHeight)
-                )
-                if (pill) QuickLaunchToolbar(
-                    items = listOf(
-                        ResolvedQuickLaunchItem(QuickLaunchAction.StaticAction(ElementType.BOLUS_WIZARD), "Calculator", ElementType.BOLUS_WIZARD.icon()),
-                        ResolvedQuickLaunchItem(QuickLaunchAction.StaticAction(ElementType.QUICK_LAUNCH_CONFIG), "Quick launch", ElementType.QUICK_LAUNCH_CONFIG.icon())
-                    ),
-                    onActionClick = {},
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = barHeight + 8.dp)
                 )
                 val barModifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { if (it.height > 0) barHeightPx = it.height }
                 MainNavigationBar(onManageClick = {}, onTreatmentClick = {}, modifier = barModifier)
@@ -367,10 +353,10 @@ class OverviewScreenshotTest {
     }
 
     @Test @Config(qualifiers = "uk-w393dp-h852dp-port-xxhdpi", fontScale = 1.0f)
-    fun chromeTopLight() { fill(false); renderChrome("20_chrome_top_light", scrolled = false, pill = true) }
+    fun chromeTopLight() { fill(false); renderChrome("20_chrome_top_light", scrolled = false) }
 
     @Test @Config(qualifiers = "uk-w393dp-h852dp-port-night-xxhdpi", fontScale = 1.0f)
-    fun chromeEndDark() { fill(false); dark(); renderChrome("21_chrome_end_dark", scrolled = true, pill = true) }
+    fun chromeEndDark() { fill(false); dark(); renderChrome("21_chrome_end_dark", scrolled = true) }
 
     @Test @Config(qualifiers = "w393dp-h852dp-port-xxhdpi")
     fun portraitDefaultLight() { fill(false); render("01_portrait_default_light", false) }

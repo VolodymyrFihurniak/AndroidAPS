@@ -472,6 +472,21 @@
     <string name="tile_iob_bolus">болюс %1$s</string>
     <string name="tile_carbs_active">активні</string>
     <string name="tile_carbs_needed">потрібно %1$s</string>
+    <!-- autoISF build: the Add sheet -->
+    <string name="add_bolus_sub">ввести дозу</string>
+    <string name="add_carbs_sub">без інсуліну</string>
+    <string name="add_calculator">Калькулятор</string>
+    <string name="add_calculator_sub">порахувати дозу</string>
+    <string name="add_temp_target">Тимч. ціль</string>
+    <string name="add_temp_target_sub">їжа, спорт, гіпо</string>
+    <string name="add_care">Догляд і записи</string>
+    <string name="add_fill">Заповнити канюлю</string>
+    <string name="add_shortcuts">Мої ярлики</string>
+    <!-- autoISF build: the Manage page and the header -->
+    <string name="a11y_simple_mode">Простий режим</string>
+    <string name="manage_therapy">Терапія</string>
+    <string name="manage_devices">Пристрої</string>
+    <string name="manage_app">Застосунок</string>
     <string name="tile_low_insulin">мало інсуліну</string>
     <string name="tile_change_cannula">замінити канюлю</string>
     <string name="tile_cannula_age">канюля %1$s</string>

@@ -45,10 +45,10 @@ drawing and the way to reach a screen change.
 
 ## Stage 3: "Add" and "Manage"
 
-- [ ] "+" opens all actions: bolus, carbs, calculator, temp target, pump actions, care records,
+- [x] "+" opens all actions: bolus, carbs, calculator, temp target, pump actions, care records,
       quick launch shortcuts.
-- [ ] "Manage" is the only menu: therapy, devices, app (the side drawer and the header gear go away).
-- [ ] "Manage" has History: the graph card has no calendar button, and the changing place of the bottom menu
+- [x] "Manage" is the only menu: therapy, devices, app (the side drawer and the header gear go away).
+- [x] "Manage" has History: the graph card has no calendar button, and the changing place of the bottom menu
       does not always show it.
 
 ## Stage 4: carbs dialog and bolus calculator
