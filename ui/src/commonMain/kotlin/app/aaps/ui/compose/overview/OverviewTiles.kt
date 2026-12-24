@@ -33,6 +33,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -430,16 +431,15 @@ private fun BgTile(bgInfo: BgInfoData?, timeAgoText: String, onClick: (() -> Uni
                             modifier = Modifier.padding(start = AapsSpacing.small)
                         )
                     }
+                    // The age and the changes have a line each. On one line they shrank to the smallest text of the
+                    // screen, and with a big font on a narrow phone the changes were not there at all.
+                    FitText(text = timeAgoText, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     FitText(
                         text = stringResource(
-                            UiStrings.bg_tile_age,
-                            timeAgoText,
-                            stringResource(
-                                UiStrings.bg_tile_deltas,
-                                bgInfo.deltaText ?: unknown,
-                                bgInfo.shortAvgDeltaText ?: unknown,
-                                bgInfo.longAvgDeltaText ?: unknown
-                            )
+                            UiStrings.bg_tile_deltas,
+                            bgInfo.deltaText ?: unknown,
+                            bgInfo.shortAvgDeltaText ?: unknown,
+                            bgInfo.longAvgDeltaText ?: unknown
                         ),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -714,7 +714,7 @@ private fun ActivitySheet(
     onOpenTargets: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         ActivitySheetContent(state, commandsAllowed, onToggleMode, onStart, onCancelTarget, onOpenTargets)
     }
 }
@@ -807,7 +807,7 @@ private fun SheetBox(color: Color, content: @Composable ColumnScope.() -> Unit) 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StatusLightsSheet(statusLightsDef: PreferenceSubScreenDef, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)) {
             StatusLightsSettingsContent(statusLightsDef)
         }

@@ -24,6 +24,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -111,7 +112,7 @@ internal const val SHEET_MAX_WAIT_MS = 1_500L
  * The sheet opens when the first state is there. It used to open empty at once and got its content while it was still
  * sliding in; then it could stay at the height of the empty sheet, with only its title over the lower edge of the
  * screen. When the read takes longer than [SHEET_MAX_WAIT_MS] or fails, the empty sheet opens, so a tap always does
- * something.
+ * something. It opens in full height: opened to the half, the button at its end was under the edge of the screen.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -122,7 +123,7 @@ internal fun <T> LoadingSheet(load: suspend () -> T, onDismiss: () -> Unit, body
         value = true
     }
     if (state == null && !waitedEnough) return
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         state?.let { body(it) }
     }
 }
