@@ -37,6 +37,10 @@ case "$SHARD" in
     [ "$(ls $Q/rc | wc -l)" = "$(cat $Q/count)" ] && ! grep -L '^0$' $Q/rc/* | grep -q .
     exit $? ;;
   A|B) FILTER="-e annotation $CAT.Shard$SHARD" ;;
+  # C crashed: its tests build the app several times in one process, and the wizard then opens a data store twice
+  wizard) FILTER="-e class app.aaps.e2e.SetupWizardE2ETest" ;;
+  C-rest) FILTER="-e notClass app.aaps.e2e.SetupWizardE2ETest -e notAnnotation $CAT.ShardA,$CAT.ShardB,$CAT.ShardD" ;;
+  lost-write) FILTER="-e class app.aaps.e2e.DanaRScenarioTest#aLostProfileWriteIsNotDone,app.aaps.e2e.DanaRv2ScenarioTest#aLostProfileWriteIsNotDone" ;;
   C) FILTER="-e notAnnotation $CAT.ShardA,$CAT.ShardB,$CAT.ShardD" ;;
 esac
 RC=1
@@ -46,6 +50,7 @@ for attempt in 1 2 3; do
   adb -s $DEV shell am instrument -w -r $FILTER $RUNNER > $OUT 2>&1
   tail -n 200 $OUT
   adb -s $DEV logcat -d -v time | grep -E "RetryRule: |E2E_|FATAL EXCEPTION" || true
+  adb -s $DEV logcat -d -v time | grep -E "RetryRule: |E2E_" | cut -c1-2500 | head -30 >> $S || true
   adb -s $DEV logcat -d -v time | grep -A45 "FATAL EXCEPTION" | cut -c1-300 | head -100 >> $S || true
   adb -s $DEV exec-out screencap -p > out/last-screen-$attempt.png 2>/dev/null || true
   { echo "attempt $attempt: $(grep -hE '^OK \(|^Tests run|Process crashed|INSTRUMENTATION_FAILED' $OUT | tr '\n' ' ')"; grep -h -A12 "^[0-9]*) " $OUT | head -150; } >> $S
