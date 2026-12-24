@@ -94,7 +94,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
-        with: { java-version: 21, distribution: temurin, cache: gradle }
+        with: { java-version: 21, distribution: temurin }
+      # The loaded libraries are kept also after a failed run, so that the next one asks Maven Central for less
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: libs-${{ matrix.name }}-${{ github.run_id }}
+          restore-keys: |
+            libs-${{ matrix.name }}-
+            setup-java-Linux-x64-gradle-
       - name: Run the tests
         run: |
           mkdir -p ~/.gradle out/screenshots
@@ -109,6 +120,14 @@ jobs:
           cat out/summary.txt | head -150
           bash .github/mock-devices/push.sh ${{ matrix.name }}
           exit $RC
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: libs-${{ matrix.name }}-${{ github.run_id }}
 
   walk:
     needs: [plan, apk]
