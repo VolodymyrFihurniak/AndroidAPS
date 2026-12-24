@@ -60,9 +60,10 @@ class FitTextTest {
 
             val row = compose.onNodeWithTag("row").getUnclippedBoundsInRoot()
             val last = compose.onNodeWithTag("last").getUnclippedBoundsInRoot()
-            // 50 sp of text need at least 50 dp
-            assertThat(row.height.value).isAtLeast(50f * scale)
-            assertThat(last.height.value).isAtLeast(10f * scale)
+            // A line needs at least the size of its font. Android enlarges big fonts less than small ones, so ask it.
+            val (big, small) = with(Density(1f, scale)) { 20.sp.toDp().value to 10.sp.toDp().value }
+            assertThat(row.height.value).isAtLeast(2 * big + small)
+            assertThat(last.height.value).isAtLeast(small)
             assertThat(last.bottom.value).isAtMost(row.bottom.value + 1f)
         }
     }
