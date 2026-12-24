@@ -437,7 +437,7 @@ on a phone yet; the screenshot tests draw them.
 
 ### Test devices (not tested on a phone)
 For trying the app on a phone without a sensor and a pump. They are temporary.
-* **Test pump (no insulin)** in Configuration > Pump: a virtual pump whose reservoir and battery go down and fill up
+* **Test pump** in Configuration > Pump: a virtual pump whose reservoir and battery go down and fill up
   again on their own.
 * **Test sensor (made up data)** in Configuration > BG Source: a reading every 5 minutes and, on the first start, the
   24 hours before. Its settings choose what it shows: a day with meals, stable, high, low or signal lost. The curve does

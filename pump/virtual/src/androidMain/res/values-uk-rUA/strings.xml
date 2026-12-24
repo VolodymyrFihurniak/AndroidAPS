@@ -6,7 +6,7 @@
     <string name="virtual_pump_pump_def">Болюс: крок=%1$s\nПодовжений болюс: [крок=%2$s, тривалість=%3$s хв–%4$s год]\nБазал: крок=%5$s\nTBR: %6$s (крок %7$s), тривалість=%8$s хв–%9$s год\n%10$s</string>
     <string name="description_pump_virtual">Інтеграція для помп, які ще не мають драйвера (відкрита петля)</string>
     <string name="virtualpump_settings">Налаштування віртуальної помпи</string>
-    <string name="test_pump">Тестова помпа (без інсуліну)</string>
+    <string name="test_pump">Тестова помпа</string>
     <string name="description_test_pump">Вигадана помпа для перевірки застосунку. Інсулін не вводить. Резервуар і батарея зменшуються, як у справжньої помпи, і самі поповнюються.</string>
     <string name="test_pump_settings">Налаштування тестової помпи</string>
     <!--    PumpType-->
