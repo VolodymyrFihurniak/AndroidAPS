@@ -466,8 +466,15 @@ def set_system(lang=None, dark=None, font=None, density=None):
     launch()
     time.sleep(8)
     if lang is not None:
-        time.sleep(10)
-        LANG = lang if match(tree(), STR[lang]["open_navigation"]) else "en"
+        # The first start after a reboot is slow, and the sheet with the permissions comes over the main screen
+        for _ in range(60):
+            nodes = tree()
+            if match(nodes, STR[lang]["open_navigation"]) or match(nodes, "Закрити аркуш"):
+                LANG = lang
+                break
+            if match(nodes, STR["en"]["open_navigation"]):
+                break
+            time.sleep(2)
         log("language of the app:", LANG, "| phone:", sh("getprop persist.sys.locale").strip(), sh("settings get system system_locales").strip())
     home()
 
@@ -567,6 +574,45 @@ def step(name, block):
         shot(f"FAILED {name}")
 
 
+def by_english(text):
+    """The label in the language of the app of a text known in English."""
+    for key, value in STR["en"].items():
+        if value == text and STR[LANG].get(key):
+            return STR[LANG][key]
+    return text
+
+
+def ok_if_asked():
+    settle(4)
+    hits = match(tree(), "OK")
+    if hits:
+        tap_node(hits[0])
+        time.sleep(1)
+
+
+def all_options_and_light():
+    """Simple mode off, so that every menu is there, and the light theme, which simple mode does not offer."""
+    home()
+    tap(L("settings"))
+    settle()
+    tap_node(scroll_find(by_english("General")))
+    settle()
+    tap_node(scroll_find(L("pref_title_simple_mode")))
+    ok_if_asked()
+    shot("простий режим вимкнено")
+    home()
+    tap(L("settings"))
+    settle()
+    tap_node(scroll_find(L("appearance")))
+    settle()
+    tap_node(scroll_find(L("pref_title_app_color_scheme")))
+    settle()
+    tap(L("pref_light_theme"))
+    ok_if_asked()
+    home()
+    shot("світла тема")
+
+
 def loop_check():
     """The loop closed on the test devices, a bolus, a temp target, and each scenario of the test sensor."""
     def close_loop():
@@ -649,8 +695,10 @@ def main():
     setup()
     dark, font, density = {"light": (False, 1.0, None), "small": (True, 1.3, 540)}[LOOK]
     set_system(lang="uk", dark=dark, font=font, density=density)
+    if LOOK == "light" and SECTION != "loop":
+        step("all options, light theme", all_options_and_light)
     # The first readings and the first loop run
-    time.sleep(30)
+    time.sleep(20)
     scroll_top()
     log("main screen texts:", [n.text or n.desc for n in tree() if n.text or n.desc])
     {
