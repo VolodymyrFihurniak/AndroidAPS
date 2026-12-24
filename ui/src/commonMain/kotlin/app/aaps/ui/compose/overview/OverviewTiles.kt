@@ -13,9 +13,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
@@ -28,13 +31,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -47,13 +51,29 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasurePolicy
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.sp
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.model.TT
@@ -212,7 +232,7 @@ fun OverviewTiles(
                     TileValue(basalUiState.rateText, AapsTheme.elementColors.tempBasal)
                     // The whole tile opens the basal sheet, also this line: a line of its own that opens something else
                     // showed the old details sheet instead of the new one
-                    TileLine(basalUiState.statusText, if (basalUiState.isWarning) warning else null)
+                    TileLine(basalUiState.shortText, if (basalUiState.isWarning) warning else null)
                 }
             }
             Tile(
@@ -371,7 +391,82 @@ private fun TileValue(text: String, color: Color? = null) {
 @Composable
 private fun TileLine(text: String, color: Color? = null, modifier: Modifier = Modifier) {
     if (text.isEmpty()) return
-    FitText(text = text, style = MaterialTheme.typography.labelSmall, color = color ?: MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+    WordsText(text = text, style = MaterialTheme.typography.labelSmall, color = color ?: MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+}
+
+/**
+ * autoISF build: a line of words that goes onto a second line when it does not fit. Where a single word is wider than
+ * the tile (a narrow tile and a big system font) the letters get smaller until it fits: a word is not broken.
+ */
+@Composable
+private fun WordsText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+    // The share of the full size, and the width it was found for
+    var share by remember(text, style) { mutableFloatStateOf(1f) }
+    var width by remember(text, style) { mutableIntStateOf(0) }
+    Text(
+        text = text,
+        color = color,
+        style = style.copy(fontSize = style.fontSize * share, lineHeight = style.lineHeight * share),
+        modifier = modifier,
+        onTextLayout = { result ->
+            val given = result.layoutInput.constraints.maxWidth
+            when {
+                // Another width: start again from the full size
+                given != width && share != 1f                 -> share = 1f
+                share > FIT_MIN_SHARE && result.breaksAWord() -> share -= FIT_STEP
+            }
+            width = given
+        }
+    )
+}
+
+/** A line ends between two letters or digits of one word. */
+private fun TextLayoutResult.breaksAWord(): Boolean {
+    val text = layoutInput.text
+    return (0 until lineCount - 1).any { line ->
+        val end = getLineEnd(line)
+        end in 1 until text.length && text[end - 1].isLetterOrDigit() && text[end].isLetterOrDigit()
+    }
+}
+
+/**
+ * autoISF build: the items side by side while they fit on a line, else each under the one before. The height it asks
+ * for is the height it takes, which a flow row does not keep inside a row of tiles.
+ */
+@Composable
+private fun SideBySideOrUnder(content: @Composable () -> Unit) {
+    val gap = AapsSpacing.medium
+    Layout(content = content, measurePolicy = remember(gap) { SideBySideOrUnderPolicy(gap) })
+}
+
+private class SideBySideOrUnderPolicy(private val gap: Dp) : MeasurePolicy {
+
+    private fun IntrinsicMeasureScope.fitsOnALine(measurables: List<IntrinsicMeasurable>, width: Int): Boolean =
+        measurables.sumOf { it.maxIntrinsicWidth(Constraints.Infinity) } + gap.roundToPx() * (measurables.size - 1) <= width
+
+    override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
+        val sideBySide = fitsOnALine(measurables, constraints.maxWidth)
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val gapPx = gap.roundToPx()
+        val width = if (sideBySide) placeables.sumOf { it.width } + gapPx * (placeables.size - 1).coerceAtLeast(0)
+        else placeables.maxOfOrNull { it.width } ?: 0
+        val height = if (sideBySide) placeables.maxOfOrNull { it.height } ?: 0 else placeables.sumOf { it.height }
+        return layout(constraints.constrainWidth(width), constraints.constrainHeight(height)) {
+            var x = 0
+            var y = 0
+            placeables.forEach {
+                it.placeRelative(x, y)
+                if (sideBySide) x += it.width + gapPx else y += it.height
+            }
+        }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int =
+        if (fitsOnALine(measurables, width)) measurables.maxOfOrNull { it.minIntrinsicHeight(width) } ?: 0
+        else measurables.sumOf { it.minIntrinsicHeight(width) }
+
+    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int =
+        minIntrinsicHeight(measurables, width)
 }
 
 /**
@@ -403,15 +498,20 @@ private fun BgTile(bgInfo: BgInfoData?, timeAgoText: String, onClick: (() -> Uni
                 .padding(TILE_PADDING)
                 .semantics(mergeDescendants = true) { contentDescription = description }
         ) {
+            val bgText = bgInfo?.bgText ?: "---"
+            val bgStyle = AapsTheme.typography.bgValue.copy(
+                color = color,
+                textDecoration = if (bgInfo?.isOutdated == true) TextDecoration.LineThrough else TextDecoration.None
+            )
+            // autoISF build: the room of the full size, also for the width: the lines beside the value get what is left
+            val bgFull = fullSize(bgText, bgStyle)
             BasicText(
-                text = bgInfo?.bgText ?: "---",
-                style = AapsTheme.typography.bgValue.copy(
-                    color = color,
-                    textDecoration = if (bgInfo?.isOutdated == true) TextDecoration.LineThrough else TextDecoration.None
-                ),
+                text = bgText,
+                style = bgStyle,
                 maxLines = 1,
                 softWrap = false,
-                autoSize = TextAutoSize.StepBased(minFontSize = BG_MIN_SIZE, maxFontSize = AapsTheme.typography.bgValue.fontSize, stepSize = 2.sp)
+                autoSize = TextAutoSize.StepBased(minFontSize = BG_MIN_SIZE, maxFontSize = AapsTheme.typography.bgValue.fontSize, stepSize = 2.sp),
+                modifier = Modifier.widthIn(min = bgFull.width)
             )
             Column(modifier = Modifier.weight(1f)) {
                 if (bgInfo == null) {
@@ -428,7 +528,7 @@ private fun BgTile(bgInfo: BgInfoData?, timeAgoText: String, onClick: (() -> Uni
                             modifier = Modifier.padding(start = AapsSpacing.small)
                         )
                     }
-                    FitText(
+                    WordsText(
                         text = stringResource(
                             UiStrings.bg_tile_age,
                             timeAgoText,
@@ -583,7 +683,8 @@ private fun PumpTile(
 ) {
     Tile(
         icon = icon ?: ElementType.PUMP.icon(), iconColor = ElementType.PUMP.color(),
-        title = name.ifEmpty { stringResource(CoreUiStrings.pump) },
+        // autoISF build: "Pump", as a long model name was cut in the title. The model has the last line.
+        title = stringResource(CoreUiStrings.pump),
         onClick = onClick, onLongClick = onLongClick, modifier = modifier
     ) {
         // autoISF build (П5 of the UI review): the reservoir and the battery in words, not only as icons
@@ -591,7 +692,8 @@ private fun PumpTile(
             IcPumpCartridge, stringResource(UiStrings.tile_reservoir, insulin?.level ?: stringResource(UiStrings.basal_unknown)),
             insulin?.let { statusColor(it.levelStatus) }, big = true
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+        // autoISF build: the second age goes under the first one when both do not fit on a line
+        SideBySideOrUnder {
             cannula?.let { StatusLine(IcCannulaChange, it.age, statusColor(it.ageStatus)) }
             insulin?.let { StatusLine(IcPluginInsulin, it.age, statusColor(it.ageStatus)) }
         }
@@ -601,6 +703,7 @@ private fun PumpTile(
             val status = if (battery.levelStatus == StatusLevel.CRITICAL) battery.levelStatus else battery.ageStatus
             StatusLine(IcPumpBattery, stringResource(UiStrings.tile_battery, battery.level ?: battery.age), statusColor(status))
         }
+        TileLine(name)
     }
 }
 
@@ -642,16 +745,38 @@ private fun statusColor(level: StatusLevel): Color? = if (level.isAlarm()) statu
  */
 @Composable
 internal fun FitText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+    // No line height of its own: with the theme's line height the box was a pixel lower than the text once the
+    // text got smaller, and the text was cut at the bottom
+    val fitStyle = style.copy(color = color, lineHeight = TextUnit.Unspecified)
+    val full = fullSize(text, fitStyle)
     BasicText(
         text = text,
-        // No line height of its own: with the theme's line height the box was a pixel lower than the text once the
-        // text got smaller, and the text was cut at the bottom
-        style = style.copy(color = color, lineHeight = TextUnit.Unspecified),
+        style = fitStyle,
         maxLines = 1,
         softWrap = false,
+        // Past the smallest size the end is marked with "…", it is never cut in the middle of a letter
+        overflow = TextOverflow.Ellipsis,
         autoSize = TextAutoSize.StepBased(minFontSize = style.fontSize * FIT_MIN_SHARE, maxFontSize = style.fontSize, stepSize = 1.sp),
+        // autoISF build: always as high as at the full size, see [fullSize]
         modifier = modifier
+            .heightIn(min = full.height)
+            .wrapContentHeight(Alignment.CenterVertically)
     )
+}
+
+/**
+ * autoISF build: the size of [text] on one line at the full size of [style]. A row of tiles asks its texts how high
+ * they are before it places them, and a text that shrinks to fit answers with the size it had last. The row then got
+ * too low and the lines under such a text lost their bottom. So these texts keep the room of their full size.
+ */
+@Composable
+private fun fullSize(text: String, style: TextStyle): DpSize {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(measurer, density, text, style) {
+        val pixels = measurer.measure(text = text, style = style, softWrap = false, maxLines = 1).size
+        with(density) { DpSize(pixels.width.toDp(), pixels.height.toDp()) }
+    }
 }
 
 /**
@@ -758,7 +883,7 @@ internal fun ActivitySheetContent(
                     )
                 }
                 when {
-                    state.targetRunning           -> OutlinedButton(onClick = onCancelTarget, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.cancel)) }
+                    state.targetRunning           -> Button(onClick = onCancelTarget, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.cancel)) }
                     state.presetText.isNotEmpty() -> Button(onClick = onStart, enabled = commandsAllowed) { Text(stringResource(UiStrings.activity_start)) }
                     else                          -> TextButton(onClick = onOpenTargets) { Text(stringResource(UiStrings.activity_open_targets)) }
                 }
@@ -824,8 +949,11 @@ private fun Modifier.tileClicks(onClick: (() -> Unit)?, onLongClick: (() -> Unit
 /** How strongly a state colours its tile. */
 private const val TILE_TINT_ALPHA = 0.18f
 
-/** How small a [FitText] may get, as a share of its normal size. */
+/** How small a [FitText] or a [WordsText] may get, as a share of its normal size. */
 private const val FIT_MIN_SHARE = 0.5f
+
+/** The share a [WordsText] loses at a time while a word does not fit. */
+private const val FIT_STEP = 0.1f
 
 private val BG_MIN_SIZE = 24.sp
 private val STATUS_ICON_SIZE = AapsSpacing.chipIconSize * 0.8f

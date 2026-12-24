@@ -103,6 +103,8 @@ data class BasalUiState(
     val visible: Boolean = false,
     val rateText: String = "",
     val statusText: String = "",
+    /** autoISF build: the one fact of [statusText] that the basal tile has room for. */
+    val shortText: String = "",
     val direction: BasalDirection = BasalDirection.SAME,
     val isWarning: Boolean = false
 )

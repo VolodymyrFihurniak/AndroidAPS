@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
@@ -27,15 +28,25 @@ import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.model.TDD
 import app.aaps.core.data.model.TE
+import app.aaps.core.interfaces.aps.APS
+import app.aaps.core.interfaces.aps.APSResult
+import app.aaps.core.interfaces.plugin.PluginDescription
 import app.aaps.core.interfaces.utils.TimeDiff
+import app.aaps.core.keys.BooleanKey
+import app.aaps.core.keys.StringNonKey
+import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
+import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
 import app.aaps.ui.compose.testing.AapsScreenFixture
 import app.aaps.ui.compose.testing.OverviewViewModelFixture
 import app.aaps.ui.compose.testing.OverviewViewModelFixture.Companion.NOW
+import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -48,14 +59,14 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.any
+import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import kotlin.math.min
-import kotlin.math.roundToInt
 import app.aaps.core.ui.R as CoreUiR
+import app.aaps.ui.R as UiR
 
 /**
  * The overview at every window size from a small phone to a big tablet, in every shape from very wide
@@ -66,7 +77,8 @@ import app.aaps.core.ui.R as CoreUiR
  * somewhere in this range. On every size it checks what must hold everywhere:
  *  - no text breaks inside a word ("Cann / ula"),
  *  - no text is cut off without an ellipsis ("23:36(" for "23:36(-1)"),
- *  - no text is taller than the place it has (the second line of a chip cut in half).
+ *  - no text is taller than the place it has (the second line of a chip cut in half),
+ *  - no line is wider than its place (a one line text cut at the side).
  *
  * The status rows have the widest age on purpose, "8d23h", and a cannula usage beside it.
  *
@@ -93,6 +105,7 @@ class OverviewSizeSweepTest {
         viewModels = OverviewViewModelFixture(screen)
         viewModels.withBg()
         withLongStatusAges()
+        withActivityTile()
     }
 
     @After
@@ -108,6 +121,23 @@ class OverviewSizeSweepTest {
         // The stacked layout starts with the status card collapsed, the wide ones expanded. This opens
         // it everywhere, so the rows are checked at phone widths too.
         assertNoProblems(sweep(expandStatus = true))
+    }
+
+    /** A long model name was cut in the title of the tile, so the title is one word and the name has its own line. */
+    @Test
+    fun `the pump tile is titled Pump and names the model on its own line`() {
+        whenever(viewModels.pumpPlugin.pluginDescription).thenReturn(PluginDescription().pluginName(UiStrings.sheet_calculator))
+        val status = viewModels.awaitStatusItems()
+        compose.setContent {
+            AtWindowSize(Window(widthDp = 400, heightDp = 800, fontScale = 1f)) {
+                screen.Content { Overview(status = status) }
+            }
+        }
+        compose.waitForIdle()
+
+        val context = RuntimeEnvironment.getApplication()
+        compose.onNodeWithText(context.getString(CoreUiR.string.pump), useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(context.getString(UiR.string.sheet_calculator), useUnmergedTree = true).assertExists()
     }
 
     private fun assertNoProblems(problems: List<String>) {
@@ -166,6 +196,13 @@ class OverviewSizeSweepTest {
         }
         // Not didOverflowWidth: a centred text reports that even when it fits (see ActionButtonsTest).
         if (result.multiParagraph.didExceedMaxLines && !result.isLineEllipsized(lastLine)) return "is cut off without an ellipsis"
+        // autoISF build: a one line text that does not wrap loses its end without "exceeding its lines". The line
+        // edge says it: a centred text that fits has its edges inside the box.
+        for (line in 0..lastLine) {
+            if (result.isLineEllipsized(line)) continue
+            if (result.getLineRight(line) > result.size.width + SIDE_SLACK_PX)
+                return "is cut at the side: the line ends at ${result.getLineRight(line).roundToInt()} px, the place is ${result.size.width} px wide"
+        }
         for (line in 0 until lastLine) {
             val end = result.getLineEnd(line)
             if (end in 1 until text.length && text[end - 1].isLetterOrDigit() && text[end].isLetterOrDigit()) {
@@ -192,6 +229,24 @@ class OverviewSizeSweepTest {
         }
         // Shows the battery row, with its age
         viewModels.pumpDescription.isBatteryReplaceable = true
+    }
+
+    /** autoISF build: the exercise mode is on, so the last row has three tiles, the narrowest they get. */
+    private fun withActivityTile() {
+        whenever(screen.config.APS).thenReturn(true)
+        val aps = mock<APS>()
+        whenever(aps.algorithm).thenReturn(APSResult.Algorithm.AUTO_ISF)
+        whenever(viewModels.activePlugin.activeAPS).thenReturn(aps)
+        whenever(screen.preferences.observe(BooleanKey.ApsAutoIsfHighTtRaisesSens)).thenReturn(MutableStateFlow(true))
+        runBlocking {
+            whenever(viewModels.persistenceLayer.getStepsCountFromTime(any())).thenReturn(emptyList())
+            whenever(viewModels.persistenceLayer.getHeartRatesFromTime(any())).thenReturn(emptyList())
+        }
+        whenever(screen.preferences.get(StringNonKey.TempTargetPresets))
+            .thenReturn("""[{"id":"a","reason":"Activity","targetValue":140,"duration":3600000,"isDeletable":false}]""")
+        whenever(screen.preferences.get(UnitDoubleKey.ApsAutoIsfHalfBasalExerciseTarget)).thenReturn(160.0)
+        whenever(screen.profileUtil.convertToMgdlDetect(any())).thenAnswer { it.arguments[0] as Double }
+        whenever(screen.profileUtil.fromMgdlToStringWithUnits(any())).thenAnswer { "${(it.arguments[0] as Double).toInt()} mg/dL" }
     }
 
     @Composable
@@ -241,8 +296,8 @@ class OverviewSizeSweepTest {
         private const val DAY = 24 * 60 * 60 * 1000L
         private const val HOUR = 60 * 60 * 1000L
 
-        /** From a small phone to a big tablet. */
-        private val WIDTHS = 320..1600 step 80
+        /** From a small phone to a big tablet. 360 is the width of many phones. */
+        private val WIDTHS = listOf(360) + (320..1600 step 80)
 
         /** Height as a part of the width: very wide, landscape, portrait and a tall phone. */
         private val SHAPES = listOf(0.45f, 0.75f, 1.33f, 2.1f)
@@ -251,7 +306,10 @@ class OverviewSizeSweepTest {
         private const val MAX_SIDE = 1600
 
         /** The normal font, and a large one as some users set it. */
-        private val FONT_SCALES = listOf(1f, 1.3f)
+        private val FONT_SCALES = listOf(1f, 1.3f, 2f)
+
+        /** A rounding pixel of the line edge. */
+        private const val SIDE_SLACK_PX = 1.5f
 
         // Long on purpose: the texts from the screen in issue #5355
         private const val PROFILE_NAME = "Vsedni den copy (95%)"

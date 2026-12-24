@@ -677,6 +677,8 @@
     <string name="sheet_profile_percent">Percentage and time</string>
     <string name="sheet_profile_percent_sub">The percentage changes basal, ISF and IC together</string>
     <string name="sheet_switch">Switch</string>
+    <string name="sheet_profile_none">No profile is active yet</string>
+    <string name="sheet_load_failed">Could not load the data. Trying again.</string>
     <string name="sheet_profile_view">View</string>
     <string name="sheet_pump_connected" comment="%1$s=time ago. Example: connected 1 min ago">connected %1$s</string>
     <string name="sheet_pump_reservoir">Reservoir</string>

@@ -435,6 +435,25 @@ on a phone yet; the screenshot tests draw them.
   COB), and so do the carb types (Normal, Some fat, Fatty). The calculation is not changed.
 - **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
 
+### Redesign, part 1: fixes (not tested on a phone)
+
+Findings of a visual check of 2026-12-24. They change the screens only: no dose calculation, limit, PIN or
+confirmation is changed. The screenshot and size tests draw them.
+
+- **Numbers in the tile sheets** use the decimal sign of the language of the phone (0,80 in Ukrainian, 0.80 in
+  English), also on the "+0,5" chips.
+- **Basal tile.** The second line of a running temp basal is only the time left, "28 min left".
+- **Pump tile.** The title is "Pump", the model of the pump has its own line. Before, a long name was cut.
+- **Big system font.** A tile grows and a line of words goes onto a second line. A word that is wider than the tile
+  gets smaller letters, it is not broken in the middle. The two ages of the pump tile go under each other when they
+  do not fit on a line.
+- **"Cancel"** of a running temp target, temp basal or activity target is a filled button.
+- **A tile sheet opens when its data is there.** Opened empty, it could stay at the bottom edge of the screen. When
+  the data cannot be loaded, the sheet says so.
+- **Profile sheet with no active profile** says "No profile is active yet". No profile is picked in advance, and
+  "Switch" works after you pick one.
+- **Ukrainian** texts of the sheets say "петля" for the loop.
+
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
   password was set, and the bolus protection while the settings had none, without telling. Now each

@@ -550,13 +550,15 @@ class TileSheetSource(
 
     override suspend fun profileSheet(): ProfileSheetState {
         val names = profileRepository.profiles.value.map { it.name }
+        // autoISF build: with no active profile there is no name to show and none to pick in advance
         val eps = persistenceLayer.getEffectiveProfileSwitchActiveAt(dateUtil.now())
-        val percentage = eps?.originalPercentage ?: 100
-        val left = eps?.takeIf { it.originalDuration > 0 }?.let { dateUtil.untilString(it.timestamp + it.originalDuration, rh, withParentheses = false) }
+            ?: return ProfileSheetState(names = names, isActive = false)
+        val percentage = eps.originalPercentage
+        val left = eps.takeIf { it.originalDuration > 0 }?.let { dateUtil.untilString(it.timestamp + it.originalDuration, rh, withParentheses = false) }
         val percentText = rh.gs(UiStrings.sheet_percent, percentage)
         return ProfileSheetState(
             names = names,
-            activeName = eps?.originalProfileName ?: profileFunction.getOriginalProfileName(),
+            activeName = eps.originalProfileName,
             percentage = percentage,
             activeText = left?.let { twoParts(percentText, rh.gs(UiStrings.sheet_left, it)) } ?: percentText
         )

@@ -9,17 +9,18 @@ import app.aaps.core.interfaces.aps.Loop
 import app.aaps.core.interfaces.aps.Predictions
 import app.aaps.core.interfaces.aps.RT
 import app.aaps.core.interfaces.profile.EffectiveProfile
+import app.aaps.core.interfaces.profile.ProfileRepository
 import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.objects.constraints.ConstraintObject
 import app.aaps.shared.tests.generatedTextResolver
 import app.aaps.ui.UiStringsValues
 import app.aaps.ui.compose.overview.sheets.TileSheetSource
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlin.math.roundToInt
 import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
@@ -162,8 +163,8 @@ internal class TileSheetSourceFixture(val screen: AapsScreenFixture = AapsScreen
         running = null
     }
 
-    fun source(): TileSheetSource = TileSheetSource(
-        overview.persistenceLayer, overview.profileFunction, screen.profileUtil, mock(), overview.activePlugin, overview.loop,
+    fun source(profileRepository: ProfileRepository = mock()): TileSheetSource = TileSheetSource(
+        overview.persistenceLayer, overview.profileFunction, screen.profileUtil, profileRepository, overview.activePlugin, overview.loop,
         overview.iobCobCalculator, overview.processedTbrEbData, screen.preferences, screen.dateUtil,
         generatedTextResolver(overview.rh, "ui" to UiStringsValues::textOf), screen.decimalFormatter, overview.batchExecutor,
         mock(), overview.rxBus, screen.config, mock(), mock(), mock(), mock(), overview.processedDeviceStatusData, overview.constraintChecker,
