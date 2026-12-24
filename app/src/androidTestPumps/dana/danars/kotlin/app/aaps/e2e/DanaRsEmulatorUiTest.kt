@@ -372,7 +372,7 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         openVia("Insulin", expect = BOLUS_CHIP)
         click(BOLUS_CHIP)
         // The confirm button is labelled "OK" only while no dose is set; picking one relabels it to
-        // the dose itself (InsulinDialogScreen), which doubles as proof the chip registered.
+        // what it will do with that dose (autoISF build), which doubles as proof the chip registered.
         click(BOLUS_CONFIRM)
         click("OK")               // confirmation dialog → deliver
         checkBolusGivenAndRecorded(startedAt)
@@ -600,7 +600,7 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         private const val BOLUS_UNITS = 1.0
         /** The insulin dialog's quick-add chip and confirm button for `BOLUS_UNITS` at the Dana-i bolus step. */
         private const val BOLUS_CHIP = "+1.00"
-        private const val BOLUS_CONFIRM = "1.00 U"
+        private const val BOLUS_CONFIRM = "Give 1.00 U with the pump"
         private const val BOLUS_TIMEOUT = 60_000L
         private const val COMMAND_TIMEOUT = 60_000L
         private const val TBR_INCREASE_TAPS = 3
