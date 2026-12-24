@@ -29,17 +29,22 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       parts: ${{ steps.p.outputs.parts }}
+      shards: ${{ steps.p.outputs.shards }}
     steps:
       - id: p
         env:
           INPUT: ${{ inputs.parts }}
           MESSAGE: ${{ github.event.head_commit.message }}
+        # [shards: A C] in the commit message runs only these shards of the part device
         run: |
           P="$INPUT"
           [ -n "$P" ] || P=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[parts: \([a-z ]*\)\].*/\1/p' | head -1)
           case "$P" in ''|all) P="apk unit walk device side" ;; esac
           P=$(printf '%s' "$P" | tr -cd 'a-z ')
           echo "parts= $P " >> "$GITHUB_OUTPUT"
+          S=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[shards: \([A-Za-z0-9 -]*\)\].*/\1/p' | head -1)
+          [ -n "$S" ] || S="A B C modules pumps-1 pumps-2 pumps-3 pumps-4"
+          echo "shards=$(printf '%s\n' $S | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
   apk:
     needs: plan
@@ -192,7 +197,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [A, B, C, modules, pumps-1, pumps-2, pumps-3, pumps-4]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

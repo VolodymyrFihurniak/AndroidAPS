@@ -46,6 +46,8 @@ for attempt in 1 2 3; do
   adb -s $DEV shell am instrument -w -r $FILTER $RUNNER > $OUT 2>&1
   tail -n 200 $OUT
   adb -s $DEV logcat -d -v time | grep -E "RetryRule: |E2E_|FATAL EXCEPTION" || true
+  adb -s $DEV logcat -d -v time | grep -A45 "FATAL EXCEPTION" | cut -c1-300 | head -100 >> $S || true
+  adb -s $DEV exec-out screencap -p > out/last-screen-$attempt.png 2>/dev/null || true
   { echo "attempt $attempt: $(grep -hE '^OK \(|^Tests run|Process crashed|INSTRUMENTATION_FAILED' $OUT | tr '\n' ' ')"; grep -h -A12 "^[0-9]*) " $OUT | head -150; } >> $S
   grep -qE "Process crashed|INSTRUMENTATION_FAILED" $OUT && continue
   grep -qE "^OK \(" $OUT && RC=0
