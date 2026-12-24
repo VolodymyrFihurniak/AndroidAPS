@@ -161,7 +161,7 @@ internal fun MaintenanceBottomSheetContent(
             color = primaryColor,
             onDismiss = onDismiss,
             onClick = onSendLogsClick,
-            trailingContent = exportConfig?.let {
+            chips = exportConfig?.let {
                 {
                     DestinationChips(
                         localSelected = it.logEmail,
@@ -238,7 +238,7 @@ internal fun MaintenanceBottomSheetContent(
             color = primaryColor,
             onDismiss = onDismiss,
             onClick = onExportSettingsClick,
-            trailingContent = exportConfig?.let {
+            chips = exportConfig?.let {
                 {
                     DestinationChips(
                         localSelected = it.settingsLocal,
@@ -265,7 +265,7 @@ internal fun MaintenanceBottomSheetContent(
                 }
                 onImportSettingsClick(source)
             },
-            trailingContent = exportConfig?.let {
+            chips = exportConfig?.let {
                 {
                     DestinationChips(
                         localSelected = it.settingsLocal,
@@ -285,7 +285,7 @@ internal fun MaintenanceBottomSheetContent(
             color = primaryColor,
             onDismiss = onDismiss,
             onClick = onExportCsvClick,
-            trailingContent = exportConfig?.let {
+            chips = exportConfig?.let {
                 {
                     DestinationChips(
                         localSelected = it.csvLocal,
@@ -401,6 +401,7 @@ private fun MaintenanceItem(
     onClick: () -> Unit,
     description: String? = null,
     trailingContent: @Composable (() -> Unit)? = null,
+    chips: @Composable (() -> Unit)? = null,
     leadingContent: @Composable (() -> Unit)? = null,
     danger: Boolean = false
 ) {
@@ -411,13 +412,20 @@ private fun MaintenanceItem(
 
     ListItem(
         headlineContent = { Text(text = text, color = contentColor) },
-        supportingContent = description?.let {
+        // autoISF build: the chips are under the text and not at its end. There they left so little room that the
+        // Ukrainian texts broke after every word.
+        supportingContent = if (description == null && chips == null) null else {
             {
-                Text(
-                    text = it,
-                    color = if (danger) MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.7f)
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Column {
+                    description?.let {
+                        Text(
+                            text = it,
+                            color = if (danger) MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.7f)
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    chips?.invoke()
+                }
             }
         },
         leadingContent = leadingContent ?: {

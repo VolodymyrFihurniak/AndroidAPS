@@ -20,12 +20,12 @@ import app.aaps.core.data.format.NumberFormat
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.TTPreset
 import app.aaps.core.interfaces.resources.TextResolver
-import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.DateTimeSection
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.NumberInputRow
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.ui.compose.components.labelRef
 
 /**
  * Editor component for temp target presets with inline activation fields.
@@ -109,7 +109,7 @@ fun TempTargetEditor(
             valueRange = targetRange,
             step = targetStep,
             valueFormat = if (units == GlucoseUnit.MGDL) NumberFormat.INTEGER else NumberFormat.DECIMAL_1,
-            unitLabel = TextRef.Literal(units.displayLabel),
+            unitLabel = units.labelRef,
             modifier = Modifier.fillMaxWidth()
         )
 

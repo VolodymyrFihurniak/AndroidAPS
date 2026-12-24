@@ -124,6 +124,7 @@ import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.RecordOnlyBanner
 import app.aaps.ui.compose.components.SmbBeingDeliveredBanner
+import app.aaps.ui.compose.components.labelRef
 import kotlinx.coroutines.launch
 
 @Composable
@@ -202,7 +203,7 @@ fun WizardDialogScreen(
     WizardDialogContent(
         uiState = uiState,
         decimalFormatter = viewModel.decimalFormatter,
-        unitsLabel = uiState.units.displayLabel,
+        unitsLabel = stringResource(uiState.units.labelRef),
         onBgChange = { viewModel.updateBg(it) },
         onCarbsChange = { viewModel.updateCarbs(it.toInt()) },
         onAddCarbs = viewModel::addCarbs,
@@ -682,7 +683,7 @@ internal fun WizardDialogContent(
                             onValueChange = onCarbsChange,
                             valueRange = 0.0..uiState.maxCarbs.toDouble(),
                             step = 1.0,
-                            unitLabel = TextRef.Literal("g")
+                            unitLabel = CoreUiStrings.units_grams
                         )
                         QuickAddButtons(
                             increment1 = uiState.carbsButtonIncrement1,

@@ -688,7 +688,7 @@
     <string name="notifications_dismiss_all">Закрити всі (%1$d)</string>
     <string name="profile_reset_title">Скинути незбережені зміни?</string>
     <string name="profile_reset_message">Зміни після останнього збереження буде втрачено.</string>
-    <string name="wizard_toggle_bg">BG</string>
+    <string name="wizard_toggle_bg">ГК</string>
     <string name="wizard_toggle_tt">ТЦ</string>
     <string name="wizard_toggle_trend">Тренд</string>
     <string name="wizard_toggle_iob">IOB</string>

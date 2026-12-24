@@ -68,6 +68,7 @@ import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.EVENT_TIME_OFFSET_RANGE_MINUTES
 import app.aaps.ui.compose.EventDatePicker
 import app.aaps.ui.compose.EventTimePicker
+import app.aaps.ui.compose.components.labelRef
 
 @Composable
 fun CareDialogScreen(
@@ -330,7 +331,7 @@ private fun BgSection(
         GlucoseUnit.MMOL -> BgParams(2.0, 30.0, 0.1, NumberFormat.DECIMAL_1)
         GlucoseUnit.MGDL -> BgParams(36.0, 500.0, 1.0, NumberFormat.INTEGER)
     }
-    val unitLabel = TextRef.Literal(glucoseUnits.displayLabel)
+    val unitLabel = glucoseUnits.labelRef
 
     if (folded) {
         var expanded by rememberSaveable { mutableStateOf(false) }
@@ -350,7 +351,7 @@ private fun BgSection(
             // Finger, and that must not happen out of sight.
             valueContent = {
                 Text(
-                    text = stringResource(CoreUiStrings.value_with_unit, format.format(bgValue), glucoseUnits.displayLabel),
+                    text = stringResource(CoreUiStrings.value_with_unit, format.format(bgValue), stringResource(glucoseUnits.labelRef)),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )

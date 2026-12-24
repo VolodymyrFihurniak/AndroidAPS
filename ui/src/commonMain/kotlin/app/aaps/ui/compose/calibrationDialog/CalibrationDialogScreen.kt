@@ -46,7 +46,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.format.NumberFormat
 import app.aaps.core.interfaces.calibration.AddEntryResult
 import app.aaps.core.interfaces.navigation.ElementType
-import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
@@ -59,6 +58,7 @@ import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.labelRef
 
 @Composable
 fun CalibrationDialogScreen(
@@ -148,7 +148,7 @@ internal fun CalibrationDialogContent(
             val bgFormat = remember(uiState.isMgdl) { if (uiState.isMgdl) NumberFormat.INTEGER else NumberFormat.DECIMAL_1 }
             // One value for both the visible label and the spoken name, so they can never drift apart.
             val confirmLabel =
-                if (uiState.hasValidBg) stringResource(CoreUiStrings.value_with_unit, bgFormat.format(uiState.bg), uiState.unitLabel)
+                if (uiState.hasValidBg) stringResource(CoreUiStrings.value_with_unit, bgFormat.format(uiState.bg), stringResource(uiState.units.labelRef))
                 else stringResource(CoreUiStrings.ok)
             // A Button merges its children, so a bare name would hide the value. Carry the value in the name.
             val confirmDescription = stringResource(CoreUiStrings.confirm)
@@ -203,7 +203,7 @@ internal fun CalibrationDialogContent(
                         onValueChange = onBgChange,
                         valueRange = uiState.bgRange,
                         step = uiState.bgStep,
-                        unitLabel = TextRef.Literal(uiState.unitLabel),
+                        unitLabel = uiState.units.labelRef,
                         decimalPlaces = uiState.bgDecimalPlaces
                     )
                 }

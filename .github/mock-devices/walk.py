@@ -391,7 +391,7 @@ def setup():
 
 
 # ---- walk ----
-SKIP = re.compile(r"(^search|^пошук|^clear|documentation|glucose graph|графік глюкози|whole range|увесь діапазон|вийти|вихід|exit|майстер налаштувань|setup wizard|скинути|reset|видалити|delete|clear)", re.I)
+SKIP = re.compile(r"(^search|^пошук|^clear|documentation|glucose graph|графік глюкози|whole range|увесь діапазон|вийти|вихід|exit|майстер налаштуван|setup wizard|скинути|reset|видалити|delete|clear)", re.I)
 
 
 def sign(label):
@@ -486,7 +486,9 @@ def set_system(lang=None, dark=None, font=None, density=None):
     time.sleep(8)
     if lang is not None:
         # The first start after a reboot is slow, and the sheet with the permissions comes over the main screen
-        for _ in range(60):
+        # On a small screen the picture of the screen can take a long time, so the limit is a time and not a count
+        end = time.time() + 600
+        while time.time() < end:
             nodes = tree()
             if match(nodes, STR[lang]["open_navigation"]) or match(nodes, "Закрити аркуш"):
                 LANG = lang

@@ -124,6 +124,9 @@ fun TddStatsCompose(
     }
 }
 
+/** autoISF build: a wider last column, the Ukrainian word for carbs broke in its middle. The header and the rows share it. */
+private const val CARBS_WEIGHT = 1.3f
+
 /**
  * Composable that displays the header row of the TDD statistics table.
  * Shows column labels for Date, Basal rate, Bolus, Total, and Carbs.
@@ -170,7 +173,7 @@ fun TddTableHeaderRow() {
             text = stringResource(InterfacesStrings.carbs),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(CARBS_WEIGHT),
             textAlign = TextAlign.Center
         )
     }
@@ -234,7 +237,7 @@ fun TddTableDataRow(
             text = carbs,
             style = MaterialTheme.typography.bodySmall,
             fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(CARBS_WEIGHT),
             textAlign = TextAlign.Center
         )
     }
