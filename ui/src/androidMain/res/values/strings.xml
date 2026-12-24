@@ -749,6 +749,15 @@
     <string name="wizard_toggle_trend">Trend</string>
     <string name="wizard_toggle_iob">IOB</string>
     <string name="wizard_toggle_cob">COB</string>
+    <string name="settings_group_treatment" comment="Heading of a group of settings">Treatment</string>
+    <string name="settings_group_devices" comment="Heading of a group of settings">Devices and data</string>
+    <string name="settings_group_app" comment="Heading of a group of settings">App</string>
+    <string name="settings_value_safety" comment="Under the Safety heading in settings. %1$s = max bolus with unit, %2$s = max carbs with unit">Max bolus %1$s, max %2$s</string>
+    <string name="settings_value_aps" comment="Under the loop algorithm heading in settings. %1$s = max basal with unit, %2$s = max insulin on board with unit">Max basal %1$s, max IOB %2$s</string>
+    <string name="settings_value_general_simple" comment="Under the General heading in settings. %1$s = BG units">%1$s, simple mode</string>
+    <string name="settings_value_pump_alarm" comment="Under the Alerts heading in settings. %1$s = minutes. Example: Pump alarm after 30 min">Pump alarm after %1$s</string>
+    <string name="settings_value_pump_alarm_off">No pump alarm</string>
+    <string name="settings_value_bolus_protection" comment="Under the Protection heading in settings. %1$s = the kind of protection, for example: PIN">Bolus: %1$s</string>
     <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>

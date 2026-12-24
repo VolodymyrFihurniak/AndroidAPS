@@ -499,6 +499,13 @@ the calculator for the same dose as before.
   ("Deliver 1.90 U, record 24 g").
 - **Food type** (Normal, Some fat, Fatty) is chosen by words; the icons are gone.
 
+### Redesign, part 5: settings, statistics, history, journal (not tested on a phone)
+
+Screens only: no dose calculation, limit, PIN or confirmation is changed.
+
+- **Settings** stand in three groups: *Treatment*, *Devices and data*, *App*. Under most headings is the current value,
+  for example the highest bolus and carbs, or the kind of bolus protection.
+
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
   password was set, and the bolus protection while the settings had none, without telling. Now each

@@ -64,7 +64,9 @@ internal fun ClickablePreferenceCategoryHeader(
     modifier: Modifier = Modifier,
     insideCard: Boolean = false,
     icon: ImageVector? = null,
-    collapsible: Boolean = true
+    collapsible: Boolean = true,
+    /** autoISF build: shown under the title instead of the names of the settings, for example their values */
+    summary: String? = null
 ) {
     val theme = LocalPreferenceTheme.current
     val expandedState = stringResource(CoreUiStrings.state_expanded)
@@ -76,7 +78,7 @@ internal fun ClickablePreferenceCategoryHeader(
 
     // Build summary text from the child titles — resolve each one in composable context
     val resolvedSummaries = summaryItems.map { stringResource(it) }
-    val summaryText = if (resolvedSummaries.isNotEmpty()) {
+    val summaryText = summary ?: if (resolvedSummaries.isNotEmpty()) {
         resolvedSummaries.joinToString(", ")
     } else null
 
@@ -136,7 +138,8 @@ internal fun ClickablePreferenceCategoryHeader(
                         Text(
                             text = summaryText,
                             color = theme.summaryCategoryColor,
-                            maxLines = 1,
+                            // autoISF build: a value is never cut, the list of names is
+                            maxLines = if (summary != null) Int.MAX_VALUE else 1,
                             overflow = TextOverflow.Ellipsis
                         )
                     }

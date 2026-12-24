@@ -715,6 +715,15 @@
     <string name="wizard_toggle_trend">Тренд</string>
     <string name="wizard_toggle_iob">Інсулін у тілі</string>
     <string name="wizard_toggle_cob">COB</string>
+    <string name="settings_group_treatment">Лікування</string>
+    <string name="settings_group_devices">Пристрої та дані</string>
+    <string name="settings_group_app">Застосунок</string>
+    <string name="settings_value_safety">Макс. болюс %1$s, макс. %2$s</string>
+    <string name="settings_value_aps">Макс. базал %1$s, макс. IOB %2$s</string>
+    <string name="settings_value_general_simple">%1$s, простий режим</string>
+    <string name="settings_value_pump_alarm">Тривога без помпи через %1$s</string>
+    <string name="settings_value_pump_alarm_off">Без тривоги помпи</string>
+    <string name="settings_value_bolus_protection">Болюс: %1$s</string>
     <string name="wizard_food_type">Тип їжі</string>
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>

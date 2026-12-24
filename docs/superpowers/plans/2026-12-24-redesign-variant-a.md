@@ -59,7 +59,7 @@ drawing and the way to reach a screen change.
 
 ## Stage 5: settings, journal, history, statistics
 
-- [ ] Settings grouped, each row shows its current value.
+- [x] Settings grouped, each row shows its current value.
 - [ ] Journal as one list with filter chips; delete and "show removed" keep working.
 - [ ] History with a date bar and a day summary.
 - [ ] Statistics as one page with a period choice; AGP and cycle open from it.

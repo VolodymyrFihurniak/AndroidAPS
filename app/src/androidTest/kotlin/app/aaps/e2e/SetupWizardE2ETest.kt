@@ -422,7 +422,7 @@ class SetupWizardE2ETest {
      */
     private fun visitPreferences() {
         clickOnManage("Settings")                      // → all-preferences screen
-        assertVisible("Protection")
+        assertVisible("Treatment")                     // the first group of settings
         repeat(PREF_SWEEPS) {
             runCatching { device.findObject(byDesc("Expand"))?.click() } // expand the topmost collapsed category
             device.waitForIdle(IDLE_MS)
