@@ -3,6 +3,8 @@ package app.aaps.ui.compose.overview.sheets
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -453,6 +455,7 @@ internal fun IobSheetBody(state: IobSheetState, onDetails: () -> Unit) {
 
 // ----- Basal
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsAllowed: Boolean, onStart: (Int, Int) -> Unit, onCancel: () -> Unit, onProfile: () -> Unit) {
     val basalColor = AapsTheme.elementColors.tempBasal
@@ -488,9 +491,11 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
         if (state.chart.profile.size > 1 || state.changes.isNotEmpty()) {
             var open by rememberSaveable { mutableStateOf(false) }
             SheetCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
-                    BasalSum(stringResource(UiStrings.sheet_basal_today), state.todayGivenText, basalColor, Modifier.weight(1f))
-                    BasalSum(stringResource(UiStrings.sheet_basal_today_profile), state.todayProfileText, null, Modifier.weight(1f))
+                // With a big system font the button goes to its own line. In one row it left so little place that the
+                // amounts were broken in the middle ("16.8" and "7 U").
+                FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                    BasalSum(stringResource(UiStrings.sheet_basal_today), state.todayGivenText, basalColor, Modifier.padding(end = AapsSpacing.medium))
+                    BasalSum(stringResource(UiStrings.sheet_basal_today_profile), state.todayProfileText, null, Modifier.padding(end = AapsSpacing.medium))
                     TextButton(onClick = { open = !open }) {
                         Text(stringResource(UiStrings.sheet_basal_chart_and_changes))
                         Icon(
@@ -526,7 +531,7 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
 private fun BasalSum(label: String, value: String, color: Color?, modifier: Modifier) {
     Column(modifier = modifier) {
         SheetCaption(label)
-        Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = color ?: MaterialTheme.colorScheme.onSurface)
+        Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = color ?: MaterialTheme.colorScheme.onSurface, maxLines = 1, softWrap = false)
     }
 }
 

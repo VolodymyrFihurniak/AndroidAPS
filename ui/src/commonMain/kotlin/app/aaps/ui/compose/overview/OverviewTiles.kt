@@ -47,12 +47,14 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import app.aaps.core.data.model.RM
@@ -649,7 +651,15 @@ internal fun FitText(text: String, style: TextStyle, color: Color, modifier: Mod
         style = style.copy(color = color, lineHeight = TextUnit.Unspecified),
         maxLines = 1,
         softWrap = false,
-        autoSize = TextAutoSize.StepBased(minFontSize = style.fontSize * FIT_MIN_SHARE, maxFontSize = style.fontSize, stepSize = 1.sp),
+        // When even the smallest size does not fit, "…" says that something is missing. A plain cut in the middle of a
+        // number ("+3" for "+3.5") reads as another number.
+        overflow = TextOverflow.Ellipsis,
+        // The smallest size does not grow with the system font. With a big font it did, and the text did not fit any more.
+        autoSize = TextAutoSize.StepBased(
+            minFontSize = style.fontSize * FIT_MIN_SHARE / LocalDensity.current.fontScale.coerceAtLeast(1f),
+            maxFontSize = style.fontSize,
+            stepSize = 1.sp
+        ),
         modifier = modifier
     )
 }
