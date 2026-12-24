@@ -4,14 +4,20 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import app.aaps.core.data.model.GlucoseUnit
+import app.aaps.core.data.model.ICfg
+import app.aaps.core.data.model.PS
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.pump.defs.PumpDescription
+import app.aaps.core.interfaces.profile.ProfileRepository
 import app.aaps.core.keys.IntKey
 import app.aaps.core.objects.constraints.ConstraintObject
 import app.aaps.ui.compose.testing.TileSheetSourceFixture
 import app.aaps.ui.compose.testing.setAapsContent
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -19,6 +25,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.any
+import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -208,6 +215,26 @@ class TileSheetSourceTest {
         // The settings allow 4.0 U/h, the pump 5.0 U/h. The profile basal is 0.85 U/h: 4.0 / 0.85 = 470 %.
         assertEquals(470, limits.maxPercent)
         assertEquals(false, limits.maxIsPump)
+    }
+
+    /** The time left of a temporary switch is the one of the PS in force: the EPS has no duration. */
+    @Test
+    fun aTemporaryProfileSwitchSaysTheTimeLeft() {
+        val repository: ProfileRepository = mock()
+        whenever(repository.profiles).thenReturn(MutableStateFlow(emptyList()))
+        whenever(fixture.screen.dateUtil.untilString(any(), any(), any())).thenAnswer { "${((it.arguments[0] as Long) - fixture.now) / minute} min" }
+        fun switch(durationMinutes: Long) = PS(
+            timestamp = fixture.now - 20 * minute, basalBlocks = emptyList(), isfBlocks = emptyList(), icBlocks = emptyList(), targetBlocks = emptyList(),
+            glucoseUnit = GlucoseUnit.MMOL, profileName = "Day", timeshift = 0, percentage = 70, duration = durationMinutes * minute, iCfg = ICfg("test", 0, 0)
+        )
+        fun text(running: PS?): String = runBlocking {
+            whenever(fixture.overview.profileFunction.getRequestedProfile()).thenReturn(running)
+            whenever(fixture.overview.profileFunction.getOriginalProfileName()).thenReturn("Day")
+            fixture.source(repository).profileSheet().activeText
+        }
+        assertTrue(text(switch(90)), text(switch(90)).contains("70 min"))
+        assertFalse(text(switch(0)).contains("min"))
+        assertFalse(text(null).contains("min"))
     }
 
     @Test

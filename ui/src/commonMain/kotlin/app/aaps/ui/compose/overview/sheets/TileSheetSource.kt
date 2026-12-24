@@ -552,7 +552,8 @@ class TileSheetSource(
         val names = profileRepository.profiles.value.map { it.name }
         val eps = persistenceLayer.getEffectiveProfileSwitchActiveAt(dateUtil.now())
         val percentage = eps?.originalPercentage ?: 100
-        val left = eps?.takeIf { it.originalDuration > 0 }?.let { dateUtil.untilString(it.timestamp + it.originalDuration, rh, withParentheses = false) }
+        // How long a temporary switch lasts is in the PS in force, the EPS has no duration
+        val left = profileFunction.getRequestedProfile()?.takeIf { it.duration > 0 }?.let { dateUtil.untilString(it.timestamp + it.duration, rh, withParentheses = false) }
         val percentText = rh.gs(UiStrings.sheet_percent, percentage)
         return ProfileSheetState(
             names = names,

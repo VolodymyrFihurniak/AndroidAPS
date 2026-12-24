@@ -9,6 +9,7 @@ import app.aaps.core.interfaces.aps.Loop
 import app.aaps.core.interfaces.aps.Predictions
 import app.aaps.core.interfaces.aps.RT
 import app.aaps.core.interfaces.profile.EffectiveProfile
+import app.aaps.core.interfaces.profile.ProfileRepository
 import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.objects.constraints.ConstraintObject
 import app.aaps.shared.tests.generatedTextResolver
@@ -162,8 +163,8 @@ internal class TileSheetSourceFixture(val screen: AapsScreenFixture = AapsScreen
         running = null
     }
 
-    fun source(): TileSheetSource = TileSheetSource(
-        overview.persistenceLayer, overview.profileFunction, screen.profileUtil, mock(), overview.activePlugin, overview.loop,
+    fun source(profileRepository: ProfileRepository = mock()): TileSheetSource = TileSheetSource(
+        overview.persistenceLayer, overview.profileFunction, screen.profileUtil, profileRepository, overview.activePlugin, overview.loop,
         overview.iobCobCalculator, overview.processedTbrEbData, screen.preferences, screen.dateUtil,
         generatedTextResolver(overview.rh, "ui" to UiStringsValues::textOf), screen.decimalFormatter, overview.batchExecutor,
         mock(), overview.rxBus, screen.config, mock(), mock(), mock(), mock(), overview.processedDeviceStatusData, overview.constraintChecker,
