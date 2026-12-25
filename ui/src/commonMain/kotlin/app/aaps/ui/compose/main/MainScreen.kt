@@ -608,7 +608,7 @@ private const val AUTO_HIDE_DELAY_MS = 3000L
 
 /** autoISF build: what needs the user now, the most urgent first. The words of the bottom bar's old "changing place". */
 @Composable
-private fun attentionItems(
+internal fun attentionItems(
     loopRequest: (() -> Unit)?,
     bgSetupPlugin: PluginBase?,
     bgProblem: String?,
