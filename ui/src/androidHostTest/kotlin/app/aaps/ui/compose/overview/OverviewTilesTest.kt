@@ -1,13 +1,24 @@
 package app.aaps.ui.compose.overview
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.model.TrendArrow
 import app.aaps.core.interfaces.overview.graph.BgInfoData
@@ -29,6 +40,7 @@ import app.aaps.ui.compose.overview.chips.SensitivityUiState
 import app.aaps.ui.compose.overview.statusLights.StatusItem
 import app.aaps.ui.compose.overview.statusLights.StatusUiState
 import app.aaps.ui.compose.testing.AapsScreenFixture
+import app.aaps.ui.compose.testing.brokenWords
 import app.aaps.ui.compose.testing.setAapsContent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -63,11 +75,13 @@ class OverviewTilesTest {
         profileName: String = "Day",
         isProfileModified: Boolean = false,
         targetState: TempTargetChipState = TempTargetChipState.None,
-        exercise: Boolean = true
+        exercise: Boolean = true,
+        width: () -> Dp = { Dp.Unspecified }
     ) {
         compose.setAapsContent(AapsScreenFixture()) {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+            Box(Modifier.width(width())) {
             OverviewTiles(
                 bgInfo = BgInfoData(
                     bgValue = 142.0, bgText = "7.9", bgRange = BgRange.IN_RANGE, isOutdated = false, timestamp = 0L,
@@ -93,6 +107,7 @@ class OverviewTilesTest {
                 statusLightsDef = PreferenceSubScreenDef(key = "statuslights", titleResId = CoreUiR.string.statuslights),
                 commandsAllowed = true, onNavigate = {}, onIobClick = {}
             )
+            }
             }
         }
     }
@@ -182,6 +197,33 @@ class OverviewTilesTest {
 
         assertNotCut("Rising quickly")
         assertNotCut("Closed")
+    }
+
+    /** "стабільн-о" and no change of five minutes at all: seen on the pictures of a 320 dp phone with the font at 1.3. */
+    @Test
+    @Config(sdk = [35], qualifiers = "uk-rUA-w480dp-h1400dp")
+    fun `no word is broken and no line is lost in Ukrainian on any narrow screen`() {
+        var width by mutableStateOf(320.dp)
+        tiles(trend = "стабільно", fontScale = 1.3f, width = { width })
+
+        val problems = (320..420 step 4).flatMap { dp ->
+            width = dp.dp
+            compose.waitForIdle()
+            val lost = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes()
+                .filter { it.boundsInRoot.height < it.size.height - 1 || it.boundsInRoot.width < it.size.width - 1 || linesOf(it) > it.size.height + 1.5f }
+                .map { "$dp dp: lost ${it.config[SemanticsProperties.Text]}" }
+            compose.brokenWords().map { "$dp dp: broken $it" } + lost
+        }
+
+        assertEquals(emptyList<String>(), problems)
+        compose.onNodeWithText("за 5 хв -0.2", useUnmergedTree = true).assertExists()
+    }
+
+    /** The height that the lines of a text need. More than the node has when its tile is too low. */
+    private fun linesOf(node: SemanticsNode): Float {
+        val results = mutableListOf<TextLayoutResult>()
+        node.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(results)
+        return results.first().getLineBottom(results.first().lineCount - 1)
     }
 
     private fun assertNotCut(text: String) {
