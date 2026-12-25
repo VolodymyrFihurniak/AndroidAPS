@@ -223,11 +223,17 @@ def launch():
     time.sleep(4)
 
 
+def on_main(nodes, lang=None):
+    """The main screen is the bottom bar with no Back arrow over it. The Manage page has one."""
+    s = STR[lang] if lang else {"statistics": L("statistics"), "back": L("back")}
+    return bool(match(nodes, s["statistics"]) and match(nodes, s["manage"] if lang else L("manage"))) and not match(nodes, s["back"])
+
+
 def home():
     """Back to the main screen."""
     for _ in range(8):
         nodes = tree()
-        if match(nodes, L("open_navigation")) or match(nodes, "Open navigation"):
+        if on_main(nodes) or on_main(nodes, "en"):
             if not match(nodes, "Close sheet") and not match(nodes, "Закрити аркуш"):
                 return True
             back()
@@ -490,10 +496,10 @@ def set_system(lang=None, dark=None, font=None, density=None):
         end = time.time() + 240
         while time.time() < end:
             nodes = tree()
-            if match(nodes, STR[lang]["open_navigation"]) or match(nodes, "Закрити аркуш"):
+            if on_main(nodes, lang) or match(nodes, "Закрити аркуш"):
                 LANG = lang
                 break
-            if match(nodes, STR["en"]["open_navigation"]):
+            if on_main(nodes, "en"):
                 break
             time.sleep(2)
         else:
@@ -504,15 +510,24 @@ def set_system(lang=None, dark=None, font=None, density=None):
     home()
 
 
-def open_drawer():
-    tap(L("open_navigation"))
-    time.sleep(0.6)
+def bar_top():
+    """Where the bottom bar begins."""
+    return size()[1] * 0.86
+
+
+def open_manage():
+    tap(L("manage"), lowest=True)
+    time.sleep(0.8)
+
+
+def open_manage_item(key):
+    open_manage()
+    tap_node(scroll_find(L(key)))
+    time.sleep(1)
 
 
 def open_category(key):
-    open_drawer()
-    tap(L("nav_configuration"))
-    time.sleep(1)
+    open_manage_item("nav_configuration")
     tap_node(scroll_find(L(key)))
     time.sleep(1)
 
@@ -618,7 +633,7 @@ def ok_if_asked():
 def all_options_and_light():
     """Simple mode off, so that every menu is there, and the light theme, which simple mode does not offer."""
     home()
-    tap(L("settings"))
+    open_manage_item("settings")
     settle()
     tap_node(scroll_find(by_english("General")))
     settle()
@@ -626,7 +641,7 @@ def all_options_and_light():
     ok_if_asked()
     shot("простий режим вимкнено")
     home()
-    tap(L("settings"))
+    open_manage_item("settings")
     settle()
     tap_node(scroll_find(L("appearance")))
     settle()
@@ -670,7 +685,7 @@ def loop_check():
 
     def scenario(key):
         home()
-        tap(L("settings"))
+        open_manage_item("settings")
         settle()
         tap_node(scroll_find(L("test_sensor")))
         settle()
@@ -691,7 +706,7 @@ def loop_check():
     time.sleep(6 * 60)
     log("high:", main_texts())
     shot_all("петля високий цукор", 4)
-    for title in ("loop", "bolus_card", "iob", "test_pump"):
+    for title in ("loop", "bolus_card", "iob", "pump"):
         step(f"sheet {title}", lambda: (tile(L(title)), shot_all(f"петля вікно {title}", 4)))
     step("scenario low", lambda: scenario("test_sensor_low"))
     time.sleep(6 * 60)
@@ -727,12 +742,12 @@ def main():
     scroll_top()
     log("main screen texts:", [n.text or n.desc for n in tree() if n.text or n.desc])
     {
-        "menu": lambda: explore("меню", open_drawer, pages=2),
+        "menu": lambda: explore("меню", scroll_top, pages=1, only=lambda n: n.center[1] > bar_top()),
         "manage": lambda: explore("керування", lambda: tap(L("manage"), lowest=True), pages=3),
-        "treatments": lambda: explore("лікування", lambda: tap(L("treatments"), lowest=True), pages=2),
-        "tiles": lambda: explore("плитка", scroll_top, pages=1),
-        "settings": lambda: explore("налаштування", lambda: tap(L("settings")), pages=5, deep_pages=3),
-        "config": lambda: explore("конфігурація", lambda: (open_drawer(), tap(L("nav_configuration"))), pages=2),
+        "treatments": lambda: explore("лікування", lambda: tap(L("add"), lowest=True), pages=2),
+        "tiles": lambda: explore("плитка", scroll_top, pages=1, only=lambda n: n.center[1] <= bar_top()),
+        "settings": lambda: explore("налаштування", lambda: open_manage_item("settings"), pages=5, deep_pages=3),
+        "config": lambda: explore("конфігурація", lambda: open_manage_item("nav_configuration"), pages=2),
         "guard": guard_check,
         "loop": loop_check,
         "sizes": sizes,
