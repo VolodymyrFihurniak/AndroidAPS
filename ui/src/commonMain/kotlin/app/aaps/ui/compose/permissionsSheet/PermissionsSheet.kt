@@ -11,15 +11,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -128,21 +129,15 @@ private fun PermissionRow(
             Text(stringResource(item.group.rationaleTitle))
         },
         supportingContent = {
-            Text(
-                text = stringResource(item.group.rationaleDescription),
-                style = MaterialTheme.typography.bodySmall,
-            )
-        },
-        trailingContent = {
-            if (!item.granted || item.group.alwaysShowAction) {
-                TextButton(onClick = onGrant) {
-                    Text(
-                        stringResource(
-                            if (item.granted) UiStrings.permission_change
-                            else UiStrings.permission_grant
-                        )
-                    )
-                }
+            // autoISF build: the button stands under the words, so a large font does not squeeze them into a narrow column
+            Column {
+                Text(
+                    text = stringResource(item.group.rationaleDescription),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                val label = stringResource(if (item.granted) UiStrings.permission_change else UiStrings.permission_grant)
+                if (!item.granted) Button(onClick = onGrant, modifier = Modifier.padding(top = 8.dp)) { Text(label) }
+                else if (item.group.alwaysShowAction) OutlinedButton(onClick = onGrant, modifier = Modifier.padding(top = 8.dp)) { Text(label) }
             }
         }
     )

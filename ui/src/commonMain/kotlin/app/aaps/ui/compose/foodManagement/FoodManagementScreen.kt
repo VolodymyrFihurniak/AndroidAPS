@@ -61,8 +61,11 @@ import app.aaps.core.ui.compose.FlatCard
 import app.aaps.core.ui.compose.LocalSnackbarHostState
 import app.aaps.core.ui.compose.consumeOverscroll
 import app.aaps.core.ui.compose.icons.IcCalculator
+import app.aaps.core.ui.compose.icons.IcPluginFood
 import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.EmptyPage
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -167,13 +170,15 @@ fun FoodManagementScreen(
                     CircularProgressIndicator()
                 }
             } else if (filteredFoods.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(
-                        text = stringResource(CoreUiStrings.no_data),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                // Words in the search or a chosen category: there is food, only not this one
+                val isSearch = state.searchQuery.isNotBlank() || state.filterCategory != null
+                EmptyPage(
+                    icon = IcPluginFood,
+                    title = stringResource(if (isSearch) UiStrings.food_search_none else UiStrings.quick_empty_title),
+                    text = stringResource(UiStrings.food_empty_text),
+                    button = stringResource(CoreUiStrings.add_food),
+                    onCreate = { viewModel.openEditor() }
+                )
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),

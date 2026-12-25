@@ -56,10 +56,13 @@ import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.dialogs.OkDialog
 import app.aaps.core.ui.compose.dialogs.ThreeButtonDialog
 import app.aaps.core.ui.compose.metroViewModel
+import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.rowAction
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
+import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.EmptyPage
 
 /**
  * The scenes, to start, stop and change.
@@ -173,24 +176,13 @@ fun SceneListScreen(
                 text = masterOfflineBanner ?: ""
             )
             if (scenes.isEmpty()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(AapsSpacing.xxLarge),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(
-                        text = stringResource(CoreUiStrings.scenes),
-                        style = MaterialTheme.typography.headlineSmall
-                    )
-                    Text(
-                        text = stringResource(CoreUiStrings.scene_desc),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = AapsSpacing.medium)
-                    )
-                }
+                EmptyPage(
+                    icon = ElementType.SCENE_MANAGEMENT.icon(),
+                    title = stringResource(UiStrings.quick_empty_title),
+                    text = stringResource(UiStrings.scenes_empty_text),
+                    button = stringResource(UiStrings.scenes_create),
+                    onCreate = onNavigateToWizard.takeIf { !isPlayMode && masterOfflineBanner == null && canDefine }
+                )
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),

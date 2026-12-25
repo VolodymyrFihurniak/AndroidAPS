@@ -36,7 +36,16 @@ class ActionStartTempTargetTest : ActionsTestBase() {
         sut.value = InputTempTarget(profileFunction)
         sut.value.value = 100.0
         sut.duration = InputDuration(30, InputDuration.TimeUnit.MINUTES)
-        assertThat(sut.shortDescription()).isEqualTo("Start temp target: 100mg/dl@30 min(Automation)")
+        assertThat(sut.shortDescription()).isEqualTo("Start temp target: 100 mg/dL for 30 min")
+    }
+
+    /** autoISF build: a rule keeps the unit it was written in, whatever unit the profile has */
+    @Test fun `the target is said in the unit of the rule`() {
+        sut.value = InputTempTarget(profileFunction)
+        sut.value.units = GlucoseUnit.MMOL
+        sut.value.value = 8.0
+        sut.duration = InputDuration(1, InputDuration.TimeUnit.HOURS)
+        assertThat(sut.shortDescription()).isEqualTo("Start temp target: 8.0 mmol/L for 60 min")
     }
 
     @Test fun doActionTest() = runTest {

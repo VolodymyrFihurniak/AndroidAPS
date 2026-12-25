@@ -779,7 +779,7 @@
     <string name="sheet_tt_hypo" comment="Short name of the hypo temp target">Hypo</string>
     <string name="sheet_tt_eating_soon" comment="Short name of the eating soon temp target">Eating soon</string>
     <string name="sheet_tt_activity" comment="Short name of the activity temp target">Activity</string>
-    <string name="sheet_meal_calculator">Meal calculator</string>
+    <string name="sheet_meal_calculator">Foods, time and duration</string>
     <string name="sheet_pump_disconnect_in_loop">The time is chosen in the Loop sheet, card Temporary</string>
     <string name="sheet_open">Open</string>
     <string name="sheet_target_own_and_all">Own target, presets and history</string>
@@ -848,6 +848,9 @@
     <string name="quick_empty_title" comment="Title when there is no quick bolus">Nothing here yet</string>
     <string name="quick_empty_text">Save the breakfast you usually eat, and it will stand under the plus button.</string>
     <string name="quick_create" comment="Button">Create a quick bolus</string>
+    <string name="scenes_empty_text">A scene does several things with one press. For example, before sport: a higher target and a smaller profile.</string>
+    <string name="scenes_create">Create a scene</string>
+    <string name="food_empty_text">Save a food with its carbs, and you will not have to count it again.</string>
     <string name="profile_turn_on" comment="Button on the page of a profile that is not in use">Turn on</string>
     <string name="profile_change_percent" comment="Button on the page of the profile in use: run it with another percentage or for some hours">Other percentage</string>
     <string name="record_new" comment="Title of the form for a note, an exercise, a question or an announcement">New record</string>

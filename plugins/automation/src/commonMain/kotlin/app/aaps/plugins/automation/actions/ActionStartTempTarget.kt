@@ -18,7 +18,6 @@ import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.icons.IcTtHigh
-import app.aaps.core.ui.extensions.friendlyDescription
 import app.aaps.core.utils.lenientDouble
 import app.aaps.core.utils.lenientInt
 import app.aaps.core.utils.lenientString
@@ -29,10 +28,10 @@ import app.aaps.plugins.automation.elements.InputTempTarget
 import app.aaps.plugins.automation.triggers.Trigger
 import app.aaps.plugins.automation.triggers.TriggerDeps
 import app.aaps.plugins.automation.triggers.TriggerTempTarget
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 class ActionStartTempTarget(
     aapsLogger: AAPSLogger,
@@ -55,7 +54,17 @@ class ActionStartTempTarget(
 
     override fun friendlyName(): TextRef = AutomationStrings.starttemptarget
     override fun shortDescription(): String =
-        rh.gs(InterfacesStrings.confirmation_line, rh.gs(AutomationStrings.starttemptarget), tt().friendlyDescription(value.units, rh, profileUtil))
+        // autoISF build: in words, and with the unit the rule was written in. The common text took the unit of the
+        // profile, so a target of 140 mg/dL read as "140 mmol/L" for a person who uses mmol/L.
+        rh.gs(
+            InterfacesStrings.confirmation_line, rh.gs(AutomationStrings.starttemptarget),
+            rh.gs(
+                AutomationStrings.temp_target_in_words,
+                profileUtil.toTargetRangeString(tt().lowTarget, tt().highTarget, GlucoseUnit.MGDL, value.units),
+                rh.gs(if (value.units == GlucoseUnit.MGDL) CoreUiStrings.mgdl else CoreUiStrings.mmol),
+                rh.gs(CoreUiStrings.format_mins, duration.getMinutes())
+            )
+        )
     override fun composeIcon() = IcTtHigh
     override fun elementType() = ElementType.TEMP_TARGET_MANAGEMENT
 

@@ -1,7 +1,6 @@
 package app.aaps.ui.compose.quickWizard
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,7 +21,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,8 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
@@ -72,6 +68,7 @@ import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.ContentContainer
+import app.aaps.ui.compose.components.EmptyPage
 import app.aaps.ui.compose.components.ListReorderConfig
 import app.aaps.ui.compose.components.ManagementList
 import app.aaps.ui.compose.components.rememberListSelection
@@ -523,18 +520,11 @@ fun QuickWizardManagementScreen(
 
 /** autoISF build: says what a quick bolus is for and how to begin, where there was only "no records". */
 @Composable
-private fun QuickBolusEmpty(onCreate: (() -> Unit)?) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(AapsSpacing.large, Alignment.CenterVertically),
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(AapsSpacing.xxLarge)
-    ) {
-        Icon(ElementType.QUICK_WIZARD.icon(), contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(stringResource(UiStrings.quick_empty_title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Text(stringResource(UiStrings.quick_empty_text), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-        if (onCreate != null) Button(onClick = onCreate) { Text(stringResource(UiStrings.quick_create)) }
-    }
-}
+private fun QuickBolusEmpty(onCreate: (() -> Unit)?) =
+    EmptyPage(
+        icon = ElementType.QUICK_WIZARD.icon(),
+        title = stringResource(UiStrings.quick_empty_title),
+        text = stringResource(UiStrings.quick_empty_text),
+        button = stringResource(UiStrings.quick_create),
+        onCreate = onCreate
+    )
