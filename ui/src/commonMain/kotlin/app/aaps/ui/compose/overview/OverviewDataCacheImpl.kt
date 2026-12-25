@@ -653,7 +653,10 @@ class OverviewDataCacheImpl(
             else                    -> BgRange.IN_RANGE
         }
 
-        val isOutdated = lastGv.timestamp < dateUtil.now() - T.mins(Constants.OLD_BG_MINUTES).msecs()
+        // autoISF build: one clock read for the mark and for the timer, and exactly 9 min counts as old. The timer
+        // runs at this very moment, so with "<" and a second clock read the mark could stay off for good.
+        val untilOutdated = lastGv.timestamp + T.mins(Constants.OLD_BG_MINUTES).msecs() - dateUtil.now()
+        val isOutdated = untilOutdated <= 0
         val trendArrow = trendCalculator.getTrendArrow(iobCobCalculator.ads)
         val trendDescription = trendCalculator.getTrendDescription(iobCobCalculator.ads)
         val glucoseStatus = glucoseStatusProvider.glucoseStatusData
@@ -678,13 +681,12 @@ class OverviewDataCacheImpl(
         // No new DB event fires when time merely passes, so without this the strikethrough would
         // never appear for an actually-stale value.
         if (!isOutdated) {
-            val delayMs = lastGv.timestamp + T.mins(Constants.OLD_BG_MINUTES).msecs() - dateUtil.now()
-            if (delayMs > 0) {
-                staleBgTransitionJob = scope.launch {
-                    delay(delayMs)
-                    aapsLogger.debug(LTag.UI, "BG crossed staleness threshold, refreshing BgInfo")
-                    updateBgInfoFromDatabase()
-                }
+            staleBgTransitionJob = scope.launch {
+                delay(untilOutdated)
+                aapsLogger.debug(LTag.UI, "BG crossed staleness threshold, refreshing BgInfo")
+                // Not this job any more: the refresh cancels the timer, and that would stop the refresh itself
+                staleBgTransitionJob = null
+                updateBgInfoFromDatabase()
             }
         }
     }
