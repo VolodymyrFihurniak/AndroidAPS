@@ -336,7 +336,7 @@
     <!--    ProfileSwitch-->
     <!--    Temptarget-->
     <!--    Translator-->
-    <string name="careportal">Careportal</string>
+    <string name="careportal">Запис догляду</string>
     <string name="careportal_bgcheck">Контроль ГК</string>
     <string name="careportal_mbg">Ручне введення ГК або калібрування</string>
     <string name="careportal_announcement">Оголошення</string>
