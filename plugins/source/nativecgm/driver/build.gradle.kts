@@ -13,9 +13,12 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core:interfaces"))
-            api(project(":plugins:source:dexcomg7:driver"))
             api(project.dependencies.platform(libs.kotlinx.serialization.bom))
             api(libs.kotlinx.serialization.json)
+        }
+        androidMain.dependencies {
+            // Android is the only target of the Dexcom modules, so they cannot be in commonMain
+            api(project(":plugins:source:dexcomg7:driver"))
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
