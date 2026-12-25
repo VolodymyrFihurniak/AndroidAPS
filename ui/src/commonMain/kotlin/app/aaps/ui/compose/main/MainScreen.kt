@@ -350,15 +350,14 @@ fun MainScreen(
                     )
                 }
 
-                // Version overlay. Fixed to the screen, not to the scrolling content. With the top
-                // bar shown it is lifted into the bar's empty band under the search bar, so it sits
-                // above the profile chip instead of level with the chip's text. In preview mode the
-                // content starts right under the status bar, so there it stays at the content's edge.
-                VersionOverlay(
+                // Version label, at the lower edge of the header. autoISF build: all of it is inside the header, where the
+                // header has nothing. Before, half of it lay over the content, and the tiles moved under it. It hides
+                // with the header, and the open search needs its place. "Manage" shows the version too.
+                if (showChrome && !searchUiState.isSearchActive) VersionOverlay(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(contentPadding)
-                        .offset(y = if (showChrome) -VERSION_LABEL_LIFT else 0.dp)
+                        .padding(barsPadding)
+                        .offset(y = -VERSION_LABEL_HEIGHT)
                 )
 
                 // Status bar protection scrim — keeps system icons legible
@@ -586,10 +585,3 @@ fun MainScreen(
 
 private val PREVIEW_MODE_MIN_HEIGHT: Dp = 500.dp
 private const val AUTO_HIDE_DELAY_MS = 3000L
-
-/**
- * How far the version label is lifted above the content's top edge while the top bar is shown. The
- * bar has 8 dp of nothing under its search bar and the first chip starts a few dp into the content;
- * this centers the 12 dp label between the two.
- */
-private val VERSION_LABEL_LIFT: Dp = 6.dp
