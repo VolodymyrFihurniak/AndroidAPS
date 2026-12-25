@@ -59,9 +59,14 @@ class ProfileUtilImpl(
     override fun fromMgdlToStringInUnits(valueInMgdl: Double?, targetUnits: GlucoseUnit): String =
         valueInMgdl?.let { toUnitsString(valueInMgdl, targetUnits) } ?: ""
 
-    override fun fromMgdlToSignedStringInUnits(valueInMgdl: Double, targetUnits: GlucoseUnit): String =
-        if (targetUnits == GlucoseUnit.MGDL) (if (valueInMgdl > 0) "+" else "") + decimalFormatter.to0Decimal(valueInMgdl)
-        else (if (valueInMgdl > 0) "+" else "") + decimalFormatter.to1Decimal(valueInMgdl * Constants.MGDL_TO_MMOLL)
+    override fun fromMgdlToSignedStringInUnits(valueInMgdl: Double, targetUnits: GlucoseUnit): String {
+        val text =
+            if (targetUnits == GlucoseUnit.MGDL) decimalFormatter.to0Decimal(valueInMgdl)
+            else decimalFormatter.to1Decimal(valueInMgdl * Constants.MGDL_TO_MMOLL)
+        // autoISF build: a change that rounds to nothing has no sign, it read "-0.0" and "+0.0"
+        val isZero = text.none { (it.digitToIntOrNull() ?: 0) != 0 }
+        return if (isZero) text.trimStart('-', '\u2212') else if (valueInMgdl > 0) "+$text" else text
+    }
 
     override fun isMgdl(anyBg: Double) = anyBg >= 36
     override fun isMmol(anyBg: Double) = anyBg < 36

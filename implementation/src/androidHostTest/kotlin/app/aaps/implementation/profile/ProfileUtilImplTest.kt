@@ -171,6 +171,11 @@ class ProfileUtilImplTest : TestBase() {
         assertThat(sut.fromMgdlToSignedStringInUnits(-18.0, GlucoseUnit.MGDL)).isEqualTo("-18")
         assertThat(sut.fromMgdlToSignedStringInUnits(18.0, GlucoseUnit.MMOL).replace(",", ".")).isEqualTo("+1.0")
         assertThat(sut.fromMgdlToSignedStringInUnits(-18.0, GlucoseUnit.MMOL).replace(",", ".")).isEqualTo("-1.0")
+        // autoISF build: a change that rounds to nothing has no sign
+        assertThat(sut.fromMgdlToSignedStringInUnits(-0.4, GlucoseUnit.MMOL).replace(",", ".")).isEqualTo("0.0")
+        assertThat(sut.fromMgdlToSignedStringInUnits(0.4, GlucoseUnit.MMOL).replace(",", ".")).isEqualTo("0.0")
+        assertThat(sut.fromMgdlToSignedStringInUnits(-0.4, GlucoseUnit.MGDL)).isEqualTo("0")
+        assertThat(sut.fromMgdlToSignedStringInUnits(-1.0, GlucoseUnit.MMOL).replace(",", ".")).isEqualTo("-0.1")
     }
 
     @Test
