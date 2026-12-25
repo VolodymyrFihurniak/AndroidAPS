@@ -19,6 +19,7 @@ import app.aaps.core.ui.compose.LocalProfileUtil
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.WrapRows
+import app.aaps.ui.compose.components.labelRef
 import kotlin.math.roundToInt
 
 /**
@@ -56,7 +57,7 @@ internal fun HistoryDayTiles(summary: HistoryDaySummary?, modifier: Modifier = M
                 value = inRange,
                 color = if (glucose != null) AapsTheme.generalColors.bgInRange else MaterialTheme.colorScheme.onSurface
             )
-            Tile(name = stringResource(UiStrings.stats_mean_glucose, profileUtil.units.displayLabel), value = mean)
+            Tile(name = stringResource(UiStrings.stats_mean_glucose, stringResource(profileUtil.units.labelRef)), value = mean)
             Tile(name = stringResource(CoreUiStrings.insulin_label), value = insulin)
         }
         // Readings for only a part of the day must not look like a full day

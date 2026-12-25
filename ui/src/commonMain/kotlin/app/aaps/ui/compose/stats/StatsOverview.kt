@@ -43,6 +43,7 @@ import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.Choice
 import app.aaps.ui.compose.components.ChoiceChips
+import app.aaps.ui.compose.components.labelRef
 import app.aaps.ui.compose.stats.viewmodels.STATS_PERIOD_DAYS
 import app.aaps.ui.compose.stats.viewmodels.StatsDetail
 import app.aaps.ui.compose.stats.viewmodels.StatsUiState
@@ -197,7 +198,7 @@ private fun MeanAndGmi(data: AgpStatsData) {
         horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
     ) {
         NumberCard(
-            name = stringResource(UiStrings.stats_mean_glucose, profileUtil.units.displayLabel),
+            name = stringResource(UiStrings.stats_mean_glucose, stringResource(profileUtil.units.labelRef)),
             value = profileUtil.fromMgdlToStringInUnits(data.averageMgdl),
             modifier = Modifier
                 .weight(1f)
