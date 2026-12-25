@@ -27,6 +27,7 @@ import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.manageSheet.ManageViewModel
+import app.aaps.ui.compose.overview.board.BoardHeaderActions
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
@@ -39,6 +40,8 @@ import app.aaps.ui.compose.scenes.ActiveSceneBanner
  */
 @Composable
 fun OverviewScreenTablet(
+    /** autoISF build: the top line of the glucose board: loop, search, notifications */
+    header: BoardHeaderActions?,
     profileName: String,
     isProfileModified: Boolean,
     profileProgress: Float,
@@ -81,17 +84,6 @@ fun OverviewScreenTablet(
             .fillMaxSize()
             .padding(paddingValues)
     ) {
-        ActiveSceneBanner(
-            activeState = activeSceneState,
-            expired = sceneExpired,
-            chainTargetName = activeSceneChainTargetName,
-            onEndClick = onEndScene,
-            onDismiss = onDismissScene,
-            endEnabled = endSceneEnabled,
-            formatDuration = formatDuration
-        )
-        eatReminderBanner()
-
         Row(
             modifier = Modifier
                 .fillMaxSize()
@@ -105,16 +97,8 @@ fun OverviewScreenTablet(
                     .fillMaxHeight()
                     .verticalScroll(rememberScrollState())
             ) {
-                // The large clock of a tablet on a desk. No BG age: the BG card under it shows it.
-                LargeClock(
-                    bgTimestamp = bgInfoState.bgInfo?.timestamp,
-                    showBgAge = false,
-                    maxFontSize = 73.sp,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = AapsSpacing.large)
-                )
                 OverviewMainCards(
+                    header = header,
                     profileName = profileName,
                     isProfileModified = isProfileModified,
                     profileProgress = profileProgress,
@@ -134,7 +118,28 @@ fun OverviewScreenTablet(
                     statusLightsDef = statusLightsDef,
                     onNavigate = onNavigate,
                     onIobChipClick = onIobChipClick,
-                    commandsAllowed = commandsAllowed
+                    commandsAllowed = commandsAllowed,
+                    banners = {
+                        // The large clock of a tablet on a desk. No BG age: the BG card under it shows it.
+                        LargeClock(
+                            bgTimestamp = bgInfoState.bgInfo?.timestamp,
+                            showBgAge = false,
+                            maxFontSize = 73.sp,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = AapsSpacing.large)
+                        )
+                        ActiveSceneBanner(
+                            activeState = activeSceneState,
+                            expired = sceneExpired,
+                            chainTargetName = activeSceneChainTargetName,
+                            onEndClick = onEndScene,
+                            onDismiss = onDismissScene,
+                            endEnabled = endSceneEnabled,
+                            formatDuration = formatDuration
+                        )
+                        eatReminderBanner()
+                    }
                 )
                 // Room at the end, like the graphs column has, so the last card can be scrolled clear of the
                 // buttons that float over the content

@@ -16,6 +16,7 @@ import app.aaps.core.interfaces.db.ProcessedTbrEbData
 import app.aaps.core.interfaces.iob.IobCobCalculator
 import app.aaps.core.interfaces.nsclient.ProcessedDeviceStatusData
 import app.aaps.core.interfaces.overview.SensitivityOverview
+import app.aaps.core.interfaces.overview.graph.BgInfoData
 import app.aaps.core.interfaces.overview.graph.OverviewDataCache
 import app.aaps.core.interfaces.plugin.ActivePlugin
 import app.aaps.core.interfaces.profile.ProfileFunction
@@ -36,6 +37,9 @@ import app.aaps.core.objects.extensions.round
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.extensions.displayText
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.overview.board.BoardInput
+import app.aaps.ui.compose.overview.board.GlucoseBoardUiState
+import app.aaps.ui.compose.overview.board.glucoseBoardOf
 import app.aaps.ui.compose.overview.sheets.TileSheetSource
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -176,7 +180,9 @@ class ChipsViewModel(
         initialValue = BasalUiState()
     )
 
-    private suspend fun buildBasalUiState(): BasalUiState {
+    private suspend fun buildBasalUiState(): BasalUiState = basalUiState(basalCard())
+
+    private suspend fun basalCard(): BasalCardState {
         val now = dateUtil.now()
         val profile = profileFunction.getProfile()
         val tb = processedTbrEbData.getTempBasalIncludingConvertedExtended(now)
@@ -187,7 +193,7 @@ class ChipsViewModel(
         val lastRun = loop.lastRun
         val request = lastRun?.constraintsProcessed?.takeIf { config.APS && it.isTempBasalRequested && lastRun.tbrSetByPump?.success != true }
         val requestedRate = request?.let { if (it.usePercent && profile != null) profile.getBasal(now) * it.percent / 100.0 else it.rate }
-        val card = basalCardState(
+        return basalCardState(
             BasalSnapshot(
                 now = now,
                 profileBasal = profile?.getBasal(now),
@@ -201,7 +207,6 @@ class ChipsViewModel(
                 requestedAt = lastRun?.lastAPSRun ?: 0L
             )
         )
-        return basalUiState(card)
     }
 
     private companion object {
@@ -292,6 +297,47 @@ class ChipsViewModel(
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = LoopUiState()
     )
+
+    // autoISF build: the glucose board. Every 30 s, so the age and a lost signal show in time, and at once when a reading,
+    // a temp basal, a loop run or the profile changes.
+    val glucoseBoard: StateFlow<GlucoseBoardUiState> =
+        combine(basalTicker, cache.bgInfoFlow, cache.predictionsFlow, cache.tbrFlow, cache.profileFlow) { _, bg, _, _, _ -> buildGlucoseBoard(bg) }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = GlucoseBoardUiState()
+            )
+
+    private suspend fun buildGlucoseBoard(bg: BgInfoData?): GlucoseBoardUiState {
+        val now = dateUtil.now()
+        val units = profileUtil.units
+        val low = profileUtil.convertToMgdl(preferences.get(UnitDoubleKey.OverviewLowMark), units)
+        val high = profileUtil.convertToMgdl(preferences.get(UnitDoubleKey.OverviewHighMark), units)
+        val (run, runAt) = bolusRecommendationSource.lastRun()
+        val board = glucoseBoardOf(
+            BoardInput(
+                now = now,
+                bg = bg,
+                bgMgdl = bg?.let { profileUtil.convertToMgdl(it.bgValue, units) },
+                lowMgdl = low,
+                highMgdl = high,
+                run = run,
+                runAt = runAt,
+                lastCarbsAt = persistenceLayer.getNewestCarbs()?.timestamp ?: 0L,
+                basal = basalCard()
+            )
+        )
+        return GlucoseBoardUiState(
+            board = board,
+            lowText = profileUtil.fromMgdlToStringInUnits(low),
+            highText = profileUtil.fromMgdlToStringInUnits(high),
+            forecastText = board.forecastMgdl?.let { profileUtil.fromMgdlToStringInUnits(it) }.orEmpty(),
+            lastTimeText = bg?.let { dateUtil.timeString(it.timestamp) }.orEmpty(),
+            loopRanText = if (runAt > 0L) dateUtil.minAgo(rh, runAt) else "",
+            loopRanMinutes = if (runAt > 0L) ((now - runAt).coerceAtLeast(0L) / 60_000L).toInt() else 0,
+            loopRunIsOld = runAt <= 0L || now - runAt > LOOP_OLD_MS
+        )
+    }
 
     // autoISF build: the Bolus card, from the last algorithm run (see BolusRecommendation). Again on a new reading, when
     // IOB or the predictions change (a loop run), when the running mode changes, and every 2.5 minutes.

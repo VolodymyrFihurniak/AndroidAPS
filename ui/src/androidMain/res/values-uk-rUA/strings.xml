@@ -794,4 +794,46 @@
     <string name="wizard_more">Корекція, відсоток, ГК</string>
     <string name="wizard_more_values">%1$s, %2$s</string>
     <string name="wizard_more_values_time">%1$s, %2$s, %3$s</string>
+
+    <!-- autoISF build: the glucose board, the coloured top of the home screen -->
+    <string name="board_in_range">У діапазоні</string>
+    <string name="board_high">Висока</string>
+    <string name="board_low">Низька</string>
+    <string name="board_old_value">Старе значення</string>
+    <string name="board_no_data">Глюкози ще немає</string>
+    <string name="board_lost">Немає сигналу %1$s</string>
+    <string name="board_last_value">Останнє %1$s о %2$s</string>
+    <string name="board_check_finger">Перевірте глюкозу з пальця.</string>
+    <string name="board_range">Діапазон %1$s–%2$s</string>
+    <string name="board_forecast">через %1$d хв ≈ %2$s</string>
+    <string name="board_forecast_low">через %1$d хв ≈ %2$s, низька</string>
+    <string name="board_forecast_high">через %1$d хв ≈ %2$s, висока</string>
+    <string name="board_basal_profile">Базал за профілем, %1$s</string>
+    <string name="board_basal_raised">Базал піднято до %1$s, ще %2$s</string>
+    <string name="board_basal_lowered">Базал знижено до %1$s, ще %2$s</string>
+    <string name="board_basal_stopped">Базал зупинено ще на %1$s</string>
+    <string name="board_basal_temp">Тимчасовий базал %1$s, ще %2$s</string>
+    <string name="board_lost_temp">Базал %1$s діє ще %2$s, потім помпа повернеться до профілю.</string>
+    <string name="board_lost_profile">Помпа подає базал за профілем, %1$s.</string>
+    <string name="board_carbs">Петля радить %1$s вуглеводів</string>
+    <string name="board_loop_ran">%1$s, %2$s</string>
+    <string name="board_loop_no_data">%1$s, без даних %2$s</string>
+    <string name="board_loop_waits">%1$s, чекає на дані</string>
+    <string name="board_open_loop">Відкрити петлю</string>
+    <string name="board_open_glucose">Відкрити дані глюкози</string>
+    <string name="tile_temp_target">Тимч. ціль</string>
+    <string name="tile_target_adjusted">змінено</string>
+    <string name="device_pump">помпа</string>
+    <string name="device_pump_low">помпа, мало</string>
+    <string name="device_sensor">датчик</string>
+    <string name="device_cannula">канюля</string>
+    <string name="device_with_note">%1$s, %2$s</string>
+    <string name="nav_home">Головна</string>
+    <string name="attention_loop">Петля пропонує зміну</string>
+    <string name="attention_loop_text">Перегляньте й прийміть або відхиліть</string>
+    <string name="attention_glucose_source">Перевірте джерело глюкози</string>
+    <string name="attention_permissions">Застосунку бракує дозволів</string>
+    <string name="attention_permissions_text">Без них датчик чи помпа можуть втратити зв\'язок</string>
+    <string name="attention_pump">Налаштуйте помпу</string>
+    <string name="add_scenes_sub">Увімкнути готову сцену</string>
 </resources>

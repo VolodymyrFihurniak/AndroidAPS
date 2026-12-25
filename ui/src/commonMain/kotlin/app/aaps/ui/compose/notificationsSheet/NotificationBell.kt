@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -35,7 +36,10 @@ fun NotificationBell(
     notificationCount: Int,
     highestLevel: NotificationLevel?,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** autoISF build: on the glucose board the badge has the colours of the board. The urgency is in the sheet and spoken. */
+    badgeColor: Color? = null,
+    badgeContentColor: Color? = null
 ) {
     if (notificationCount <= 0) return
     // A screen reader heard only "3, button": the bell had no name and the urgency was only the
@@ -57,8 +61,8 @@ fun NotificationBell(
                 // The number does not follow the biggest system fonts, else the badge covers the bell
                 CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(MAX_BADGE_FONT_SCALE))) {
                     Badge(
-                        containerColor = highestLevel?.toColor() ?: AapsTheme.generalColors.notificationInfo,
-                        contentColor = AapsTheme.generalColors.onNotification
+                        containerColor = badgeColor ?: highestLevel?.toColor() ?: AapsTheme.generalColors.notificationInfo,
+                        contentColor = badgeContentColor ?: AapsTheme.generalColors.onNotification
                     ) {
                         // The count is part of the spoken name below.
                         Text(text = notificationCount.toString(), modifier = Modifier.clearAndSetSemantics { })

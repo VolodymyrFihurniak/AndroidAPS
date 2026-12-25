@@ -27,6 +27,7 @@ import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.manageSheet.ManageViewModel
+import app.aaps.ui.compose.overview.board.BoardHeaderActions
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.chips.TodayStatsRow
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
@@ -36,6 +37,8 @@ import app.aaps.ui.compose.scenes.ActiveSceneBanner
 
 @Composable
 fun OverviewScreenStacked(
+    /** autoISF build: the top line of the glucose board: loop, search, notifications */
+    header: BoardHeaderActions?,
     profileName: String,
     isProfileModified: Boolean,
     profileProgress: Float,
@@ -96,18 +99,9 @@ fun OverviewScreenStacked(
                     bgExtraHeight = (viewportHeight - contentHeight).coerceAtLeast(0.dp)
                 }
             ) {
-                ActiveSceneBanner(
-                    activeState = activeSceneState,
-                    expired = sceneExpired,
-                    chainTargetName = activeSceneChainTargetName,
-                    onEndClick = onEndScene,
-                    onDismiss = onDismissScene,
-                    endEnabled = endSceneEnabled,
-                    formatDuration = formatDuration
-                )
-                eatReminderBanner()
                 // autoISF build: the cards of the user's concept, shared with the landscape layouts
                 OverviewMainCards(
+                    header = header,
                     profileName = profileName,
                     isProfileModified = isProfileModified,
                     profileProgress = profileProgress,
@@ -127,20 +121,33 @@ fun OverviewScreenStacked(
                     statusLightsDef = statusLightsDef,
                     onNavigate = onNavigate,
                     onIobChipClick = onIobChipClick,
-                    commandsAllowed = commandsAllowed
-                )
-
-                GraphsSection(
-                    graphViewModel = graphViewModel, isSimpleMode = isSimpleMode, iobText = iobUiState.text, cobText = cobUiState.text,
-                    overlaidBarsHeight = overlaidBarsHeight,
-                    bgExtraHeight = bgExtraHeight,
-                    cardStyle = true,
-                    footer = {
-                        // autoISF build: the statistics of today of the user's concept. The treatments are in the bottom menu.
-                        TodayStatsRow(
-                            state = todayStatsUiState,
-                            onOpenStatistics = { onNavigate(NavigationRequest.Element(ElementType.STATISTICS)) },
-                            modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
+                    commandsAllowed = commandsAllowed,
+                    banners = {
+                        ActiveSceneBanner(
+                            activeState = activeSceneState,
+                            expired = sceneExpired,
+                            chainTargetName = activeSceneChainTargetName,
+                            onEndClick = onEndScene,
+                            onDismiss = onDismissScene,
+                            endEnabled = endSceneEnabled,
+                            formatDuration = formatDuration
+                        )
+                        eatReminderBanner()
+                    },
+                    graphs = {
+                        GraphsSection(
+                            graphViewModel = graphViewModel, isSimpleMode = isSimpleMode, iobText = iobUiState.text, cobText = cobUiState.text,
+                            overlaidBarsHeight = overlaidBarsHeight,
+                            bgExtraHeight = bgExtraHeight,
+                            cardStyle = true,
+                            footer = {
+                                // autoISF build: the statistics of today of the user's concept. The treatments are in the bottom menu.
+                                TodayStatsRow(
+                                    state = todayStatsUiState,
+                                    onOpenStatistics = { onNavigate(NavigationRequest.Element(ElementType.STATISTICS)) },
+                                    modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
+                                )
+                            }
                         )
                     }
                 )

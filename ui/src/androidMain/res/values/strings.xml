@@ -830,4 +830,46 @@
     <string name="wizard_more">Correction, percentage, BG</string>
     <string name="wizard_more_values" comment="Right of the folded row. %1$s = percentage, %2$s = correction. Example: 100 %, 0.00 U">%1$s, %2$s</string>
     <string name="wizard_more_values_time" comment="Right of the folded row. %1$s = percentage, %2$s = correction, %3$s = carb time. Example: 100 %, 0.00 U, +15 min">%1$s, %2$s, %3$s</string>
+
+    <!-- autoISF build: the glucose board, the coloured top of the home screen -->
+    <string name="board_in_range" comment="Word on the glucose board of the home screen: the glucose is in range">In range</string>
+    <string name="board_high" comment="Word on the glucose board: the glucose is above the range">High</string>
+    <string name="board_low" comment="Word on the glucose board: the glucose is below the range">Low</string>
+    <string name="board_old_value" comment="Word on the glucose board: the last value is 9 to 15 minutes old">Old value</string>
+    <string name="board_no_data" comment="Title of the glucose board while there was no reading yet">No glucose yet</string>
+    <string name="board_lost" comment="Title of the glucose board when no reading came for 15 minutes or more. %1$s = time, e.g. 15 min">No signal for %1$s</string>
+    <string name="board_last_value" comment="The last reading before the signal was lost. %1$s = glucose, %2$s = clock time. Example: Last 3.2 at 12:55">Last %1$s at %2$s</string>
+    <string name="board_check_finger" comment="Advice on the glucose board when the glucose now is not known">Check the glucose with a finger prick.</string>
+    <string name="board_range" comment="The range of the user under the scale of the glucose board. Example: Range 4.0–10.0">Range %1$s–%2$s</string>
+    <string name="board_forecast" comment="The glucose the algorithm expects in 30 minutes. %1$d = 30, %2$s = glucose">in %1$d min ≈ %2$s</string>
+    <string name="board_forecast_low" comment="As board_forecast, and that value is below the range">in %1$d min ≈ %2$s, low</string>
+    <string name="board_forecast_high" comment="As board_forecast, and that value is above the range">in %1$d min ≈ %2$s, high</string>
+    <string name="board_basal_profile" comment="The pump gives the basal of the profile. %1$s = rate">Basal by the profile, %1$s</string>
+    <string name="board_basal_raised" comment="A temp basal above the profile runs. %1$s = rate, %2$s = time left">Basal raised to %1$s, %2$s left</string>
+    <string name="board_basal_lowered" comment="A temp basal below the profile runs. %1$s = rate, %2$s = time left">Basal lowered to %1$s, %2$s left</string>
+    <string name="board_basal_stopped" comment="A temp basal of 0 runs. %1$s = time left">Basal stopped for %1$s more</string>
+    <string name="board_basal_temp" comment="A temp basal as high as the profile runs. %1$s = rate, %2$s = time left">Temp basal %1$s, %2$s left</string>
+    <string name="board_lost_temp" comment="No glucose now, and a temp basal still runs. %1$s = rate, %2$s = time left">The basal of %1$s runs for %2$s more, then the pump goes back to the profile.</string>
+    <string name="board_lost_profile" comment="No glucose now, and the pump gives the basal of the profile. %1$s = rate">The pump gives the basal of the profile, %1$s.</string>
+    <string name="board_carbs" comment="The last run of the loop asks for carbs. %1$s = amount, e.g. 15 g">The loop advises %1$s of carbs</string>
+    <string name="board_loop_ran" comment="The loop button of the glucose board. %1$s = mode, %2$s = when the loop last ran. Example: Closed loop, 2 min ago">%1$s, %2$s</string>
+    <string name="board_loop_no_data" comment="The loop is on but has no glucose, or did not run. %1$s = mode, %2$s = for how long">%1$s, no data for %2$s</string>
+    <string name="board_loop_waits" comment="The loop is on but has never run yet. %1$s = mode">%1$s, waits for data</string>
+    <string name="board_open_loop" comment="Screen-reader name of what the loop button of the glucose board opens">Open the loop</string>
+    <string name="board_open_glucose" comment="Screen-reader name of what a tap on the glucose board opens">Open the glucose details</string>
+    <string name="tile_temp_target" comment="Title of the target tile while a temporary target runs. Short: it is one of three tiles in a row">Temp target</string>
+    <string name="tile_target_adjusted" comment="Line of the target tile: the algorithm changed the target of the profile">adjusted</string>
+    <string name="device_pump" comment="Name in the row of devices of the home screen, under the insulin left">pump</string>
+    <string name="device_pump_low" comment="As device_pump, and little insulin is left">pump, low</string>
+    <string name="device_sensor" comment="Name in the row of devices, under the age of the sensor">sensor</string>
+    <string name="device_cannula" comment="Name in the row of devices, under the age of the cannula">cannula</string>
+    <string name="device_with_note" comment="A device and what it needs or how long it lasts. Example: sensor, replace">%1$s, %2$s</string>
+    <string name="nav_home" comment="First button of the bottom bar: the home screen">Home</string>
+    <string name="attention_loop" comment="Card under the glucose board: the open loop asks to accept a change">The loop suggests a change</string>
+    <string name="attention_loop_text" comment="Under attention_loop">Look at it and accept or decline</string>
+    <string name="attention_glucose_source" comment="Card under the glucose board: the glucose source reports a problem or is not set up. The line under it has its name">Check the glucose source</string>
+    <string name="attention_permissions" comment="Card under the glucose board: Android permissions are missing">The app needs permissions</string>
+    <string name="attention_permissions_text" comment="Under attention_permissions">Without them the sensor or the pump can lose the connection</string>
+    <string name="attention_pump" comment="Card under the glucose board: the pump is not set up. The line under it has its name">Set up the pump</string>
+    <string name="add_scenes_sub" comment="Card of the Add sheet: opens the scenes and the automations that are started by hand">Start a prepared scene</string>
 </resources>

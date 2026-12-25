@@ -57,6 +57,7 @@ import app.aaps.core.ui.compose.LocalConfig
 import app.aaps.core.ui.compose.MasterOfflineBanner
 import app.aaps.core.ui.compose.TonalIcon
 import app.aaps.core.ui.compose.consumeOverscroll
+import app.aaps.core.ui.compose.icons.IcAutomation
 import app.aaps.core.ui.compose.icons.IcBolus
 import app.aaps.core.ui.compose.icons.IcCancelExtendedBolus
 import app.aaps.core.ui.compose.icons.IcCarbs
@@ -110,7 +111,9 @@ fun TreatmentBottomSheet(
     onShortcutClick: (QuickLaunchAction) -> Unit = {},
     onCancelTempBasalClick: () -> Unit = {},
     onCancelExtendedBolusClick: () -> Unit = {},
-    onCustomActionClick: (CustomAction) -> Unit = {}
+    onCustomActionClick: (CustomAction) -> Unit = {},
+    /** autoISF build: opens the scenes and the automations started by hand. Null when there are none. */
+    onScenesClick: (() -> Unit)? = null
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var showSettings by remember { mutableStateOf(false) }
@@ -145,7 +148,8 @@ fun TreatmentBottomSheet(
                 onShortcutClick = onShortcutClick,
                 onCancelTempBasalClick = onCancelTempBasalClick,
                 onCancelExtendedBolusClick = onCancelExtendedBolusClick,
-                onCustomActionClick = onCustomActionClick
+                onCustomActionClick = onCustomActionClick,
+                onScenesClick = onScenesClick
             )
         }
     }
@@ -177,7 +181,9 @@ internal fun TreatmentSelectionContent(
     onShortcutClick: (QuickLaunchAction) -> Unit = {},
     onCancelTempBasalClick: () -> Unit = {},
     onCancelExtendedBolusClick: () -> Unit = {},
-    onCustomActionClick: (CustomAction) -> Unit = {}
+    onCustomActionClick: (CustomAction) -> Unit = {},
+    /** autoISF build: opens the scenes and the automations started by hand. Null when there are none. */
+    onScenesClick: (() -> Unit)? = null
 ) {
     Column(
         modifier = Modifier
@@ -296,6 +302,12 @@ internal fun TreatmentSelectionContent(
             if (mayDose && showCalculator) big(ElementType.BOLUS_WIZARD, { stringResource(UiStrings.add_calculator) }, { stringResource(UiStrings.add_calculator_sub) })
             if (mutating && manage?.showTempTarget == true)
                 big(ElementType.TEMP_TARGET_MANAGEMENT, { stringResource(UiStrings.add_temp_target) }, { stringResource(UiStrings.add_temp_target_sub) })
+            if (onScenesClick != null) add(ElementType.SCENE) { modifier ->
+                ActionCard(
+                    text = stringResource(CoreUiStrings.scenes), sub = stringResource(UiStrings.add_scenes_sub), icon = IcAutomation, color = ElementType.SCENE.color(), big = true,
+                    onClick = { onDismiss(); onScenesClick() }, modifier = modifier
+                )
+            }
             if (mayDose && showTreatment) big(ElementType.TREATMENT, { stringResourceOrNull(ElementType.TREATMENT.label()).orEmpty() }, { stringResourceOrNull(ElementType.TREATMENT.description()) })
         }
 

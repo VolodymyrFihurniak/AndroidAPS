@@ -10,9 +10,10 @@ import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.overview.graph.BgInfoData
 import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.ui.compose.overview.chips.BolusRecommendation
+import app.aaps.ui.compose.overview.chips.ExerciseModeUiState
 import app.aaps.ui.compose.overview.statusLights.StatusUiState
 
-/** autoISF build: the tiles that open a sheet. The activity tile has its own sheet, shown by the tiles. */
+/** autoISF build: the sheets of the tiles, the row of the devices and the glucose board. */
 enum class TileSheetKind { BG, TARGET, BOLUS, CARBS, IOB, BASAL, LOOP, SUPPLIES, PROFILE, PUMP }
 
 /**
@@ -42,7 +43,10 @@ internal fun TileSheetHost(
     /** autoISF build: opens another sheet in place of this one */
     onOpenSheet: (TileSheetKind) -> Unit = {},
     /** autoISF build: opens the explanation of the sensitivity from the Loop sheet; null when there is none */
-    onSensitivity: (() -> Unit)? = null
+    onSensitivity: (() -> Unit)? = null,
+    /** autoISF build: the exercise mode, shown in the sheet of the target */
+    activity: ExerciseModeUiState? = null,
+    onToggleActivity: () -> Unit = {}
 ) {
     // Close first, then act
     fun then(action: () -> Unit): () -> Unit = { onDismiss(); action() }
@@ -66,7 +70,8 @@ internal fun TileSheetHost(
                 onStart = { id -> onDismiss(); tileSheets.startTempTarget(id) },
                 onCancel = then { tileSheets.cancelTempTarget() },
                 onCustom = go(ElementType.TEMP_TARGET_MANAGEMENT),
-                onAll = go(ElementType.TEMP_TARGET_MANAGEMENT)
+                onAll = go(ElementType.TEMP_TARGET_MANAGEMENT),
+                activity = activity, onToggleActivity = onToggleActivity
             )
         }
 

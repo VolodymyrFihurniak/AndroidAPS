@@ -1,5 +1,8 @@
 package app.aaps.ui.compose.overview.graphs
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -82,8 +85,14 @@ internal fun GraphCardHeader(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
         ) {
-            for (minutes in GRAPH_CARD_RANGES_MINUTES) {
-                RangeButton(
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RANGE_BAND_SHAPE)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .padding(AapsSpacing.extraSmall)
+            ) {
+                for (minutes in GRAPH_CARD_RANGES_MINUTES) RangeButton(
                     label = stringResource(UiStrings.graph_range_hours, (minutes / 60).toInt()),
                     selected = minutes == rangeMinutes,
                     onClick = { onRangeSelected(minutes) },
@@ -210,9 +219,9 @@ private fun RangeButton(label: String, selected: Boolean, onClick: () -> Unit, m
     Surface(
         selected = selected,
         onClick = onClick,
-        shape = FilterChipDefaults.shape,
-        color = if (selected) colors.secondaryContainer else Color.Transparent,
-        border = if (selected) null else BorderStroke(1.dp, colors.outlineVariant),
+        shape = RANGE_SHAPE,
+        // autoISF build: the chosen range is ink on a grey band: the light grey before was hard to tell from the others
+        color = if (selected) colors.primary else colors.surfaceContainerHighest,
         modifier = modifier
             .heightIn(min = FilterChipDefaults.Height)
             .semantics { role = Role.RadioButton }
@@ -221,7 +230,7 @@ private fun RangeButton(label: String, selected: Boolean, onClick: () -> Unit, m
             BasicText(
                 text = label,
                 style = labelStyle.copy(
-                    color = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
+                    color = if (selected) colors.onPrimary else colors.onSurface,
                     textAlign = TextAlign.Center
                 ),
                 maxLines = 1,
@@ -234,6 +243,8 @@ private fun RangeButton(label: String, selected: Boolean, onClick: () -> Unit, m
 
 /** The smallest size a range label shrinks to before it is cut. */
 private val RANGE_LABEL_MIN_SIZE = 9.sp
+private val RANGE_BAND_SHAPE = RoundedCornerShape(14.dp)
+private val RANGE_SHAPE = RoundedCornerShape(10.dp)
 
 private enum class LegendMark { LINE, DASHED, SQUARE }
 

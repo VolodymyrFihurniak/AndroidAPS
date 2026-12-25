@@ -20,29 +20,41 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.model.TT
 import app.aaps.core.interfaces.navigation.ElementType
+import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.LocalConfig
+import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.navigation.NavigationRequest
-import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
+import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.overview.aapsClient.AapsClientStatusCard
+import app.aaps.ui.compose.overview.board.BoardHeaderActions
+import app.aaps.ui.compose.overview.board.GlucoseBoard
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.chips.TodayStatsRow
+import app.aaps.ui.compose.overview.chips.toIcon
+import app.aaps.ui.compose.overview.chips.toTbrState
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import app.aaps.ui.compose.overview.graphs.GraphsSection
+import app.aaps.ui.compose.overview.sheets.TileSheetHost
+import app.aaps.ui.compose.overview.sheets.TileSheetKind
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
 
 /**
- * autoISF build: the cards of the main screen of the user's concept, the same in every layout (phone portrait, phone
- * landscape, tablet). On top a card with what the user sets (profile, temp target, exercise), then the main BG card with
- * IOB and COB, the cards basal, bolus and loop, the status of sensor and pump with the Pump button, and in AAPSClient
- * the client status. Before, only the portrait layout had these cards and a turned phone showed the old screen.
+ * autoISF build: what the main screen has over and beside the graph, the same in every layout (phone portrait, phone
+ * landscape, tablet): the glucose board, the [banners] (a scene, "time to eat"), the six tiles with the row of the
+ * devices, and in AAPSClient the state of the master.
+ *
+ * In portrait [graphs] stands under the tiles. With a very big font the tiles are a long list, so the graph comes right
+ * after the board, where it is still seen without scrolling.
  */
 @Composable
 fun OverviewMainCards(
+    header: BoardHeaderActions?,
     profileName: String,
     isProfileModified: Boolean,
     profileProgress: Float,
@@ -63,71 +75,110 @@ fun OverviewMainCards(
     onNavigate: (NavigationRequest) -> Unit,
     onIobChipClick: () -> Unit,
     commandsAllowed: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    banners: @Composable () -> Unit = {},
+    graphs: (@Composable () -> Unit)? = null
 ) {
     val config = LocalConfig.current
     val bgInfoState by graphViewModel.bgInfoState.collectAsStateWithLifecycle()
+    val boardState by chipsViewModel.glucoseBoard.collectAsStateWithLifecycle()
     val sensitivityUiState by chipsViewModel.sensitivityUiState.collectAsStateWithLifecycle()
     val iobUiState by chipsViewModel.iobUiState.collectAsStateWithLifecycle()
     val cobUiState by chipsViewModel.cobUiState.collectAsStateWithLifecycle()
     val exerciseModeUiState by chipsViewModel.exerciseModeUiState.collectAsStateWithLifecycle()
     val basalUiState by chipsViewModel.basalUiState.collectAsStateWithLifecycle()
-    val loopUiState by chipsViewModel.loopUiState.collectAsStateWithLifecycle()
     val bolusRecommendation by chipsViewModel.bolusRecommendation.collectAsStateWithLifecycle()
     val statusState by statusViewModel.uiState.collectAsStateWithLifecycle()
     val manageState by manageViewModel.uiState.collectAsStateWithLifecycle()
 
-    Column(modifier = modifier) {
-        // autoISF build: the tiles of the design the user chose, see OverviewTiles
-        OverviewTiles(
-            bgInfo = bgInfoState.bgInfo,
-            timeAgoText = bgInfoState.timeAgoText,
-            profileName = profileName,
-            isProfileModified = isProfileModified,
-            profileProgress = profileProgress,
-            profileSceneManaged = profileSceneManaged,
-            tempTargetText = tempTargetText,
-            tempTargetState = tempTargetState,
-            tempTargetProgress = tempTargetProgress,
-            tempTargetReason = tempTargetReason,
-            tempTargetSceneManaged = tempTargetSceneManaged,
-            runningMode = runningMode,
-            runningModeText = runningModeText,
-            runningModeSceneManaged = runningModeSceneManaged,
-            iobUiState = iobUiState,
-            cobUiState = cobUiState,
-            basalUiState = basalUiState,
-            loopUiState = loopUiState,
-            sensitivityUiState = sensitivityUiState,
-            bolusRecommendation = bolusRecommendation,
-            exerciseModeUiState = exerciseModeUiState,
-            onExerciseModeClick = chipsViewModel::toggleExerciseMode,
-            onStartActivity = chipsViewModel::startActivityTarget,
-            onCancelTempTarget = chipsViewModel::cancelTempTarget,
-            tileSheets = chipsViewModel.tileSheets,
-            statusState = statusState,
-            pumpName = manageState.pumpPlugin.pluginDescription.pluginName?.let { stringResource(it) }.orEmpty(),
-            pumpIcon = manageState.pumpPlugin.pluginDescription.icon,
-            showPump = manageState.showPump,
-            statusLightsDef = statusLightsDef,
-            commandsAllowed = commandsAllowed,
-            onNavigate = onNavigate,
-            onIobClick = onIobChipClick,
-            modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
-        )
+    var sheet by remember { mutableStateOf<TileSheetKind?>(null) }
+    var showStatusLights by remember { mutableStateOf(false) }
+    var showSensitivityDialog by remember { mutableStateOf(false) }
 
-        if (config.AAPSCLIENT) {
-            val nsClientStatus by graphViewModel.nsClientStatusFlow.collectAsStateWithLifecycle()
-            val flavorTint = when {
-                config.AAPSCLIENT3 -> AapsTheme.generalColors.flavorClient3Tint
-                config.AAPSCLIENT2 -> AapsTheme.generalColors.flavorClient2Tint
-                else               -> AapsTheme.generalColors.flavorClient1Tint
-            }
-            AapsClientStatusCard(
-                statusData = nsClientStatus,
-                flavorTint = flavorTint
+    BoxWithConstraints(modifier = modifier) {
+        val graphsFirst = graphs != null && tileColumns(maxWidth - AapsSpacing.large * 2, LocalDensity.current.fontScale) == 1
+        Column {
+            GlucoseBoard(
+                state = boardState,
+                header = header,
+                loopMode = runningMode,
+                loopModeText = runningModeText,
+                onLoopClick = { sheet = TileSheetKind.LOOP },
+                onGlucoseClick = { sheet = TileSheetKind.BG },
+                loopSceneManaged = runningModeSceneManaged
             )
+            banners()
+            if (graphsFirst) graphs?.invoke()
+            OverviewTiles(
+                profileName = profileName,
+                isProfileModified = isProfileModified,
+                profileProgress = profileProgress,
+                profileSceneManaged = profileSceneManaged,
+                tempTargetText = tempTargetText,
+                tempTargetState = tempTargetState,
+                tempTargetProgress = tempTargetProgress,
+                tempTargetReason = tempTargetReason,
+                tempTargetSceneManaged = tempTargetSceneManaged,
+                iobUiState = iobUiState,
+                cobUiState = cobUiState,
+                basalUiState = basalUiState,
+                bolusRecommendation = bolusRecommendation,
+                statusState = statusState,
+                showPump = manageState.showPump,
+                commandsAllowed = commandsAllowed,
+                onNavigate = onNavigate,
+                onIobClick = onIobChipClick,
+                onOpenSheet = { sheet = it },
+                modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
+            )
+
+            if (config.AAPSCLIENT) {
+                val nsClientStatus by graphViewModel.nsClientStatusFlow.collectAsStateWithLifecycle()
+                val flavorTint = when {
+                    config.AAPSCLIENT3 -> AapsTheme.generalColors.flavorClient3Tint
+                    config.AAPSCLIENT2 -> AapsTheme.generalColors.flavorClient2Tint
+                    else               -> AapsTheme.generalColors.flavorClient1Tint
+                }
+                AapsClientStatusCard(
+                    statusData = nsClientStatus,
+                    flavorTint = flavorTint
+                )
+            }
+            if (!graphsFirst) graphs?.invoke()
         }
+    }
+
+    val role = LocalClientRole.current
+    TileSheetHost(
+        kind = sheet,
+        tileSheets = chipsViewModel.tileSheets,
+        bgInfo = bgInfoState.bgInfo,
+        timeAgoText = bgInfoState.timeAgoText,
+        bolusRecommendation = bolusRecommendation,
+        basalIcon = basalUiState.direction.toTbrState().toIcon(),
+        sensitivityText = sensitivityUiState.asText,
+        statusState = statusState,
+        pumpName = manageState.pumpPlugin.pluginDescription.pluginName?.let { stringResource(it) }.orEmpty(),
+        pumpIcon = manageState.pumpPlugin.pluginDescription.icon,
+        showPump = manageState.showPump,
+        commandsAllowed = { element -> commandsAllowed && role.allows(element.role) },
+        onNavigate = onNavigate,
+        onIobDetails = onIobChipClick,
+        onStatusLights = { showStatusLights = true },
+        onDismiss = { sheet = null },
+        onOpenSheet = { sheet = it },
+        onSensitivity = if (sensitivityUiState.dialogText.isNotEmpty()) ({ showSensitivityDialog = true }) else null,
+        activity = exerciseModeUiState,
+        onToggleActivity = chipsViewModel::toggleExerciseMode
+    )
+    if (showStatusLights) StatusLightsSheet(statusLightsDef, onDismiss = { showStatusLights = false })
+    if (showSensitivityDialog) {
+        OkCancelDialog(
+            title = stringResource(CoreUiStrings.sensitivity),
+            message = sensitivityUiState.dialogText,
+            onConfirm = { showSensitivityDialog = false },
+            onDismiss = { showSensitivityDialog = false }
+        )
     }
 }
 

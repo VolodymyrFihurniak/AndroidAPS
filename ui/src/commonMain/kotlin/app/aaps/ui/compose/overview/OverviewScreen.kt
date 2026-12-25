@@ -39,6 +39,7 @@ import app.aaps.core.ui.compose.smallestScreenWidthDp
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.notificationsSheet.NotificationBottomSheet
+import app.aaps.ui.compose.overview.board.BoardHeaderActions
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
@@ -48,6 +49,8 @@ private val SPLIT_LAYOUT_MIN_WIDTH: Dp = (2 * PHONE_COLUMN_MIN_WIDTH_DP).dp
 
 @Composable
 fun OverviewScreen(
+    /** autoISF build: the top line of the glucose board: loop, search, notifications */
+    header: BoardHeaderActions? = null,
     profileName: String,
     profilePsId: Long = 0,
     isProfileModified: Boolean,
@@ -145,6 +148,7 @@ fun OverviewScreen(
             val twoColumns = isLandscape && maxWidth >= SPLIT_LAYOUT_MIN_WIDTH
             if (twoColumns && isTablet) {
                 OverviewScreenTablet(
+                    header = header,
                     profileName = profileName,
                     isProfileModified = isProfileModified,
                     profileProgress = profileProgress,
@@ -179,6 +183,7 @@ fun OverviewScreen(
                 )
             } else if (twoColumns) {
                 OverviewScreenSplit(
+                    header = header,
                     profileName = profileName,
                     isProfileModified = isProfileModified,
                     profileProgress = profileProgress,
@@ -213,6 +218,7 @@ fun OverviewScreen(
                 )
             } else {
                 OverviewScreenStacked(
+                    header = header,
                     profileName = profileName,
                     isProfileModified = isProfileModified,
                     profileProgress = profileProgress,

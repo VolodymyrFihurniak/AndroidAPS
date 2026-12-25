@@ -18,6 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.GppMaybe
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -32,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalAccessibilityManager
@@ -53,6 +58,7 @@ import app.aaps.core.interfaces.pump.BolusProgressState
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalSnackbarHostState
+import app.aaps.core.ui.compose.StatusBarIcons
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.dialogs.ThreeButtonDialog
 import app.aaps.core.ui.compose.navigation.NavigationRequest
@@ -68,6 +74,8 @@ import app.aaps.ui.compose.manageSheet.ManageContent
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.overview.EatReminderBanner
 import app.aaps.ui.compose.overview.OverviewScreen
+import app.aaps.ui.compose.overview.board.BoardHeaderActions
+import app.aaps.ui.compose.overview.board.fieldColor
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
@@ -232,6 +240,13 @@ fun MainScreen(
                 // does not read it.
                 Box(modifier = if (manageOpen) Modifier.clearAndSetSemantics {} else Modifier) {
                     OverviewScreen(
+                        header = BoardHeaderActions(
+                            notificationCount = notifications.size,
+                            highestLevel = notifications.minByOrNull { it.level.ordinal }?.level,
+                            isSimpleMode = uiState.isSimpleMode,
+                            onSearch = { onSearchActiveChange(true) },
+                            onNotifications = { openNotifications = true }
+                        ),
                         profileName = uiState.profileName,
                         profilePsId = uiState.profilePsId,
                         isProfileModified = uiState.isProfileModified,
@@ -270,6 +285,16 @@ fun MainScreen(
                         commandsAllowed = masterOrPairedClient,
                         formatDuration = mainViewModel::formatDuration,
                         eatReminderBanner = {
+                            AttentionList(
+                                attentionItems(
+                                    loopRequest = if (loopActionViewModel.uiState.collectAsStateWithLifecycle().value.actionAvailable) ({ showLoopActionSheet = true }) else null,
+                                    bgSetupPlugin = bgSetupPlugin,
+                                    bgProblem = bgQualityBadgeDescription,
+                                    onPermissions = if (permissionsMissing) onPermissionsClick else null,
+                                    pumpSetupPlugin = pumpSetupPlugin,
+                                    onNavigate = onNavigate
+                                )
+                            )
                             EatReminderBanner(
                                 state = eatReminderState,
                                 onStop = mainViewModel::stopEatReminder,
@@ -350,24 +375,19 @@ fun MainScreen(
                     )
                 }
 
-                // Version label, at the lower edge of the header. autoISF build: all of it is inside the header, where the
-                // header has nothing. Before, half of it lay over the content, and the tiles moved under it. It hides
-                // with the header, and the open search needs its place. "Manage" shows the version too.
-                if (showChrome && !searchUiState.isSearchActive) VersionOverlay(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(barsPadding)
-                        .offset(y = -VERSION_LABEL_HEIGHT)
-                )
-
-                // Status bar protection scrim — keeps system icons legible
-                // against the floating search bar / graph content
+                // Status bar protection scrim — keeps system icons legible against the content under it.
+                // autoISF build: over the home page it has the colour of the glucose board, so the board reaches the
+                // top edge, and the state stays in sight when the page is scrolled.
+                val boardState by chipsViewModel.glucoseBoard.collectAsStateWithLifecycle()
+                val onHomePage = !manageOpen && !searchUiState.isSearchActive
+                val topColor = if (onHomePage) boardState.board.kind.fieldColor().container else MaterialTheme.colorScheme.surface
+                StatusBarIcons(lightBackground = topColor.luminance() > 0.5f, lightTheme = MaterialTheme.colorScheme.surface.luminance() > 0.5f)
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
                         .fillMaxWidth()
                         .windowInsetsTopHeight(WindowInsets.statusBars)
-                        .background(MaterialTheme.colorScheme.surface)
+                        .background(topColor)
                 )
 
                 // Navigation bar protection scrim
@@ -379,8 +399,10 @@ fun MainScreen(
                         .background(MaterialTheme.colorScheme.surface)
                 )
 
-                // Top bar overlay
-                AnimatedVisibility(
+                // Top bar overlay. autoISF build: the home page has none: the glucose board is its top, with the search
+                // and the bell on it. The bar is there for the search field and for the Manage page.
+                if (onHomePage) LaunchedEffect(Unit) { topBarHeightPx = 0 }
+                else AnimatedVisibility(
                     visible = showChrome,
                     enter = slideInVertically { -it },
                     exit = slideOutVertically { -it },
@@ -418,11 +440,15 @@ fun MainScreen(
                         .align(Alignment.BottomCenter)
                         .padding(bottom = scaffoldPadding.calculateBottomPadding())
                 ) {
-                    val loopActionState = loopActionViewModel.uiState.collectAsStateWithLifecycle().value
                     MainNavigationBar(
+                        onHomeClick = {
+                            manageOpen = false
+                            onSearchActiveChange(false)
+                        },
                         onManageClick = {
+                            // The place of the page that is open does nothing, Home leads back
                             if (!manageOpen) manageViewModel.refreshState()
-                            manageOpen = !manageOpen
+                            manageOpen = true
                         },
                         manageSelected = manageOpen,
                         hasShortcuts = quickLaunchItems.isNotEmpty(),
@@ -432,31 +458,10 @@ fun MainScreen(
                         onTreatmentClick = {
                             treatmentViewModel.refreshState()
                             manageViewModel.refreshState()
+                            scenesViewModel.refreshState()
                             showTreatmentSheet = true
                         },
-                        onAutomationClick = {
-                            scenesViewModel.refreshState()
-                            showAutomationSheet = true
-                        },
-                        // Total drives nav-button visibility (button stays visible whenever
-                        // scenes/automation exist, even if currently un-activatable).
-                        // Count drives the badge — only items the user can act on right now.
-                        automationTotal = automationState.items.size + automationState.sceneItems.size,
-                        automationCount = automationState.items.count { it.activationReason == null } +
-                            automationState.sceneItems.count { it.activationReason == null },
-                        pumpSetupPlugin = pumpSetupPlugin,
-                        bgSetupPlugin = bgSetupPlugin,
-                        bgQualityBadgeIcon = bgQualityBadgeIcon,
-                        bgQualityBadgeTint = bgQualityBadgeTint,
-                        bgQualityBadgeDescription = bgQualityBadgeDescription,
-                        objectivesSetupPlugin = objectivesSetupPlugin,
-                        objectivesProgressText = objectivesProgressText,
-                        objectivesProgressDescription = objectivesProgressDescription,
                         onNavigate = onNavigate,
-                        permissionsMissing = permissionsMissing,
-                        onPermissionsClick = onPermissionsClick,
-                        loopActionAvailable = loopActionState.actionAvailable,
-                        onLoopActionClick = { showLoopActionSheet = true },
                         modifier = Modifier.onSizeChanged {
                             if (it.height > 0 && it.height != bottomBarHeightPx) bottomBarHeightPx = it.height
                         }
@@ -484,6 +489,7 @@ fun MainScreen(
 
     // Treatment bottom sheet
     if (showTreatmentSheet) {
+        val masterOrPaired by mainViewModel.masterOrPairedClient.collectAsStateWithLifecycle()
         val treatmentState by treatmentViewModel.uiState.collectAsStateWithLifecycle()
         val manageState by manageViewModel.uiState.collectAsStateWithLifecycle()
         TreatmentBottomSheet(
@@ -505,7 +511,9 @@ fun MainScreen(
             onShortcutClick = onQuickLaunchActionClick,
             onCancelTempBasalClick = { manageViewModel.cancelTempBasal() },
             onCancelExtendedBolusClick = { manageViewModel.cancelExtendedBolus() },
-            onCustomActionClick = { manageViewModel.executeCustomAction(it.customActionType) }
+            onCustomActionClick = { manageViewModel.executeCustomAction(it.customActionType) },
+            // autoISF build: the scenes had the changing place of the bottom bar
+            onScenesClick = if (masterOrPaired && automationState.items.size + automationState.sceneItems.size > 0) ({ showAutomationSheet = true }) else null
         )
     }
 
@@ -585,3 +593,33 @@ fun MainScreen(
 
 private val PREVIEW_MODE_MIN_HEIGHT: Dp = 500.dp
 private const val AUTO_HIDE_DELAY_MS = 3000L
+
+/** autoISF build: what needs the user now, the most urgent first. The words of the bottom bar's old "changing place". */
+@Composable
+private fun attentionItems(
+    loopRequest: (() -> Unit)?,
+    bgSetupPlugin: PluginBase?,
+    bgProblem: String?,
+    onPermissions: (() -> Unit)?,
+    pumpSetupPlugin: PluginBase?,
+    onNavigate: (NavigationRequest) -> Unit
+): List<AttentionItem> = listOfNotNull(
+    loopRequest?.let { AttentionItem(Icons.Default.PlayCircle, stringResource(UiStrings.attention_loop), stringResource(UiStrings.attention_loop_text), it) },
+    bgSetupPlugin?.let { plugin ->
+        AttentionItem(
+            icon = plugin.pluginDescription.icon ?: Icons.Default.Extension,
+            title = stringResource(UiStrings.attention_glucose_source),
+            text = listOfNotNull(plugin.pluginDescription.pluginName?.let { stringResource(it) } ?: plugin.name, bgProblem).joinToString(", "),
+            onClick = { onNavigate(NavigationRequest.Plugin(plugin::class.simpleName.orEmpty())) }
+        )
+    },
+    onPermissions?.let { AttentionItem(Icons.Default.GppMaybe, stringResource(UiStrings.attention_permissions), stringResource(UiStrings.attention_permissions_text), it) },
+    pumpSetupPlugin?.let { plugin ->
+        AttentionItem(
+            icon = plugin.pluginDescription.icon ?: Icons.Default.Extension,
+            title = stringResource(UiStrings.attention_pump),
+            text = plugin.pluginDescription.pluginName?.let { stringResource(it) } ?: plugin.name,
+            onClick = { onNavigate(NavigationRequest.Plugin(plugin::class.simpleName.orEmpty())) }
+        )
+    }
+)
