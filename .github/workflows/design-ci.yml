@@ -40,7 +40,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { part: quick, name: quick, tasks: ":ui:testAndroidHostTest :core:ui:testAndroidHostTest :core:objects:testAndroidHostTest :appshell:testAndroidHostTest :implementation:testAndroidHostTest :plugins:sync:testAndroidHostTest :plugins:automation:testAndroidHostTest :plugins:source:testAndroidHostTest :app:compileFullReleaseKotlin :app:compileAapsclientReleaseKotlin" }
+          - { part: quick, name: quick, tasks: ":ui:testAndroidHostTest :core:ui:testAndroidHostTest" }
+          - { part: quick, name: quick-rest, tasks: ":core:objects:testAndroidHostTest :appshell:testAndroidHostTest :implementation:testAndroidHostTest :plugins:sync:testAndroidHostTest :plugins:automation:testAndroidHostTest :plugins:source:testAndroidHostTest :plugins:constraints:testAndroidHostTest :plugins:aps:testAndroidHostTest :plugins:configuration:testAndroidHostTest" }
+          - { part: quick, name: quick-app, tasks: ":app:compileFullReleaseKotlin :app:compileAapsclientReleaseKotlin" }
           - { part: unit, name: unit-android, tasks: "testFullDebugUnitTest testDebugUnitTest" }
           - { part: unit, name: unit-kmp, tasks: "testAndroidHostTest" }
           - { part: unit, name: unit-jvm, tasks: "jvmTest :desktop:shell:test" }
