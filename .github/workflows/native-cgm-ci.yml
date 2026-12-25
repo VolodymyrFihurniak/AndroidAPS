@@ -39,7 +39,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { part: quick, name: quick, tasks: ":plugins:source:nativecgm:driver:testAndroidHostTest :plugins:source:dexcomg7:driver:testAndroidHostTest :plugins:source:dexcomg7:emulator:testAndroidHostTest :plugins:source:dexcomg7:libkeks:testAndroidHostTest :plugins:source:nativecgm:testAndroidHostTest :plugins:source:testAndroidHostTest :core:interfaces:testAndroidHostTest :implementation:compileAndroidMain :app:compileFullReleaseKotlin :app:testFullDebugUnitTest --tests *ContributedPluginsTest* :ui:testAndroidHostTest --tests *OverviewTilesTest* --tests *StatusViewModelTest*" }
+          - { part: quick, name: quick, tasks: ":plugins:source:nativecgm:driver:testAndroidHostTest :plugins:source:dexcomg7:driver:testAndroidHostTest :plugins:source:dexcomg7:emulator:testAndroidHostTest :plugins:source:dexcomg7:libkeks:testAndroidHostTest :plugins:source:nativecgm:testAndroidHostTest :plugins:source:testAndroidHostTest :core:interfaces:testAndroidHostTest :implementation:compileAndroidMain :app:compileFullReleaseKotlin :app:compileAapsclientReleaseKotlin :app:testFullDebugUnitTest --tests *ContributedPluginsTest* :ui:testAndroidHostTest --tests *OverviewTilesTest* --tests *StatusViewModelTest*" }
           - { part: unit, name: unit-android, tasks: "testFullDebugUnitTest testDebugUnitTest" }
           - { part: unit, name: unit-kmp, tasks: "testAndroidHostTest" }
           - { part: unit, name: unit-jvm, tasks: "jvmTest :desktop:shell:test" }

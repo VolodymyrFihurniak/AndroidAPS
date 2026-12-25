@@ -4,11 +4,14 @@ import android.app.Activity
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -39,6 +42,7 @@ import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.ComposablePluginContent
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalPreferences
+import app.aaps.core.ui.compose.LocalProfileUtil
 import app.aaps.core.ui.compose.ToolbarConfig
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.plugins.dexcomg7.driver.identity.G7Gs1ApplicatorParser
@@ -49,12 +53,16 @@ import app.aaps.plugins.nativecgm.NativeCgmPlugin
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.SensorNfc
 import app.aaps.plugins.nativecgm.driver.SensorFamily
+import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.dexcomg7.DexcomG7Driver
 import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 import app.aaps.plugins.source.compose.BgSourceComposeContent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import app.aaps.core.ui.compose.stringResource as refResource
 
 /** autoISF build: the screens of the direct sensor: the sensor in use, or the way to connect one. */
@@ -67,7 +75,13 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         SCAN, NEW_SENSOR,
 
         // Dexcom G7
-        CERTIFICATE, CERTIFICATE_CAMERA, CODE, CODE_CAMERA, FIND
+        CERTIFICATE, CERTIFICATE_CAMERA, CODE, CODE_CAMERA, FIND,
+
+        // Libre 3, before its first scan
+        IDENTITY,
+
+        // All the others
+        CONNECT, CONNECT_CAMERA, FINGERSTICK
     }
 
     @Composable
@@ -94,6 +108,14 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         var scannedCode by remember { mutableStateOf<G7SensorIdentity?>(null) }
         var certificateRefused by remember { mutableStateOf(false) }
 
+        /** The family that is being connected. */
+        var family by rememberSaveable { mutableStateOf(SensorFamily.LIBRE_2) }
+        var input by remember { mutableStateOf(ConnectInput()) }
+        var identityRefused by remember { mutableStateOf(false) }
+        var typedFingerstick by rememberSaveable { mutableStateOf("") }
+        /** The serial number of the sensor and what it was given, as text. */
+        var fingerstick by rememberSaveable { mutableStateOf<Pair<String, String>?>(null) }
+
         val sensor = snapshot
         val home = if (sensor == null) Page.CHOICE else Page.SENSOR
         val page = when {
@@ -114,16 +136,27 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         }
 
         /** The first page to connect a sensor of [family]. */
-        fun connect(family: SensorFamily) {
+        fun connect(picked: SensorFamily) {
+            family = picked
             before = if (page == Page.CHOICE) Page.CHOICE else Page.SENSOR
-            when (family) {
+            when (picked) {
                 SensorFamily.LIBRE_2   -> scan()
+                SensorFamily.LIBRE_3   -> {
+                    identityRefused = false
+                    if (plugin.libre3Keys.identities.isEmpty()) asked = Page.IDENTITY else scan()
+                }
+
                 SensorFamily.DEXCOM_G7 -> {
                     // The same sensor again has the same code
                     code = if (page == Page.SENSOR) plugin.dexcomG7.code.orEmpty() else ""
                     scannedCode = null
                     certificateRefused = false
                     asked = if (plugin.dexcomG7.hasCertificates) Page.CODE else Page.CERTIFICATE
+                }
+
+                else                   -> {
+                    input = ConnectInput()
+                    asked = Page.CONNECT
                 }
             }
         }
@@ -134,7 +167,10 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 Page.CERTIFICATE_CAMERA -> asked = Page.CERTIFICATE
                 Page.CODE_CAMERA,
                 Page.FIND               -> asked = Page.CODE
+                Page.CONNECT_CAMERA     -> asked = Page.CONNECT
                 Page.SCAN, Page.ERRORS,
+                Page.IDENTITY,
+                Page.CONNECT,
                 Page.CERTIFICATE,
                 Page.CODE               -> asked = before
                 else                    -> asked = Page.SENSOR
@@ -150,7 +186,15 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             }
         }
 
-        Toolbar(page, setToolbarConfig, back, onSettings) { open(Page.READINGS) }
+        val identityFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) scope.launch {
+                val taken = withContext(Dispatchers.IO) { textOf(context, uri)?.let { plugin.libre3Keys.take(it) } == true }
+                identityRefused = !taken
+                if (taken) scan()
+            }
+        }
+
+        Toolbar(page, family, setToolbarConfig, back, onSettings) { open(Page.READINGS) }
 
         when (page) {
             Page.SENSOR     -> if (sensor != null) {
@@ -160,15 +204,19 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 SensorInfoScreen(
                     SensorInfoState(
                         sensor, used, now, bluetoothOn = adapter != AdapterState.OFF,
-                        // A Dexcom has done it itself
-                        calibration = if (onSettings == null || sensor.family != SensorFamily.LIBRE_2) null else preferences.get(DoubleKey.FslCalOffset) to preferences.get(DoubleKey.FslCalSlope),
-                        errors = errors
+                        // These settings are only for the values of a Libre
+                        calibration = if (onSettings == null || !sensor.family.isLibre()) null else preferences.get(DoubleKey.FslCalOffset) to preferences.get(DoubleKey.FslCalSlope),
+                        errors = errors, takesFingerstick = plugin.takesFingerstick, fingerstick = fingerstick?.takeIf { it.first == sensor.serial }?.second
                     ),
                     onAgain = { connect(sensor.family) },
                     onNewSensor = { asked = Page.CHOICE },
                     onDisconnect = { disconnecting = true },
                     onErrors = { open(Page.ERRORS) },
-                    onCalibration = { onSettings?.invoke() }
+                    onCalibration = { onSettings?.invoke() },
+                    onFingerstick = {
+                        typedFingerstick = ""
+                        open(Page.FINGERSTICK)
+                    }
                 )
             }
 
@@ -177,7 +225,8 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             Page.SCAN       -> {
                 val nfc = scanning(startSerial, onReading = { progress = ScanProgress.Reading }) { result ->
                     when (result) {
-                        is LibreScanResult.Paired     -> asked = Page.SENSOR
+                        is LibreScanResult.Paired,
+                        is LibreScanResult.Libre3Paired -> asked = Page.SENSOR
                         // While a start was confirmed, another new sensor is not taken for the confirmed one
                         is LibreScanResult.NotStarted ->
                             if (startSerial != null) progress = ScanProgress.Problem(result)
@@ -258,6 +307,53 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 FindScreen(sensors, scanned = identity?.serial != null, bluetoothOn = adapter != AdapterState.OFF, onPick = { pick(it) }, onCancel = back)
             }
 
+            Page.IDENTITY           -> IdentityScreen(identityRefused, onChoose = { identityFile.launch(arrayOf("*/*")) }, onCancel = back)
+
+            Page.CONNECT            -> remember(family) { connectForm(family) }?.let { form ->
+                val names by remember(form, adapter) {
+                    form.nearby?.takeIf { adapter != AdapterState.OFF }?.let { plugin.nearby(it) } ?: flowOf(emptyList())
+                }.collectAsStateWithLifecycle(emptyList())
+                ConnectScreen(
+                    form, input, names, bluetoothOn = adapter != AdapterState.OFF, replacing = sensor?.isInUse() == true && sensor.family != family,
+                    onInput = { input = it }, onScan = { asked = Page.CONNECT_CAMERA },
+                    onConnect = { new ->
+                        scope.launch { plugin.connect(family, new) }
+                        asked = Page.SENSOR
+                    },
+                    onCancel = back
+                )
+            }
+
+            Page.CONNECT_CAMERA     -> remember(family) { connectForm(family) }?.let { form ->
+                CameraScreen(
+                    stringResource(R.string.native_cgm_connect_camera),
+                    onScanned = { text ->
+                        // Any other code on the box is passed over
+                        val new = form.scanned(input, text)
+                        if (new != null) {
+                            input = new
+                            asked = Page.CONNECT
+                        }
+                        new != null
+                    },
+                    onCancel = back
+                )
+            }
+
+            Page.FINGERSTICK        -> {
+                val profileUtil = LocalProfileUtil.current
+                val mgdl = typedValue(typedFingerstick)?.let { profileUtil.convertToMgdl(it, profileUtil.units) }?.takeIf { it in FINGERSTICK_RANGE }
+                FingerstickScreen(
+                    typedFingerstick, mgdl, sensor?.lastReading?.takeIf { sensor.phase == SensorPhase.WORKING }?.mgdl, onTyped = { typedFingerstick = it },
+                    onGive = { value ->
+                        scope.launch { plugin.fingerstick(value) }
+                        fingerstick = sensor?.let { it.serial to "${profileUtil.fromMgdlToStringInUnits(value)}, ${dateUtil.timeString(dateUtil.now())}" }
+                        asked = Page.SENSOR
+                    },
+                    onCancel = back
+                )
+            }
+
             Page.ERRORS     -> SensorErrorsScreen(errors) {
                 scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("AAPS", errorsAsText(errors, sensor, dateUtil)))) }
             }
@@ -267,7 +363,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
 
         if (disconnecting) OkCancelDialog(
             title = stringResource(R.string.native_cgm_disconnect),
-            message = stringResource(if (sensor?.family == SensorFamily.DEXCOM_G7) R.string.native_cgm_disconnect_text_code else R.string.native_cgm_disconnect_text),
+            message = stringResource(if (sensor?.family?.isLibre() == true) R.string.native_cgm_disconnect_text else R.string.native_cgm_disconnect_text_code),
             onConfirm = {
                 disconnecting = false
                 scope.launch { plugin.disconnect() }
@@ -277,23 +373,17 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
     }
 
     @Composable
-    private fun Toolbar(page: Page, setToolbarConfig: (ToolbarConfig) -> Unit, back: () -> Unit, onSettings: (() -> Unit)?, onReadings: () -> Unit) {
+    private fun Toolbar(page: Page, family: SensorFamily, setToolbarConfig: (ToolbarConfig) -> Unit, back: () -> Unit, onSettings: (() -> Unit)?, onReadings: () -> Unit) {
         // The list of readings makes its own
         if (page == Page.READINGS) return
-        val title = stringResource(
-            when (page) {
-                Page.CHOICE     -> R.string.native_cgm_new_sensor
-                Page.SCAN,
-                Page.NEW_SENSOR -> R.string.native_cgm_libre2
-                Page.CERTIFICATE,
-                Page.CERTIFICATE_CAMERA,
-                Page.CODE,
-                Page.CODE_CAMERA,
-                Page.FIND       -> R.string.native_cgm_g7
-                Page.ERRORS     -> R.string.native_cgm_errors
-                else            -> R.string.native_cgm_sensor
-            }
-        )
+        val title = when (page) {
+            Page.CHOICE      -> stringResource(R.string.native_cgm_new_sensor)
+            Page.ERRORS      -> stringResource(R.string.native_cgm_errors)
+            Page.FINGERSTICK -> stringResource(R.string.native_cgm_fingerstick)
+            Page.SENSOR,
+            Page.READINGS    -> stringResource(R.string.native_cgm_sensor)
+            else             -> SensorChoice.of(family).title
+        }
         val currentBack by rememberUpdatedState(back)
         val actions: @Composable RowScope.() -> Unit = {
             if (page == Page.SENSOR) IconButton(onClick = onReadings) {
@@ -313,6 +403,20 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             )
         }
     }
+
+    /** The text of a file the user has picked, or null when it cannot be read or is much too long for the one that is meant. */
+    private fun textOf(context: Context, uri: Uri): String? = runCatching {
+        context.contentResolver.openInputStream(uri)?.use { file ->
+            val read = ByteArray(LONGEST_FILE + 1)
+            var size = 0
+            while (size < read.size) {
+                val more = file.read(read, size, read.size - size)
+                if (more <= 0) break
+                size += more
+            }
+            if (size > LONGEST_FILE) null else read.decodeToString(0, size)
+        }
+    }.getOrNull()
 
     /** Reads the sensor the phone is held to, while the scan screen is in front. Returns whether NFC is there and on. */
     @Composable
@@ -348,6 +452,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         const val CLOCK_MS = 10_000L
         const val NFC_CHECK_MS = 1_000L
         const val DONE_MS = 250L
+        const val LONGEST_FILE = 64 * 1024
         val FAILED_PATTERN = longArrayOf(0, 80, 80, 80)
     }
 }

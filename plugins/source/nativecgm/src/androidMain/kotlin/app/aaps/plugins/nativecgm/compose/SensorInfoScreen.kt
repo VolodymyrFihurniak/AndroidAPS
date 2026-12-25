@@ -40,6 +40,7 @@ import app.aaps.core.ui.extensions.directionToIcon
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.driver.SensorError
 import app.aaps.plugins.nativecgm.driver.SensorFamily
+import app.aaps.plugins.nativecgm.driver.SensorHint
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
@@ -55,27 +56,38 @@ internal class SensorInfoState(
     /** The offset in the units of the user, and the slope, of the Libre settings. */
     val calibration: Pair<Double, Double>?,
     /** The newest first. */
-    val errors: List<SensorError> = emptyList()
+    val errors: List<SensorError> = emptyList(),
+    /** The sensor can be calibrated with a fingerstick. */
+    val takesFingerstick: Boolean = false,
+    /** The last fingerstick the user has given it, as text, or null. */
+    val fingerstick: String? = null
 )
+
+/** It is scanned with NFC, and has no code. */
+internal fun SensorFamily.isLibre(): Boolean = this == SensorFamily.LIBRE_2 || this == SensorFamily.LIBRE_3
 
 /** autoISF build: the sensor in use. The card on top says how it is doing and what to do, the data under it are always the same. */
 @Composable
-internal fun SensorInfoScreen(state: SensorInfoState, onAgain: () -> Unit, onNewSensor: () -> Unit, onDisconnect: () -> Unit, onErrors: () -> Unit, onCalibration: () -> Unit) {
+internal fun SensorInfoScreen(state: SensorInfoState, onAgain: () -> Unit, onNewSensor: () -> Unit, onDisconnect: () -> Unit, onErrors: () -> Unit, onCalibration: () -> Unit, onFingerstick: () -> Unit) {
     val sensor = state.sensor
     val over = !sensor.isInUse()
-    val again = stringResource(if (sensor.family == SensorFamily.LIBRE_2) R.string.native_cgm_scan_again else R.string.native_cgm_connect_again)
+    val again = stringResource(if (sensor.family.isLibre()) R.string.native_cgm_scan_again else R.string.native_cgm_connect_again)
     SensorPage(
         buttons = {
             when (sensor.phase) {
                 SensorPhase.ENDED,
                 SensorPhase.FAILED      -> MainButton(stringResource(R.string.native_cgm_connect_new), onNewSensor)
 
-                SensorPhase.NEEDS_SCAN  -> MainButton(if (sensor.family == SensorFamily.LIBRE_2) stringResource(R.string.native_cgm_scan) else again, onAgain)
-                // Without Bluetooth a scan does not help
+                SensorPhase.NEEDS_SCAN  -> MainButton(if (sensor.family.isLibre()) stringResource(R.string.native_cgm_scan) else again, onAgain)
+                // Without Bluetooth a scan does not help. The others are found again without the user
                 SensorPhase.SIGNAL_LOST ->
-                    if (state.bluetoothOn) MainButton(again, onAgain) else OtherButton(again, onAgain)
+                    if (!sensor.family.isLibre() && sensor.family != SensorFamily.DEXCOM_G7) Unit
+                    else if (state.bluetoothOn) MainButton(again, onAgain)
+                    else OtherButton(again, onAgain)
 
-                // A scan also fills a gap in the values. A Dexcom does that by itself.
+                SensorPhase.NO_VALUE    -> if (sensor.problem == SensorProblem.NEEDS_CALIBRATION) MainButton(stringResource(R.string.native_cgm_fingerstick_enter), onFingerstick)
+
+                // A scan also fills a gap in the values. The others do that by themselves.
                 SensorPhase.WORKING     -> if (sensor.family == SensorFamily.LIBRE_2) OtherButton(again, onAgain)
                 else                    -> Unit
             }
@@ -85,6 +97,19 @@ internal fun SensorInfoScreen(state: SensorInfoState, onAgain: () -> Unit, onNew
         StateOf(state)
         if (sensor.phase != SensorPhase.WORKING) LastValue(state)
         Lifetime(sensor, state.now)
+        val hint = sensor.hint
+        if (!over && hint != null) StateCard(
+            Tone.WARNING, Icons.Default.Warning, stringResource(R.string.native_cgm_hint),
+            stringResource(
+                when (hint) {
+                    SensorHint.UNKNOWN_SENSITIVITY -> R.string.native_cgm_hint_sensitivity
+                    SensorHint.WITHOUT_CORRECTION  -> R.string.native_cgm_hint_correction
+                }
+            )
+        )
+        if (!over && state.takesFingerstick) LinkCard(
+            stringResource(R.string.native_cgm_fingerstick), state.fingerstick?.let { stringResource(R.string.native_cgm_fingerstick_given, it) } ?: stringResource(R.string.native_cgm_fingerstick_none), onFingerstick
+        )
         if (!over) Link(state)
         ErrorsLink(state.errors, state.now, onErrors)
         val calibration = state.calibration
@@ -107,7 +132,7 @@ private fun StateOf(state: SensorInfoState) {
         StateCard(Tone.WARNING, Icons.Default.BluetoothDisabled, stringResource(R.string.native_cgm_bluetooth_off), stringResource(R.string.native_cgm_bluetooth_off_text))
         return
     }
-    val putOnNew = if (sensor.family == SensorFamily.LIBRE_2) R.string.native_cgm_put_on_new else R.string.native_cgm_put_on_new_code
+    val putOnNew = if (sensor.family.isLibre()) R.string.native_cgm_put_on_new else R.string.native_cgm_put_on_new_code
     when (sensor.phase) {
         SensorPhase.CONNECTING  -> StateCard(Tone.INFO, Icons.Default.Bluetooth, stringResource(R.string.native_cgm_connecting), stringResource(R.string.native_cgm_connecting_text))
 
@@ -133,17 +158,23 @@ private fun StateOf(state: SensorInfoState) {
             stringResource(R.string.native_cgm_no_value_for, durationText(state.now - (sensor.problemSinceMs ?: state.now))),
             stringResource(
                 when (sensor.problem) {
-                    SensorProblem.TOO_COLD    -> R.string.native_cgm_cold_text
-                    SensorProblem.TOO_WARM    -> R.string.native_cgm_warm_text
-                    SensorProblem.PHONE_CLOCK -> R.string.native_cgm_phone_clock
-                    else                      -> R.string.native_cgm_unstable_text
+                    SensorProblem.TOO_COLD          -> R.string.native_cgm_cold_text
+                    SensorProblem.TOO_WARM          -> R.string.native_cgm_warm_text
+                    SensorProblem.PHONE_CLOCK       -> R.string.native_cgm_phone_clock
+                    SensorProblem.NEEDS_CALIBRATION -> R.string.native_cgm_needs_fingerstick
+                    SensorProblem.NOT_STARTED       -> R.string.native_cgm_not_started
+                    SensorProblem.UNSTABLE,
+                    null                            -> R.string.native_cgm_unstable_text
                 }
             )
         )
 
         SensorPhase.NEEDS_SCAN  ->
-            if (sensor.family == SensorFamily.LIBRE_2) StateCard(Tone.WARNING, Icons.Default.Nfc, stringResource(R.string.native_cgm_scan_once_more), stringResource(R.string.native_cgm_taken_text))
-            else StateCard(Tone.WARNING, Icons.Default.Key, stringResource(R.string.native_cgm_refused), stringResource(R.string.native_cgm_refused_text))
+            if (sensor.family.isLibre()) StateCard(Tone.WARNING, Icons.Default.Nfc, stringResource(R.string.native_cgm_scan_once_more), stringResource(R.string.native_cgm_taken_text))
+            else StateCard(
+                Tone.WARNING, Icons.Default.Key, stringResource(R.string.native_cgm_refused),
+                stringResource(if (sensor.family == SensorFamily.DEXCOM_G7) R.string.native_cgm_refused_text else R.string.native_cgm_refused_text_other)
+            )
 
         SensorPhase.ENDED       -> StateCard(
             Tone.BAD, Icons.Default.CheckCircle,
@@ -204,7 +235,7 @@ private fun BigValue(state: SensorInfoState, color: Color) {
 }
 
 @Composable
-private fun unitText(): String = refResource(if (LocalProfileUtil.current.units == GlucoseUnit.MGDL) CoreUiStrings.mgdl else CoreUiStrings.mmol)
+internal fun unitText(): String = refResource(if (LocalProfileUtil.current.units == GlucoseUnit.MGDL) CoreUiStrings.mgdl else CoreUiStrings.mmol)
 
 @Composable
 private fun rangeColor(mgdl: Double): Color {
@@ -231,11 +262,13 @@ private fun Lifetime(sensor: SensorSnapshot, now: Long) {
     SensorCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = sensor.model, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            Text(
+            // The sensor says when it started with its first message
+            if (sensor.startedAtMs != 0L) Text(
                 text = if (over) stringResource(R.string.native_cgm_over) else stringResource(R.string.native_cgm_left, durationText(left)),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+        if (sensor.startedAtMs == 0L) return@SensorCard
         LinearProgressIndicator(progress = { used }, color = color, trackColor = MaterialTheme.colorScheme.surfaceVariant, drawStopIndicator = {}, modifier = Modifier.fillMaxWidth())
         val dateUtil = LocalDateUtil.current
         ValueRow(stringResource(R.string.native_cgm_started_at), dateUtil.dateAndTimeString(sensor.startedAtMs))

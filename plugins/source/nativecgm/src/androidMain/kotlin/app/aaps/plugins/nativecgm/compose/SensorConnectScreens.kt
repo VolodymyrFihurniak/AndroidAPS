@@ -44,36 +44,43 @@ import app.aaps.plugins.nativecgm.driver.SensorError
 import app.aaps.plugins.nativecgm.driver.SensorFamily
 import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 
-/** The families in the order they are added in. One without a [family] has no driver yet and cannot be picked. */
-internal enum class SensorChoice(val title: String, val how: Int, val family: SensorFamily? = null) {
+/** The families as the user knows them. [tested]: it was used with a real sensor, and gave right values. */
+internal enum class SensorChoice(val title: String, val how: Int, val family: SensorFamily, val tested: Boolean = false) {
 
     LIBRE_2("Libre 2 / Libre 2 Plus", R.string.native_cgm_how_nfc, SensorFamily.LIBRE_2),
+    LIBRE_3("Libre 3 / 3 Plus", R.string.native_cgm_how_nfc_file, SensorFamily.LIBRE_3),
     DEXCOM_G7("Dexcom G7 / ONE+", R.string.native_cgm_how_code_certificate, SensorFamily.DEXCOM_G7),
-    MEDTRUM_NANO("Medtrum Nano", R.string.native_cgm_how_bluetooth),
-    CARESENS_AIR("CareSens Air", R.string.native_cgm_how_qr_pin),
-    ACCU_CHEK("Accu-Chek SmartGuide", R.string.native_cgm_how_code),
-    SINOCARE("Sinocare iCan", R.string.native_cgm_how_bluetooth),
-    SIBIONICS("Sibionics", R.string.native_cgm_how_qr),
-    LIBRE_3("Libre 3 / 3 Plus", R.string.native_cgm_how_nfc)
+    MEDTRUM_NANO("Medtrum Nano", R.string.native_cgm_how_serial_fingerstick, SensorFamily.MEDTRUM_NANO),
+    CARESENS_AIR("CareSens Air", R.string.native_cgm_how_qr, SensorFamily.CARESENS_AIR),
+    ACCU_CHEK("Accu-Chek SmartGuide", R.string.native_cgm_how_qr_pin, SensorFamily.ACCU_CHEK_SMARTGUIDE),
+    SINOCARE("Sinocare iCan", R.string.native_cgm_how_serial_app, SensorFamily.SINOCARE_ICAN),
+    SIBIONICS("Sibionics GS1 / 2 / GS3", R.string.native_cgm_how_qr, SensorFamily.SIBIONICS),
+    AIDEX("AiDEX X / LinX", R.string.native_cgm_how_serial, SensorFamily.AIDEX),
+    ANYTIME("Yuwell Anytime", R.string.native_cgm_how_name_code, SensorFamily.ANYTIME),
+    GLUTEC("Glutec MQ", R.string.native_cgm_how_name_fingerstick, SensorFamily.GLUTEC);
+
+    companion object {
+
+        fun of(family: SensorFamily): SensorChoice = entries.first { it.family == family }
+    }
 }
 
 /** 1. Which sensor. */
 @Composable
 internal fun SensorChoiceScreen(errors: List<SensorError>, now: Long, onPick: (SensorFamily) -> Unit, onErrors: () -> Unit) {
     SensorPage(buttons = {}) {
+        if (SensorChoice.entries.any { !it.tested }) StateCard(Tone.WARNING, Icons.Default.Warning, stringResource(R.string.native_cgm_untested), stringResource(R.string.native_cgm_untested_text))
         SensorChoice.entries.forEach { choice ->
-            val family = choice.family
-            SensorCard(if (family != null) Tone.INFO else Tone.PLAIN, onClick = family?.let { { onPick(it) } }) {
+            SensorCard(Tone.INFO, onClick = { onPick(choice.family) }) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large)) {
-                    Icon(IcCgmInsert, contentDescription = null, tint = if (family != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(IcCgmInsert, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Column(modifier = Modifier.weight(1f)) {
                         Text(text = choice.title, style = MaterialTheme.typography.titleSmall)
                         Text(text = stringResource(choice.how), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(
-                        text = stringResource(if (family != null) R.string.native_cgm_ready else R.string.native_cgm_later),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = if (family != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        text = stringResource(if (choice.tested) R.string.native_cgm_ready else R.string.native_cgm_not_tested), style = MaterialTheme.typography.labelLarge,
+                        color = if (choice.tested) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -152,14 +159,16 @@ private fun problemText(result: LibreScanResult): String = stringResource(
         }
 
         is LibreScanResult.NotSupported -> when (result.kind) {
-            LibreScanResult.NotSupported.Kind.LIBRE_1 -> R.string.native_cgm_scan_libre1
-            LibreScanResult.NotSupported.Kind.LIBRE_3 -> R.string.native_cgm_scan_libre3
-            LibreScanResult.NotSupported.Kind.UNKNOWN -> R.string.native_cgm_scan_unknown
+            LibreScanResult.NotSupported.Kind.LIBRE_1             -> R.string.native_cgm_scan_libre1
+            LibreScanResult.NotSupported.Kind.LIBRE_3_NO_IDENTITY -> R.string.native_cgm_scan_libre3
+            LibreScanResult.NotSupported.Kind.LIBRE_3_OTHER_APP   -> R.string.native_cgm_scan_libre3_other
+            LibreScanResult.NotSupported.Kind.UNKNOWN             -> R.string.native_cgm_scan_unknown
         }
 
         is LibreScanResult.Over         -> if (result.failed) R.string.native_cgm_scan_failed_sensor else R.string.native_cgm_scan_over
         is LibreScanResult.NotStarted   -> R.string.native_cgm_scan_other_sensor
-        is LibreScanResult.Paired       -> R.string.native_cgm_hold_text
+        is LibreScanResult.Paired,
+        is LibreScanResult.Libre3Paired -> R.string.native_cgm_hold_text
     }
 )
 

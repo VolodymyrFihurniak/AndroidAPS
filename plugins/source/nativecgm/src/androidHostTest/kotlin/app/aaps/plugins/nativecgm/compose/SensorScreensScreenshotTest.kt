@@ -33,6 +33,7 @@ import app.aaps.plugins.nativecgm.SensorNfc
 import app.aaps.plugins.nativecgm.driver.SensorError
 import app.aaps.plugins.nativecgm.driver.SensorErrorKind
 import app.aaps.plugins.nativecgm.driver.SensorFamily
+import app.aaps.plugins.nativecgm.driver.SensorHint
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
@@ -137,10 +138,13 @@ class SensorScreensScreenshotTest {
         SensorError(SensorErrorKind.SCAN_MOVED, "READ, read blocks 12 failed", now - 3 * day, now - 3 * day + minute, 2)
     )
 
-    private fun info(name: String, sensor: SensorSnapshot, dark: Boolean = false, bluetoothOn: Boolean = true, errors: List<SensorError> = emptyList(), clicked: (String) -> Unit = {}) = shot(name, dark) {
+    private fun info(name: String, sensor: SensorSnapshot, dark: Boolean = false, bluetoothOn: Boolean = true, errors: List<SensorError> = emptyList(), fingerstick: String? = null, clicked: (String) -> Unit = {}) = shot(name, dark) {
         SensorInfoScreen(
-            SensorInfoState(sensor, sensor.lastReading?.mgdl, now, bluetoothOn, 0.0 to 1.0, errors),
-            { clicked("scan") }, { clicked("new") }, { clicked("disconnect") }, { clicked("errors") }, { clicked("calibration") }
+            SensorInfoState(
+                sensor, sensor.lastReading?.mgdl, now, bluetoothOn, if (sensor.family.isLibre()) 0.0 to 1.0 else null, errors,
+                takesFingerstick = sensor.family in setOf(SensorFamily.MEDTRUM_NANO, SensorFamily.GLUTEC), fingerstick = fingerstick
+            ),
+            { clicked("scan") }, { clicked("new") }, { clicked("disconnect") }, { clicked("errors") }, { clicked("calibration") }, { clicked("fingerstick") }
         )
     }
 
@@ -166,7 +170,7 @@ class SensorScreensScreenshotTest {
         assertEquals(null, identityOf("48", scanned))
     }
 
-    @Test fun choice() = shot("01_choice", title = "Новий датчик") { SensorChoiceScreen(emptyList(), now, {}, {}) }
+    @Test @Config(qualifiers = "uk-w393dp-h1150dp-port-xhdpi") fun choice() = shot("01_choice", title = "Новий датчик") { SensorChoiceScreen(emptyList(), now, {}, {}) }
     @Test fun scan() = shot("02_scan", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Waiting, false, {}, {}) }
     @Test fun scanReading() = shot("02_scan_reading", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Reading, false, {}, {}) }
     @Test fun scanProblem() = shot("02_scan_problem", title = "Libre 2 / 2 Plus") {
@@ -174,6 +178,63 @@ class SensorScreensScreenshotTest {
     }
     @Test fun scanNoNfc() = shot("02_scan_nfc_off", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.OFF, false, ScanProgress.Waiting, false, {}, {}) }
     @Test fun newSensor() = shot("03_new", title = "Libre 2 / 2 Plus") { NewSensorScreen(LibreScanResult.NotStarted("3MH01AB2CDE", "Libre 2 Plus", 60, 15 * 24 * 60), true, false, {}, {}) }
+
+    // The families that are connected with a code or a name
+
+    private fun connect(name: String, family: SensorFamily, input: ConnectInput = ConnectInput(), nearby: List<String> = emptyList(), clicked: (String) -> Unit = {}) =
+        shot(name, title = SensorChoice.of(family).title) {
+            ConnectScreen(connectForm(family)!!, input, nearby, bluetoothOn = true, replacing = false, { clicked("$it") }, { clicked("scan") }, { clicked(it.serial) }, {})
+        }
+
+    @Test fun connectMedtrum() = connect("50_connect_medtrum", SensorFamily.MEDTRUM_NANO, ConnectInput("1A2B3C4D"))
+    @Test fun connectCareSens() = connect("51_connect_caresens", SensorFamily.CARESENS_AIR)
+    @Test fun connectAccuChek() = connect("52_connect_accuchek", SensorFamily.ACCU_CHEK_SMARTGUIDE, ConnectInput(ACCU_CHEK_CODE, "123456"))
+    @Test fun connectICan() = connect("53_connect_ican", SensorFamily.SINOCARE_ICAN)
+    @Test @Config(qualifiers = "uk-w393dp-h1150dp-port-xhdpi") fun connectSibionics() = connect("54_connect_sibionics", SensorFamily.SIBIONICS, ConnectInput("AB12CD34"))
+    @Test fun connectAiDex() = connect("55_connect_aidex", SensorFamily.AIDEX, nearby = listOf("222227A2BC", "222228X1YZ"))
+    @Test fun connectAiDexF() = connect("55_connect_aidex_f", SensorFamily.AIDEX, ConnectInput("AiDEX F-222227A2BC"))
+    @Test fun connectAnytime() = connect("56_connect_anytime", SensorFamily.ANYTIME, ConnectInput("SN0312345678"), nearby = listOf("SN0312345678"))
+    @Test fun connectGlutec() = connect("57_connect_glutec", SensorFamily.GLUTEC, ConnectInput("MQ-0001"), nearby = listOf("MQ-0001"))
+    @Test fun libre3File() = shot("58_libre3_file", title = "Libre 3 / 3 Plus") { IdentityScreen(refused = true, {}, {}) }
+    @Test fun fingerstick() = shot("60_fingerstick", title = "Проба з пальця") { FingerstickScreen("9,8", 9.8 * 18, 122.0, {}, {}, {}) }
+
+    private fun other(family: SensorFamily, model: String, phase: SensorPhase, problem: SensorProblem? = null, hint: SensorHint? = null, startedAgo: Long? = 3 * day, valueAgo: Long? = minute) = SensorSnapshot(
+        family = family, model = model, serial = "MADEUP01", phase = phase, linked = startedAgo != null, startedAtMs = startedAgo?.let { now - it } ?: 0,
+        warmupEndsAtMs = startedAgo?.let { now - it + 60 * minute } ?: 0, endsAtMs = startedAgo?.let { now - it + 14 * day } ?: 0,
+        lastReading = valueAgo?.let { SensorReading(now - it, 122.0, null, fromHistory = false) }, lastContactMs = startedAgo?.let { now - minute },
+        problem = problem, problemSinceMs = problem?.let { now - 4 * minute }, hint = hint
+    )
+
+    @Test fun otherConnecting() = info("61_other_connecting", other(SensorFamily.CARESENS_AIR, "CareSens Air", SensorPhase.CONNECTING, startedAgo = null, valueAgo = null))
+    @Test fun otherNeedsFingerstick() = info(
+        "62_other_needs_fingerstick", other(SensorFamily.MEDTRUM_NANO, "Medtrum TouchCare Nano", SensorPhase.NO_VALUE, SensorProblem.NEEDS_CALIBRATION, startedAgo = 34 * minute, valueAgo = null)
+    )
+    @Test fun otherHint() = info("63_other_hint", other(SensorFamily.GLUTEC, "Glutec MQ", SensorPhase.WORKING, hint = SensorHint.WITHOUT_CORRECTION), fingerstick = "6,8, 09:15")
+
+    @Test
+    fun aSensorIsConnectedOnlyWithAWholeCode() {
+        val clicked = mutableListOf<String>()
+        connect("52_connect_accuchek_button", SensorFamily.ACCU_CHEK_SMARTGUIDE, ConnectInput(ACCU_CHEK_CODE, "123456")) { clicked += it }
+        compose.onNodeWithText("Підключити").performClick()
+        assertThat(clicked).containsExactly("AB123456789")
+
+        fun form(family: SensorFamily) = connectForm(family)!!
+        SensorFamily.entries.mapNotNull { connectForm(it) }.forEach { assertEquals(null, it.sensor(ConnectInput())) }
+        assertEquals(null, form(SensorFamily.ACCU_CHEK_SMARTGUIDE).sensor(ConnectInput(ACCU_CHEK_CODE, "12")))
+        assertEquals(null, form(SensorFamily.ACCU_CHEK_SMARTGUIDE).scanned(ConnectInput(), "4006381333931"))
+        assertEquals(ACCU_CHEK_CODE, form(SensorFamily.ACCU_CHEK_SMARTGUIDE).scanned(ConnectInput(), ACCU_CHEK_CODE)?.code)
+        // Which kind of Sibionics it is cannot be seen from the name, so the user says it
+        val sibionics = form(SensorFamily.SIBIONICS)
+        assertEquals("", sibionics.typeOf(ConnectInput("AB12CD34")))
+        assertEquals("gs3", sibionics.typeOf(ConnectInput("AB12CD34", type = "gs3")))
+    }
+
+    @Test
+    fun aFingerstickIsTakenWithAComma() {
+        assertEquals(5.6, typedValue("5,6"))
+        assertEquals(5.6, typedValue("5.6"))
+        assertEquals(null, typedValue("5,6,"))
+    }
 
     @Test fun warmup() = info("10_warmup", sensor(SensorPhase.WARMING_UP, startedAgo = 22 * minute, valueAgo = null, temperature = 32.4))
     @Test fun working() = info("11_working", sensor(SensorPhase.WORKING))
@@ -215,5 +276,10 @@ class SensorScreensScreenshotTest {
         assertThat(text).contains("TOO_COLD x23  0xc000, 17.8 °C")
         assertThat(text).contains("Libre 2 Plus, NO_VALUE")
         assertThat(text).doesNotContain("3MH01AB2CDE")
+    }
+
+    private companion object {
+
+        const val ACCU_CHEK_CODE = "0104015630982343112512011726120121AB123456789"
     }
 }
