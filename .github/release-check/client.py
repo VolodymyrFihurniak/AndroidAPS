@@ -23,7 +23,7 @@ _node_init = Node.__init__
 def _clean_node(self, e):
     """A setting that syncs with the main phone has a small picture after its name, in the text a strange character."""
     _node_init(self, e)
-    self.text = re.sub(r"\s*[\ufffc\ufffd\ue000-\uf8ff]\s*$", "", self.text)
+    self.text = re.sub(r"[\s\ufffc\ufffd\ue000-\uf8ff]+$", "", self.text)
 
 
 Node.__init__ = _clean_node
