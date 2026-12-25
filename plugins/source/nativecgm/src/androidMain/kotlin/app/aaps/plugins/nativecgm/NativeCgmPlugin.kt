@@ -54,7 +54,7 @@ import app.aaps.plugins.nativecgm.driver.SensorSnapshot
 import app.aaps.plugins.nativecgm.driver.dexcomg7.DexcomG7Driver
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2Driver
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2Scan
-import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
+import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 import app.aaps.plugins.nativecgm.driver.libre2.NfcTag
 import app.aaps.plugins.source.AbstractBgSourceWithSensorInsertLogPlugin
 import app.aaps.plugins.source.LibreOneMinuteFilter
@@ -215,40 +215,40 @@ class NativeCgmPlugin(
     }
 
     /** The phone is held to a sensor. [startSerial]: the new sensor the user has confirmed to start, if any. */
-    suspend fun scanned(uid: ByteArray, tag: NfcTag, startSerial: String?): Libre2ScanResult {
+    suspend fun scanned(uid: ByteArray, tag: NfcTag, startSerial: String?): LibreScanResult {
         val result = scan.scan(tag, uid, libre2.paired, startSerial)
         when (result) {
-            is Libre2ScanResult.Paired       -> {
+            is LibreScanResult.Paired       -> {
                 forgetOthers(libre2)
                 libre2.paired(result)
                 recordSensorChange(result.sensor.startedAtMs)
             }
 
-            is Libre2ScanResult.Over         ->
+            is LibreScanResult.Over         ->
                 if (result.serial == libre2.paired?.serial) libre2.over(result.serial, result.failed)
                 else errors.add(SensorErrorKind.SCAN_OVER, if (result.failed) "FAILED" else "ENDED")
 
-            is Libre2ScanResult.Failed       -> errors.add(
+            is LibreScanResult.Failed       -> errors.add(
                 when (result.step) {
-                    Libre2ScanResult.Failed.Step.IDENTIFY,
-                    Libre2ScanResult.Failed.Step.READ      -> SensorErrorKind.SCAN_MOVED
+                    LibreScanResult.Failed.Step.IDENTIFY,
+                    LibreScanResult.Failed.Step.READ      -> SensorErrorKind.SCAN_MOVED
 
-                    Libre2ScanResult.Failed.Step.START     -> SensorErrorKind.SCAN_NOT_STARTED
-                    Libre2ScanResult.Failed.Step.BLUETOOTH -> SensorErrorKind.SCAN_NO_BLUETOOTH
+                    LibreScanResult.Failed.Step.START     -> SensorErrorKind.SCAN_NOT_STARTED
+                    LibreScanResult.Failed.Step.BLUETOOTH -> SensorErrorKind.SCAN_NO_BLUETOOTH
                 },
                 codeOf(result)
             )
 
-            is Libre2ScanResult.NotSupported -> errors.add(SensorErrorKind.SCAN_NOT_SUPPORTED, codeOf(result))
-            is Libre2ScanResult.NotStarted   -> Unit
+            is LibreScanResult.NotSupported -> errors.add(SensorErrorKind.SCAN_NOT_SUPPORTED, codeOf(result))
+            is LibreScanResult.NotStarted   -> Unit
         }
         return result
     }
 
     /** Where a scan stopped, as it is in the list of errors and on the screen. */
-    private fun codeOf(result: Libre2ScanResult): String = when (result) {
-        is Libre2ScanResult.Failed       -> listOf(result.step.name, result.detail)
-        is Libre2ScanResult.NotSupported -> listOf(result.kind.name, result.detail)
+    private fun codeOf(result: LibreScanResult): String = when (result) {
+        is LibreScanResult.Failed       -> listOf(result.step.name, result.detail)
+        is LibreScanResult.NotSupported -> listOf(result.kind.name, result.detail)
         else                             -> emptyList()
     }.filter { it.isNotEmpty() }.joinToString(", ")
 

@@ -50,7 +50,7 @@ import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.SensorNfc
 import app.aaps.plugins.nativecgm.driver.SensorFamily
 import app.aaps.plugins.nativecgm.driver.dexcomg7.DexcomG7Driver
-import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
+import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 import app.aaps.plugins.source.compose.BgSourceComposeContent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -85,7 +85,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         /** Where Back leads from the scan and the errors. */
         var before by rememberSaveable { mutableStateOf(Page.SENSOR) }
         // Lost when the system ends the app: then the sensor is scanned once more, and nothing was started
-        var found by remember { mutableStateOf<Libre2ScanResult.NotStarted?>(null) }
+        var found by remember { mutableStateOf<LibreScanResult.NotStarted?>(null) }
         var startSerial by remember { mutableStateOf<String?>(null) }
         var progress by remember { mutableStateOf<ScanProgress>(ScanProgress.Waiting) }
         var disconnecting by rememberSaveable { mutableStateOf(false) }
@@ -177,9 +177,9 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             Page.SCAN       -> {
                 val nfc = scanning(startSerial, onReading = { progress = ScanProgress.Reading }) { result ->
                     when (result) {
-                        is Libre2ScanResult.Paired     -> asked = Page.SENSOR
+                        is LibreScanResult.Paired     -> asked = Page.SENSOR
                         // While a start was confirmed, another new sensor is not taken for the confirmed one
-                        is Libre2ScanResult.NotStarted ->
+                        is LibreScanResult.NotStarted ->
                             if (startSerial != null) progress = ScanProgress.Problem(result)
                             else {
                                 found = result
@@ -316,7 +316,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
 
     /** Reads the sensor the phone is held to, while the scan screen is in front. Returns whether NFC is there and on. */
     @Composable
-    private fun scanning(startSerial: String?, onReading: () -> Unit, onResult: (Libre2ScanResult) -> Unit): SensorNfc.State {
+    private fun scanning(startSerial: String?, onReading: () -> Unit, onResult: (LibreScanResult) -> Unit): SensorNfc.State {
         val activity: Activity? = LocalActivity.current
         val nfc = remember(activity) { activity?.let { SensorNfc(it) } }
         val vibrator = LocalContext.current.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator?
@@ -335,7 +335,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 onReading()
                 // On a thread of the system. Finished also when the user leaves the screen: the sensor may be started by then.
                 val result = runBlocking { plugin.scanned(uid, tag, startSerial) }
-                vibrator?.vibrate(if (result is Libre2ScanResult.Failed) VibrationEffect.createWaveform(FAILED_PATTERN, -1) else VibrationEffect.createOneShot(DONE_MS, VibrationEffect.DEFAULT_AMPLITUDE))
+                vibrator?.vibrate(if (result is LibreScanResult.Failed) VibrationEffect.createWaveform(FAILED_PATTERN, -1) else VibrationEffect.createOneShot(DONE_MS, VibrationEffect.DEFAULT_AMPLITUDE))
                 scope.launch { currentResult(result) }
             }
             onPauseOrDispose { nfc?.stop() }

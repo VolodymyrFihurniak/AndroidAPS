@@ -37,7 +37,7 @@ import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
-import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
+import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 import com.google.common.truth.Truth.assertThat
 import org.junit.Assert.assertEquals
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -170,10 +170,10 @@ class SensorScreensScreenshotTest {
     @Test fun scan() = shot("02_scan", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Waiting, false, {}, {}) }
     @Test fun scanReading() = shot("02_scan_reading", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Reading, false, {}, {}) }
     @Test fun scanProblem() = shot("02_scan_problem", title = "Libre 2 / 2 Plus") {
-        SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Problem(Libre2ScanResult.Failed(Libre2ScanResult.Failed.Step.READ)), false, {}, {})
+        SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Problem(LibreScanResult.Failed(LibreScanResult.Failed.Step.READ)), false, {}, {})
     }
     @Test fun scanNoNfc() = shot("02_scan_nfc_off", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.OFF, false, ScanProgress.Waiting, false, {}, {}) }
-    @Test fun newSensor() = shot("03_new", title = "Libre 2 / 2 Plus") { NewSensorScreen(Libre2ScanResult.NotStarted("3MH01AB2CDE", "Libre 2 Plus", 60, 15 * 24 * 60), true, false, {}, {}) }
+    @Test fun newSensor() = shot("03_new", title = "Libre 2 / 2 Plus") { NewSensorScreen(LibreScanResult.NotStarted("3MH01AB2CDE", "Libre 2 Plus", 60, 15 * 24 * 60), true, false, {}, {}) }
 
     @Test fun warmup() = info("10_warmup", sensor(SensorPhase.WARMING_UP, startedAgo = 22 * minute, valueAgo = null, temperature = 32.4))
     @Test fun working() = info("11_working", sensor(SensorPhase.WORKING))

@@ -118,7 +118,7 @@ class Libre2Driver(
     }
 
     /** A scan has paired a sensor, or paired the same one again. */
-    suspend fun paired(scan: Libre2ScanResult.Paired) {
+    suspend fun paired(scan: LibreScanResult.Paired) {
         changing.withLock {
             val before = sensor.value
             if (before?.uid != scan.sensor.uid) {

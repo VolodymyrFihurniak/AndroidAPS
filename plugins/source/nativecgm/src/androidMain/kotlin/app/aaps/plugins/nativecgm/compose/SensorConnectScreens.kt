@@ -42,7 +42,7 @@ import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.SensorNfc
 import app.aaps.plugins.nativecgm.driver.SensorError
 import app.aaps.plugins.nativecgm.driver.SensorFamily
-import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
+import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 
 /** The families in the order they are added in. One without a [family] has no driver yet and cannot be picked. */
 internal enum class SensorChoice(val title: String, val how: Int, val family: SensorFamily? = null) {
@@ -90,7 +90,7 @@ internal sealed interface ScanProgress {
     data object Reading : ScanProgress
 
     /** [result] is one that does not lead to another screen. */
-    data class Problem(val result: Libre2ScanResult) : ScanProgress
+    data class Problem(val result: LibreScanResult) : ScanProgress
 }
 
 /** 2. Holding the phone to the sensor. [starting]: the user has confirmed the start of a new one. */
@@ -142,30 +142,30 @@ internal fun Ready(ok: Boolean, yes: String, no: String) {
 }
 
 @Composable
-private fun problemText(result: Libre2ScanResult): String = stringResource(
+private fun problemText(result: LibreScanResult): String = stringResource(
     when (result) {
-        is Libre2ScanResult.Failed       -> when (result.step) {
-            Libre2ScanResult.Failed.Step.IDENTIFY,
-            Libre2ScanResult.Failed.Step.READ      -> R.string.native_cgm_scan_moved
-            Libre2ScanResult.Failed.Step.START     -> R.string.native_cgm_scan_not_started
-            Libre2ScanResult.Failed.Step.BLUETOOTH -> R.string.native_cgm_scan_no_bluetooth
+        is LibreScanResult.Failed       -> when (result.step) {
+            LibreScanResult.Failed.Step.IDENTIFY,
+            LibreScanResult.Failed.Step.READ      -> R.string.native_cgm_scan_moved
+            LibreScanResult.Failed.Step.START     -> R.string.native_cgm_scan_not_started
+            LibreScanResult.Failed.Step.BLUETOOTH -> R.string.native_cgm_scan_no_bluetooth
         }
 
-        is Libre2ScanResult.NotSupported -> when (result.kind) {
-            Libre2ScanResult.NotSupported.Kind.LIBRE_1 -> R.string.native_cgm_scan_libre1
-            Libre2ScanResult.NotSupported.Kind.LIBRE_3 -> R.string.native_cgm_scan_libre3
-            Libre2ScanResult.NotSupported.Kind.UNKNOWN -> R.string.native_cgm_scan_unknown
+        is LibreScanResult.NotSupported -> when (result.kind) {
+            LibreScanResult.NotSupported.Kind.LIBRE_1 -> R.string.native_cgm_scan_libre1
+            LibreScanResult.NotSupported.Kind.LIBRE_3 -> R.string.native_cgm_scan_libre3
+            LibreScanResult.NotSupported.Kind.UNKNOWN -> R.string.native_cgm_scan_unknown
         }
 
-        is Libre2ScanResult.Over         -> if (result.failed) R.string.native_cgm_scan_failed_sensor else R.string.native_cgm_scan_over
-        is Libre2ScanResult.NotStarted   -> R.string.native_cgm_scan_other_sensor
-        is Libre2ScanResult.Paired       -> R.string.native_cgm_hold_text
+        is LibreScanResult.Over         -> if (result.failed) R.string.native_cgm_scan_failed_sensor else R.string.native_cgm_scan_over
+        is LibreScanResult.NotStarted   -> R.string.native_cgm_scan_other_sensor
+        is LibreScanResult.Paired       -> R.string.native_cgm_hold_text
     }
 )
 
 /** 3. A sensor that was not started yet. [replacing]: another one still works, and is given up. */
 @Composable
-internal fun NewSensorScreen(found: Libre2ScanResult.NotStarted, recordsChange: Boolean, replacing: Boolean, onStart: () -> Unit, onNotNow: () -> Unit) {
+internal fun NewSensorScreen(found: LibreScanResult.NotStarted, recordsChange: Boolean, replacing: Boolean, onStart: () -> Unit, onNotNow: () -> Unit) {
     val days = T.mins(found.wearMinutes.toLong()).days().toInt()
     SensorPage(
         buttons = {
