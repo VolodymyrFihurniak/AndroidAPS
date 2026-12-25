@@ -3,6 +3,8 @@ package app.aaps.plugins.nativecgm.compose
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -111,15 +113,16 @@ internal fun SensorRows(content: @Composable ColumnScope.() -> Unit) {
     Surface(color = Tone.PLAIN.container(), shape = GROUP_SHAPE) { Column(content = content) }
 }
 
-/** A name on the left, its value on the right. The value goes under the name when both are long. */
+/** A name on the left, its value on the right. The value goes under the name when they do not fit beside each other, so no word is broken. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ValueRow(label: String, value: String, valueColor: Color = MaterialTheme.colorScheme.onSurface) {
-    Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large), modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
-        Text(text = label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+    FlowRow(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
         Text(
-            text = value, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), color = valueColor,
-            textAlign = TextAlign.End, modifier = Modifier.weight(1f, fill = false)
+            text = label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(end = AapsSpacing.large)
         )
+        Text(text = value, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), color = valueColor)
     }
 }
 

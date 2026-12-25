@@ -227,6 +227,7 @@
     <string name="native_cgm_identity_text">A Libre 3 talks only to an app that has the keys of Abbott\'s app. AAPS does not have them, so you add them. They stay on this phone and also count for the next sensors.</string>
     <string name="native_cgm_identity_what_text">A JSON file with \"identities\" in it</string>
     <string name="native_cgm_libre3" comment="The name of a sensor">Libre 3</string>
+    <string name="native_cgm_libre3_keys" comment="Opens the page of the keys that a Libre 3 needs">Libre 3 keys</string>
     <string name="native_cgm_to_scan" comment="Button">Go to the scan</string>
     <string name="native_cgm_keys_first">Add the keys first</string>
     <string name="native_cgm_keys_first_text">Without them AAPS does not touch a Libre 3.</string>

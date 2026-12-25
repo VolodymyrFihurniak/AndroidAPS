@@ -226,6 +226,7 @@
     <string name="native_cgm_identity_text">Libre 3 відповідає лише програмі з ключами Abbott. AAPS їх не має, тож їх додаєте ви. Вони залишаться на цьому телефоні й підійдуть для наступних датчиків.</string>
     <string name="native_cgm_identity_what_text">Файл JSON, у якому є «identities»</string>
     <string name="native_cgm_libre3">Libre 3</string>
+    <string name="native_cgm_libre3_keys">Ключі Libre 3</string>
     <string name="native_cgm_to_scan">До сканування</string>
     <string name="native_cgm_keys_first">Спершу додайте ключі</string>
     <string name="native_cgm_keys_first_text">Без них AAPS не торкається Libre 3.</string>

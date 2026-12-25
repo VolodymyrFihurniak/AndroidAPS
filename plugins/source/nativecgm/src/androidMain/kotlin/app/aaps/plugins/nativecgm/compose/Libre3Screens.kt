@@ -47,7 +47,7 @@ internal fun Libre3SetupRows(setup: Libre3Setup, onAccount: () -> Unit, onKeys: 
             text = stringResource(if (setup.hasAccount) R.string.native_cgm_account_has else R.string.native_cgm_account_none)
         )
         ListRow(
-            title = stringResource(R.string.native_cgm_libre3), icon = Icons.Default.Key, onClick = onKeys,
+            title = stringResource(R.string.native_cgm_libre3_keys), icon = Icons.Default.Key, onClick = onKeys,
             text = stringResource(if (setup.keys > 0) R.string.native_cgm_keys_has else R.string.native_cgm_keys_none) + "\n" + numberText(setup)
         )
     }
