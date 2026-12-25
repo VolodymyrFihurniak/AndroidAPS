@@ -2,39 +2,45 @@ package app.aaps.ui.compose.notificationsSheet
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.unit.dp
 import app.aaps.core.interfaces.notifications.AapsNotification
 import app.aaps.core.interfaces.notifications.NotificationCategory
 import app.aaps.core.interfaces.notifications.NotificationLevel
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.ListGroup
+import app.aaps.core.ui.compose.ListHeading
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.core.ui.compose.LocalDateUtil
+import app.aaps.core.ui.compose.NoticeCard
 import app.aaps.core.ui.compose.icons.IcCgmInsert
 import app.aaps.core.ui.compose.icons.IcLoopClosed
 import app.aaps.core.ui.compose.icons.IcPluginAutomation
@@ -54,7 +60,6 @@ fun NotificationBottomSheet(
     onDismissNotification: (AapsNotification) -> Unit,
     onNotificationActionClick: (AapsNotification) -> Unit
 ) {
-    LocalDateUtil.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(
@@ -62,36 +67,27 @@ fun NotificationBottomSheet(
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface
     ) {
-        LazyColumn {
-            item {
-                // autoISF build (П19 of the UI review): "Dismiss all" for the routine ones. A notification of the
-                // two levels that ask for attention, or one with its own action, is never dismissed by it.
-                val routine = notifications.filter { it.isRoutine() }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 24.dp, end = 16.dp, top = 4.dp, bottom = 4.dp)
-                ) {
-                    Text(
-                        text = stringResource(CoreUiStrings.notification),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f)
-                    )
-                    if (routine.size > 1)
-                        TextButton(onClick = { routine.forEach(onDismissNotification) }) {
-                            Text(stringResource(UiStrings.notifications_dismiss_all, routine.size))
-                        }
-                }
-            }
+        NotificationSheetContent(notifications, onDismissNotification, onNotificationActionClick)
+    }
+}
 
-            items(
-                items = notifications,
-                key = { "${it.id.name}_${it.instanceKey}" }
-            ) { notification ->
+/**
+ * autoISF build: two groups, what the user has to do something about and what is only good to know. Before, all stood in
+ * one list by time, and only the tint of an icon told an alarm from a routine message.
+ */
+@Composable
+internal fun NotificationSheetContent(
+    notifications: List<AapsNotification>,
+    onDismissNotification: (AapsNotification) -> Unit,
+    onNotificationActionClick: (AapsNotification) -> Unit
+) {
+    val (needAction, routine) = notifications.byUrgency()
+    LazyColumn(contentPadding = PaddingValues(bottom = AapsSpacing.large)) {
+        if (needAction.isNotEmpty()) {
+            item(key = "action") { ListHeading(stringResource(UiStrings.notifications_action)) }
+            items(items = needAction, key = { it.itemKey() }) { notification ->
                 Box(modifier = Modifier.animateItem()) {
-                    NotificationItem(
+                    NotificationCard(
                         notification = notification,
                         onDismiss = { onDismissNotification(notification) },
                         onActionClick = { onNotificationActionClick(notification) }
@@ -99,75 +95,86 @@ fun NotificationBottomSheet(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun NotificationItem(
-    notification: AapsNotification,
-    onDismiss: () -> Unit,
-    onActionClick: () -> Unit
-) {
-    val dateUtil = LocalDateUtil.current
-    val levelColor = notification.level.toColor()
-    val categoryIcon = notification.id.category.toIcon()
-
-    // How urgent a notification is was carried only by the tint of the leading icon, whose
-    // description was null - so an alarm-tier message and a routine one were announced identically,
-    // on a sheet that opens by itself whenever something important arrives. Colour does not even
-    // separate the top two: URGENT and IMPORTANT share notificationUrgent.
-    val levelState = stringResourceOrNull(notification.level.toDescription())
-
-    Column {
-        ListItem(
-            leadingContent = {
-                Icon(
-                    imageVector = categoryIcon,
-                    contentDescription = null,
-                    tint = levelColor
-                )
-            },
-            headlineContent = {
-                Text(text = notification.text)
-            },
-            supportingContent = {
-                Text(text = dateUtil.timeString(notification.date))
-            },
-            modifier = if (levelState != null) {
-                Modifier.semantics { stateDescription = levelState }
-            } else {
-                Modifier
-            }
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 48.dp, end = 16.dp, bottom = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            if (notification.actions.isNotEmpty()) {
-                notification.actions.forEach { action ->
-                    ActionButton(text = action.buttonText) {
-                        action.action()
-                        onActionClick()
-                        onDismiss()
-                    }
+        if (routine.isNotEmpty()) {
+            item(key = "info") { ListHeading(stringResource(UiStrings.notifications_info)) }
+            items(items = routine, key = { it.itemKey() }) { notification ->
+                ListGroup(modifier = Modifier.animateItem()) {
+                    ListRow(
+                        title = notification.text,
+                        text = LocalDateUtil.current.timeString(notification.date),
+                        icon = notification.id.category.toIcon(),
+                        iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        trailing = {
+                            IconButton(onClick = { onDismissNotification(notification) }) {
+                                Icon(Icons.Default.Close, contentDescription = stringResource(CoreUiStrings.dismiss))
+                            }
+                        }
+                    )
                 }
-            } else {
-                ActionButton(text = CoreUiStrings.dismiss, onClick = onDismiss)
             }
+            // Dismisses only this group: what asks for attention is never dismissed by it
+            if (routine.size > 1) item(key = "dismissAll") {
+                TextButton(onClick = { routine.forEach(onDismissNotification) }, modifier = Modifier.fillMaxWidth().padding(horizontal = AapsSpacing.large)) {
+                    Text(stringResource(UiStrings.notifications_dismiss_all, routine.size))
+                }
+            }
+        }
+        if (notifications.isEmpty()) item {
+            Text(
+                text = stringResource(UiStrings.notifications_none),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(AapsSpacing.extraLarge)
+            )
         }
     }
 }
 
+private fun AapsNotification.itemKey() = "${id.name}_$instanceKey"
+
 @Composable
-private fun RowScope.ActionButton(text: TextRef, onClick: () -> Unit) {
-    FilledTonalButton(
-        onClick = onClick,
-        modifier = Modifier.weight(1f)
+private fun NotificationCard(
+    notification: AapsNotification,
+    onDismiss: () -> Unit,
+    onActionClick: () -> Unit
+) {
+    // The urgency is said in a word as well, for a screen reader
+    val levelState = stringResourceOrNull(notification.level.toDescription())
+    NoticeCard(
+        icon = notification.id.category.toIcon(),
+        title = notification.text,
+        text = LocalDateUtil.current.timeString(notification.date),
+        strong = levelState != null,
+        modifier = if (levelState != null) Modifier.semantics { stateDescription = levelState } else Modifier
     ) {
-        Text(text = stringResource(text))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+            modifier = Modifier.padding(top = AapsSpacing.small)
+        ) {
+            notification.actions.forEach { action ->
+                Button(onClick = {
+                    action.action()
+                    onActionClick()
+                    onDismiss()
+                }) { Text(stringResource(action.buttonText)) }
+            }
+            if (notification.actions.isEmpty()) OutlinedButton(
+                onClick = onDismiss,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalContentColor.current)
+            ) { Text(stringResource(CoreUiStrings.dismiss)) }
+        }
     }
+}
+
+/** What needs the user, the most urgent and newest first, and the rest, the newest first. */
+internal fun List<AapsNotification>.byUrgency(): Pair<List<AapsNotification>, List<AapsNotification>> {
+    val (routine, needAction) = partition { it.isRoutine() }
+    fun rank(level: NotificationLevel) = when (level) {
+        NotificationLevel.URGENT    -> 0
+        NotificationLevel.IMPORTANT -> 1
+        else                        -> 2
+    }
+    return needAction.sortedWith(compareBy<AapsNotification> { rank(it.level) }.thenByDescending { it.date }) to routine.sortedByDescending { it.date }
 }
 
 /** autoISF build: what "Dismiss all" may dismiss: not urgent, not important, and no action of its own */

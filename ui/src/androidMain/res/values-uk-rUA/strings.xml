@@ -805,6 +805,9 @@
     <string name="record_sensor_says">Датчик зараз показує %1$s</string>
     <string name="record_exercise_hint_title">Потрібна вища ціль?</string>
     <string name="record_exercise_hint">Запис сам по собі не змінює дози. Для цього запустіть ціль «Активність» або сцену.</string>
+    <string name="notifications_action">Потрібна дія</string>
+    <string name="notifications_info">До відома</string>
+    <string name="notifications_none">Сповіщень немає.</string>
     <string name="wizard_food_type">Тип їжі</string>
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>

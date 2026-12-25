@@ -840,6 +840,9 @@
     <string name="record_sensor_says" comment="Under a meter value. %1$s=glucose with unit">The sensor says %1$s now</string>
     <string name="record_exercise_hint_title">Do you need a higher target?</string>
     <string name="record_exercise_hint">A record alone does not change the doses. Start the target “Activity” or a scene for that.</string>
+    <string name="notifications_action" comment="Heading over the notifications that need an act of the user">Something to do</string>
+    <string name="notifications_info" comment="Heading over the routine notifications">Good to know</string>
+    <string name="notifications_none">There are no notifications.</string>
     <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>
