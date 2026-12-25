@@ -28,6 +28,7 @@ import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.TrendArrow
 import app.aaps.core.data.time.T
 import app.aaps.core.keys.UnitDoubleKey
+import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalDateUtil
@@ -67,7 +68,11 @@ internal fun SensorInfoScreen(state: SensorInfoState, onScan: () -> Unit, onNewS
                 SensorPhase.FAILED      -> MainButton(stringResource(R.string.native_cgm_connect_new), onNewSensor)
 
                 SensorPhase.NEEDS_SCAN  -> MainButton(stringResource(R.string.native_cgm_scan), onScan)
-                SensorPhase.SIGNAL_LOST -> MainButton(stringResource(R.string.native_cgm_scan_again), onScan)
+                // Without Bluetooth a scan does not help
+                SensorPhase.SIGNAL_LOST ->
+                    if (state.bluetoothOn) MainButton(stringResource(R.string.native_cgm_scan_again), onScan)
+                    else OtherButton(stringResource(R.string.native_cgm_scan_again), onScan)
+
                 SensorPhase.WORKING     -> OtherButton(stringResource(R.string.native_cgm_scan_again), onScan)
                 else                    -> Unit
             }
@@ -160,7 +165,7 @@ private fun Value(state: SensorInfoState) {
             Column(modifier = Modifier.weight(1f)) {
                 if (trend != null) Text(text = refResource(trend.directionToDescription()), style = MaterialTheme.typography.bodyLarge, color = color)
                 Text(
-                    text = stringResource(R.string.native_cgm_units_ago, LocalProfileUtil.current.units.asText, agoText(state.now - reading.timeMs)),
+                    text = stringResource(R.string.native_cgm_units_ago, unitText(), agoText(state.now - reading.timeMs)),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -176,7 +181,7 @@ private fun LastValue(state: SensorInfoState) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large)) {
             BigValue(state, MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                text = stringResource(R.string.native_cgm_last_value, LocalDateUtil.current.timeString(reading.timeMs), LocalProfileUtil.current.units.asText),
+                text = stringResource(R.string.native_cgm_last_value, LocalDateUtil.current.timeString(reading.timeMs), unitText()),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f)
             )
         }
@@ -188,6 +193,9 @@ private fun BigValue(state: SensorInfoState, color: Color) {
     val mgdl = state.usedMgdl ?: state.sensor.lastReading?.mgdl
     Text(text = LocalProfileUtil.current.fromMgdlToStringInUnits(mgdl), style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.Bold), color = color)
 }
+
+@Composable
+private fun unitText(): String = refResource(if (LocalProfileUtil.current.units == GlucoseUnit.MGDL) CoreUiStrings.mgdl else CoreUiStrings.mmol)
 
 @Composable
 private fun rangeColor(mgdl: Double): Color {
