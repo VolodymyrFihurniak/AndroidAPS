@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -244,7 +245,7 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
                 Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small), modifier = Modifier.fillMaxWidth()) {
                     pair.forEachIndexed { col, (name, text, action) ->
                         val selected = row * 2 + col == running
-                        OutlinedButton(onClick = action, enabled = commandsAllowed, contentPadding = PRESET_PADDING, modifier = Modifier.weight(1f)) {
+                        OutlinedButton(onClick = action, enabled = commandsAllowed, shape = PRESET_SHAPE, contentPadding = PRESET_PADDING, modifier = Modifier.weight(1f)) {
                             SheetTitle(
                                 name, text, Modifier.fillMaxWidth(),
                                 titleColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
@@ -269,6 +270,9 @@ private const val PRESET_CARDS = 3
 
 /** The card of a preset. Less than the padding of a button, so its name has room on a narrow screen. */
 private val PRESET_PADDING = PaddingValues(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
+
+/** Not the round ends of a button: on a card of four lines they cut the first letters of the name and of the time. */
+private val PRESET_SHAPE = RoundedCornerShape(AapsSpacing.extraLarge)
 
 // ----- Bolus
 
