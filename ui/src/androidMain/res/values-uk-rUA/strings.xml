@@ -375,7 +375,7 @@
     <string name="quick_launch_selected_actions">Вибрані дії</string>
     <string name="a11y_quick_launch_add" comment="Screen-reader label of the button that adds an action to the QuickLaunch bar. %1$s=the action name. Example: Add Bolus wizard">Додати %1$s</string>
     <string name="a11y_quick_launch_remove" comment="Screen-reader label of the button that removes an action from the QuickLaunch bar. %1$s=the action name. Example: Remove Bolus wizard">Прибрати %1$s</string>
-    <string name="quick_launch_no_dynamic_items">Немає доступних елементів</string>
+    <string name="quick_launch_no_dynamic_items">Ще нічого не вибрано</string>
     <string name="quick_launch_category_treatment">Терапія</string>
     <string name="quick_launch_category_care">Догляд і записи</string>
     <string name="quick_launch_category_profile">Профіль</string>

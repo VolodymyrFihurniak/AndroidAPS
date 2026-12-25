@@ -3,12 +3,16 @@ package app.aaps.core.ui.compose.dialogs
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
@@ -17,42 +21,46 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** autoISF build: no word on the buttons of a dose is broken. On a phone the Ukrainian "Cancel" was, its share of the row was too small. */
+/** autoISF build: "Скасувати" was broken into two lines beside the button with the dose. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35])
 class DialogButtonsTest {
 
-    @get:Rule val compose = createComposeRule()
+    @get:Rule
+    val compose = createComposeRule()
 
-    private fun show(width: Dp, confirm: String) = compose.setContent {
-        MaterialTheme { Box(Modifier.width(width)) { DialogButtons(confirmText = confirm, cancelText = CANCEL, onConfirm = {}, onDismiss = {}) } }
+    private fun buttons(width: Int, font: Float, confirm: String): Pair<DpRect, DpRect> {
+        compose.setContent {
+            MaterialTheme {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, font)) {
+                    Box(Modifier.width(width.dp)) { DialogButtons(confirmText = confirm, onConfirm = {}, onDismiss = {}, cancelText = CANCEL) }
+                }
+            }
+        }
+        return compose.onNodeWithText(CANCEL).getUnclippedBoundsInRoot() to compose.onNodeWithText(confirm).getUnclippedBoundsInRoot()
     }
 
-    private fun bounds(text: String) = compose.onNodeWithText(text, useUnmergedTree = true).getUnclippedBoundsInRoot()
-
-    @Test fun `both stand in one row while each fits on one line`() {
-        show(272.dp, "Ввести 1,0 Од")
-        val cancel = bounds(CANCEL)
-        val confirm = bounds("Ввести 1,0 Од")
-
-        assertThat((cancel.bottom - cancel.top).value).isLessThan(ONE_LINE)
-        assertThat((confirm.bottom - confirm.top).value).isLessThan(ONE_LINE)
-        assertThat(cancel.top.value).isWithin(1f).of(confirm.top.value)
-        assertThat(cancel.right.value).isLessThan(confirm.left.value)
+    @Test
+    fun `both words stay whole side by side`() {
+        val (cancel, confirm) = buttons(width = 270, font = 1f, confirm = "Ввести 1,0 Од")
+        assertThat(confirm.top).isEqualTo(cancel.top)
+        assertThat(confirm.left).isGreaterThan(cancel.right)
+        assertThat(cancel.height).isLessThan(ONE_LINE)
+        assertThat(confirm.height).isLessThan(ONE_LINE)
     }
 
-    @Test fun `a long action goes under Cancel`() {
-        show(272.dp, "Ввести 12,50 Од і записати 110 г")
-        val cancel = bounds(CANCEL)
-
-        assertThat((cancel.bottom - cancel.top).value).isLessThan(ONE_LINE)
-        assertThat(bounds("Ввести 12,50 Од і записати 110 г").top.value).isGreaterThan(cancel.bottom.value)
+    @Test
+    fun `with a big font they stand under each other`() {
+        val (cancel, confirm) = buttons(width = 232, font = 1.3f, confirm = "Записати 1,50 Од і 45 г")
+        assertThat(confirm.top).isGreaterThan(cancel.bottom)
+        assertThat(cancel.height).isLessThan(ONE_LINE)
+        assertThat(confirm.height).isLessThan(ONE_LINE)
     }
 
     private companion object {
 
         const val CANCEL = "Скасувати"
-        const val ONE_LINE = 30f
+        val ONE_LINE = 52.dp
     }
 }

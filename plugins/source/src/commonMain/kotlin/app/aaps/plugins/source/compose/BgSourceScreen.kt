@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.model.GV
+import app.aaps.core.data.model.SourceSensor
 import app.aaps.core.interfaces.resources.TextResolver
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.ui.CoreUiStrings
@@ -275,8 +276,8 @@ private fun GlucoseValueItem(
                     .size(20.dp)
             )
 
-            // Source sensor
-            Text(
+            // Source sensor. autoISF build: nothing instead of "Unknown" in every row
+            if (glucoseValue.sourceSensor != SourceSensor.UNKNOWN) Text(
                 text = glucoseValue.sourceSensor.text,
                 modifier = Modifier.padding(start = AapsSpacing.large),
                 style = MaterialTheme.typography.bodySmall,

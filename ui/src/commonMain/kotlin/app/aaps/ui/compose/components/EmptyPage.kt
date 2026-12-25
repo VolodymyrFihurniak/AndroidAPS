@@ -37,6 +37,6 @@ internal fun EmptyPage(icon: ImageVector, title: String, text: String, button: S
         Icon(icon, contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         Text(text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-        if (onCreate != null) Button(onClick = onCreate) { Text(button) }
+        if (onCreate != null) Button(onClick = onCreate) { Text(button, textAlign = TextAlign.Center) }
     }
 }

@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.BS
@@ -113,6 +114,7 @@ fun InsulinGraphCompose(
     val labelComponent = rememberTextComponent(style = TextStyle(color = MaterialTheme.colorScheme.onSurface))
     val activityLegendIcon = rememberShapeComponent(fill = Fill(ActivityColor))
     val iobLegendIcon = rememberShapeComponent(fill = Fill(IobColor))
+    val fontScale = LocalDensity.current.fontScale
 
     LeftToRight {
         CartesianChartHost(
@@ -167,7 +169,8 @@ fun InsulinGraphCompose(
                     valueFormatter = remember {
                         CartesianValueFormatter { _, value, _ -> "${(value / 60).toInt()}h" }
                     },
-                    itemPlacer = remember { HorizontalAxis.ItemPlacer.aligned(spacing = { 12 }) }
+                    // autoISF build: a big font has room for every second hour only, the labels ran into each other
+                    itemPlacer = remember(fontScale) { HorizontalAxis.ItemPlacer.aligned(spacing = { if (fontScale > 1.15f) 24 else 12 }) }
                 ),
                 legend = rememberHorizontalLegend(
                     items = { extraStore ->

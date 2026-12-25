@@ -3,7 +3,6 @@ package app.aaps.core.ui.compose.dialogs
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -40,8 +39,8 @@ import app.aaps.core.data.ui.ConfirmationRole
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
-import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.stringResource
+import kotlin.math.max
 
 /**
  * autoISF build: what a confirmation is about, read from its lines. Kept apart from the drawing, so it can be tested.
@@ -200,36 +199,38 @@ fun ActionConfirmationContent(
     }
 }
 
-/** Cancel and the action, as wide as the dialog. Side by side while each text fits on its line, else under each other. */
+/** Cancel and the action, as wide as the dialog. Side by side while both texts fit, else under each other. */
 @Composable
 internal fun DialogButtons(confirmText: String, onConfirm: () -> Unit, onDismiss: () -> Unit, cancelText: String = stringResource(CoreUiStrings.cancel)) {
-    val padding = PaddingValues(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
     Layout(
         content = {
-            OutlinedButton(onClick = onDismiss, contentPadding = padding, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(cancelText, textAlign = TextAlign.Center) }
-            Button(onClick = onConfirm, contentPadding = padding, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(cancelText, textAlign = TextAlign.Center) }
+            Button(onClick = onConfirm, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
         },
         modifier = Modifier.fillMaxWidth()
-    ) { buttons, constraints ->
-        val gap = AapsSpacing.medium.roundToPx()
+    ) { (cancel, confirm), constraints ->
+        // Each button gets the width its words need and half of what is left. Fixed shares broke "Скасувати" into two lines.
         val width = constraints.maxWidth
-        val wanted = buttons.map { it.maxIntrinsicWidth(Constraints.Infinity) }
-        val free = width - gap - wanted.sum()
-        val half = (width - gap) / 2
-        // A share by weight gave "Cancel" less than its word needs, and the word broke
-        val widths = when {
-            free < 0                  -> List(buttons.size) { width }
-            wanted.all { it <= half } -> List(buttons.size) { half }
-            else                      -> wanted.map { it + free / 2 }
-        }
-        val placed = buttons.mapIndexed { i, button -> button.measure(Constraints.fixedWidth(widths[i])) }
-        if (free < 0) layout(width, placed.sumOf { it.height } + gap) {
-            placed[0].placeRelative(0, 0)
-            placed[1].placeRelative(0, placed[0].height + gap)
-        }
-        else layout(width, placed.maxOf { it.height }) {
-            placed[0].placeRelative(0, 0)
-            placed[1].placeRelative(width - placed[1].width, 0)
+        val gap = AapsSpacing.medium.roundToPx()
+        val cancelNeeds = cancel.maxIntrinsicWidth(Constraints.Infinity)
+        val left = width - gap - cancelNeeds - confirm.maxIntrinsicWidth(Constraints.Infinity)
+        if (left >= 0) {
+            val cancelWidth = cancelNeeds + left / 2
+            val confirmWidth = width - gap - cancelWidth
+            val height = max(cancel.maxIntrinsicHeight(cancelWidth), confirm.maxIntrinsicHeight(confirmWidth))
+            val first = cancel.measure(Constraints(cancelWidth, cancelWidth, height))
+            val second = confirm.measure(Constraints(confirmWidth, confirmWidth, height))
+            layout(width, max(first.height, second.height)) {
+                first.placeRelative(0, 0)
+                second.placeRelative(cancelWidth + gap, 0)
+            }
+        } else {
+            val first = cancel.measure(Constraints(width, width))
+            val second = confirm.measure(Constraints(width, width))
+            layout(width, first.height + gap + second.height) {
+                first.placeRelative(0, 0)
+                second.placeRelative(0, first.height + gap)
+            }
         }
     }
 }
