@@ -8,13 +8,16 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -65,10 +68,16 @@ fun AapsClientStatusCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(flavorTint)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // autoISF build: a dot in the colour of this client app (there can be three on one phone). The whole
+                // row was in it, and it looked like the yellow of a warning.
+                Box(
+                    Modifier
+                        .size(8.dp)
+                        .background(flavorTint.copy(alpha = 1f), CircleShape)
+                )
                 FlowRow(
                     modifier = Modifier
                         .weight(1f)
