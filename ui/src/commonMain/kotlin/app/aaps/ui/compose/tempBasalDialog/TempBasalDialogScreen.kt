@@ -152,7 +152,7 @@ internal fun TempBasalDialogContent(
             } else if (!uiState.isPercentPump && uiState.basalAbsolute > 0.0) {
                 stringResource(CoreUiStrings.confirm_start, stringResource(CoreUiStrings.pump_base_basal_rate, uiState.basalAbsolute))
             } else {
-                stringResource(CoreUiStrings.ok)
+                stringResource(CoreUiStrings.confirm)
             }
             // A Button merges its children into one node, so the name has to carry the value too.
             val confirmDescription = stringResource(CoreUiStrings.confirm)

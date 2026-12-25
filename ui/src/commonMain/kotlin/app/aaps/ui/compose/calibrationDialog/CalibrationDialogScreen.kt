@@ -149,7 +149,7 @@ internal fun CalibrationDialogContent(
             // One value for both the visible label and the spoken name, so they can never drift apart.
             val confirmLabel =
                 if (uiState.hasValidBg) stringResource(CoreUiStrings.value_with_unit, bgFormat.format(uiState.bg), stringResource(uiState.units.labelRef))
-                else stringResource(CoreUiStrings.ok)
+                else stringResource(UiStrings.button_enter_value)
             // A Button merges its children, so a bare name would hide the value. Carry the value in the name.
             val confirmDescription = stringResource(CoreUiStrings.confirm)
             Button(

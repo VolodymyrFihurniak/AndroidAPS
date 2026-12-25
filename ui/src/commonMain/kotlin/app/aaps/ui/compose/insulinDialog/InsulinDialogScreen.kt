@@ -284,7 +284,7 @@ internal fun InsulinDialogContent(
             // mode). A record-only dose has an outlined button in the warning colour, so the two do not look alike.
             val amountText = stringResource(InterfacesStrings.format_insulin_units, uiState.insulin)
             val confirmLabel = when {
-                uiState.insulin <= 0.0     -> stringResource(CoreUiStrings.ok)
+                uiState.insulin <= 0.0     -> stringResource(if (uiState.confirmEnabled) CoreUiStrings.confirm else UiStrings.button_enter_value)
                 uiState.recordOnlyChecked  -> stringResource(UiStrings.insulin_confirm_record, amountText)
                 else                       -> stringResource(UiStrings.insulin_confirm_give, amountText)
             }

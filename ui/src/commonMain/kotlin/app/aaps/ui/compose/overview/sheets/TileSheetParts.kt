@@ -15,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -47,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.WordsText
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.ui.compose.components.GlucoseStrip
 import kotlin.math.roundToInt
@@ -168,10 +168,7 @@ internal fun SheetChips(options: List<String>, selected: Int, enabled: Boolean =
                 onClick = { onSelect(index) },
                 enabled = enabled,
                 label = { Text(text) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                )
+                colors = inkChipColors()
             )
         }
     }

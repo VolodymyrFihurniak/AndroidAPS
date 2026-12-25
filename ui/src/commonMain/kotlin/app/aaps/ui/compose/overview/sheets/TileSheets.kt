@@ -628,7 +628,7 @@ private fun SupplyCard(item: StatusItem, icon: ImageVector, onChange: (() -> Uni
         item.levelStatus == StatusLevel.WARNING || item.levelStatus == StatusLevel.CRITICAL
     val worst = if (item.ageStatus.ordinal >= item.levelStatus.ordinal) item.ageStatus else item.levelStatus
     val color = if (due) statusLevelToColor(worst) else AapsTheme.generalColors.bgInRange
-    val parts = listOfNotNull(item.age.ifEmpty { null }, item.level)
+    val parts = listOfNotNull(item.age.takeIf { age -> age.any { it.isDigit() } }, item.level).ifEmpty { listOf(stringResource(UiStrings.sheet_supply_unknown)) }
     val detail = parts.joinToString(stringResource(UiStrings.sheet_separator))
     SheetCard {
         SheetTitleRow(

@@ -10,9 +10,9 @@ import app.aaps.core.interfaces.aps.LearnedPrediction
 import app.aaps.core.interfaces.logging.AAPSLogger
 import app.aaps.core.interfaces.logging.LTag
 import app.aaps.core.interfaces.overview.graph.BgDataPoint
-import app.aaps.core.interfaces.overview.graph.GraphDataPoint
 import app.aaps.core.interfaces.overview.graph.GraphConfig
 import app.aaps.core.interfaces.overview.graph.GraphConfigRepository
+import app.aaps.core.interfaces.overview.graph.GraphDataPoint
 import app.aaps.core.interfaces.overview.graph.OverviewDataCache
 import app.aaps.core.interfaces.overview.graph.SeriesType
 import app.aaps.core.interfaces.profile.ProfileUtil
@@ -21,9 +21,11 @@ import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.keys.BooleanNonKey
 import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.keys.interfaces.Preferences
+import app.aaps.ui.UiStrings
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -36,7 +38,6 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlin.concurrent.Volatile
 
 /**
  * ViewModel for Overview graphs (Compose/Vico version).
@@ -192,7 +193,9 @@ class GraphViewModel(
     ) { bgInfo, _ ->
         BgInfoUiState(
             bgInfo = bgInfo,
-            timeAgoText = dateUtil.minAgo(rh, bgInfo?.timestamp)
+            // autoISF build: a reading of this minute is "just now", not "0m ago"
+            timeAgoText = if (bgInfo != null && dateUtil.now() - bgInfo.timestamp in 0L until 60_000L) rh.gs(UiStrings.board_now)
+            else dateUtil.minAgo(rh, bgInfo?.timestamp)
         )
     }.stateIn(
         scope = viewModelScope,

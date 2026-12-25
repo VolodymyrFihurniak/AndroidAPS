@@ -297,11 +297,11 @@ internal fun WizardDialogContent(
             }
         },
         bottomBar = {
-            // autoISF build: the button says what it does and how much, for example "Deliver 1.90 U". Only "OK" says
-            // nothing, so a screen reader also gets the verb then.
+            // autoISF build: the button says what it does and how much, for example "Deliver 1.90 U". With nothing to give
+            // it says so, and a screen reader gets the verb.
             val confirmDescription = stringResource(CoreUiStrings.confirm)
             val buttonText = wizardButtonText(uiState)
-            val okText = stringResource(CoreUiStrings.ok)
+            val okText = stringResource(UiStrings.button_nothing_to_give)
             Button(
                 onClick = {
                     focusManager.clearFocus()

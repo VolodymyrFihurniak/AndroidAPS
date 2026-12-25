@@ -52,6 +52,7 @@ import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
+import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.GlucoseStrip
 
 @Composable
@@ -155,7 +156,7 @@ internal fun ExtendedBolusDialogContent(
             // A Button merges its children, so the description must carry the amount too.
             val confirmText =
                 if (uiState.insulin > 0.0) stringResource(CoreUiStrings.confirm_give, stringResource(InterfacesStrings.format_insulin_units, uiState.insulin)) // autoISF build: with the verb
-                else stringResource(CoreUiStrings.ok)
+                else stringResource(UiStrings.button_enter_value)
             val confirmDescription =
                 stringResource(CoreUiStrings.confirm)
             Button(

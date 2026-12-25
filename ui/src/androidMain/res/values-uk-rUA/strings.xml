@@ -375,7 +375,7 @@
     <string name="a11y_quick_launch_remove" comment="Screen-reader label of the button that removes an action from the QuickLaunch bar. %1$s=the action name. Example: Remove Bolus wizard">Прибрати %1$s</string>
     <string name="quick_launch_no_dynamic_items">Немає доступних елементів</string>
     <string name="quick_launch_category_treatment">Терапія</string>
-    <string name="quick_launch_category_care">Careportal</string>
+    <string name="quick_launch_category_care">Догляд і записи</string>
     <string name="quick_launch_category_profile">Профіль</string>
     <string name="quick_launch_category_temp_target">Шаблони тимчасових цілей</string>
     <string name="quick_launch_category_quick_wizard">Швидкі болюси</string>
@@ -703,6 +703,7 @@
     <string name="sheet_loop_details">Деталі алгоритму</string>
     <string name="sheet_loop_modes">Усі режими роботи</string>
     <string name="sheet_supplies">Датчик і витратники</string>
+    <string name="sheet_supply_unknown">заміну ще не записано</string>
     <string name="sheet_time_to_change">%1$s · час міняти</string>
     <string name="sheet_change">Заміна</string>
     <string name="sheet_profile_switch_to">Перемкнути на</string>
@@ -858,6 +859,9 @@
     <string name="board_low">Низька</string>
     <string name="board_old_value">Старе значення</string>
     <string name="board_no_data">Глюкози ще немає</string>
+    <string name="board_now">щойно</string>
+    <string name="button_enter_value">Впишіть значення</string>
+    <string name="button_nothing_to_give">Немає чого вводити</string>
     <string name="board_lost">Немає сигналу %1$s</string>
     <string name="board_last_value">Останнє %1$s о %2$s</string>
     <string name="board_check_finger">Перевірте глюкозу з пальця.</string>

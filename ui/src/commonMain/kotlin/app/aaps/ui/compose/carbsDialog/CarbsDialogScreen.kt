@@ -307,7 +307,7 @@ internal fun CarbsDialogContent(
             // the verb then.
             val confirmText =
                 if (uiState.carbs > 0) stringResource(UiStrings.button_record, stringResource(InterfacesStrings.format_carbs, uiState.carbs))
-                else stringResource(CoreUiStrings.ok)
+                else stringResource(if (hasAction) CoreUiStrings.confirm else UiStrings.button_enter_value)
             val confirmDescription = stringResource(CoreUiStrings.confirm)
             Button(
                 onClick = {
