@@ -343,6 +343,15 @@
     <string name="stats_band_low" comment="Name of a glucose band below the range">Low</string>
     <string name="stats_band_very_low" comment="Name of a glucose band, the lowest one">Very low</string>
     <string name="stats_coverage" comment="Warning that readings cover only part of the period. %1$d=days with readings, %2$d=days of the period">Glucose data for only %1$d of %2$d days</string>
+    <string name="stats_coverage_detail" comment="Under the warning that readings cover only part of the period">The numbers below are only for these days.</string>
+    <string name="stats_in_range_goal" comment="After the percent of time in range, small">goal from 70%</string>
+    <string name="stats_hours_minutes" comment="Part of a day. %1$d=hours, %2$d=minutes">%1$d h %2$d min</string>
+    <string name="stats_hours" comment="Part of a day in whole hours">%1$d h</string>
+    <string name="tdd_today" comment="Row of the insulin by day">Today, not over yet</string>
+    <string name="tdd_day" comment="%1$s=short day of the week, %2$s=short date">%1$s, %2$s</string>
+    <string name="tdd_day_parts" comment="Parts of the insulin of a day, small letters. Each with its unit">basal %1$s, bolus %2$s, carbs %3$s</string>
+    <string name="tdd_share" comment="%1$s=insulin with its unit, %2$d=its share of the day">%1$s, %2$d%%</string>
+    <string name="tdd_carbs" comment="%1$s=carbs with unit">Carbs %1$s a day</string>
     <string name="stats_load_failed">Could not load glucose data.</string>
     <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Mean glucose, %1$s</string>
     <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
@@ -363,6 +372,10 @@
     <string name="journal_day_totals" comment="Header of one day in the journal. %1$s=bolus insulin, for example 6.20 U. %2$s=carbs, for example 110 g">Boluses %1$s, carbs %2$s</string>
     <string name="journal_detail_pair" comment="Two short facts on the second line of a journal row, for example reason and duration: %1$s=first, %2$s=second">%1$s, %2$s</string>
     <string name="journal_open_list" comment="Screen reader hint on a journal row. %1$s=name of a filter chip, for example Carbs">Open in %1$s</string>
+    <string name="journal_loop_basals" comment="What the loop did, small letters">basal changes: %1$d</string>
+    <string name="journal_loop_smbs" comment="What the loop did, small letters">SMBs: %1$d</string>
+    <string name="journal_loop_open" comment="Screen reader hint on a group of decisions of the loop">Show each decision</string>
+    <string name="journal_loop_close" comment="Screen reader hint">Hide the decisions</string>
     <string name="cycle_offset">Cycle offset</string>
     <string name="raw_tdd">Raw TDD</string>
     <string name="cleaned_tdd">Cleaned TDD</string>
@@ -416,6 +429,10 @@
     <string name="cal_precheck_mark_sensor_change">Mark sensor change</string>
     <string name="graph_therapy_event_bg_with_note" comment="Shown when the user taps a BG check in the overview graph. %1$s = glucose with its unit, %2$s = the note the user wrote. Example: 6.1 mmol/L, before lunch">%1$s, %2$s</string>
     <string name="configuration_more_plugins" comment="Small button in Configuration, after the names of the first three enabled plugins of a category. It says how many more plugins are enabled and opens the list of all of them. %1$d = how many more. Example: +2">+%1$d</string>
+    <string name="configuration_pick_one" comment="Heading: of these modules exactly one is chosen, for example the pump">One of each</string>
+    <string name="configuration_pick_many" comment="Heading: of these modules any number can be on">As many as you like</string>
+    <string name="configuration_nothing_on" comment="Under a kind of module, small letters">nothing is on</string>
+    <string name="configuration_nothing_picked" comment="Under a kind of module, small letters">nothing is chosen</string>
 
     <!-- autoISF: exercise mode button in the overview -->
     <string name="exercise_mode" comment="Name of the overview button that switches the autoISF exercise mode. In this mode a high temp target raises the insulin sensitivity.">Exercise mode</string>
@@ -832,6 +849,23 @@
     <string name="quick_create" comment="Button">Create a quick bolus</string>
     <string name="profile_turn_on" comment="Button on the page of a profile that is not in use">Turn on</string>
     <string name="profile_change_percent" comment="Button on the page of the profile in use: run it with another percentage or for some hours">Other percentage</string>
+    <string name="record_new" comment="Title of the form for a note, an exercise, a question or an announcement">New record</string>
+    <string name="record_what" comment="Heading over the kinds of a record">What it is</string>
+    <string name="record_save" comment="Button that writes the form into the journal">Record</string>
+    <string name="record_prime" comment="Button. %1$s=amount of insulin with unit that fills the tube and the cannula">Prime with %1$s</string>
+    <string name="record_prime_not_iob">This insulin fills the tube and the cannula. It does not count as insulin on board.</string>
+    <string name="record_sensor_says" comment="Under a meter value. %1$s=glucose with unit">The sensor says %1$s now</string>
+    <string name="record_exercise_hint_title">Do you need a higher target?</string>
+    <string name="record_exercise_hint">A record alone does not change the doses. Start the target “Activity” or a scene for that.</string>
+    <string name="notifications_action" comment="Heading over the notifications that need an act of the user">Something to do</string>
+    <string name="notifications_info" comment="Heading over the routine notifications">Good to know</string>
+    <string name="notifications_none">There are no notifications.</string>
+    <string name="manage_none" comment="Under a row of the Manage page: there is no quick bolus, scene, rule or food yet">none yet</string>
+    <string name="manage_scenes" comment="Under Scenes. %1$d=how many there are">%1$d, none is running</string>
+    <string name="manage_scene_active" comment="Under Scenes. %1$s=name of the scene">%1$s is running</string>
+    <string name="manage_automation" comment="Under Automation. %1$d=rules that are on, %2$d=all rules">%1$d of %2$d rules are on</string>
+    <string name="manage_targets" comment="Under temporary targets. %1$d=how many presets there are">%1$d presets</string>
+    <string name="manage_foods" comment="Under Food. %1$d=how many foods there are">%1$d in the list</string>
     <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>
@@ -852,6 +886,7 @@
     <string name="wizard_result_steps">All calculation steps</string>
     <string name="wizard_include">Include</string>
     <string name="wizard_part" comment="A part of the bolus calculation: its name and its value. Example: Carbs 24 g">%1$s %2$s</string>
+    <string name="wizard_no_glucose" comment="In the calculator in place of the glucose value, small letters">no fresh glucose</string>
     <string name="wizard_from_meal" comment="Chip of the bolus calculator: add the carbs of a food">From meal</string>
     <string name="wizard_more">Correction, percentage, BG</string>
     <string name="wizard_more_values" comment="Right of the folded row. %1$s = percentage, %2$s = correction. Example: 100 %, 0.00 U">%1$s, %2$s</string>

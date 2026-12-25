@@ -143,6 +143,10 @@ internal class OverviewViewModelFixture(private val screen: AapsScreenFixture) {
         whenever(screen.dateUtil.minAgoShort(BG_TIMESTAMP)).thenReturn(CLOCK_AGO)
         whenever(screen.dateUtil.minAgo(any(), anyOrNull())).thenReturn(TIME_AGO)
         whenever(profileFunction.getUnits()).thenReturn(GlucoseUnit.MGDL)
+        // autoISF build: the texts of the glucose board
+        whenever(screen.dateUtil.timeString(any())).thenReturn(CLOCK_TIME)
+        whenever(screen.profileUtil.convertToMgdl(any(), any())).thenAnswer { it.arguments[0] as Double }
+        whenever(screen.profileUtil.fromMgdlToStringInUnits(anyOrNull(), any())).thenAnswer { (it.arguments[0] as Double?)?.toInt()?.toString().orEmpty() }
         runBlocking {
             // No running profile: the reservoir has no concentration to convert with, and the
             // sensitivity chip takes its "no variable ISF" branch. Both are the empty-data cases.
@@ -210,7 +214,7 @@ internal class OverviewViewModelFixture(private val screen: AapsScreenFixture) {
 
     val chipsViewModel: ChipsViewModel by lazy {
         // The real English texts: the basal card resolves strings of this module, which the mocked rh does not know
-        ChipsViewModel(cache, iobCobCalculator, loop, screen.config, persistenceLayer, sensitivityOverview, generatedTextResolver(rh, "ui" to UiStringsValues::textOf), decimalFormatter, rxBus, screen.preferences, activePlugin, mock(), mock(), mock(), mock(), screen.dateUtil, screen.profileUtil, mock<BolusRecommendationSource> { onBlocking { current() } doReturn BolusRecommendation() }, mock<TileSheetSource>())
+        ChipsViewModel(cache, iobCobCalculator, loop, screen.config, persistenceLayer, sensitivityOverview, generatedTextResolver(rh, "ui" to UiStringsValues::textOf), decimalFormatter, rxBus, screen.preferences, activePlugin, mock(), mock(), mock(), mock(), screen.dateUtil, screen.profileUtil, mock<BolusRecommendationSource> { onBlocking { current() } doReturn BolusRecommendation(); on { lastRun() } doReturn Pair(null, 0L) }, mock<TileSheetSource>())
     }
 
     val statusViewModel: StatusViewModel by lazy {

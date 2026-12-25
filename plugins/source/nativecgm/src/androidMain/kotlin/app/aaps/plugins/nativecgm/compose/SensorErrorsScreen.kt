@@ -15,21 +15,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.driver.SensorError
 import app.aaps.plugins.nativecgm.driver.SensorErrorKind
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
 
-/** The errors as a line on another screen: the last one, or that there was none. */
+/** The errors as a row on another screen: the last one, or that there was none. */
 @Composable
 internal fun ErrorsLink(errors: List<SensorError>, now: Long, onClick: () -> Unit) {
     val last = errors.firstOrNull()
-    LinkCard(
-        stringResource(R.string.native_cgm_errors),
-        if (last == null) stringResource(R.string.native_cgm_errors_none)
+    ListRow(
+        title = stringResource(R.string.native_cgm_errors),
+        text = if (last == null) stringResource(R.string.native_cgm_errors_none)
         else stringResource(R.string.native_cgm_errors_last, stringResource(last.kind.title()), agoText(now - last.lastMs)),
-        onClick
+        onClick = onClick
     )
 }
 

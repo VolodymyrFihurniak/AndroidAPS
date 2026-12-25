@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_history_browser">Перегляд історії</string>
-    <string name="sensor_label">Сенсор</string>
+    <string name="sensor_label">Датчик</string>
     <string name="insulin_label">Інсулін</string>
     <string name="pb_label">Батарея помпи</string>
     <string name="cannula">Канюля</string>

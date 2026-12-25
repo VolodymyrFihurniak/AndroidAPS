@@ -459,7 +459,7 @@ internal fun WizardDialogContent(
                                 )
                             } else {
                                 Text(
-                                    text = stringResource(CoreUiStrings.not_available_full),
+                                    text = stringResource(UiStrings.wizard_no_glucose),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.error
                                 )
@@ -692,7 +692,7 @@ private fun ResultParts(uiState: WizardDialogUiState, unitsLabel: String, bgIsOl
     if (uiState.useBg) {
         val bgLabel = stringResource(CoreUiStrings.wizard_bg_label)
         if (!uiState.hasBgData) {
-            CalcRow(label = bgLabel, value = stringResource(CoreUiStrings.not_available_full), warn = true)
+            CalcRow(label = bgLabel, value = stringResource(UiStrings.wizard_no_glucose), warn = true)
         } else if (uiState.bg > 0) {
             val format = if (uiState.isMgdl) NumberFormat.INTEGER else NumberFormat.DECIMAL_1
             val reading = stringResource(UiStrings.wizard_part, bgLabel, stringResource(CoreUiStrings.value_with_unit, format.format(uiState.bg), unitsLabel))

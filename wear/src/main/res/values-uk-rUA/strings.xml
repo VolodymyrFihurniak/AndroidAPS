@@ -6,11 +6,11 @@
     <string name="label_watchface_custom_ambient" comment="Name of the data source that draws the Custom watch face without seconds, for the always-on display. Shown in the watch's complication list.">AAPS (власний) завжди на екрані</string>
     <string name="label_actions_tile">Дії</string>
     <string name="label_temp_target_tile">Тимчасова ціль</string>
-    <string name="label_quick_wizard_tile">Швидкий майстер</string>
+    <string name="label_quick_wizard_tile">Швидкі болюси</string>
     <string name="label_user_action_tile">Дія користувача</string>
     <string name="label_scene_tile">Сцена</string>
     <string name="msg_warning_sync">Немає даних з %1$s! Перевірте, чи AAPS на телефоні надсилає дані на годинник</string>
-    <string name="msg_warning_old">Дані AAPS відстають на %1$s! Перевірте сенсор, xDrip+, NS, конфігурацію AAPS, інше!</string>
+    <string name="msg_warning_old">Дані AAPS відстають на %1$s! Перевірте датчик, xDrip+, NS, конфігурацію AAPS, інше!</string>
     <string name="pref_vibrate_on_bolus">Вібрувати при болюсі</string>
     <string name="units_short">Од</string>
     <string name="pref_display_settings">Відображення</string>
@@ -95,7 +95,7 @@
     <string name="menu_default">За замовчуванням</string>
     <string name="menu_menu">Меню</string>
     <string name="action_tempt_confirmation">Запит тимчасової цілі</string>
-    <string name="action_quick_wizard_confirmation">Запит Швидкого майстра</string>
+    <string name="action_quick_wizard_confirmation">Запит швидкого болюсу</string>
     <string name="action_user_action_confirmation">Запит на дію користувача</string>
     <string name="action_scene_confirmation">Запит на сцену</string>
     <string name="scene_end">Завершити</string>

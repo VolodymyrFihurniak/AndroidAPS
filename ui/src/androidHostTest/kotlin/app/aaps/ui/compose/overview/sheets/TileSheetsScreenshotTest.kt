@@ -31,10 +31,11 @@ import app.aaps.core.ui.compose.icons.IcCgmInsert
 import app.aaps.core.ui.compose.icons.IcPluginInsulin
 import app.aaps.core.ui.compose.icons.IcPumpBattery
 import app.aaps.core.ui.compose.icons.IcTbrHigh
-import app.aaps.ui.compose.overview.chips.BolusRecommendation
-import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
 import app.aaps.ui.compose.insulinDialog.ModelAdvice
 import app.aaps.ui.compose.insulinDialog.ModelAdviceKind
+import app.aaps.ui.compose.overview.chips.BolusRecommendation
+import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
+import app.aaps.ui.compose.overview.chips.ExerciseModeUiState
 import app.aaps.ui.compose.overview.statusLights.StatusItem
 import app.aaps.ui.compose.overview.statusLights.StatusUiState
 import app.aaps.ui.compose.testing.AapsScreenFixture
@@ -123,7 +124,9 @@ class TileSheetsScreenshotTest {
                 runningText = "140 mg/dL · 45 min left",
                 profileTargetText = "100 mg/dL", nextChangeTime = "22:00", nextChangeText = "110 mg/dL"
             ),
-            true, {}, {}, {}, {}
+            true, {}, {}, {}, {},
+            // autoISF build: the activity mode is in the sheet of the target
+            activity = ExerciseModeUiState(visible = true, enabled = true, steps = 4180, heartRate = 124)
         )
     }
 

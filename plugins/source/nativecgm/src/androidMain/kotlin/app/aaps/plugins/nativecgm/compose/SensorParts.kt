@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -35,23 +33,24 @@ import androidx.compose.ui.unit.dp
 import app.aaps.core.data.time.T
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.GROUP_SHAPE
 import app.aaps.plugins.nativecgm.R
 
-/** What a card says at a glance. */
+/** What a card says at a glance. Only a warning and an error have a colour, as on every other page. */
 internal enum class Tone { PLAIN, INFO, WARNING, BAD }
 
 @Composable
 internal fun Tone.container(): Color = when (this) {
-    Tone.PLAIN   -> MaterialTheme.colorScheme.surfaceContainerHigh
-    Tone.INFO    -> MaterialTheme.colorScheme.primaryContainer
-    Tone.WARNING -> AapsTheme.generalColors.statusWarning.copy(alpha = WARNING_ALPHA).compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)
+    Tone.PLAIN,
+    Tone.INFO    -> MaterialTheme.colorScheme.surfaceContainer
+    Tone.WARNING -> AapsTheme.generalColors.statusWarning.copy(alpha = WARNING_ALPHA).compositeOver(MaterialTheme.colorScheme.surfaceContainer)
     Tone.BAD     -> MaterialTheme.colorScheme.errorContainer
 }
 
 @Composable
 internal fun Tone.accent(): Color = when (this) {
     Tone.PLAIN   -> MaterialTheme.colorScheme.onSurfaceVariant
-    Tone.INFO    -> MaterialTheme.colorScheme.primary
+    Tone.INFO    -> MaterialTheme.colorScheme.onSurface
     Tone.WARNING -> AapsTheme.generalColors.statusWarning
     Tone.BAD     -> MaterialTheme.colorScheme.error
 }
@@ -65,22 +64,22 @@ internal fun SensorPage(buttons: @Composable ColumnScope.() -> Unit, content: @C
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = AapsSpacing.extraLarge, vertical = AapsSpacing.medium),
+                .padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium),
             content = content
         )
         Column(
             verticalArrangement = Arrangement.spacedBy(AapsSpacing.small),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = AapsSpacing.extraLarge, vertical = AapsSpacing.medium),
+                .padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium),
             content = buttons
         )
     }
 }
 
 @Composable
-internal fun SensorCard(tone: Tone = Tone.PLAIN, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val body = @Composable {
+internal fun SensorCard(tone: Tone = Tone.PLAIN, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Surface(color = tone.container(), shape = GROUP_SHAPE, modifier = modifier) {
         Column(
             verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
             modifier = Modifier
@@ -89,8 +88,6 @@ internal fun SensorCard(tone: Tone = Tone.PLAIN, modifier: Modifier = Modifier, 
             content = content
         )
     }
-    if (onClick == null) Surface(color = tone.container(), shape = MaterialTheme.shapes.large, modifier = modifier, content = body)
-    else Surface(onClick = onClick, color = tone.container(), shape = MaterialTheme.shapes.large, modifier = modifier, content = body)
 }
 
 /** What is going on, and what to do about it. Read out when it changes. */
@@ -108,18 +105,10 @@ internal fun StateCard(tone: Tone, icon: ImageVector?, title: String, text: Stri
     }
 }
 
-/** A card that opens something: its title and what it says now. */
+/** Rows that open or choose something, on one card, as in every other list. */
 @Composable
-internal fun LinkCard(title: String, text: String, onClick: () -> Unit) {
-    SensorCard(onClick = onClick) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(text = title, style = MaterialTheme.typography.titleSmall)
-                Text(text = text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
+internal fun SensorRows(content: @Composable ColumnScope.() -> Unit) {
+    Surface(color = Tone.PLAIN.container(), shape = GROUP_SHAPE) { Column(content = content) }
 }
 
 /** A name on the left, its value on the right. The value goes under the name when both are long. */

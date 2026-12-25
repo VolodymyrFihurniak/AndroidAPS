@@ -64,7 +64,6 @@ class AutomationScreenTest {
                     state = AutomationUiState(),
                     onToggleEnabled = { _, _ -> },
                     onEditEvent = {},
-                    onDeleteEvent = {},
                     onMove = { _, _ -> },
                     onMoveFinished = {},
                     onAddClick = {}
@@ -89,7 +88,6 @@ class AutomationScreenTest {
                     state = state,
                     onToggleEnabled = { _, _ -> },
                     onEditEvent = {},
-                    onDeleteEvent = {},
                     onMove = { _, _ -> },
                     onMoveFinished = {},
                     onAddClick = {}
@@ -111,7 +109,6 @@ class AutomationScreenTest {
                     state = state,
                     onToggleEnabled = { _, _ -> },
                     onEditEvent = {},
-                    onDeleteEvent = {},
                     onMove = { _, _ -> },
                     onMoveFinished = {},
                     onAddClick = {}
@@ -130,7 +127,6 @@ class AutomationScreenTest {
                     state = AutomationUiState(),
                     onToggleEnabled = { _, _ -> },
                     onEditEvent = {},
-                    onDeleteEvent = {},
                     onMove = { _, _ -> },
                     onMoveFinished = {},
                     onAddClick = {},
@@ -150,7 +146,6 @@ class AutomationScreenTest {
                     state = AutomationUiState(),
                     onToggleEnabled = { _, _ -> },
                     onEditEvent = {},
-                    onDeleteEvent = {},
                     onMove = { _, _ -> },
                     onMoveFinished = {},
                     onAddClick = {},

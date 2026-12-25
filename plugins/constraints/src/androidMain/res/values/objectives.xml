@@ -2,7 +2,19 @@
 <resources>
     <string name="objectives_button_start">Start</string>
     <string name="objectives_button_verify">Verify</string>
-    <string name="nth_objective">%1$d. Objective</string>
+    <string name="nth_objective">%1$d. %2$s</string>
+    <string name="objective_name_0" comment="Short name of an objective in a list">Set up the data and check the basal</string>
+    <string name="objective_name_1">Learn to control AAPS</string>
+    <string name="objective_name_2">Prove your knowledge</string>
+    <string name="objective_name_3">Open loop</string>
+    <string name="objective_name_4">Understand the advice of the loop</string>
+    <string name="objective_name_5">Protection against lows (LGS)</string>
+    <string name="objective_name_6">Closed loop with IOB above 0</string>
+    <string name="objective_name_7">Autosens</string>
+    <string name="objective_name_8">SMB and other functions</string>
+    <string name="objective_name_9">Automation</string>
+    <string name="objectives_done_of" comment="Heading over the bar of the learning. %1$d=objectives done, %2$d=all">%1$d of %2$d done</string>
+    <string name="objectives_done_all" comment="%1$d=number of objectives">All %1$d done</string>
     <string name="objectivenotstarted">Objective %1$d not started</string>
     <string name="objectivenotfinished">Objective %1$d not finished</string>
     <string name="objectives_0_objective">Setting up visualization and monitoring, and analyzing basals and ratios</string>
@@ -85,7 +97,7 @@
     <string name="notconnected">Not connected to the internet</string>
     <string name="failedretrievetime">Failed to retrieve time</string>
     <string name="requirementnotmet">Objective requirements not met</string>
-    <string name="what_i_ve_learned">What I\'ve learned:</string>
+    <string name="what_i_ve_learned">What to remember</string>
     <string name="verify_master_password">Verify you know master password</string>
     <string name="objectives_collapse">Less</string>
     <string name="objectives_expand">More</string>
@@ -96,7 +108,7 @@
     <string name="objectives_state_done" comment="Screen-reader state of an objective in the list; on screen it is a filled circle with a tick.">Done</string>
     <string name="objectives_state_in_progress" comment="Screen-reader state of the objective that is started but not done; on screen only a coloured circle.">In progress</string>
     <string name="objectives_state_not_started" comment="Screen-reader state of an objective that can be started; on screen only a grey circle.">Not started</string>
-    <string name="objectives_state_locked" comment="Screen-reader state of an objective that cannot be started until the ones before it are done.">Locked</string>
+    <string name="objectives_state_locked" comment="Screen-reader state of an objective that cannot be started until the ones before it are done.">Opens later</string>
     <string name="objectives_exam_correct_answer" comment="Screen-reader state of an exam answer after the answers are checked. On screen the correct answers are only shown in another colour.">correct answer</string>
     <string name="objectives_exam_previous">Previous</string>
     <string name="objectives_exam_next">Next</string>

@@ -4,7 +4,7 @@
     <string name="automation_enabled">Enabled</string>
     <string name="automation_read_only">Read-only</string>
     <string name="automation_new_rule">New rule</string>
-    <string name="automation_empty_desc">Create a rule to automate actions based on triggers.</string>
+    <string name="automation_empty_desc">The app can act by itself: for example, start a scene when glucose is low, or switch the profile at night.</string>
     <string name="automation_edit_rule">Edit rule</string>
     <string name="automation_discard_title">Discard changes?</string>
     <string name="automation_discard_message">The rule is incomplete and cannot be saved. Discard your changes?</string>
@@ -37,8 +37,8 @@
     <string name="automation_unit_meters">m</string>
     <string name="automation_unit_bpm">bpm</string>
     <string name="automation_missing_task_name">Please enter a task name.</string>
-    <string name="automation_missing_trigger">Please specify at least one trigger.</string>
-    <string name="automation_missing_action">Please specify at least one action.</string>
+    <string name="automation_missing_trigger">No condition yet.</string>
+    <string name="automation_missing_action">No action yet.</string>
     <string name="exportsettings_message">Settings Export: %1$s</string>
     <string name="export_settings_short">Text in treatments:</string>
     <string name="alarm_message">Alarm: %1$s</string>
@@ -79,10 +79,10 @@
     <string name="long_avgdelta">Long avg. delta</string>
     <string name="delta">Delta</string>
     <string name="locationis">%1$s %2$s</string>
-    <string name="location_inside">When you are inside the area</string>
-    <string name="location_outside">When you are outside the area</string>
-    <string name="location_going_in">When you enter the area named</string>
-    <string name="location_going_out">When you leave the area named</string>
+    <string name="location_inside">You are inside the area</string>
+    <string name="location_outside">You are outside the area</string>
+    <string name="location_going_in">You enter the area named</string>
+    <string name="location_going_out">You leave the area named</string>
     <string name="time_range">Time range</string>
     <string name="timerange_value">Time is between %1$s and %2$s</string>
     <string name="add_short">ADD</string>
@@ -123,13 +123,35 @@
     <string name="never">Never</string>
     <string name="condition">Condition:</string>
     <string name="action">Action:</string>
-    <string name="taskname">Task name</string>
+    <string name="taskname">Name of the rule</string>
     <string name="edit_short">EDIT</string>
     <string name="preconditions">Preconditions:</string>
-    <string name="user_action">User action</string>
+    <string name="user_action">I start it with a button</string>
     <string name="system_automation">System automation</string>
     <string name="run_automations">Run automations</string>
     <string name="add_automation">Add rule</string>
+    <string name="rule_if_then" comment="A whole automation rule as one sentence. %1$s=conditions, %2$s=what is done">If %1$s, then %2$s</string>
+    <string name="rule_at_time" comment="A rule that runs by the clock. %1$s=when, for example Every day at 03:00, %2$s=what is done">%1$s: %2$s</string>
+    <string name="rule_by_hand" comment="A rule the user starts. %1$s=what is done">With a button on the main screen: %1$s</string>
+    <string name="rule_every_day" comment="%1$s=time">Every day at %1$s</string>
+    <string name="rule_on_days" comment="%1$s=days of the week, for example Mon, Tue, %2$s=time">%1$s at %2$s</string>
+    <string name="rule_either" comment="Between two conditions of which exactly one must hold (exclusive or), small letters">or only</string>
+    <string name="rules_off" comment="Heading over the rules that are switched off">Switched off</string>
+    <string name="rules_order" comment="Button under the list of rules">Change the order</string>
+    <string name="rules_order_done" comment="Button that ends the change of the order">Order is ready</string>
+    <string name="rules_order_hint" comment="Said while the order is changed">Rules are checked from top to bottom.</string>
+    <string name="rule_up" comment="Button for a screen reader">Move up</string>
+    <string name="rule_down" comment="Button for a screen reader">Move down</string>
+    <string name="rules_last_run" comment="Row under the list of rules, the text under it is the newest entry">Journal of the rules</string>
+    <string name="rules_no_run">No rule has run yet</string>
+    <string name="rule_action_gone" comment="Under a rule, for example its scene was deleted">An action of this rule cannot be done here</string>
+    <string name="rule_if" comment="Heading over the conditions of a rule">If</string>
+    <string name="rule_then" comment="Heading over the actions of a rule">Then</string>
+    <string name="rule_change_if" comment="Button">Change the conditions</string>
+    <string name="rule_add_if" comment="Button">Add a condition</string>
+    <string name="rule_add_then" comment="Button">Add an action</string>
+    <string name="rule_delete" comment="Button">Delete the rule</string>
+    <string name="rule_first" comment="Button on the empty screen">Create the first rule</string>
     <string name="stop_processing">Stop processing</string>
 
     <!--    Reminders-->

@@ -552,6 +552,37 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed.
   boluses and carbs now apart. Records are removed, and removed records shown, under their chip; a tap on a record in
   *All* opens it. With a closed loop, *All* holds many temporary basals.
 
+### Redesign, part 6: one style for all screens (not tested on a phone)
+
+Where this part differs from the parts above, this part counts. It changes the screens and the texts. No dose calculation,
+limit or PIN is changed, and every confirmation stays.
+
+- **Colour means a state.** The rest is black, white and grey. Insulin is blue, food orange, targets violet. What is
+  chosen is black on white (white on black in the dark theme). Every state is also said in words.
+- **Glucose board** in place of the glucose tile, over the whole width: the value, *In range*, *High* or *Low*, the trend,
+  the age, the place in the range, the glucose expected in 30 minutes and what the basal does now. A value older than
+  9 minutes is grey and called old. After 15 minutes without a value there is no large number: the board says for how long,
+  what the pump gives meanwhile, and to check with a finger prick. The loop, the search and the bell are on the board.
+- **Six tiles:** IOB, COB, basal, bolus, target, profile. The pump, the sensor and the cannula are one row under them.
+  *Activity* is in the sheet of the target. With a big font the tiles are two in a row, with a very big one a list.
+- **The dose on the button.** The confirmation says "Give 0.80 U": the amount after the limits and the rounding, as the pump
+  gets it. When a limit has changed the amount, it says so.
+- **The glucose stays in sight** in every dialog and sheet that gives insulin or carbs.
+- **What needs you** (a request of the loop, a problem of the glucose source, permissions, a pump that is not set up) stands
+  in words under the board, all of it at once. The bottom bar never changes: *Home*, *Log*, *+*, *Statistics*, *Manage*.
+- **Notifications** are in two groups: what needs an act, and what is good to know.
+- **Settings** have a page of their own for each heading, a search over all of them, and the limits beside the values. A
+  warning says when the alarm for lost glucose is off.
+- **Lists, not carousels,** for profiles, insulins, temp targets and quick boluses.
+- **Care records** (sensor, cannula, battery, BG check, note and so on) have one form, and the button says what is written down.
+- **Manage** is a list. Each row says its state now, so most pages do not have to be opened to look.
+- **Automation** reads each rule as a sentence, "If ... then ...", with a switch on it. The order is changed in its own mode.
+- **Objectives** have names. The current one stands on top, the finished ones are folded.
+- **Statistics** say first how many days of the period have data. **Journal** folds the decisions of the loop into one row.
+- **First run** has five stages, and its first page says what to have at hand. The order of the pages is changed: the master
+  password and the units come before the sensor. What is asked is the same.
+- **Direct sensors** have the same style.
+
 ### Direct sensors (experimental, not tested on a phone or a real sensor)
 * **BG source *Direct sensor*:** AAPS reads the sensor itself by Bluetooth, with no other app, one sensor at a time. The
   protocols and calculations come from [Glucy](https://github.com/ctqvva/Glucy) 1.3.4-Alpha and

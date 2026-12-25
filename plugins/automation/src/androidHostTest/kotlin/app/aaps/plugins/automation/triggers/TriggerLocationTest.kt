@@ -102,6 +102,6 @@ class TriggerLocationTest : TriggerTestBase() {
     }
 
     @Test fun friendlyDescriptionTest() = runTest {
-        assertThat(TriggerLocation(triggerDeps).friendlyDescription()).isEqualTo("When you are inside the area  ")
+        assertThat(TriggerLocation(triggerDeps).friendlyDescription()).isEqualTo("You are inside the area  ")
     }
 }

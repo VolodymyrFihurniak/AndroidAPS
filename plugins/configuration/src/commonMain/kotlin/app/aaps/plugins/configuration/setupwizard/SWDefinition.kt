@@ -137,6 +137,12 @@ class SWDefinition(
         return this
     }
 
+    /** autoISF build: the pages of one stage, they stand together */
+    private fun add(stage: SetupStage, vararg pages: SWScreen): SWDefinition {
+        for (page in pages) screens.add(page.also { it.stage = stage })
+        return this
+    }
+
     private val screenSetupWizard
         get() = swScreenProvider().with(ConfigurationStrings.welcome)
             .add(swInfoTextProvider().label(ConfigurationStrings.welcometosetupwizard))
@@ -432,48 +438,24 @@ class SWDefinition(
             .validator { activePlugin.activeObjectives?.isStarted(Objectives.FIRST_OBJECTIVE) == true }
             .visibility { config.APS && activePlugin.activeObjectives?.allAccomplished == false }
 
+    // The age stands before the profile: the limits of the profile depend on it.
     private fun swDefinitionFull() = // List all the screens here
         add(screenSetupWizard)
             .add(screenEula)
-            .add(screenPermissions)
-            .add(screenMasterPassword)
-            .add(screenImport)
-            .add(screenUnits)
-            .add(displaySettings)
-
-            .add(screenNsClient)
-            .add(screenClientControl)
-            .add(screenInstanceName)
-            .add(screenAge)
-            .add(screenInsulin)
-            .add(screenBgSource)
-
-            .add(screenProfile)
-            .add(screenProfileSwitch)
-            .add(screenPump)
-            .add(screenAps)
-            .add(screenSensitivity)
-            .add(getScreenObjectives)
+            .add(SetupStage.PHONE, screenPermissions, screenMasterPassword, screenImport, screenUnits, displaySettings, screenInstanceName)
+            .add(SetupStage.SENSOR, screenBgSource, screenNsClient, screenClientControl)
+            .add(SetupStage.PROFILE, screenAge, screenInsulin, screenProfile, screenProfileSwitch)
+            .add(SetupStage.PUMP, screenPump)
+            .add(SetupStage.ALGORITHM, screenAps, screenSensitivity, getScreenObjectives)
 
     private fun swDefinitionPumpControl() = // List all the screens here
         add(screenSetupWizard)
             .add(screenEula)
-            .add(screenPermissions)
-            .add(screenMasterPassword)
-            .add(screenImport)
-            .add(screenUnits)
-            .add(displaySettings)
-
-            .add(screenNsClient)
-            .add(screenInstanceName)
-            .add(screenAge)
-            .add(screenInsulin)
-            .add(screenBgSource)
-
-            .add(screenProfile)
-            .add(screenProfileSwitch)
-            .add(screenPump)
-            .add(screenSensitivity)
+            .add(SetupStage.PHONE, screenPermissions, screenMasterPassword, screenImport, screenUnits, displaySettings, screenInstanceName)
+            .add(SetupStage.SENSOR, screenBgSource, screenNsClient)
+            .add(SetupStage.PROFILE, screenAge, screenInsulin, screenProfile, screenProfileSwitch)
+            .add(SetupStage.PUMP, screenPump)
+            .add(SetupStage.ALGORITHM, screenSensitivity)
 
     // A client asks only for what it owns itself. Units and the low/high marks are deliberately NOT
     // here: they carry SyncSpec(Cold, Bidirectional), so the master's cold running-config doc
@@ -485,14 +467,8 @@ class SWDefinition(
     private fun swDefinitionNSClient() = // List all the screens here
         add(screenSetupWizard)
             .add(screenEula)
-            .add(screenPermissions)
-            .add(screenMasterPassword)
-            .add(screenImport)
-
-            .add(screenSetupFromMaster)
-            .add(screenNsClient)
-            .add(screenPairWithMaster)
-            // Last, so a QR code or a PIN pairing never shows it: they finish the wizard and the client takes the name
-            // it was added with on the master. Only a client set up by hand gets here.
-            .add(screenInstanceName)
+            .add(SetupStage.PHONE, screenPermissions, screenMasterPassword, screenImport)
+            // The name comes last, so a QR code or a PIN pairing never shows it: they finish the wizard and the client takes
+            // the name it was added with on the master. Only a client set up by hand gets here.
+            .add(SetupStage.MASTER, screenSetupFromMaster, screenNsClient, screenPairWithMaster, screenInstanceName)
 }

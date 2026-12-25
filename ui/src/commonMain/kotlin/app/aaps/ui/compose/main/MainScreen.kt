@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
@@ -61,6 +60,7 @@ import app.aaps.core.ui.compose.LocalSnackbarHostState
 import app.aaps.core.ui.compose.StatusBarIcons
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.dialogs.ThreeButtonDialog
+import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.core.ui.compose.stringResource
@@ -72,6 +72,7 @@ import app.aaps.ui.compose.maintenance.ImportSource
 import app.aaps.ui.compose.maintenance.MaintenanceDialogs
 import app.aaps.ui.compose.maintenance.MaintenanceViewModel
 import app.aaps.ui.compose.manageSheet.ManageContent
+import app.aaps.ui.compose.manageSheet.ManageFactsViewModel
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.overview.EatReminderBanner
 import app.aaps.ui.compose.overview.OverviewScreen
@@ -141,10 +142,9 @@ fun MainScreen(
     bgQualityBadgeIcon: ImageVector? = null,
     bgQualityBadgeTint: Color = Color.Unspecified,
     bgQualityBadgeDescription: String? = null,
-    // Objectives progress
-    objectivesSetupPlugin: PluginBase? = null,
-    objectivesProgressText: String? = null,
-    objectivesProgressDescription: String? = null,
+    // autoISF build: the objectives, a row of "Manage"
+    objectivesPlugin: PluginBase? = null,
+    objectivesText: String? = null,
     // Permissions
     permissionsMissing: Boolean = false,
     onPermissionsClick: () -> Unit = {},
@@ -320,6 +320,10 @@ fun MainScreen(
                 // autoISF build: the Manage page, over the home screen
                 if (manageOpen) {
                     val manageState by manageViewModel.uiState.collectAsStateWithLifecycle()
+                    val factsViewModel = metroViewModel<ManageFactsViewModel>()
+                    val facts by factsViewModel.facts.collectAsStateWithLifecycle()
+                    LaunchedEffect(Unit) { factsViewModel.refresh() }
+                    val status by statusViewModel.uiState.collectAsStateWithLifecycle()
                     Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                         ManageContent(
                             state = manageState,
@@ -327,6 +331,11 @@ fun MainScreen(
                             versionName = mainViewModel.versionName,
                             showExit = mainViewModel.showExit,
                             bgSourcePlugin = bgSourcePlugin,
+                            facts = facts,
+                            pumpText = status.insulinStatus?.level,
+                            sensorText = status.sensorStatus?.tile?.line?.takeIf { it.isNotEmpty() },
+                            objectivesPlugin = objectivesPlugin,
+                            objectivesText = objectivesText,
                             onNavigate = onNavigate,
                             contentPadding = barsPadding
                         )
@@ -599,7 +608,7 @@ private const val AUTO_HIDE_DELAY_MS = 3000L
 
 /** autoISF build: what needs the user now, the most urgent first. The words of the bottom bar's old "changing place". */
 @Composable
-private fun attentionItems(
+internal fun attentionItems(
     loopRequest: (() -> Unit)?,
     bgSetupPlugin: PluginBase?,
     bgProblem: String?,

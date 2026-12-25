@@ -97,3 +97,46 @@ fun journalTotals(entries: List<JournalEntry>): JournalTotals {
     }
     return JournalTotals(insulin, carbs)
 }
+
+/** autoISF build: one row of the list of every record: a record, or several decisions of the loop in a row */
+sealed interface JournalItem {
+
+    data class One(val entry: JournalEntry) : JournalItem
+
+    /**
+     * What the loop did between two records of somebody else, newest first. With a new decision every five minutes these
+     * rows hid what the user wrote down.
+     */
+    data class Loop(val entries: List<JournalEntry>) : JournalItem {
+
+        val basals: Int = entries.count { it is JournalEntry.Basal }
+        val smbs: Int = entries.count { it is JournalEntry.Bolus }
+
+        /** Insulin of the SMBs */
+        val insulin: Double = entries.sumOf { (it as? JournalEntry.Bolus)?.bolus?.amount ?: 0.0 }
+
+        /** The oldest record stays the same while new ones arrive on top, so an open group stays open */
+        val oldest: JournalEntry get() = entries.last()
+    }
+}
+
+/** autoISF build: puts two or more decisions of the loop that follow each other into one item. [entries] are newest first. */
+fun journalItems(entries: List<JournalEntry>): List<JournalItem> {
+    val items = mutableListOf<JournalItem>()
+    var i = 0
+    while (i < entries.size) {
+        var end = i
+        while (end < entries.size && entries[end].isOfLoop()) end++
+        if (end - i >= 2) {
+            items += JournalItem.Loop(entries.subList(i, end).toList())
+            i = end
+        } else items += JournalItem.One(entries[i++])
+    }
+    return items
+}
+
+private fun JournalEntry.isOfLoop(): Boolean = when (this) {
+    is JournalEntry.Bolus -> source == TreatmentSource.Algorithm
+    is JournalEntry.Basal -> source == TreatmentSource.Algorithm
+    else                  -> false
+}

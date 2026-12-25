@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
@@ -95,6 +96,7 @@ fun ListRow(
     onLongClickLabel: String? = null,
     /** The row leads to a page. False when a press only chooses it. */
     opensPage: Boolean = true,
+    enabled: Boolean = true,
     onClick: (() -> Unit)? = null
 ) {
     val valueBelow = LocalDensity.current.fontScale >= VALUE_BELOW_FROM
@@ -103,8 +105,9 @@ fun ListRow(
         horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large),
         modifier = modifier
             .fillMaxWidth()
-            .then(if (onClick != null) Modifier.combinedClickable(role = Role.Button, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel, onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.combinedClickable(enabled = enabled, role = Role.Button, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel, onClick = onClick) else Modifier)
             .heightIn(min = 56.dp)
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
     ) {
         if (leading != null) leading()
@@ -159,5 +162,7 @@ fun NoticeCard(
     }
 }
 
-private val GROUP_SHAPE = RoundedCornerShape(18.dp)
+/** The corners of every group of rows and of a card that stands among them */
+val GROUP_SHAPE = RoundedCornerShape(18.dp)
 private const val VALUE_BELOW_FROM = 1.5f
+private const val DISABLED_ALPHA = 0.38f

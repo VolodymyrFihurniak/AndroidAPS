@@ -146,7 +146,7 @@ class ObjectivesViewModel(
             ObjectiveUiItem(
                 index = index,
                 number = index + 1,
-                title = rh.gs(ConstraintsStrings.nth_objective, index + 1),
+                title = OBJECTIVE_NAMES.getOrNull(index)?.let { rh.gs(ConstraintsStrings.nth_objective, index + 1, rh.gs(it)) } ?: rh.gs(objective.objective),
                 description = rh.gs(objective.objective),
                 gate = rh.gs(objective.gate),
                 state = state,
@@ -309,7 +309,7 @@ class ObjectivesViewModel(
         _uiState.value = state.copy(
             learnedSheet = LearnedSheetState(
                 objectiveNumber = item.number,
-                objectiveTitle = item.description ?: item.title,
+                objectiveTitle = item.title,
                 items = item.learned
             )
         )
@@ -460,3 +460,17 @@ class ObjectivesViewModel(
         _scrollToIndex.value = -1
     }
 }
+
+/** autoISF build: ten rows were all called "Objective". Each has a name of its own now, in the order of the plugin. */
+private val OBJECTIVE_NAMES = listOf(
+    ConstraintsStrings.objective_name_0,
+    ConstraintsStrings.objective_name_1,
+    ConstraintsStrings.objective_name_2,
+    ConstraintsStrings.objective_name_3,
+    ConstraintsStrings.objective_name_4,
+    ConstraintsStrings.objective_name_5,
+    ConstraintsStrings.objective_name_6,
+    ConstraintsStrings.objective_name_7,
+    ConstraintsStrings.objective_name_8,
+    ConstraintsStrings.objective_name_9
+)

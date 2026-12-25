@@ -1,36 +1,19 @@
 package app.aaps.ui.compose.fillDialog
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,27 +24,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.format.NumberFormat
 import app.aaps.core.data.model.ICfg
 import app.aaps.core.data.model.TE
+import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.ui.compose.DateTimeSection
 import app.aaps.core.ui.compose.LabeledSwitch
 import app.aaps.core.ui.compose.LocalDecimalFormatter
 import app.aaps.core.ui.compose.NumberInputRow
-import app.aaps.core.ui.compose.TimeOffsetRow
-import app.aaps.core.ui.compose.bottomBarSafeArea
-import app.aaps.core.ui.compose.clearFocusOnTap
-import app.aaps.core.ui.compose.consumeOverscroll
 import app.aaps.core.ui.compose.dialogs.ElementConfirmationDialog
 import app.aaps.core.ui.compose.insulin.SelectInsulin
 import app.aaps.core.ui.compose.metroViewModel
@@ -75,6 +50,10 @@ import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.EVENT_TIME_OFFSET_RANGE_MINUTES
 import app.aaps.ui.compose.EventDatePicker
 import app.aaps.ui.compose.EventTimePicker
+import app.aaps.ui.compose.components.DialogBlock
+import app.aaps.ui.compose.components.RecordForm
+import app.aaps.ui.compose.components.RecordNotes
+import app.aaps.ui.compose.components.RecordTime
 import app.aaps.ui.compose.components.SmbBeingDeliveredBanner
 
 /**
@@ -239,205 +218,102 @@ internal fun FillDialogContent(
     onConfirmClick: () -> Unit,
     onPickSiteLocation: () -> Unit = {}
 ) {
-    val focusManager = LocalFocusManager.current
-
-    Scaffold(
-        topBar = {
-            Column {
-                AapsTopAppBar(
-                    title = { Text((stringResourceOrNull(ElementType.FILL.label()) ?: "")) },
-                    navigationIcon = {
-                        IconButton(onClick = onNavigateBack) {
-                            Icon(
-                                imageVector = Icons.Filled.Close,
-                                contentDescription = stringResource(CoreUiStrings.close)
-                            )
-                        }
-                    },
-                    actions = {
-                        if (onSettingsClick != null) {
-                            IconButton(onClick = onSettingsClick) {
-                                Icon(
-                                    imageVector = Icons.Default.Settings,
-                                    contentDescription = stringResource(CoreUiStrings.settings),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
+    val prime = stringResource(InterfacesStrings.format_insulin_units, uiState.insulinAfterConstraints)
+    RecordForm(
+        title = stringResourceOrNull(ElementType.FILL.label()) ?: "",
+        // autoISF build: the prime after the limits, as the pump will give it
+        confirmText = if (uiState.hasPrime) stringResource(UiStrings.record_prime, prime) else stringResource(UiStrings.record_save),
+        confirmEnabled = uiState.hasAction && !uiState.waitsForSmb,
+        onClose = onNavigateBack,
+        onConfirm = onConfirmClick,
+        actions = {
+            if (onSettingsClick != null) IconButton(onClick = onSettingsClick) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = stringResource(CoreUiStrings.settings),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (uiState.waitsForSmb) SmbBeingDeliveredBanner()
             }
         },
-        bottomBar = {
-            // The button shows only a value, so a screen reader would say just the amount and never
-            // what pressing it does. The verb only: the Text below is still read, so repeating the
-            // amount here would have it announced twice. See ChipAnnouncementTest.
-            val confirmDescription = stringResource(CoreUiStrings.confirm)
-            Button(
-                onClick = {
-                    focusManager.clearFocus()
-                    onConfirmClick()
-                },
-                enabled = uiState.hasAction && !uiState.waitsForSmb,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .bottomBarSafeArea()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { contentDescription = confirmDescription }
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Check,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
+        banner = { if (uiState.waitsForSmb) SmbBeingDeliveredBanner() }
+    ) {
+        DialogBlock {
+            LabeledSwitch(
+                label = stringResource(UiStrings.record_pump_site_change),
+                checked = uiState.siteChange,
+                onCheckedChange = { onSiteChangeClick() }
+            )
+            if (uiState.siteChange && uiState.siteRotationEnabled) SiteLocationSummary(
+                siteType = TE.Type.CANNULA_CHANGE,
+                lastLocationString = uiState.lastSiteLocationString,
+                selectedLocationString = uiState.selectedSiteLocationString,
+                onPickSiteClick = onPickSiteLocation
+            )
+            LabeledSwitch(
+                label = stringResource(UiStrings.record_insulin_cartridge_change),
+                checked = uiState.insulinCartridgeChange,
+                onCheckedChange = { onCartridgeChangeClick() }
+            )
+            AnimatedVisibility(visible = uiState.showInsulinChange) {
+                SelectInsulin(
+                    availableInsulins = uiState.availableInsulins,
+                    selectedInsulin = uiState.selectedInsulin,
+                    activeInsulinLabel = uiState.activeInsulinLabel,
+                    onInsulinSelect = onInsulinSelect,
+                    concentrationDropDownEnabled = uiState.concentrationEnabled
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(CoreUiStrings.ok))
             }
         }
-    ) { paddingValues ->
-        val itemModifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(4.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .consumeOverscroll()
-                .verticalScroll(rememberScrollState())
-                .clearFocusOnTap(focusManager)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // --- Card 1: Switches ---
-            Card(
+        // Prime/fill amount + presets. On an AAPSCLIENT the prime can't be delivered remotely (it's a physical
+        // at-the-pump action), so the input is shown but DISABLED (grayed); only the logging actions (site / cartridge /
+        // insulin-type change) work on a client. showBolus = !AAPSCLIENT.
+        // A patch pump primes in its own activation wizard, and its cannula is already in the body: a prime from here
+        // would be insulin outside IOB, so the section is not shown at all there.
+        if (uiState.primeAvailable) DialogBlock {
+            NumberInputRow(
+                labelRef = UiStrings.fill_prime_amount,
+                value = uiState.insulin,
+                onValueChange = onInsulinChange,
+                valueRange = 0.0..uiState.maxInsulin,
+                step = uiState.bolusStep,
+                valueFormat = bolusFormat,
+                unitLabel = CoreUiStrings.insulin_unit_shortname,
+                enabled = uiState.showBolus
+            )
+            if (uiState.pumpUnitsWarning != null) Text(
+                text = uiState.pumpUnitsWarning,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    // Site change
-                    LabeledSwitch(
-                        label = stringResource(UiStrings.record_pump_site_change),
-                        checked = uiState.siteChange,
-                        onCheckedChange = { onSiteChangeClick() }
-                    )
-
-                    // Site location picker
-                    if (uiState.siteChange && uiState.siteRotationEnabled) {
-                        SiteLocationSummary(
-                            siteType = TE.Type.CANNULA_CHANGE,
-                            lastLocationString = uiState.lastSiteLocationString,
-                            selectedLocationString = uiState.selectedSiteLocationString,
-                            onPickSiteClick = onPickSiteLocation
-                        )
-                    }
-
-                    // Cartridge change
-                    LabeledSwitch(
-                        label = stringResource(UiStrings.record_insulin_cartridge_change),
-                        checked = uiState.insulinCartridgeChange,
-                        onCheckedChange = { onCartridgeChangeClick() }
-                    )
-
-                    // Insulin selection
-                    AnimatedVisibility(visible = uiState.showInsulinChange) {
-                        SelectInsulin(
-                            availableInsulins = uiState.availableInsulins,
-                            selectedInsulin = uiState.selectedInsulin,
-                            activeInsulinLabel = uiState.activeInsulinLabel,
-                            onInsulinSelect = onInsulinSelect,
-                            concentrationDropDownEnabled = uiState.concentrationEnabled
-                        )
-                    }
-                }
-            }
-
-            // --- Card 2: Fill amount + DateTime + Notes ---
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    // Fill/prime amount + presets
-                    // Prime/fill amount + presets. On an AAPSCLIENT the prime can't be delivered remotely (it's a
-                    // physical at-the-pump action), so the input is shown but DISABLED (grayed); only the logging
-                    // actions (site / cartridge / insulin-type change) work on a client. showBolus = !AAPSCLIENT.
-                    // A patch pump primes in its own activation wizard, and its cannula is already in the body: a
-                    // prime from here would be insulin outside IOB, so the section is not shown at all there.
-                    if (uiState.primeAvailable) Column(modifier = itemModifier) {
-                        NumberInputRow(
-                            labelRef = UiStrings.fill_prime_amount,
-                            value = uiState.insulin,
-                            onValueChange = onInsulinChange,
-                            valueRange = 0.0..uiState.maxInsulin,
-                            step = uiState.bolusStep,
-                            valueFormat = bolusFormat,
-                            unitLabel = CoreUiStrings.insulin_unit_shortname,
-                            enabled = uiState.showBolus
-                        )
-
-                        if (uiState.pumpUnitsWarning != null) {
-                            Text(
-                                text = uiState.pumpUnitsWarning,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.fillMaxWidth(),
-                                textAlign = TextAlign.Center
-                            )
-                        }
-
-                        if (uiState.showBolus) {
-                            PresetButtonsRow(
-                                presetButton1 = uiState.presetButton1,
-                                presetButton2 = uiState.presetButton2,
-                                presetButton3 = uiState.presetButton3,
-                                bolusStep = uiState.bolusStep,
-                                onPresetClick = onInsulinChange
-                            )
-                        }
-                    }
-
-                    // Time: -/+ in 5 minute steps like the other treatment dialogs, the pickers when expanded
-                    TimeOffsetRow(
-                        labelRef = CoreUiStrings.time,
-                        offsetMinutes = uiState.timeOffsetMinutes,
-                        onOffsetChange = onTimeOffsetChange,
-                        resolvedTimeText = if (uiState.timeOffsetMinutes != 0) stringResource(CoreUiStrings.value_with_unit, dateString, timeString) else null,
-                        offsetRange = EVENT_TIME_OFFSET_RANGE_MINUTES,
-                        dateTimeContent = {
-                            DateTimeSection(
-                                dateString = dateString,
-                                timeString = timeString,
-                                eventTimeChanged = uiState.eventTimeChanged,
-                                onDateClick = onDateClick,
-                                onTimeClick = onTimeClick
-                            )
-                        },
-                        modifier = itemModifier
-                    )
-
-                    // Notes
-                    if (uiState.showNotesFromPreferences) {
-                        TextField(
-                            value = uiState.notes,
-                            onValueChange = onNotesChange,
-                            label = { Text(stringResource(CoreUiStrings.notes_label)) },
-                            modifier = itemModifier,
-                            singleLine = false,
-                            maxLines = 3
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
+                textAlign = TextAlign.Center
+            )
+            if (uiState.showBolus) PresetButtonsRow(
+                presetButton1 = uiState.presetButton1,
+                presetButton2 = uiState.presetButton2,
+                presetButton3 = uiState.presetButton3,
+                bolusStep = uiState.bolusStep,
+                onPresetClick = onInsulinChange
+            )
+            Text(
+                text = stringResource(UiStrings.record_prime_not_iob),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
+
+        RecordTime(
+            offsetMinutes = uiState.timeOffsetMinutes,
+            dateString = dateString,
+            timeString = timeString,
+            changed = uiState.eventTimeChanged,
+            offsetRange = EVENT_TIME_OFFSET_RANGE_MINUTES,
+            onOffsetChange = onTimeOffsetChange,
+            onDateClick = onDateClick,
+            onTimeClick = onTimeClick
+        )
+
+        if (uiState.showNotesFromPreferences) RecordNotes(uiState.notes, onNotesChange)
     }
 }
 

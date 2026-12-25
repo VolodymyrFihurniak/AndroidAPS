@@ -84,7 +84,7 @@ class OpenAPSViewModel(
         val lastAPSResult = apsPlugin.lastAPSResult
         if (lastAPSResult == null) {
             _uiState.value = OpenAPSUiState(
-                statusMessage = rh.gs(CoreUiStrings.not_available_full)
+                statusMessage = rh.gs(ApsStrings.aps_no_run_yet)
             )
             return
         }

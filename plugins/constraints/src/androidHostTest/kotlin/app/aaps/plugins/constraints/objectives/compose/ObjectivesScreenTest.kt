@@ -177,7 +177,7 @@ class ObjectivesScreenTest {
     }
 
     @Test
-    fun accomplishedObjective_withLearned_showsLearnedButtonAndExpandToggle() {
+    fun accomplishedObjective_isOneRowAndOpensToWhatWasLearned() {
         setContent(
             ObjectivesUiState(
                 objectives = listOf(
@@ -194,8 +194,11 @@ class ObjectivesScreenTest {
 
         compose.onNodeWithText("Objective 1").assertIsDisplayed()
         compose.onNodeWithText("Accomplished on 1.1.2026").assertIsDisplayed()
+        compose.onNodeWithText(learnedLabel).assertDoesNotExist()
+
+        compose.onNodeWithText("Objective 1").performClick()
+
         compose.onNodeWithText(learnedLabel).assertIsDisplayed()
-        compose.onNodeWithText(expandLabel).assertIsDisplayed()
     }
 
     @Test
@@ -495,7 +498,7 @@ class ObjectivesScreenTest {
         compose.onNodeWithText("Set up visualization").assertDoesNotExist()
         compose.onNodeWithText(unfinishLabel).assertDoesNotExist()
 
-        compose.onNodeWithText(expandLabel).performClick()
+        compose.onNodeWithText("Objective 1").performClick()
 
         compose.onNodeWithText("Set up visualization").assertIsDisplayed()
         compose.onNodeWithText(unfinishLabel).assertIsDisplayed()

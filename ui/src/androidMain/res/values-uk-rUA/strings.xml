@@ -64,7 +64,7 @@
     <string name="glucose_type">Тип глюкози</string>
     <string name="bg_other">Інше</string>
     <string name="bg_meter">Глюкометр</string>
-    <string name="bg_sensor">Сенсор</string>
+    <string name="bg_sensor">Датчик</string>
     <!-- WizardDialog -->
     <!-- SiteRotationDialog -->
     <string name="edit_site">Редагувати</string>
@@ -322,6 +322,15 @@
     <string name="stats_band_low" comment="Name of a glucose band below the range">Низько</string>
     <string name="stats_band_very_low" comment="Name of a glucose band, the lowest one">Дуже низько</string>
     <string name="stats_coverage" comment="Warning that readings cover only part of the period. %1$d=days with readings, %2$d=days of the period">Дані глюкози є лише за %1$d з %2$d днів</string>
+    <string name="stats_coverage_detail">Числа нижче лише за ці дні.</string>
+    <string name="stats_in_range_goal">мета від 70%</string>
+    <string name="stats_hours_minutes">%1$d год %2$d хв</string>
+    <string name="stats_hours">%1$d год</string>
+    <string name="tdd_today">Сьогодні, день ще триває</string>
+    <string name="tdd_day">%1$s, %2$s</string>
+    <string name="tdd_day_parts">базал %1$s, болюси %2$s, вуглеводи %3$s</string>
+    <string name="tdd_share">%1$s, %2$d%%</string>
+    <string name="tdd_carbs">Вуглеводів %1$s на добу</string>
     <string name="stats_load_failed">Не вдалося завантажити дані глюкози.</string>
     <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Середня ГК, %1$s</string>
     <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
@@ -342,6 +351,10 @@
     <string name="journal_day_totals" comment="Header of one day in the journal. %1$s=bolus insulin, for example 6.20 U. %2$s=carbs, for example 110 g">Болюси %1$s, вуглеводи %2$s</string>
     <string name="journal_detail_pair" comment="Two short facts on the second line of a journal row, for example reason and duration: %1$s=first, %2$s=second">%1$s, %2$s</string>
     <string name="journal_open_list" comment="Screen reader hint on a journal row. %1$s=name of a filter chip, for example Carbs">Відкрити в «%1$s»</string>
+    <string name="journal_loop_basals">змін базалу: %1$d</string>
+    <string name="journal_loop_smbs">SMB: %1$d</string>
+    <string name="journal_loop_open">Показати кожне рішення</string>
+    <string name="journal_loop_close">Згорнути рішення</string>
     <string name="cycle_offset">Зсув циклу</string>
     <string name="raw_tdd">Необроблена TDD</string>
     <string name="cleaned_tdd">Очищена TDD</string>
@@ -365,10 +378,10 @@
     <string name="quick_launch_category_care">Careportal</string>
     <string name="quick_launch_category_profile">Профіль</string>
     <string name="quick_launch_category_temp_target">Шаблони тимчасових цілей</string>
-    <string name="quick_launch_category_quick_wizard">Швидкий майстер</string>
+    <string name="quick_launch_category_quick_wizard">Швидкі болюси</string>
     <string name="quick_launch_category_automation">Автоматизація</string>
     <string name="quick_launch_all_selected">Усі елементи вибрано</string>
-    <string name="quick_launch_no_quick_wizard">Додайте записи Швидкого майстра, щоб використовувати їх тут</string>
+    <string name="quick_launch_no_quick_wizard">Додайте швидкі болюси, щоб виносити їх сюди</string>
     <string name="quick_launch_no_automation">Створіть дії автоматизації користувача, щоб використовувати їх тут</string>
     <string name="quick_launch_no_tt_presets">Додайте шаблони тимчасових цілей, щоб використовувати їх тут</string>
     <string name="quick_launch_no_profiles">Створіть профілі в локальному профілі, щоб використовувати їх тут</string>
@@ -384,11 +397,11 @@
     <string name="widget_rm_suspended">Призупинено</string>
     <string name="widget_rm_resume">Відновити</string>
     <!-- Calibration preflight messages shown in the dialog before submit -->
-    <string name="cal_precheck_warmup">Сенсор ще прогрівається. Калібрування буде доступне о %1$s.</string>
-    <string name="cal_precheck_no_session">Немає активної сесії сенсора.</string>
-    <string name="cal_precheck_no_pair">Немає значень CGM за останні 10 хвилин. Перевірте підключення сенсора.</string>
+    <string name="cal_precheck_warmup">Датчик ще прогрівається. Калібрування буде доступне о %1$s.</string>
+    <string name="cal_precheck_no_session">Немає активної сесії датчика.</string>
+    <string name="cal_precheck_no_pair">Немає значень CGM за останні 10 хвилин. Перевірте підключення датчика.</string>
     <string name="cal_precheck_delta_too_high">Глюкоза змінюється надто швидко (Δ %1$s %3$s за 5 хв, ліміт %2$s). Дочекайтеся стабілізації.</string>
-    <string name="cal_precheck_mark_sensor_change">Позначити заміну сенсора</string>
+    <string name="cal_precheck_mark_sensor_change">Позначити заміну датчика</string>
     <string name="graph_therapy_event_bg_with_note" comment="Shown when the user taps a BG check in the overview graph. %1$s = glucose with its unit, %2$s = the note the user wrote. Example: 6.1 mmol/L, before lunch">%1$s, %2$s</string>
     <string name="exercise_mode">Режим тренування</string>
     <string name="exercise_mode_on">Увімкнено</string>
@@ -546,7 +559,7 @@
     <string name="sheet_bg_title">Глюкоза</string>
     <string name="sheet_bg_last_hour">Остання година · у діапазоні %1$d %%</string>
     <string name="sheet_bg_meter">Записати ГК з глюкометра</string>
-    <string name="sheet_bg_meter_sub">Для перевірки сенсора або калібрування</string>
+    <string name="sheet_bg_meter_sub">Для перевірки датчика або калібрування</string>
     <string name="sheet_save">Зберегти</string>
     <string name="sheet_bg_history">Історія ГК</string>
     <string name="sheet_target_now">зараз %1$s</string>
@@ -689,7 +702,7 @@
     <string name="sheet_loop_run_now">Запустити зараз</string>
     <string name="sheet_loop_details">Деталі алгоритму</string>
     <string name="sheet_loop_modes">Усі режими роботи</string>
-    <string name="sheet_supplies">Сенсор і витратники</string>
+    <string name="sheet_supplies">Датчик і витратники</string>
     <string name="sheet_time_to_change">%1$s · час міняти</string>
     <string name="sheet_change">Заміна</string>
     <string name="sheet_profile_switch_to">Перемкнути на</string>
@@ -797,6 +810,23 @@
     <string name="quick_create">Створити швидкий болюс</string>
     <string name="profile_turn_on">Увімкнути</string>
     <string name="profile_change_percent">Інший відсоток</string>
+    <string name="record_new">Новий запис</string>
+    <string name="record_what">Що це</string>
+    <string name="record_save">Записати</string>
+    <string name="record_prime">Заповнити %1$s</string>
+    <string name="record_prime_not_iob">Цей інсулін заповнює трубку й канюлю. Він не рахується в IOB.</string>
+    <string name="record_sensor_says">Датчик зараз показує %1$s</string>
+    <string name="record_exercise_hint_title">Потрібна вища ціль?</string>
+    <string name="record_exercise_hint">Запис сам по собі не змінює дози. Для цього запустіть ціль «Активність» або сцену.</string>
+    <string name="notifications_action">Потрібна дія</string>
+    <string name="notifications_info">До відома</string>
+    <string name="notifications_none">Сповіщень немає.</string>
+    <string name="manage_none">ще немає</string>
+    <string name="manage_scenes">%1$d, жодна не діє</string>
+    <string name="manage_scene_active">діє «%1$s»</string>
+    <string name="manage_automation">увімкнено правил: %1$d з %2$d</string>
+    <string name="manage_targets">шаблонів: %1$d</string>
+    <string name="manage_foods">у списку: %1$d</string>
     <string name="wizard_food_type">Тип їжі</string>
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>
@@ -816,6 +846,7 @@
     <string name="wizard_result_steps">Усі кроки розрахунку</string>
     <string name="wizard_include">Враховувати</string>
     <string name="wizard_part">%1$s %2$s</string>
+    <string name="wizard_no_glucose">немає свіжої глюкози</string>
     <string name="wizard_from_meal">Зі страви</string>
     <string name="wizard_more">Корекція, відсоток, ГК</string>
     <string name="wizard_more_values">%1$s, %2$s</string>
@@ -861,4 +892,8 @@
     <string name="attention_permissions_text">Без них датчик чи помпа можуть втратити зв\'язок</string>
     <string name="attention_pump">Налаштуйте помпу</string>
     <string name="add_scenes_sub">Увімкнути готову сцену</string>
+    <string name="configuration_pick_one">Обрано по одному</string>
+    <string name="configuration_pick_many">Можна кілька</string>
+    <string name="configuration_nothing_on">нічого не ввімкнено</string>
+    <string name="configuration_nothing_picked">нічого не вибрано</string>
 </resources>

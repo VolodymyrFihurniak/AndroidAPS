@@ -45,6 +45,12 @@ internal class CareDialogViewModelTest {
 
     private lateinit var sut: CareDialogViewModel
 
+    private fun openedAs(type: CareportalEventType) = CareDialogViewModel(
+        SavedStateHandle(mapOf("eventTypeOrdinal" to type.ordinal)), persistenceLayer, batchExecutor, profileFunction, profileUtil,
+        glucoseStatusProvider, translator, preferences, rh, dateUtil, aapsLogger,
+        CoroutineScope(UnconfinedTestDispatcher())
+    )
+
     @BeforeEach
     fun setUp() {
         MockitoAnnotations.openMocks(this)
@@ -125,6 +131,28 @@ internal class CareDialogViewModelTest {
 
         sut.updateTimeOffset(sut.uiState.value.timeOffsetMinutes - 5)
         assertThat(sut.uiState.value.eventTime).isEqualTo(NOW - 42 * MINUTE)
+    }
+
+    @Test
+    fun `a note can become another record in words, and its text stays`() {
+        val note = openedAs(CareportalEventType.NOTE)
+        note.updateNotes("tired")
+
+        note.updateEventType(CareportalEventType.QUESTION)
+
+        assertThat(note.uiState.value.eventType).isEqualTo(CareportalEventType.QUESTION)
+        assertThat(note.uiState.value.notes).isEqualTo("tired")
+    }
+
+    @Test
+    fun `a note never becomes a change of a sensor or a battery, and the other way round`() {
+        val note = openedAs(CareportalEventType.NOTE)
+        note.updateEventType(CareportalEventType.SENSOR_INSERT)
+        assertThat(note.uiState.value.eventType).isEqualTo(CareportalEventType.NOTE)
+
+        val battery = openedAs(CareportalEventType.BATTERY_CHANGE)
+        battery.updateEventType(CareportalEventType.NOTE)
+        assertThat(battery.uiState.value.eventType).isEqualTo(CareportalEventType.BATTERY_CHANGE)
     }
 
     private companion object {

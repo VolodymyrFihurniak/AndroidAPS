@@ -2,7 +2,19 @@
 <resources>
     <string name="objectives_button_start">Почати</string>
     <string name="objectives_button_verify">Перевірити</string>
-    <string name="nth_objective">%1$d. Завдання</string>
+    <string name="nth_objective">%1$d. %2$s</string>
+    <string name="objective_name_0">Налаштувати дані й перевірити базал</string>
+    <string name="objective_name_1">Навчитися керувати AAPS</string>
+    <string name="objective_name_2">Підтвердити знання</string>
+    <string name="objective_name_3">Відкрита петля</string>
+    <string name="objective_name_4">Зрозуміти поради петлі</string>
+    <string name="objective_name_5">Захист від низької (LGS)</string>
+    <string name="objective_name_6">Закрита петля з IOB вище 0</string>
+    <string name="objective_name_7">Autosens</string>
+    <string name="objective_name_8">SMB та інші функції</string>
+    <string name="objective_name_9">Автоматизація</string>
+    <string name="objectives_done_of">Виконано %1$d з %2$d</string>
+    <string name="objectives_done_all">Виконано всі %1$d</string>
     <string name="objectivenotstarted">Завдання %1$d не розпочато</string>
     <string name="objectivenotfinished">Завдання %1$d не завершено</string>
     <string name="objectives_0_objective">Налаштування візуалізації та моніторингу, аналіз базальних подач та коефіцієнтів</string>
@@ -85,7 +97,7 @@
     <string name="notconnected">Немає підключення до інтернету</string>
     <string name="failedretrievetime">Не вдалося отримати час</string>
     <string name="requirementnotmet">Вимоги до завдання не виконані</string>
-    <string name="what_i_ve_learned">Що я засвоїв:</string>
+    <string name="what_i_ve_learned">Що варто пам’ятати</string>
     <string name="verify_master_password">Підтвердіть, що ви знаєте головний пароль</string>
     <string name="objectives_collapse">Менше</string>
     <string name="objectives_expand">Більше</string>
@@ -96,7 +108,7 @@
     <string name="objectives_state_done" comment="Screen-reader state of an objective in the list; on screen it is a filled circle with a tick.">Виконано</string>
     <string name="objectives_state_in_progress" comment="Screen-reader state of the objective that is started but not done; on screen only a coloured circle.">Виконується</string>
     <string name="objectives_state_not_started" comment="Screen-reader state of an objective that can be started; on screen only a grey circle.">Не розпочато</string>
-    <string name="objectives_state_locked" comment="Screen-reader state of an objective that cannot be started until the ones before it are done.">Заблоковано</string>
+    <string name="objectives_state_locked" comment="Screen-reader state of an objective that cannot be started until the ones before it are done.">Відкриється пізніше</string>
     <string name="objectives_exam_correct_answer" comment="Screen-reader state of an exam answer after the answers are checked. On screen the correct answers are only shown in another colour.">правильна відповідь</string>
     <string name="objectives_exam_previous">Назад</string>
     <string name="objectives_exam_next">Далі</string>

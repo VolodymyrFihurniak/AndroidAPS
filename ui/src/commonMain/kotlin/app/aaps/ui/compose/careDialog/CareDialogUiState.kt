@@ -11,6 +11,8 @@ data class CareDialogUiState(
     // BG section (visible for BGCHECK, QUESTION, ANNOUNCEMENT)
     val meterType: TE.MeterType = TE.MeterType.FINGER,
     val bgValue: Double = 0.0,
+    /** autoISF build: what the sensor says now, to compare a meter value with. 0 when there is no fresh value. */
+    val sensorBg: Double = 0.0,
 
     // Duration section (visible for NOTE, EXERCISE)
     val duration: Double = 0.0,
@@ -70,3 +72,6 @@ val CareDialogUiState.showNotesSection: Boolean
         CareportalEventType.ANNOUNCEMENT,
         CareportalEventType.EXERCISE
     ) || showNotesFromPreferences
+
+/** autoISF build: the records that are only words. They share one form, and the kind can still be changed in it. */
+val WORD_EVENTS = listOf(CareportalEventType.NOTE, CareportalEventType.EXERCISE, CareportalEventType.QUESTION, CareportalEventType.ANNOUNCEMENT)

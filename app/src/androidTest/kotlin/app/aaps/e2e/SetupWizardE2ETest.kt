@@ -83,7 +83,7 @@ class SetupWizardE2ETest {
         pluginStore.plugins = pluginList
         configBuilder.initialize()
         config.initCompleted()                                            // flip splash gate → AppContent renders
-        // Pre-seed objective 1 as started: the wizard gates its FINISH button on
+        // Pre-seed objective 1 as started: the wizard gates its Finish button on
         // objectives[FIRST].isStarted, and the UI "Start" runs an NTP network-time check that can't
         // complete under the test app (no connectivity wiring from MainApp.onCreate).
         objectivesPlugin.objectives.firstOrNull()?.startedOn = System.currentTimeMillis()
@@ -199,26 +199,26 @@ class SetupWizardE2ETest {
         tapNext("Display Settings")
 
         // 6. Display settings (defaults are valid)
-        tapNext("Communication")
-
-        // 7. Communication / sync plugins — skip (self-contained, no Nightscout)
-        tapNext("Client control")
-
-        // 7b. Client control (master ↔ client pairing) — skip
         tapNext("Who is using this phone?")
 
-        // 8. Instance name — skip
+        // 7. Instance name — skip
+        tapNext("BG Source")
+
+        // 8. BG source — leave the default source. The test's assertions don't depend on BG flowing,
+        // so the engineering-mode-gated Random BG source is intentionally not selected.
+        tapNext("Communication")
+
+        // 9. Communication / sync plugins — skip (self-contained, no Nightscout)
+        tapNext("Client control")
+
+        // 9b. Client control (master ↔ client pairing) — skip
         tapNext("Patient type")
 
-        // 9. Patient type / safety limits
+        // 10. Patient type / safety limits
         click("Adult")
         tapNext("Insulin")
 
-        // 10. Insulin (a default type is pre-selected)
-        tapNext("BG Source")
-
-        // 11. BG source — leave the default source. The test's assertions don't depend on BG flowing,
-        // so the engineering-mode-gated Random BG source is intentionally not selected.
+        // 11. Insulin (a default type is pre-selected)
         tapNext("Profile")
 
         // 12. Profile — create one with valid values. The step has both a title and a control
@@ -252,8 +252,8 @@ class SetupWizardE2ETest {
         tapNext("Objectives")
 
         // 17. Objectives — objective 1 was pre-seeded as started in setUp(), so the wizard's final
-        // step offers FINISH directly (the UI "Start" needs an NTP check that can't run in-process).
-        openVia("FINISH", expect = "LocalProfile1")  // wizard → overview (active profile chip)
+        // step offers Finish directly (the UI "Start" needs an NTP check that can't run in-process).
+        openVia("Finish", expect = "LocalProfile1")  // wizard → overview (active profile chip)
     }
 
     /** Master-password sub-flow: Set → Protection screen → enter + confirm → back to wizard. */

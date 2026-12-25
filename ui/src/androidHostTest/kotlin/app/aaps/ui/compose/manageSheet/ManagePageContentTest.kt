@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -50,13 +52,16 @@ class ManagePageContentTest {
         showMutatingActions: Boolean = true,
         showExit: Boolean = true,
         bgSourcePlugin: PluginBase? = null,
-        header: Dp = 0.dp
+        header: Dp = 0.dp,
+        facts: ManageFacts = ManageFacts(),
+        objectives: PluginBase? = null
     ) {
         val state = ManageUiState(
             showTempTarget = true, showMutatingActions = showMutatingActions, pumpPlugin = plugin("Virtual Pump")
         )
         compose.setAapsContent(AapsScreenFixture()) {
             ManageContent(
+                facts = facts, objectivesPlugin = objectives, objectivesText = "9 of 10 done", pumpText = "118 U",
                 state = state, profileName = "Test profile", versionName = "4.0.1-aisf3.2.1", showExit = showExit,
                 bgSourcePlugin = bgSourcePlugin, onNavigate = { navigated += it },
                 contentPadding = PaddingValues(top = header)
@@ -80,16 +85,16 @@ class ManagePageContentTest {
     }
 
     @Test
-    fun `the cards say what is in use now`() {
+    fun `the rows say what is in use now`() {
         page()
 
         compose.onNodeWithText("Test profile").assertExists()
-        compose.onNodeWithText("Virtual Pump").assertExists()
+        compose.onNodeWithText("Virtual Pump, 118 U").assertExists()
         compose.onNodeWithText("4.0.1-aisf3.2.1").assertExists()
     }
 
     @Test
-    fun `a card opens its screen`() {
+    fun `a row opens its screen`() {
         page()
 
         tap("Profile")
@@ -127,18 +132,40 @@ class ManagePageContentTest {
     }
 
     @Test
-    fun `two cards stand side by side on a usual phone`() {
+    fun `the state behind a row stands under its name`() {
+        page(facts = ManageFacts(insulin = "Novorapid", targetPresets = 3, quickBoluses = listOf("Breakfast", "Lunch"), scenes = 8, automationEnabled = 2, automationTotal = 7, foods = 24))
+
+        for (state in listOf("Novorapid", "3 presets", "Breakfast, Lunch", "8, none is running", "2 of 7 rules are on", "24 in the list"))
+            compose.onNodeWithText(state).assertExists()
+    }
+
+    @Test
+    fun `a running scene is named and empty lists say so`() {
+        page(facts = ManageFacts(quickBoluses = emptyList(), scenes = 8, activeScene = "Sport", automationEnabled = 0, automationTotal = 0, foods = 0))
+
+        compose.onNodeWithText("Sport is running").assertExists()
+        compose.onAllNodesWithText("none yet").assertCountEquals(3)
+    }
+
+    @Test
+    fun `the objectives are here with their progress`() {
+        page(objectives = plugin("Objectives"))
+
+        compose.onNodeWithText("9 of 10 done").assertExists()
+        tap("Objectives")
+        assertEquals(1, navigated.filterIsInstance<NavigationRequest.Plugin>().size)
+    }
+
+    @Test
+    fun `no row for the objectives on a client`() {
         page()
 
-        val first = compose.onNodeWithText("Profile").fetchSemanticsNode().boundsInRoot
-        val second = compose.onNodeWithText("Insulin settings").fetchSemanticsNode().boundsInRoot
-        assertEquals(first.top, second.top, 1f)
-        assertEquals(first.height, second.height, 1f)
+        compose.onNodeWithText("9 of 10 done").assertDoesNotExist()
     }
 
     @Test
     @Config(qualifiers = "uk-w320dp-h3000dp", fontScale = 1.6f)
-    fun `a narrow phone with a big font gets one column and no word breaks`() {
+    fun `a narrow phone with a big font has no word breaks`() {
         page()
 
         assertEquals(emptyList<String>(), compose.brokenWords())
@@ -147,7 +174,7 @@ class ManagePageContentTest {
     /** The header has no background: cards that move under it lay over the name of the page. */
     @Test
     @Config(qualifiers = "w393dp-h500dp")
-    fun `the cards do not move under the header`() {
+    fun `the rows do not move under the header`() {
         page(header = 64.dp)
 
         compose.onNodeWithText("Exit").performScrollTo()

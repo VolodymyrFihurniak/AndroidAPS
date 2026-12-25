@@ -12,8 +12,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.QrCodeScanner
-import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -27,6 +27,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import app.aaps.core.interfaces.pump.ble.Advertisement
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.driver.LinkedSensor
 import app.aaps.plugins.nativecgm.driver.SensorFamily
@@ -129,10 +130,12 @@ internal fun ConnectScreen(
         }
     ) {
         StateCard(Tone.INFO, Icons.Default.QrCodeScanner, stringResource(R.string.native_cgm_code_title), stringResource(form.text))
-        nearby.forEach { name ->
-            SensorCard(if (name == input.code) Tone.INFO else Tone.PLAIN, onClick = { onInput(input.copy(code = name)) }) {
-                Text(text = name, style = MaterialTheme.typography.titleSmall)
-                Text(text = stringResource(R.string.native_cgm_nearby), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (nearby.isNotEmpty()) SensorRows {
+            nearby.forEach { name ->
+                ListRow(
+                    title = name, text = stringResource(R.string.native_cgm_nearby), opensPage = false,
+                    leading = { RadioButton(selected = name == input.code, onClick = null) }, onClick = { onInput(input.copy(code = name)) }
+                )
             }
         }
         SensorCard {

@@ -75,7 +75,7 @@ class AutomationComposeContent(
         onSettings: (() -> Unit)?
     ) {
         val holder = remember {
-            AutomationStateHolder(plugin, rxBus, aapsLogger, automationEventFactory)
+            AutomationStateHolder(plugin, rxBus, aapsLogger, automationEventFactory, triggerFactory.deps.rh)
         }
         DisposableEffect(holder) {
             holder.start()
@@ -124,7 +124,6 @@ class AutomationComposeContent(
         onRun: () -> Unit
     ) {
         val state by holder.state.collectAsStateWithLifecycle()
-        var deleteTarget by remember { mutableStateOf<Int?>(null) }
 
         val title = stringResource(AutomationStrings.automation)
         val backDesc = stringResource(CoreUiStrings.back)
@@ -157,34 +156,11 @@ class AutomationComposeContent(
             state = state,
             onToggleEnabled = holder::toggleEnabled,
             onEditEvent = { pos -> holder.openEdit(pos) },
-            onDeleteEvent = { pos -> deleteTarget = pos },
             onMove = holder::move,
             onMoveFinished = holder::commitMove,
             onAddClick = { holder.openNew() },
             editingEnabled = editingEnabled
         )
-
-        deleteTarget?.let { pos ->
-            val target = holder.eventAt(pos)
-            val message = target?.let { stringResource(CoreUiStrings.value_with_unit, stringResource(CoreUiStrings.removerecord), it.title) } ?: stringResource(CoreUiStrings.removerecord)
-            AlertDialog(
-                onDismissRequest = { deleteTarget = null },
-                title = { Text(stringResource(CoreUiStrings.removerecord)) },
-                text = { Text(message) },
-                confirmButton = {
-                    TextButton(onClick = {
-                        target?.let { uel.log(Action.AUTOMATION_REMOVED, Sources.Automation, it.title) }
-                        holder.remove(pos)
-                        deleteTarget = null
-                    }) { Text(stringResource(CoreUiStrings.ok)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = { deleteTarget = null }) {
-                        Text(stringResource(CoreUiStrings.cancel))
-                    }
-                }
-            )
-        }
     }
 
     @Composable
@@ -428,6 +404,8 @@ class AutomationComposeContent(
         }
 
         var showActionSheet by remember { mutableStateOf(false) }
+        var showDelete by remember { mutableStateOf(false) }
+        val position = (route as? AutomationRoute.Edit)?.position ?: -1
         var actionTick by remember { mutableStateOf(0) }
         val profileNames = localProfileNames()
         val sceneOptions = sceneApi.getScenes()
@@ -450,8 +428,38 @@ class AutomationComposeContent(
             onActionChanged = {
                 holder.onWorkingEventChanged()
                 actionTick++
-            }
+            },
+            onSave = if (editState.readOnly || !dirty || !canSave) null else {
+                {
+                    focusManager.clearFocus()
+                    holder.save()
+                }
+            },
+            onDelete = { showDelete = true }.takeIf { !editState.readOnly && !isNew }
         )
+
+        if (showDelete) {
+            // Named as the rule is stored, not as it is being renamed on this page
+            val name = holder.eventAt(position)?.title ?: editState.title
+            AlertDialog(
+                onDismissRequest = { showDelete = false },
+                title = { Text(stringResource(CoreUiStrings.removerecord)) },
+                text = { Text(name) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        uel.log(Action.AUTOMATION_REMOVED, Sources.Automation, name)
+                        showDelete = false
+                        holder.closeEdit()
+                        holder.remove(position)
+                    }) { Text(stringResource(AutomationStrings.rule_delete)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showDelete = false }) {
+                        Text(stringResource(CoreUiStrings.cancel))
+                    }
+                }
+            )
+        }
 
         if (showActionSheet) {
             val options = remember { plugin.getActionDummyObjects().map { ActionOption.from(it) } }

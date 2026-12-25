@@ -80,7 +80,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Screen for managing QuickWizard entries.
- * Displays entries in a carousel with editor below and action buttons.
+ * All entries as rows of one list, the editor of the chosen one under them, and the action buttons.
  *
  * @param viewModel ViewModel managing QuickWizard state and operations
  * @param onNavigateBack Callback to navigate back
@@ -500,9 +500,8 @@ fun QuickWizardManagementScreen(
                         // FAB for Execute/Play. Hidden on a client whose master is unreachable — executing a
                         // QuickWizard is a (remote) action that couldn't be delivered.
                         if (editingEnabled && uiState.entries.isNotEmpty()) {
-                            // Name the entry this will run. The button acts on whichever card the
-                            // carousel has centred, and the carousel tells a screen reader nothing
-                            // about which that is, so "Execute" alone asked the user to deliver a
+                            // Name the entry this will run. The button acts on the row that is
+                            // chosen, which may be far from it on the screen, so "Execute" alone asked the user to deliver a
                             // bolus without saying which one. Reads "Breakfast, Execute".
                             val selectedName = uiState.entries.getOrNull(uiState.selectedIndex)?.buttonText() ?: ""
                             AapsFab(

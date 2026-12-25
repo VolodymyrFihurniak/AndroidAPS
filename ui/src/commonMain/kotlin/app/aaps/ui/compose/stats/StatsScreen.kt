@@ -137,7 +137,7 @@ private fun StatsDetail.title(): String = when (this) {
 private fun InsulinPage(state: StatsUiState, viewModel: StatsViewModel) {
     StatsPage {
         StatsSection(
-            title = stringResource(CoreUiStrings.tdd),
+            title = stringResource(UiStrings.stats_insulin_per_day),
             trailing = if (state.tddLoading) null else {
                 {
                     FilledTonalButton(onClick = { viewModel.showRecalculateDialog() }) {
@@ -152,7 +152,7 @@ private fun InsulinPage(state: StatsUiState, viewModel: StatsViewModel) {
             ) { isLoading ->
                 if (isLoading) {
                     LoadingSection(
-                        title = stringResource(CoreUiStrings.tdd),
+                        title = stringResource(UiStrings.stats_insulin_per_day),
                         message = stringResource(UiStrings.calculation_in_progress)
                     )
                 } else {

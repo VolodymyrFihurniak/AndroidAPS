@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,12 +18,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,7 +68,7 @@ private val CARD_CORNER = 16.dp
 
 /**
  * autoISF build: every record of the journal in one list, grouped by day. A tap opens the list of its own kind, where it
- * can be removed.
+ * can be removed. Decisions of the loop that follow each other are one row, a tap shows them.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -73,6 +81,7 @@ internal fun JournalList(
 ) {
     val dateUtil = LocalDateUtil.current
     val days = remember(entries) { entries.groupBy { dateUtil.dateStringRelative(it.timestamp, rh) }.toList() }
+    var opened by rememberSaveable { mutableStateOf(emptyList<String>()) }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -80,16 +89,62 @@ internal fun JournalList(
     ) {
         days.forEach { (day, records) ->
             stickyHeader(key = "day $day") { JournalDayHeader(day, journalTotals(records)) }
-            itemsIndexed(records, key = { _, entry -> entry.listKey() }) { index, entry ->
-                JournalRow(
-                    entry = entry,
+            val rows = rowsOf(records, opened)
+            itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
+                val shape = rowShape(first = index == 0, last = index == rows.lastIndex)
+                val divider = index < rows.lastIndex
+                if (row.loop != null) LoopRow(row.loop, row.key in opened, shape, divider) {
+                    opened = if (row.key in opened) opened - row.key else opened + row.key
+                }
+                else if (row.entry != null) JournalRow(
+                    entry = row.entry,
                     translator = translator,
-                    shape = rowShape(first = index == 0, last = index == records.lastIndex),
-                    divider = index < records.lastIndex,
-                    onClick = { onOpen(entry.filter) }
+                    shape = shape,
+                    divider = divider,
+                    onClick = { onOpen(row.entry.filter) }
                 )
             }
         }
+    }
+}
+
+/** What stands in one line of the list: a record or a group of the loop */
+private class Line(val key: String, val entry: JournalEntry? = null, val loop: JournalItem.Loop? = null)
+
+/** The records of a day as lines. Under an open group stand its records. */
+private fun rowsOf(records: List<JournalEntry>, opened: List<String>): List<Line> = buildList {
+    for (item in journalItems(records)) when (item) {
+        is JournalItem.One  -> add(Line(item.entry.listKey(), entry = item.entry))
+        is JournalItem.Loop -> {
+            val key = "loop ${item.oldest.listKey()}"
+            add(Line(key, loop = item))
+            if (key in opened) item.entries.forEach { add(Line(it.listKey(), entry = it)) }
+        }
+    }
+}
+
+/** The loop between two other records in one row: how often it changed the basal, how many SMBs it gave, and how much insulin that was. */
+@Composable
+private fun LoopRow(loop: JournalItem.Loop, isOpen: Boolean, shape: Shape, divider: Boolean, onClick: () -> Unit) {
+    val dateUtil = LocalDateUtil.current
+    val basals = if (loop.basals > 0) stringResource(UiStrings.journal_loop_basals, loop.basals) else null
+    val smbs = if (loop.smbs > 0) stringResource(UiStrings.journal_loop_smbs, loop.smbs) else null
+    val span = stringResource(UiStrings.agp_range, dateUtil.timeString(loop.oldest.timestamp), dateUtil.timeString(loop.entries.first().timestamp))
+    RowFrame(
+        time = loop.entries.first().timestamp,
+        icon = ElementType.LOOP.icon(),
+        color = MaterialTheme.colorScheme.onSurface,
+        shape = shape,
+        divider = divider,
+        clickLabel = stringResource(if (isOpen) UiStrings.journal_loop_close else UiStrings.journal_loop_open),
+        onClick = onClick,
+        end = { Icon(if (isOpen) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(ROW_ICON_SIZE)) }
+    ) {
+        TitleAndValue(
+            title = stringResource(CoreUiStrings.loop),
+            value = if (loop.smbs > 0) stringResource(InterfacesStrings.format_insulin_units, loop.insulin) else ""
+        )
+        Detail(facts(facts(basals, smbs), span).orEmpty())
     }
 }
 
@@ -149,15 +204,42 @@ private class RowContent(
 
 @Composable
 private fun JournalRow(entry: JournalEntry, translator: Translator, shape: Shape, divider: Boolean, onClick: () -> Unit) {
-    val dateUtil = LocalDateUtil.current
     val content = rowContent(entry, translator)
-    val openLabel = stringResource(UiStrings.journal_open_list, stringResource(entry.filter.label()))
+    RowFrame(
+        time = entry.timestamp,
+        icon = content.icon,
+        color = content.color,
+        shape = shape,
+        divider = divider,
+        clickLabel = stringResource(UiStrings.journal_open_list, stringResource(entry.filter.label())),
+        onClick = onClick
+    ) {
+        TitleAndValue(content.title, content.value)
+        content.detail?.let { Detail(it) }
+        content.source?.let { TreatmentSourceLine(it) }
+    }
+}
+
+/** The frame of every line: the time, an icon, and the words */
+@Composable
+private fun RowFrame(
+    time: Long,
+    icon: ImageVector,
+    color: Color,
+    shape: Shape,
+    divider: Boolean,
+    clickLabel: String,
+    onClick: () -> Unit,
+    end: (@Composable () -> Unit)? = null,
+    words: @Composable ColumnScope.() -> Unit
+) {
+    val dateUtil = LocalDateUtil.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainer)
-            .clickable(onClickLabel = openLabel, onClick = onClick)
+            .clickable(onClickLabel = clickLabel, onClick = onClick)
     ) {
         Row(
             modifier = Modifier
@@ -168,28 +250,28 @@ private fun JournalRow(entry: JournalEntry, translator: Translator, shape: Shape
             horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
         ) {
             Text(
-                text = dateUtil.timeString(entry.timestamp),
-                style = MaterialTheme.typography.bodySmall,
-                color = if (entry.timestamp > dateUtil.now()) Color(AapsTheme.generalColors.futureRecord.value) else MaterialTheme.colorScheme.onSurfaceVariant
+                text = dateUtil.timeString(time),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (time > dateUtil.now()) Color(AapsTheme.generalColors.futureRecord.value) else MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Icon(imageVector = content.icon, contentDescription = null, tint = content.color, modifier = Modifier.size(ROW_ICON_SIZE))
-            Column(modifier = Modifier.weight(1f)) {
-                TitleAndValue(content.title, content.value)
-                content.detail?.let { Text(text = it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                content.source?.let { TreatmentSourceLine(it) }
-            }
+            Icon(imageVector = icon, contentDescription = null, tint = color, modifier = Modifier.size(ROW_ICON_SIZE))
+            Column(modifier = Modifier.weight(1f), content = words)
+            end?.invoke()
         }
         if (divider) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
+
+@Composable
+private fun Detail(text: String) = Text(text = text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 /** The value stands at the end of the title line, and goes below it when both do not fit, so no word is cut in two */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TitleAndValue(title: String, value: String) {
     FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(text = title, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(end = AapsSpacing.medium))
-        if (value.isNotEmpty()) Text(text = value, style = MaterialTheme.typography.titleSmall)
+        Text(text = title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(end = AapsSpacing.medium))
+        if (value.isNotEmpty()) Text(text = value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
     }
 }
 

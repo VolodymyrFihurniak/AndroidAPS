@@ -12,10 +12,10 @@ import app.aaps.core.utils.lenientStringOrNull
 import app.aaps.plugins.automation.AutomationStrings
 import app.aaps.plugins.automation.elements.Comparator
 import app.aaps.plugins.automation.elements.InputBg
+import kotlin.math.roundToInt
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import kotlin.math.roundToInt
 
 class TriggerBg(deps: TriggerDeps) : Trigger(deps) {
 
@@ -86,7 +86,7 @@ class TriggerBg(deps: TriggerDeps) : Trigger(deps) {
         return if (comparator.value == Comparator.Compare.IS_NOT_AVAILABLE)
             rh.gs(AutomationStrings.glucoseisnotavailable)
         else
-            rh.gs(if (bg.units == GlucoseUnit.MGDL) AutomationStrings.glucosecomparedmgdl else AutomationStrings.glucosecomparedmmol, rh.gs(comparator.value.stringRes), bg.value, bg.units)
+            rh.gs(if (bg.units == GlucoseUnit.MGDL) AutomationStrings.glucosecomparedmgdl else AutomationStrings.glucosecomparedmmol, rh.gs(comparator.value.stringRes), bg.value, rh.gs(if (bg.units == GlucoseUnit.MGDL) CoreUiStrings.mgdl else CoreUiStrings.mmol))
     }
 
     override fun composeIcon() = IcBgCheck

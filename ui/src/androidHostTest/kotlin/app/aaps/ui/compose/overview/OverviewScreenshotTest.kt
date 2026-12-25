@@ -2,29 +2,23 @@ package app.aaps.ui.compose.overview
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeUp
-import app.aaps.ui.compose.main.MainNavigationBar
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.iob.CobInfo
 import app.aaps.core.data.model.HR
@@ -37,6 +31,7 @@ import app.aaps.core.interfaces.aps.APSResult
 import app.aaps.core.interfaces.aps.IobTotal
 import app.aaps.core.interfaces.aps.LearnedForecast
 import app.aaps.core.interfaces.aps.LearnedPoint
+import app.aaps.core.interfaces.notifications.NotificationLevel
 import app.aaps.core.interfaces.overview.graph.ActivityGraphData
 import app.aaps.core.interfaces.overview.graph.AutoIsfGraphData
 import app.aaps.core.interfaces.overview.graph.BasalGraphData
@@ -76,7 +71,9 @@ import app.aaps.core.keys.StringKey
 import app.aaps.core.keys.StringNonKey
 import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
+import app.aaps.ui.compose.main.MainNavigationBar
 import app.aaps.ui.compose.main.TempTargetChipState
+import app.aaps.ui.compose.overview.board.BoardHeaderActions
 import app.aaps.ui.compose.testing.AapsScreenFixture
 import app.aaps.ui.compose.testing.OverviewViewModelFixture
 import app.aaps.ui.compose.testing.setAapsContent
@@ -282,6 +279,9 @@ class OverviewScreenshotTest {
 
     private val statusLightsDef = PreferenceSubScreenDef(key = "statuslights", titleResId = app.aaps.core.ui.R.string.statuslights)
 
+    /** The top line of the board, as on the home screen */
+    private val header = BoardHeaderActions(notificationCount = 2, highestLevel = NotificationLevel.NORMAL, isSimpleMode = false, onSearch = {}, onNotifications = {})
+
     private fun render(name: String, split: Boolean, empty: Boolean = false) {
         val profileName = if (empty) "" else "Profile A"
         val runningMode = if (empty) RM.Mode.DISABLED_LOOP else RM.Mode.CLOSED_LOOP
@@ -291,14 +291,14 @@ class OverviewScreenshotTest {
         val status = vm.awaitStatusItems()
         compose.setAapsContent(screen) {
             if (split) OverviewScreenSplit(
-                profileName = profileName, isProfileModified = !empty, profileProgress = if (empty) 0f else 0.4f,
+                header = header, profileName = profileName, isProfileModified = !empty, profileProgress = if (empty) 0f else 0.4f,
                 tempTargetText = if (empty) "" else "100", tempTargetState = TempTargetChipState.None, tempTargetProgress = 0f, tempTargetReason = null,
                 runningMode = runningMode, runningModeText = if (empty) "Loop disabled" else "Closed Loop",
                 isSimpleMode = false,
                 graphViewModel = graph, chipsViewModel = chips, manageViewModel = manage, statusViewModel = status,
                 statusLightsDef = statusLightsDef, onNavigate = {}, onIobChipClick = {}, paddingValues = PaddingValues(0.dp)
             ) else OverviewScreenStacked(
-                profileName = profileName, isProfileModified = !empty, profileProgress = if (empty) 0f else 0.4f,
+                header = header, profileName = profileName, isProfileModified = !empty, profileProgress = if (empty) 0f else 0.4f,
                 tempTargetText = if (empty) "" else "100", tempTargetState = TempTargetChipState.None, tempTargetProgress = 0f, tempTargetReason = null,
                 runningMode = runningMode, runningModeText = if (empty) "Loop disabled" else "Closed Loop",
                 isSimpleMode = false,
@@ -329,7 +329,7 @@ class OverviewScreenshotTest {
             val barHeight = with(density) { barHeightPx.toDp() }
             Box(modifier = Modifier.fillMaxSize()) {
                 OverviewScreenStacked(
-                    profileName = "Profile A", isProfileModified = true, profileProgress = 0.4f,
+                    header = header, profileName = "Profile A", isProfileModified = true, profileProgress = 0.4f,
                     tempTargetText = "100", tempTargetState = TempTargetChipState.None, tempTargetProgress = 0f, tempTargetReason = null,
                     runningMode = RM.Mode.CLOSED_LOOP, runningModeText = "Closed Loop",
                     isSimpleMode = false,
@@ -337,7 +337,7 @@ class OverviewScreenshotTest {
                     statusLightsDef = statusLightsDef, onNavigate = {}, onIobChipClick = {}, paddingValues = PaddingValues(bottom = barHeight)
                 )
                 val barModifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { if (it.height > 0) barHeightPx = it.height }
-                MainNavigationBar(onManageClick = {}, onTreatmentClick = {}, modifier = barModifier)
+                MainNavigationBar(onHomeClick = {}, onManageClick = {}, onTreatmentClick = {}, modifier = barModifier)
             }
         }
         compose.waitForIdle()
@@ -389,32 +389,6 @@ class OverviewScreenshotTest {
     // autoISF build: a new install as on the owner's phone: no BG, no profile, loop disabled
     @Test @Config(qualifiers = "w360dp-h800dp-port-night-xxhdpi", fontScale = 1.15f)
     fun newInstallDark() { dark(); render("11_new_install_dark", false, empty = true) }
-
-    /** autoISF build: the activity sheet, with the state the ViewModel works out from the running activity target */
-    private fun renderActivitySheet(name: String, running: Boolean) {
-        val chips = vm.chipsViewModel
-        compose.setAapsContent(screen) {
-            val state by chips.exerciseModeUiState.collectAsState()
-            Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                Column(modifier = Modifier.padding(top = 24.dp)) {
-                    ActivitySheetContent(state = state, commandsAllowed = true, onToggleMode = {}, onStart = {}, onCancelTarget = {}, onOpenTargets = {})
-                }
-            }
-        }
-        compose.waitForIdle()
-        compose.mainClock.advanceTimeBy(2_000)
-        compose.waitForIdle()
-        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
-        val dir = File("build/screenshots").apply { mkdirs() }
-        File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        check(running == chips.exerciseModeUiState.value.targetRunning)
-    }
-
-    @Test @Config(qualifiers = "w393dp-h520dp-port-night-xxhdpi")
-    fun activitySheetRunningDark() { fill(true); dark(); renderActivitySheet("12_activity_sheet_running_dark", running = true) }
-
-    @Test @Config(qualifiers = "w393dp-h520dp-port-xxhdpi")
-    fun activitySheetReadyLight() { fill(false); renderActivitySheet("13_activity_sheet_ready_light", running = false) }
 
     @Test @Config(qualifiers = "w780dp-h360dp-land-xxhdpi", fontScale = 1.5f)
     fun samsungLandscapeFont15() { fill(false); render("10_land_w780_font15", true) }
