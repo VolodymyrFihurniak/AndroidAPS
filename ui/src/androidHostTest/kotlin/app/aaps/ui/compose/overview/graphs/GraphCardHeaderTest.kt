@@ -57,6 +57,13 @@ class GraphCardHeaderTest {
     }
 
     @Test
+    fun `simple mode says why the switches are grey`() {
+        header(canToggle = false)
+        compose.onNodeWithText("Layers").performClick()
+        compose.onNodeWithText("Simple mode has a fixed set", substring = true).assertExists()
+    }
+
+    @Test
     fun `the sheet of Layers switches a layer and stays open`() {
         header()
 

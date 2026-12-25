@@ -915,4 +915,5 @@
     <string name="site_rests_longest">Найдовше відпочиває: %1$s, %2$s</string>
     <string name="site_rest_days">Число на місці: скільки днів минуло від останнього разу</string>
     <string name="graph_layers_title">Що показувати</string>
+    <string name="graph_layers_simple_mode">У простому режимі набір сталий. Вимкніть простий режим, щоб обирати шари самі.</string>
 </resources>

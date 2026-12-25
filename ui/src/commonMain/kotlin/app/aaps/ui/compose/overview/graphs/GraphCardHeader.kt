@@ -153,6 +153,13 @@ private fun LayersButton(
                     .padding(bottom = AapsSpacing.large)
             ) {
                 ListHeading(stringResource(UiStrings.graph_layers_title))
+                // Grey switches need a reason
+                if (onToggleLayer == null) Text(
+                    text = stringResource(UiStrings.graph_layers_simple_mode),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = AapsSpacing.extraLarge, end = AapsSpacing.extraLarge, bottom = AapsSpacing.medium)
+                )
                 ListGroup {
                     for (layer in GRAPH_CARD_LAYERS) {
                         if (layer in LEARNED_LAYERS && !learnedAvailable) continue

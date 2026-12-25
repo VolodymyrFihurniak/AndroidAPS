@@ -3,6 +3,7 @@ package app.aaps.ui.compose.main
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -131,7 +132,7 @@ fun MainNavigationBar(
                         Icon(imageVector = Icons.Filled.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(ICON_SIZE))
                     }
                 },
-                label = { FitText(stringResource(CoreUiStrings.add), MaterialTheme.typography.labelMedium, LocalContentColor.current) },
+                label = { FitText(stringResource(CoreUiStrings.add), MaterialTheme.typography.labelMedium, LocalContentColor.current, LABEL_EDGE) },
                 colors = navColors
             )
 
@@ -175,7 +176,7 @@ private fun RowScope.BarItem(
             Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(ICON_SIZE))
         },
         // The colour of the slot (grey, red for a warning, dimmed when disabled), because FitText does not take it itself
-        label = { FitText(label, MaterialTheme.typography.labelMedium, LocalContentColor.current) },
+        label = { FitText(label, MaterialTheme.typography.labelMedium, LocalContentColor.current, LABEL_EDGE) },
         colors = colors
     )
 }
@@ -188,3 +189,6 @@ private val ICON_SIZE = 24.dp
 /** autoISF build: the "+" is a pill of the size of the M3 indicator, painted behind a normal icon slot. */
 private val TREATMENT_PILL_WIDTH = 56.dp
 private val TREATMENT_PILL_HEIGHT = 32.dp
+
+/** autoISF build: on a small screen the label of the last button touched the edge of the screen. */
+private val LABEL_EDGE = Modifier.padding(horizontal = 3.dp)
