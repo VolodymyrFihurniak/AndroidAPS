@@ -10,12 +10,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.interfaces.profile.ProfileUtil
@@ -243,8 +246,10 @@ class SensorScreensScreenshotTest {
     @Test
     fun thePasswordIsNotShown() {
         account("71_account_password", signIn)
-        compose.onNodeWithText("made up").assertDoesNotExist()
-        compose.onNodeWithText("ivan@example.com").assertExists()
+        fun drawn(text: String) = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString(text))).fetchSemanticsNodes().size
+        assertEquals(0, drawn("made up"))
+        assertEquals(1, drawn("•".repeat("made up".length)))
+        assertEquals(1, drawn("ivan@example.com"))
     }
 
     @Test

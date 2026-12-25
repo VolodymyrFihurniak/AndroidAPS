@@ -240,7 +240,7 @@
     <string name="native_cgm_keys_sha256">Контрольна сума, SHA-256</string>
     <string name="native_cgm_keys_not_yet">Адреса починається з https, а контрольна сума має 64 цифри й літери A–F.</string>
     <string name="native_cgm_keys_other_file">Це інший файл</string>
-    <string name="native_cgm_keys_other_file_text">Контрольна сума не збігається, тож AAPS його не відкривав. Попередні ключі залишилися.</string>
+    <string name="native_cgm_keys_other_file_text">Контрольна сума не збігається, тож AAPS його не відкривав.</string>
     <string name="native_cgm_keys_no_answer">Файл не завантажено</string>
     <string name="native_cgm_keys_no_answer_text">Перевірте адресу й з\'єднання з інтернетом.</string>
     <string name="native_cgm_keys_remove">Прибрати ключі</string>
