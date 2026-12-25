@@ -52,6 +52,7 @@ import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
+import app.aaps.ui.compose.components.GlucoseStrip
 
 @Composable
 fun TempBasalDialogScreen(
@@ -126,26 +127,30 @@ internal fun TempBasalDialogContent(
     val focusManager = LocalFocusManager.current
     Scaffold(
         topBar = {
-            AapsTopAppBar(
-                title = { Text((stringResourceOrNull(ElementType.TEMP_BASAL.label()) ?: "")) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(CoreUiStrings.close)
-                        )
-                    }
-                },
-                actions = {}
-            )
+            Column {
+                AapsTopAppBar(
+                    title = { Text((stringResourceOrNull(ElementType.TEMP_BASAL.label()) ?: "")) },
+                    navigationIcon = {
+                        IconButton(onClick = onNavigateBack) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = stringResource(CoreUiStrings.close)
+                            )
+                        }
+                    },
+                    actions = {}
+                )
+                GlucoseStrip()
+            }
         },
         bottomBar = {
             val hasAction = if (uiState.isPercentPump) uiState.basalPercent != 100.0 else uiState.basalAbsolute > 0.0
             // One text for both the visible label and the screen reader, so they cannot drift apart.
+            // autoISF build: with the verb, "Start 120%"
             val confirmValue = if (uiState.isPercentPump && uiState.basalPercent != 100.0) {
-                stringResource(CoreUiStrings.units_format_percent_value, NumberFormat.INTEGER.format(uiState.basalPercent))
+                stringResource(CoreUiStrings.confirm_start, stringResource(CoreUiStrings.units_format_percent_value, NumberFormat.INTEGER.format(uiState.basalPercent)))
             } else if (!uiState.isPercentPump && uiState.basalAbsolute > 0.0) {
-                stringResource(CoreUiStrings.pump_base_basal_rate, uiState.basalAbsolute)
+                stringResource(CoreUiStrings.confirm_start, stringResource(CoreUiStrings.pump_base_basal_rate, uiState.basalAbsolute))
             } else {
                 stringResource(CoreUiStrings.ok)
             }
@@ -161,7 +166,7 @@ internal fun TempBasalDialogContent(
                     .fillMaxWidth()
                     .bottomBarSafeArea()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { contentDescription = confirmDescription }
+                    .semantics { if (!hasAction) contentDescription = confirmDescription }
             ) {
                 Icon(
                     imageVector = Icons.Filled.Check,

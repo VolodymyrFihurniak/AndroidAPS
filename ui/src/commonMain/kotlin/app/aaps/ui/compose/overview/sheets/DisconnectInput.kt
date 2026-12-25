@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 
@@ -101,10 +102,12 @@ internal fun DisconnectInput(
         val units = @Composable { modifier: Modifier ->
             SingleChoiceSegmentedButtonRow(modifier = modifier) {
                 SegmentedButton(
+                    colors = inkSegmentColors(),
                     selected = !hours, onClick = { hours = false }, enabled = enabled,
                     shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2), icon = {}
                 ) { Text(stringResource(UiStrings.sheet_loop_dis_unit_min), maxLines = 1) }
                 SegmentedButton(
+                    colors = inkSegmentColors(),
                     selected = hours, onClick = { hours = true }, enabled = enabled,
                     shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2), icon = {}
                 ) { Text(stringResource(UiStrings.sheet_loop_dis_unit_h), maxLines = 1) }

@@ -29,6 +29,7 @@ import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.ui.compose.AapsCard
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.LocalDateUtil
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.pump.common.defs.PumpHistoryEntryGroup
 import app.aaps.pump.medtronic.comm.history.pump.PumpHistoryEntry
 
@@ -60,6 +61,7 @@ fun MedtronicHistoryScreen(
         ) {
             groups.forEach { group ->
                 FilterChip(
+                    colors = inkChipColors(),
                     selected = state.selectedGroup == group,
                     onClick = { onSelectGroup(group) },
                     label = { Text(group.translated ?: "") }

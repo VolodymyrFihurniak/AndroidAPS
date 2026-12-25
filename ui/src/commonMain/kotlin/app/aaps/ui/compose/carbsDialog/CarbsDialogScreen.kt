@@ -275,28 +275,31 @@ internal fun CarbsDialogContent(
 
     Scaffold(
         topBar = {
-            AapsTopAppBar(
-                title = { Text((stringResourceOrNull(ElementType.CARBS.label()) ?: "")) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(CoreUiStrings.close)
-                        )
-                    }
-                },
-                actions = {
-                    if (onSettingsClick != null) {
-                        IconButton(onClick = onSettingsClick) {
+            Column {
+                AapsTopAppBar(
+                    title = { Text((stringResourceOrNull(ElementType.CARBS.label()) ?: "")) },
+                    navigationIcon = {
+                        IconButton(onClick = onNavigateBack) {
                             Icon(
-                                imageVector = Icons.Default.Settings,
-                                contentDescription = stringResource(CoreUiStrings.settings),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = stringResource(CoreUiStrings.close)
                             )
                         }
+                    },
+                    actions = {
+                        if (onSettingsClick != null) {
+                            IconButton(onClick = onSettingsClick) {
+                                Icon(
+                                    imageVector = Icons.Default.Settings,
+                                    contentDescription = stringResource(CoreUiStrings.settings),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                     }
-                }
-            )
+                )
+                DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
+            }
         },
         bottomBar = {
             val hasAction = uiState.carbs != 0 || uiState.fpu != null || uiState.hypoTtChecked || uiState.eatingSoonTtChecked || uiState.activityTtChecked
@@ -338,9 +341,6 @@ internal fun CarbsDialogContent(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // --- Status Bar ---
-            DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
-
             // autoISF build: a target the dialog ticked itself must be seen without scrolling
             val tempTarget: @Composable () -> Unit = {
                 // Left out for a role that may enter carbs but not set a target

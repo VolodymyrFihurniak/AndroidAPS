@@ -19,6 +19,7 @@ import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 
@@ -52,6 +53,7 @@ internal fun JournalFilterRow(filters: List<JournalFilter>, selected: JournalFil
             // A list can be opened from a record, so its chip may be out of sight
             LaunchedEffect(selected) { if (filter == selected) requester.bringIntoView() }
             FilterChip(
+                colors = inkChipColors(),
                 selected = filter == selected,
                 onClick = { onSelect(filter) },
                 label = { Text(stringResource(filter.label())) },

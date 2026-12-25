@@ -32,6 +32,7 @@ import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LeftToRight
 import app.aaps.core.ui.compose.NumberInputRow
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
@@ -87,12 +88,14 @@ fun TddCyclePatternCompose(
             modifier = Modifier.padding(bottom = 8.dp)
         ) {
             FilterChip(
+                colors = inkChipColors(),
                 selected = !showCleaned,
                 onClick = { showCleaned = false },
                 label = { Text(stringResource(UiStrings.raw_tdd)) },
                 modifier = Modifier.padding(end = 8.dp)
             )
             FilterChip(
+                colors = inkChipColors(),
                 selected = showCleaned,
                 onClick = { showCleaned = true },
                 label = { Text(stringResource(UiStrings.cleaned_tdd)) }

@@ -96,6 +96,7 @@ import app.aaps.core.ui.compose.bottomBarSafeArea
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.consumeOverscroll
 import app.aaps.core.ui.compose.dialogs.ElementConfirmationDialog
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.color
 import app.aaps.core.ui.compose.navigation.icon
@@ -111,11 +112,12 @@ import app.aaps.ui.compose.components.BigNumberRow
 import app.aaps.ui.compose.components.Choice
 import app.aaps.ui.compose.components.ChoiceChips
 import app.aaps.ui.compose.components.DialogBlock
+import app.aaps.ui.compose.components.GlucoseStrip
 import app.aaps.ui.compose.components.RecordOnlyBanner
 import app.aaps.ui.compose.components.SmbBeingDeliveredBanner
 import app.aaps.ui.compose.components.labelRef
-import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlinx.coroutines.launch
 
 @Composable
 fun WizardDialogScreen(
@@ -289,6 +291,7 @@ internal fun WizardDialogContent(
                         }
                     }
                 )
+                GlucoseStrip()
                 if (uiState.forcedRecordOnly) RecordOnlyBanner()
                 if (uiState.waitsForSmb) SmbBeingDeliveredBanner()
             }
@@ -874,6 +877,7 @@ private fun IncludeBlock(
 @Composable
 private fun IncludeChip(text: String, description: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit, enabled: Boolean = true) {
     FilterChip(
+        colors = inkChipColors(),
         selected = checked,
         onClick = { onCheckedChange(!checked) },
         enabled = enabled,

@@ -68,6 +68,7 @@ import app.aaps.core.ui.compose.bottomBarSafeArea
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.consumeOverscroll
 import app.aaps.core.ui.compose.dialogs.ElementConfirmationDialog
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.preference.PreferenceSheetContent
@@ -270,6 +271,7 @@ internal fun InsulinDialogContent(
                         }
                     }
                 )
+                DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
                 // Same as the treatment dialog. Here it was only a red label, so a screen reader user
                 // was never told that this insulin will be recorded and NOT given by the pump.
                 if (uiState.forcedRecordOnly) RecordOnlyBanner()
@@ -335,9 +337,6 @@ internal fun InsulinDialogContent(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // --- Status Bar ---
-            DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
-
             // autoISF build: the amount field comes first. An advice that warns (low now, low predicted, carbs
             // needed, falling, too much) stays a full card above it, so it is read before a dose is typed. Any other
             // advice comes under the field, folded to two lines: "Why?" opens the same numbers as before.
@@ -546,12 +545,14 @@ private fun InsulinButtonSettingsSheet(
 private fun DeliveryModeSegments(recordOnly: Boolean, enabled: Boolean, onRecordOnlyChange: (Boolean) -> Unit) {
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         SegmentedButton(
+            colors = inkSegmentColors(),
             selected = !recordOnly,
             onClick = { onRecordOnlyChange(false) },
             enabled = enabled,
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
         ) { Text(stringResource(UiStrings.insulin_mode_give)) }
         SegmentedButton(
+            colors = inkSegmentColors(),
             selected = recordOnly,
             onClick = { onRecordOnlyChange(true) },
             enabled = enabled,

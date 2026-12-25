@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.inkChipColors
 
 @Preview(showBackground = true, name = "History Card - Success with details")
 @Composable
@@ -74,6 +75,7 @@ internal fun PreviewFilterChips() {
         ) {
             groups.forEachIndexed { index, name ->
                 FilterChip(
+                    colors = inkChipColors(),
                     selected = index == 0,
                     onClick = {},
                     label = { Text(name) }

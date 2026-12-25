@@ -207,7 +207,7 @@ internal fun DialogButtons(confirmText: String, onConfirm: () -> Unit, onDismiss
         modifier = Modifier.fillMaxWidth()
     ) {
         OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = BUTTON_HEIGHT)) { Text(cancelText, textAlign = TextAlign.Center) }
-        Button(onClick = onConfirm, modifier = Modifier.weight(1f).heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
+        Button(onClick = onConfirm, modifier = Modifier.weight(1.3f).heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
     }
 }
 

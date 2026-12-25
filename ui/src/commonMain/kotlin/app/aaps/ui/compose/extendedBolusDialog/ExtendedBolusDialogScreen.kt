@@ -52,6 +52,7 @@ import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
+import app.aaps.ui.compose.components.GlucoseStrip
 
 @Composable
 fun ExtendedBolusDialogScreen(
@@ -133,24 +134,27 @@ internal fun ExtendedBolusDialogContent(
     val focusManager = LocalFocusManager.current
     Scaffold(
         topBar = {
-            AapsTopAppBar(
-                title = { Text((stringResourceOrNull(ElementType.EXTENDED_BOLUS.label()) ?: "")) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(CoreUiStrings.close)
-                        )
-                    }
-                },
-                actions = {}
-            )
+            Column {
+                AapsTopAppBar(
+                    title = { Text((stringResourceOrNull(ElementType.EXTENDED_BOLUS.label()) ?: "")) },
+                    navigationIcon = {
+                        IconButton(onClick = onNavigateBack) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = stringResource(CoreUiStrings.close)
+                            )
+                        }
+                    },
+                    actions = {}
+                )
+                GlucoseStrip()
+            }
         },
         bottomBar = {
             // One text for both the visible label and the screen reader, so the two cannot drift apart.
             // A Button merges its children, so the description must carry the amount too.
             val confirmText =
-                if (uiState.insulin > 0.0) stringResource(InterfacesStrings.format_insulin_units, uiState.insulin)
+                if (uiState.insulin > 0.0) stringResource(CoreUiStrings.confirm_give, stringResource(InterfacesStrings.format_insulin_units, uiState.insulin)) // autoISF build: with the verb
                 else stringResource(CoreUiStrings.ok)
             val confirmDescription =
                 stringResource(CoreUiStrings.confirm)
@@ -164,7 +168,7 @@ internal fun ExtendedBolusDialogContent(
                     .fillMaxWidth()
                     .bottomBarSafeArea()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { contentDescription = confirmDescription }
+                    .semantics { if (uiState.insulin <= 0.0) contentDescription = confirmDescription }
             ) {
                 Icon(
                     imageVector = Icons.Filled.Check,

@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.elements.WeekDay
 
@@ -79,6 +80,7 @@ fun InputWeekDayEditor(
         WeekDay.DayOfWeek.entries.forEach { day ->
             val selected = weekdays.isSet(day)
             FilterChip(
+                colors = inkChipColors(),
                 selected = selected,
                 onClick = {
                     weekdays.set(day, !selected)

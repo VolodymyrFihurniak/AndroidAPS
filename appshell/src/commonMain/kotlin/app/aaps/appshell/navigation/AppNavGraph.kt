@@ -79,6 +79,7 @@ import app.aaps.plugins.sync.nsclientV3.clientcontrol.compose.ScanMasterQrScreen
 import app.aaps.ui.compose.calibrationDialog.CalibrationDialogScreen
 import app.aaps.ui.compose.carbsDialog.CarbsDialogScreen
 import app.aaps.ui.compose.careDialog.CareDialogScreen
+import app.aaps.ui.compose.components.ProvideGlucoseStrip
 import app.aaps.ui.compose.configuration.ConfigurationScreen
 import app.aaps.ui.compose.configuration.ConfigurationViewModel
 import app.aaps.ui.compose.configuration.PluginCategoryScreen
@@ -122,8 +123,8 @@ import app.aaps.ui.compose.treatments.TreatmentsScreen
 import app.aaps.ui.compose.treatments.viewmodels.TreatmentsViewModel
 import app.aaps.ui.compose.wizardDialog.WizardDialogScreen
 import app.aaps.ui.search.BuiltInSearchables
-import kotlinx.coroutines.launch
 import kotlin.time.Clock
+import kotlinx.coroutines.launch
 
 /**
  * Safe popBackStack that prevents double-navigation during transitions.
@@ -365,21 +366,27 @@ fun NavGraphBuilder.appNavGraph(
     }
 
     composable(route = AppRoute.TempBasalDialog.route) {
-        TempBasalDialogScreen(
-            onNavigateBack = { navController.safePopBackStack() },
-            onShowDeliveryError = { comment ->
-                onShowDeliveryError(comment, CoreUiStrings.temp_basal_delivery_error)
-            }
-        )
+        // autoISF build: the glucose stays in sight where a dose is entered
+        ProvideGlucoseStrip(graphViewModel.bgInfoState, chipsViewModel.iobUiState, chipsViewModel.cobUiState) {
+            TempBasalDialogScreen(
+                onNavigateBack = { navController.safePopBackStack() },
+                onShowDeliveryError = { comment ->
+                    onShowDeliveryError(comment, CoreUiStrings.temp_basal_delivery_error)
+                }
+            )
+        }
     }
 
     composable(route = AppRoute.ExtendedBolusDialog.route) {
-        ExtendedBolusDialogScreen(
-            onNavigateBack = { navController.safePopBackStack() },
-            onShowDeliveryError = { comment ->
-                onShowDeliveryError(comment, CoreUiStrings.treatmentdeliveryerror)
-            }
-        )
+        // autoISF build: the glucose stays in sight where a dose is entered
+        ProvideGlucoseStrip(graphViewModel.bgInfoState, chipsViewModel.iobUiState, chipsViewModel.cobUiState) {
+            ExtendedBolusDialogScreen(
+                onNavigateBack = { navController.safePopBackStack() },
+                onShowDeliveryError = { comment ->
+                    onShowDeliveryError(comment, CoreUiStrings.treatmentdeliveryerror)
+                }
+            )
+        }
     }
 
     composable(
@@ -397,10 +404,13 @@ fun NavGraphBuilder.appNavGraph(
             }
         )
     ) {
-        WizardDialogScreen(
-            wizardSettingsDef = builtInSearchables.wizardSettings,
-            onNavigateBack = { navController.safePopBackStack() }
-        )
+        // autoISF build: the glucose stays in sight where a dose is entered
+        ProvideGlucoseStrip(graphViewModel.bgInfoState, chipsViewModel.iobUiState, chipsViewModel.cobUiState) {
+            WizardDialogScreen(
+                wizardSettingsDef = builtInSearchables.wizardSettings,
+                onNavigateBack = { navController.safePopBackStack() }
+            )
+        }
     }
 
     composable(

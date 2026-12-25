@@ -37,6 +37,7 @@ import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.ComposablePluginContent
 import app.aaps.core.ui.compose.ToolbarConfig
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.plugins.automation.AutomationStrings
 import app.aaps.plugins.automation.states.AutomationStateService
@@ -155,6 +156,7 @@ internal fun AutomationStatesContent(
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small)) {
                         state.values.forEach { value ->
                             FilterChip(
+                                colors = inkChipColors(),
                                 selected = value == state.current,
                                 onClick = { onSelectValue(state.name, value) },
                                 label = { Text(value) }

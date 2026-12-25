@@ -61,6 +61,7 @@ import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.LocalSnackbarHostState
 import app.aaps.core.ui.compose.consumeOverscroll
 import app.aaps.core.ui.compose.icons.IcCalculator
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -130,6 +131,7 @@ fun FoodManagementScreen(
                 ) {
                     state.allCategories.forEach { cat ->
                         FilterChip(
+                            colors = inkChipColors(),
                             selected = state.filterCategory == cat,
                             onClick = {
                                 viewModel.setFilterCategory(if (state.filterCategory == cat) null else cat)
@@ -147,6 +149,7 @@ fun FoodManagementScreen(
                     ) {
                         filteredSubCategories.forEach { sub ->
                             FilterChip(
+                                colors = inkChipColors(),
                                 selected = state.filterSubCategory == sub,
                                 onClick = {
                                     viewModel.setFilterSubCategory(if (state.filterSubCategory == sub) null else sub)

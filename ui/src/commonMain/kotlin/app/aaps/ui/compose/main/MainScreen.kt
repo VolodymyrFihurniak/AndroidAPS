@@ -67,6 +67,7 @@ import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.aboutDialog.AboutAlertDialog
 import app.aaps.ui.compose.aboutDialog.AboutDialogData
+import app.aaps.ui.compose.components.ProvideGlucoseStrip
 import app.aaps.ui.compose.maintenance.ImportSource
 import app.aaps.ui.compose.maintenance.MaintenanceDialogs
 import app.aaps.ui.compose.maintenance.MaintenanceViewModel
@@ -492,29 +493,31 @@ fun MainScreen(
         val masterOrPaired by mainViewModel.masterOrPairedClient.collectAsStateWithLifecycle()
         val treatmentState by treatmentViewModel.uiState.collectAsStateWithLifecycle()
         val manageState by manageViewModel.uiState.collectAsStateWithLifecycle()
-        TreatmentBottomSheet(
-            onDismiss = { showTreatmentSheet = false },
-            showCgm = treatmentState.showCgm,
-            showCalibration = treatmentState.showCalibration,
-            showTreatment = treatmentState.showTreatment,
-            showInsulin = treatmentState.showInsulin,
-            showCarbs = treatmentState.showCarbs,
-            showCalculator = treatmentState.showCalculator,
-            isDexcomSource = treatmentState.isDexcomSource,
-            showSettingsIcon = treatmentState.showSettingsIcon,
-            quickWizardItems = treatmentState.quickWizardItems,
-            onNavigate = onNavigate,
-            treatmentButtonsDef = treatmentButtonsDef,
-            manage = manageState,
-            isSimpleMode = uiState.isSimpleMode,
-            shortcuts = quickLaunchItems,
-            onShortcutClick = onQuickLaunchActionClick,
-            onCancelTempBasalClick = { manageViewModel.cancelTempBasal() },
-            onCancelExtendedBolusClick = { manageViewModel.cancelExtendedBolus() },
-            onCustomActionClick = { manageViewModel.executeCustomAction(it.customActionType) },
-            // autoISF build: the scenes had the changing place of the bottom bar
-            onScenesClick = if (masterOrPaired && automationState.items.size + automationState.sceneItems.size > 0) ({ showAutomationSheet = true }) else null
-        )
+        ProvideGlucoseStrip(graphViewModel.bgInfoState, chipsViewModel.iobUiState, chipsViewModel.cobUiState) {
+            TreatmentBottomSheet(
+                onDismiss = { showTreatmentSheet = false },
+                showCgm = treatmentState.showCgm,
+                showCalibration = treatmentState.showCalibration,
+                showTreatment = treatmentState.showTreatment,
+                showInsulin = treatmentState.showInsulin,
+                showCarbs = treatmentState.showCarbs,
+                showCalculator = treatmentState.showCalculator,
+                isDexcomSource = treatmentState.isDexcomSource,
+                showSettingsIcon = treatmentState.showSettingsIcon,
+                quickWizardItems = treatmentState.quickWizardItems,
+                onNavigate = onNavigate,
+                treatmentButtonsDef = treatmentButtonsDef,
+                manage = manageState,
+                isSimpleMode = uiState.isSimpleMode,
+                shortcuts = quickLaunchItems,
+                onShortcutClick = onQuickLaunchActionClick,
+                onCancelTempBasalClick = { manageViewModel.cancelTempBasal() },
+                onCancelExtendedBolusClick = { manageViewModel.cancelExtendedBolus() },
+                onCustomActionClick = { manageViewModel.executeCustomAction(it.customActionType) },
+                // autoISF build: the scenes had the changing place of the bottom bar
+                onScenesClick = if (masterOrPaired && automationState.items.size + automationState.sceneItems.size > 0) ({ showAutomationSheet = true }) else null
+            )
+        }
     }
 
     // Automation bottom sheet

@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.plugins.automation.elements.InputLocationMode
 
@@ -75,6 +76,7 @@ fun InputDropdownOnOffEditor(
     SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
         options.forEachIndexed { i, (v, label) ->
             SegmentedButton(
+                colors = inkSegmentColors(),
                 selected = on == v,
                 onClick = { onValueChange(v) },
                 shape = SegmentedButtonDefaults.itemShape(i, options.size)

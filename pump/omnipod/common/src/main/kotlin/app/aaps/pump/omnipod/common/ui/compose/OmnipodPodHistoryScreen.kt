@@ -41,10 +41,12 @@ import app.aaps.core.data.pump.defs.PumpType
 import app.aaps.core.interfaces.profile.ProfileUtil
 import app.aaps.core.interfaces.resources.ResourceHelper
 import app.aaps.core.interfaces.utils.DateUtil
+import app.aaps.core.ui.R as CoreUiR
 import app.aaps.core.ui.compose.AapsCard
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.LocalDateUtil
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.pump.common.defs.PumpHistoryEntryGroup
 import app.aaps.pump.omnipod.common.R
 import app.aaps.pump.omnipod.common.bledriver.pod.definition.BolusType
@@ -55,7 +57,6 @@ import app.aaps.pump.omnipod.common.history.data.HistoryRecord
 import app.aaps.pump.omnipod.common.history.data.InitialResult
 import app.aaps.pump.omnipod.common.history.data.ResolvedResult
 import app.aaps.pump.omnipod.common.history.data.TempBasalRecord
-import app.aaps.core.ui.R as CoreUiR
 
 @Composable
 fun OmnipodPodHistoryScreen(
@@ -137,6 +138,7 @@ private fun OmnipodPodHistoryContent(
         ) {
             groups.forEach { group ->
                 FilterChip(
+                    colors = inkChipColors(),
                     selected = selectedGroup == group,
                     onClick = { selectedGroup = group },
                     label = { Text(group.translated ?: "") }

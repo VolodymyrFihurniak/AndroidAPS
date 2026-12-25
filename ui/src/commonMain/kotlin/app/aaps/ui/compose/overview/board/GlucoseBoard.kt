@@ -433,7 +433,7 @@ internal fun minutesText(minutes: Int): String = when {
 }
 
 /** Wide slanted lines: a board without a signal looks different also to who sees no colours. */
-private fun DrawScope.drawHatch(color: Color) {
+internal fun DrawScope.drawHatch(color: Color) {
     val step = HATCH_STEP.toPx()
     var x = -size.height
     while (x < size.width) {

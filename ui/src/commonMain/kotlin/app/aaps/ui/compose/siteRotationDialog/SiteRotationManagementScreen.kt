@@ -53,6 +53,7 @@ import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.dialogs.ElementConfirmationDialog
 import app.aaps.core.ui.compose.icons.IcCannulaChange
 import app.aaps.core.ui.compose.icons.IcCgmInsert
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.preference.PreferenceSheetContent
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.core.ui.compose.siteRotation.ArrowSelectionDialog
@@ -252,6 +253,7 @@ internal fun SiteRotationManagementContent(
                     ) {
                         val isEditingPump = isEditing && uiState.editedTe.type == TE.Type.CANNULA_CHANGE
                         SegmentedButton(
+                            colors = inkSegmentColors(),
                             checked = if (isEditingPump) true else uiState.showPumpSites,
                             onCheckedChange = { onShowPumpSites(!uiState.showPumpSites) },
                             enabled = !isEditingPump,
@@ -266,6 +268,7 @@ internal fun SiteRotationManagementContent(
                         }
                         val isEditingCgm = isEditing && uiState.editedTe.type == TE.Type.SENSOR_CHANGE
                         SegmentedButton(
+                            colors = inkSegmentColors(),
                             checked = if (isEditingCgm) true else uiState.showCgmSites,
                             onCheckedChange = { onShowCgmSites(!uiState.showCgmSites) },
                             enabled = !isEditingCgm,

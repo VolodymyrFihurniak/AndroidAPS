@@ -73,6 +73,7 @@ import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.GlucoseStrip
 import app.aaps.ui.compose.main.QuickWizardItem
 import app.aaps.ui.compose.manageSheet.ActionCard
 import app.aaps.ui.compose.manageSheet.DISABLED_ALPHA
@@ -185,185 +186,189 @@ internal fun TreatmentSelectionContent(
     /** autoISF build: opens the scenes and the automations started by hand. Null when there are none. */
     onScenesClick: (() -> Unit)? = null
 ) {
-    Column(
-        modifier = Modifier
-            .consumeOverscroll()
-            .verticalScroll(rememberScrollState())
-            .padding(bottom = AapsSpacing.xxLarge)
-    ) {
-        Row(
+    Column {
+        // autoISF build: the glucose stays in sight
+        GlucoseStrip()
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = AapsSpacing.xxLarge, vertical = AapsSpacing.medium),
-            verticalAlignment = Alignment.CenterVertically
+                .consumeOverscroll()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = AapsSpacing.xxLarge)
         ) {
-            Text(
-                text = stringResource(CoreUiStrings.add),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f)
-            )
-            if (showSettingsIcon) {
-                IconButton(onClick = onSettingsClick) {
-                    Icon(
-                        imageVector = Icons.Default.Settings,
-                        contentDescription = stringResource(CoreUiStrings.settings),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(AapsSpacing.chipIconSize)
-                    )
-                }
-            }
-        }
-
-        // True on a master / reachable client; false when the client's master is unreachable or has control disabled.
-        // Drives the banner + disables the relayed treatment buttons (Insulin/Carbs/Wizard/Treatment/QuickWizard);
-        // local CGM / Calibration stay enabled.
-        val editingEnabled = masterEditingEnabled()
-        // Explains offline vs. control-disabled; renders nothing when editing is enabled.
-        MasterOfflineBanner(editingEnabled = editingEnabled)
-        // A paired read-only client gets almost nothing here; say why. Not an error, so not the offline banner.
-        if (LocalClientRole.current == ClientRole.ReadOnly && editingEnabled && manage?.showMutatingActions == true && LocalConfig.current.AAPSCLIENT)
-            ReadOnlyRoleBanner()
-
-        // False on a client that is not paired: it has shortcuts and local actions only
-        val mayDose = manage?.showMutatingActions != false
-        ShortcutRow(
-            shortcuts = shortcuts.filterNot { it.action.elementType == ElementType.QUICK_LAUNCH_CONFIG },
-            onClick = { onDismiss(); onShortcutClick(it) },
-            onChange = { onDismiss(); onNavigate(NavigationRequest.Element(ElementType.QUICK_LAUNCH_CONFIG)) }
-        )
-
-        // QuickWizard entries (left out, with their divider, for a role below meal assistant)
-        val quickWizardShown = if (mayDose && LocalClientRole.current.allows(ElementType.QUICK_WIZARD.role)) quickWizardItems else emptyList()
-        quickWizardShown.forEach { item ->
-            val itemEnabled = item.isEnabled && editingEnabled
-            val itemIcon = when (item.mode) {
-                1    -> IcBolus    // INSULIN
-                2    -> IcCarbs    // CARBS
-                else -> ElementType.QUICK_WIZARD.icon() // WIZARD
-            }
-            val itemColor = when (item.mode) {
-                1    -> ElementType.INSULIN.color()
-                2    -> ElementType.CARBS.color()
-                else -> ElementType.QUICK_WIZARD.color()
-            }
-            val supportingText = if (itemEnabled) item.detail
-            else item.disabledReason?.let { reason ->
-                if (item.detail != null) "${item.detail} — $reason" else reason
-            } ?: item.detail
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = item.buttonText,
-                        color = if (itemEnabled) itemColor
-                        else MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
-                    )
-                },
-                supportingContent = supportingText?.let {
-                    {
-                        Text(
-                            text = it,
-                            color = if (itemEnabled) MaterialTheme.colorScheme.onSurfaceVariant
-                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = DISABLED_ALPHA)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = AapsSpacing.xxLarge, vertical = AapsSpacing.medium),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(CoreUiStrings.add),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.weight(1f)
+                )
+                if (showSettingsIcon) {
+                    IconButton(onClick = onSettingsClick) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = stringResource(CoreUiStrings.settings),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(AapsSpacing.chipIconSize)
                         )
                     }
-                },
-                leadingContent = {
-                    TonalIcon(
-                        icon = itemIcon,
-                        color = if (itemEnabled) itemColor
-                        else MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA),
-                        enabled = itemEnabled
-                    )
-                },
-                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = if (itemEnabled) Modifier.clickable {
-                    onDismiss()
-                    onNavigate(NavigationRequest.QuickWizard(item.guid))
-                } else Modifier
-            )
-        }
-
-        fun open(elementType: ElementType): () -> Unit = { onDismiss(); onNavigate(NavigationRequest.Element(elementType)) }
-
-        // A relayed action is off while the master cannot be reached
-        fun usable(elementType: ElementType) = editingEnabled || elementType.visibility != ElementVisibility.MASTER_OR_PAIRED_CLIENT
-
-        val mutating = manage?.showMutatingActions == true
-        GridSection(modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)) {
-            fun big(elementType: ElementType, text: @Composable () -> String, sub: @Composable () -> String?) =
-                add(elementType) { modifier ->
-                    ActionCard(
-                        text = text(), sub = sub(), icon = elementType.icon(), color = elementType.color(), big = true,
-                        enabled = usable(elementType), onClick = open(elementType), modifier = modifier
-                    )
                 }
-            if (mayDose && showInsulin) big(ElementType.INSULIN, { stringResource(UiStrings.bolus_card) }, { stringResource(UiStrings.add_bolus_sub) })
-            if (mayDose && showCarbs) big(ElementType.CARBS, { stringResource(InterfacesStrings.carbs) }, { stringResource(UiStrings.add_carbs_sub) })
-            if (mayDose && showCalculator) big(ElementType.BOLUS_WIZARD, { stringResource(UiStrings.add_calculator) }, { stringResource(UiStrings.add_calculator_sub) })
-            if (mutating && manage?.showTempTarget == true)
-                big(ElementType.TEMP_TARGET_MANAGEMENT, { stringResource(UiStrings.add_temp_target) }, { stringResource(UiStrings.add_temp_target_sub) })
-            if (onScenesClick != null) add(ElementType.SCENE) { modifier ->
-                ActionCard(
-                    text = stringResource(CoreUiStrings.scenes), sub = stringResource(UiStrings.add_scenes_sub), icon = IcAutomation, color = ElementType.SCENE.color(), big = true,
-                    onClick = { onDismiss(); onScenesClick() }, modifier = modifier
+            }
+
+            // True on a master / reachable client; false when the client's master is unreachable or has control disabled.
+            // Drives the banner + disables the relayed treatment buttons (Insulin/Carbs/Wizard/Treatment/QuickWizard);
+            // local CGM / Calibration stay enabled.
+            val editingEnabled = masterEditingEnabled()
+            // Explains offline vs. control-disabled; renders nothing when editing is enabled.
+            MasterOfflineBanner(editingEnabled = editingEnabled)
+            // A paired read-only client gets almost nothing here; say why. Not an error, so not the offline banner.
+            if (LocalClientRole.current == ClientRole.ReadOnly && editingEnabled && manage?.showMutatingActions == true && LocalConfig.current.AAPSCLIENT)
+                ReadOnlyRoleBanner()
+
+            // False on a client that is not paired: it has shortcuts and local actions only
+            val mayDose = manage?.showMutatingActions != false
+            ShortcutRow(
+                shortcuts = shortcuts.filterNot { it.action.elementType == ElementType.QUICK_LAUNCH_CONFIG },
+                onClick = { onDismiss(); onShortcutClick(it) },
+                onChange = { onDismiss(); onNavigate(NavigationRequest.Element(ElementType.QUICK_LAUNCH_CONFIG)) }
+            )
+
+            // QuickWizard entries (left out, with their divider, for a role below meal assistant)
+            val quickWizardShown = if (mayDose && LocalClientRole.current.allows(ElementType.QUICK_WIZARD.role)) quickWizardItems else emptyList()
+            quickWizardShown.forEach { item ->
+                val itemEnabled = item.isEnabled && editingEnabled
+                val itemIcon = when (item.mode) {
+                    1    -> IcBolus    // INSULIN
+                    2    -> IcCarbs    // CARBS
+                    else -> ElementType.QUICK_WIZARD.icon() // WIZARD
+                }
+                val itemColor = when (item.mode) {
+                    1    -> ElementType.INSULIN.color()
+                    2    -> ElementType.CARBS.color()
+                    else -> ElementType.QUICK_WIZARD.color()
+                }
+                val supportingText = if (itemEnabled) item.detail
+                else item.disabledReason?.let { reason ->
+                    if (item.detail != null) "${item.detail} — $reason" else reason
+                } ?: item.detail
+                ListItem(
+                    headlineContent = {
+                        Text(
+                            text = item.buttonText,
+                            color = if (itemEnabled) itemColor
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
+                        )
+                    },
+                    supportingContent = supportingText?.let {
+                        {
+                            Text(
+                                text = it,
+                                color = if (itemEnabled) MaterialTheme.colorScheme.onSurfaceVariant
+                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = DISABLED_ALPHA)
+                            )
+                        }
+                    },
+                    leadingContent = {
+                        TonalIcon(
+                            icon = itemIcon,
+                            color = if (itemEnabled) itemColor
+                            else MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA),
+                            enabled = itemEnabled
+                        )
+                    },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+                    modifier = if (itemEnabled) Modifier.clickable {
+                        onDismiss()
+                        onNavigate(NavigationRequest.QuickWizard(item.guid))
+                    } else Modifier
                 )
             }
-            if (mayDose && showTreatment) big(ElementType.TREATMENT, { stringResourceOrNull(ElementType.TREATMENT.label()).orEmpty() }, { stringResourceOrNull(ElementType.TREATMENT.description()) })
-        }
 
-        fun GridSectionScope.small(elementType: ElementType, text: TextRef? = elementType.label()) = add(elementType) { modifier ->
-            ActionCard(
-                text = stringResourceOrNull(text).orEmpty(), icon = elementType.icon(), color = elementType.color(),
-                enabled = usable(elementType), onClick = open(elementType), modifier = modifier
-            )
-        }
+            fun open(elementType: ElementType): () -> Unit = { onDismiss(); onNavigate(NavigationRequest.Element(elementType)) }
 
-        val customActions = manage?.customActions.orEmpty()
-        GridSection(
-            modifier = Modifier.padding(horizontal = AapsSpacing.large),
-            header = { SectionHeader(stringResource(CoreUiStrings.pump)) }
-        ) {
-            if (manage != null && mutating && !isSimpleMode) {
-                if (manage.showCancelTempBasal) add(ElementType.TEMP_BASAL) { modifier ->
+            // A relayed action is off while the master cannot be reached
+            fun usable(elementType: ElementType) = editingEnabled || elementType.visibility != ElementVisibility.MASTER_OR_PAIRED_CLIENT
+
+            val mutating = manage?.showMutatingActions == true
+            GridSection(modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)) {
+                fun big(elementType: ElementType, text: @Composable () -> String, sub: @Composable () -> String?) =
+                    add(elementType) { modifier ->
+                        ActionCard(
+                            text = text(), sub = sub(), icon = elementType.icon(), color = elementType.color(), big = true,
+                            enabled = usable(elementType), onClick = open(elementType), modifier = modifier
+                        )
+                    }
+                if (mayDose && showInsulin) big(ElementType.INSULIN, { stringResource(UiStrings.bolus_card) }, { stringResource(UiStrings.add_bolus_sub) })
+                if (mayDose && showCarbs) big(ElementType.CARBS, { stringResource(InterfacesStrings.carbs) }, { stringResource(UiStrings.add_carbs_sub) })
+                if (mayDose && showCalculator) big(ElementType.BOLUS_WIZARD, { stringResource(UiStrings.add_calculator) }, { stringResource(UiStrings.add_calculator_sub) })
+                if (mutating && manage?.showTempTarget == true)
+                    big(ElementType.TEMP_TARGET_MANAGEMENT, { stringResource(UiStrings.add_temp_target) }, { stringResource(UiStrings.add_temp_target_sub) })
+                if (onScenesClick != null) add(ElementType.SCENE) { modifier ->
                     ActionCard(
-                        text = manage.cancelTempBasalText, icon = IcTbrCancel, color = ElementType.TEMP_BASAL.color(),
-                        enabled = editingEnabled, onClick = { onDismiss(); onCancelTempBasalClick() }, modifier = modifier
-                    )
-                } else if (manage.showTempBasal) small(ElementType.TEMP_BASAL)
-                if (manage.showCancelExtendedBolus) add(ElementType.EXTENDED_BOLUS) { modifier ->
-                    ActionCard(
-                        text = manage.cancelExtendedBolusText, icon = IcCancelExtendedBolus, color = ElementType.EXTENDED_BOLUS.color(),
-                        enabled = editingEnabled, onClick = { onDismiss(); onCancelExtendedBolusClick() }, modifier = modifier
-                    )
-                } else if (manage.showExtendedBolus) small(ElementType.EXTENDED_BOLUS)
-            }
-            customActions.forEach { action ->
-                add { modifier ->
-                    ActionCard(
-                        text = stringResource(action.name), icon = action.icon, color = ElementType.PUMP.color(),
-                        onClick = { onDismiss(); onCustomActionClick(action) }, modifier = modifier
+                        text = stringResource(CoreUiStrings.scenes), sub = stringResource(UiStrings.add_scenes_sub), icon = IcAutomation, color = ElementType.SCENE.color(), big = true,
+                        onClick = { onDismiss(); onScenesClick() }, modifier = modifier
                     )
                 }
+                if (mayDose && showTreatment) big(ElementType.TREATMENT, { stringResourceOrNull(ElementType.TREATMENT.label()).orEmpty() }, { stringResourceOrNull(ElementType.TREATMENT.description()) })
             }
-        }
 
-        GridSection(
-            modifier = Modifier.padding(horizontal = AapsSpacing.large),
-            header = { SectionHeader(stringResource(UiStrings.add_care)) }
-        ) {
-            if (mutating) {
-                small(ElementType.SENSOR_INSERT)
-                if (manage?.showFill == true) small(ElementType.FILL, UiStrings.add_fill) // its own label has a slash, too long for a card
-                if (manage?.showBatteryChange == true) small(ElementType.BATTERY_CHANGE)
+            fun GridSectionScope.small(elementType: ElementType, text: TextRef? = elementType.label()) = add(elementType) { modifier ->
+                ActionCard(
+                    text = stringResourceOrNull(text).orEmpty(), icon = elementType.icon(), color = elementType.color(),
+                    enabled = usable(elementType), onClick = open(elementType), modifier = modifier
+                )
             }
-            if (showCgm) small(if (isDexcomSource) ElementType.CGM_DEX else ElementType.CGM_XDRIP)
-            if (showCalibration) small(ElementType.CALIBRATION)
-            if (mutating && !isSimpleMode) {
-                small(ElementType.BG_CHECK)
-                small(ElementType.EXERCISE)
-                small(ElementType.NOTE)
-                small(ElementType.QUESTION)
-                small(ElementType.ANNOUNCEMENT)
+
+            val customActions = manage?.customActions.orEmpty()
+            GridSection(
+                modifier = Modifier.padding(horizontal = AapsSpacing.large),
+                header = { SectionHeader(stringResource(CoreUiStrings.pump)) }
+            ) {
+                if (manage != null && mutating && !isSimpleMode) {
+                    if (manage.showCancelTempBasal) add(ElementType.TEMP_BASAL) { modifier ->
+                        ActionCard(
+                            text = manage.cancelTempBasalText, icon = IcTbrCancel, color = ElementType.TEMP_BASAL.color(),
+                            enabled = editingEnabled, onClick = { onDismiss(); onCancelTempBasalClick() }, modifier = modifier
+                        )
+                    } else if (manage.showTempBasal) small(ElementType.TEMP_BASAL)
+                    if (manage.showCancelExtendedBolus) add(ElementType.EXTENDED_BOLUS) { modifier ->
+                        ActionCard(
+                            text = manage.cancelExtendedBolusText, icon = IcCancelExtendedBolus, color = ElementType.EXTENDED_BOLUS.color(),
+                            enabled = editingEnabled, onClick = { onDismiss(); onCancelExtendedBolusClick() }, modifier = modifier
+                        )
+                    } else if (manage.showExtendedBolus) small(ElementType.EXTENDED_BOLUS)
+                }
+                customActions.forEach { action ->
+                    add { modifier ->
+                        ActionCard(
+                            text = stringResource(action.name), icon = action.icon, color = ElementType.PUMP.color(),
+                            onClick = { onDismiss(); onCustomActionClick(action) }, modifier = modifier
+                        )
+                    }
+                }
+            }
+
+            GridSection(
+                modifier = Modifier.padding(horizontal = AapsSpacing.large),
+                header = { SectionHeader(stringResource(UiStrings.add_care)) }
+            ) {
+                if (mutating) {
+                    small(ElementType.SENSOR_INSERT)
+                    if (manage?.showFill == true) small(ElementType.FILL, UiStrings.add_fill) // its own label has a slash, too long for a card
+                    if (manage?.showBatteryChange == true) small(ElementType.BATTERY_CHANGE)
+                }
+                if (showCgm) small(if (isDexcomSource) ElementType.CGM_DEX else ElementType.CGM_XDRIP)
+                if (showCalibration) small(ElementType.CALIBRATION)
+                if (mutating && !isSimpleMode) {
+                    small(ElementType.BG_CHECK)
+                    small(ElementType.EXERCISE)
+                    small(ElementType.NOTE)
+                    small(ElementType.QUESTION)
+                    small(ElementType.ANNOUNCEMENT)
+                }
             }
         }
     }

@@ -39,6 +39,7 @@ import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.icons.IcCannulaChange
 import app.aaps.core.ui.compose.icons.IcCgmInsert
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
 import kotlinx.coroutines.launch
 
@@ -170,6 +171,7 @@ fun SiteLocationPicker(
             ) {
                 MultiChoiceSegmentedButtonRow(modifier = Modifier.weight(1f)) {
                     SegmentedButton(
+                        colors = inkSegmentColors(),
                         checked = effectiveShowPumpSites,
                         onCheckedChange = { if (!isPumpType) showPumpSites = it },
                         enabled = !isPumpType,
@@ -183,6 +185,7 @@ fun SiteLocationPicker(
                         )
                     }
                     SegmentedButton(
+                        colors = inkSegmentColors(),
                         checked = effectiveShowCgmSites,
                         onCheckedChange = { if (!isCgmType) showCgmSites = it },
                         enabled = !isCgmType,
@@ -322,6 +325,7 @@ fun SiteLocationPickerWithFilters(
                 modifier = Modifier.weight(1f)
             ) {
                 SegmentedButton(
+                    colors = inkSegmentColors(),
                     checked = showPumpSites,
                     onCheckedChange = { onShowPumpSites(!showPumpSites) },
                     shape = SegmentedButtonDefaults.itemShape(0, 2),
@@ -334,6 +338,7 @@ fun SiteLocationPickerWithFilters(
                     )
                 }
                 SegmentedButton(
+                    colors = inkSegmentColors(),
                     checked = showCgmSites,
                     onCheckedChange = { onShowCgmSites(!showCgmSites) },
                     shape = SegmentedButtonDefaults.itemShape(1, 2),

@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.elements.WeekDay
 
@@ -35,6 +36,7 @@ fun WeekDaySelector(
     ) {
         WeekDay.DayOfWeek.entries.forEach { day ->
             FilterChip(
+                colors = inkChipColors(),
                 selected = selectedDays.getOrElse(day.ordinal) { false },
                 onClick = {
                     if (enabled) onDayToggle(day, !selectedDays.getOrElse(day.ordinal) { false })

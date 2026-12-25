@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,6 +30,8 @@ import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.ui.compose.components.GlucoseStripData
+import app.aaps.ui.compose.components.LocalGlucoseStrip
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.overview.aapsClient.AapsClientStatusCard
@@ -149,28 +152,32 @@ fun OverviewMainCards(
     }
 
     val role = LocalClientRole.current
-    TileSheetHost(
-        kind = sheet,
-        tileSheets = chipsViewModel.tileSheets,
-        bgInfo = bgInfoState.bgInfo,
-        timeAgoText = bgInfoState.timeAgoText,
-        bolusRecommendation = bolusRecommendation,
-        basalIcon = basalUiState.direction.toTbrState().toIcon(),
-        sensitivityText = sensitivityUiState.asText,
-        statusState = statusState,
-        pumpName = manageState.pumpPlugin.pluginDescription.pluginName?.let { stringResource(it) }.orEmpty(),
-        pumpIcon = manageState.pumpPlugin.pluginDescription.icon,
-        showPump = manageState.showPump,
-        commandsAllowed = { element -> commandsAllowed && role.allows(element.role) },
-        onNavigate = onNavigate,
-        onIobDetails = onIobChipClick,
-        onStatusLights = { showStatusLights = true },
-        onDismiss = { sheet = null },
-        onOpenSheet = { sheet = it },
-        onSensitivity = if (sensitivityUiState.dialogText.isNotEmpty()) ({ showSensitivityDialog = true }) else null,
-        activity = exerciseModeUiState,
-        onToggleActivity = chipsViewModel::toggleExerciseMode
-    )
+    // The sheet of the glucose shows it itself
+    val strip = if (sheet == TileSheetKind.BG) null else GlucoseStripData(bgInfoState, iobUiState, cobUiState)
+    CompositionLocalProvider(LocalGlucoseStrip provides strip) {
+        TileSheetHost(
+            kind = sheet,
+            tileSheets = chipsViewModel.tileSheets,
+            bgInfo = bgInfoState.bgInfo,
+            timeAgoText = bgInfoState.timeAgoText,
+            bolusRecommendation = bolusRecommendation,
+            basalIcon = basalUiState.direction.toTbrState().toIcon(),
+            sensitivityText = sensitivityUiState.asText,
+            statusState = statusState,
+            pumpName = manageState.pumpPlugin.pluginDescription.pluginName?.let { stringResource(it) }.orEmpty(),
+            pumpIcon = manageState.pumpPlugin.pluginDescription.icon,
+            showPump = manageState.showPump,
+            commandsAllowed = { element -> commandsAllowed && role.allows(element.role) },
+            onNavigate = onNavigate,
+            onIobDetails = onIobChipClick,
+            onStatusLights = { showStatusLights = true },
+            onDismiss = { sheet = null },
+            onOpenSheet = { sheet = it },
+            onSensitivity = if (sensitivityUiState.dialogText.isNotEmpty()) ({ showSensitivityDialog = true }) else null,
+            activity = exerciseModeUiState,
+            onToggleActivity = chipsViewModel::toggleExerciseMode
+        )
+    }
     if (showStatusLights) StatusLightsSheet(statusLightsDef, onDismiss = { showStatusLights = false })
     if (showSensitivityDialog) {
         OkCancelDialog(

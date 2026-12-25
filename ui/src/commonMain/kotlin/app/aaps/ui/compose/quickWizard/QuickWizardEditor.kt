@@ -39,6 +39,7 @@ import app.aaps.core.ui.compose.TimeRangePicker
 import app.aaps.core.ui.compose.icons.IcBolus
 import app.aaps.core.ui.compose.icons.IcCarbs
 import app.aaps.core.ui.compose.icons.IcQuickwizard
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.quickWizard.viewmodels.TrendOption
@@ -165,6 +166,7 @@ fun QuickWizardEditor(
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             QuickWizardMode.entries.forEach { m ->
                 SegmentedButton(
+                    colors = inkSegmentColors(),
                     selected = mode == m,
                     onClick = { onModeChange(m) },
                     shape = SegmentedButtonDefaults.itemShape(index = m.ordinal, count = QuickWizardMode.entries.size),
