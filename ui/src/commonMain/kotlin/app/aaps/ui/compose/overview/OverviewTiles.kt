@@ -74,6 +74,7 @@ import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.navigation.color
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.core.ui.compose.warningContainerColor
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.overview.chips.BasalUiState
@@ -213,7 +214,7 @@ private enum class TileLook { NORMAL, WARNING, ALARM, TARGET }
 @Composable
 private fun TileLook.container(): Color = when (this) {
     TileLook.NORMAL  -> MaterialTheme.colorScheme.surfaceContainerHigh
-    TileLook.WARNING -> AapsTheme.glucoseFieldColors.high.container.copy(alpha = WARNING_TINT_ALPHA).compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)
+    TileLook.WARNING -> warningContainerColor()
     TileLook.ALARM   -> MaterialTheme.colorScheme.errorContainer
     TileLook.TARGET  -> ElementType.TEMP_TARGET_MANAGEMENT.color().copy(alpha = TARGET_TINT_ALPHA).compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)
 }
@@ -563,7 +564,6 @@ private val NUMBER_WITH_UNIT = Regex("([≈<>]? ?[-−+]?[0-9][0-9.,]*(?:\\s?[-�
 
 /** The unit beside a number, as a share of its size */
 private const val UNIT_SHARE = 0.75f
-private const val WARNING_TINT_ALPHA = 0.50f
 private const val TARGET_TINT_ALPHA = 0.20f
 
 /** From this system font on the tiles are a list */

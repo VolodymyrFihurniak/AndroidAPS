@@ -140,10 +140,16 @@ fun NoticeCard(
     modifier: Modifier = Modifier,
     text: String? = null,
     strong: Boolean = false,
+    /** Something to know before trusting what stands below, but nothing is wrong */
+    warning: Boolean = false,
     action: (@Composable () -> Unit)? = null
 ) {
     Surface(
-        color = if (strong) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainer,
+        color = when {
+            strong  -> MaterialTheme.colorScheme.errorContainer
+            warning -> warningContainerColor()
+            else    -> MaterialTheme.colorScheme.surfaceContainer
+        },
         contentColor = if (strong) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurface,
         shape = GROUP_SHAPE,
         modifier = modifier

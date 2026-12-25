@@ -49,6 +49,7 @@ import app.aaps.core.ui.compose.icons.IcTbrHigh
 import app.aaps.core.ui.compose.icons.IcTbrLow
 import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.core.ui.compose.warningContainerColor
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.overview.chips.BolusRecommendationInput
 import kotlin.math.abs
@@ -73,7 +74,6 @@ private const val DEFAULT_MINUTES_INDEX = 1
 private const val MAX_TYPED_LENGTH = 7
 
 /** The fill behind the advice when it warns */
-private const val WARNING_ALPHA = 0.16f
 
 /** The weaker lines of the advice */
 private const val SECONDARY_ALPHA = 0.8f
@@ -259,7 +259,7 @@ private fun AdviceBox(advice: BasalAdvice, facts: BasalAdviceFacts, minutes: Int
     val warns = kind == BasalAdviceKind.LOW || kind == BasalAdviceKind.HOLD
     val color = when {
         quiet -> Color.Transparent
-        warns -> AapsTheme.generalColors.statusWarning.copy(alpha = WARNING_ALPHA)
+        warns -> warningContainerColor()
         else  -> MaterialTheme.colorScheme.primaryContainer
     }
     val content = if (quiet || warns) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onPrimaryContainer

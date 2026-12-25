@@ -90,6 +90,8 @@ import app.aaps.ui.compose.history.HistoryScreen
 import app.aaps.ui.compose.insulinDialog.InsulinDialogScreen
 import app.aaps.ui.compose.insulinManagement.InsulinManagementScreen
 import app.aaps.ui.compose.insulinManagement.InsulinManagementViewModel
+import app.aaps.ui.compose.main.MainPlace
+import app.aaps.ui.compose.main.PlaceBar
 import app.aaps.ui.compose.maintenance.ImportSettingsScreen
 import app.aaps.ui.compose.maintenance.ImportSource
 import app.aaps.ui.compose.maintenance.ImportViewModel
@@ -134,6 +136,11 @@ fun NavHostController.safePopBackStack() {
     if (currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) {
         popBackStack()
     }
+}
+
+/** autoISF build: back to the home screen, however many screens lie over it */
+private fun NavHostController.safePopToMain() {
+    if (currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) popBackStack(AppRoute.Main.route, inclusive = false)
 }
 
 /**
@@ -527,17 +534,32 @@ fun NavGraphBuilder.appNavGraph(
         )
     }
 
+    // autoISF build: the log and the statistics are places of the bottom bar, so the bar stays under them. The other place
+    // opens from the home screen, so Back never goes through a row of them.
+    val placeBar: @Composable (MainPlace) -> Unit = { place ->
+        PlaceBar(
+            place = place,
+            toHome = { navController.safePopToMain() },
+            onNavigate = { request ->
+                navController.safePopToMain()
+                onNavigationRequest(request, navController)
+            }
+        )
+    }
+
     composable(AppRoute.Treatments.route) {
         TreatmentsScreen(
             viewModel = treatmentsViewModel,
-            onNavigateBack = { navController.safePopBackStack() }
+            onNavigateBack = { navController.safePopBackStack() },
+            bottomBar = { placeBar(MainPlace.LOG) }
         )
     }
 
     composable(AppRoute.Stats.route) {
         StatsScreen(
             viewModel = statsViewModel,
-            onNavigateBack = { navController.safePopBackStack() }
+            onNavigateBack = { navController.safePopBackStack() },
+            bottomBar = { placeBar(MainPlace.STATISTICS) }
         )
     }
 

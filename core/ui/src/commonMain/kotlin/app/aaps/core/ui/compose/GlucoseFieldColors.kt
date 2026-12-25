@@ -1,8 +1,11 @@
 package app.aaps.core.ui.compose
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 
 /** autoISF build: a surface in one full colour, and what is written on it. The contrast is at least 5:1 in every pair. */
 @Immutable
@@ -41,5 +44,11 @@ internal val DarkGlucoseFieldColors = GlucoseFieldColors(
     noSignal = FieldColor(Color(0xFF1D2426), Color(0xFFEEF3F3)),
     hatch = Color(0xFF2F393C)
 )
+
+/** autoISF build: the ground of a tile or a card that warns. One yellow on every page, the one of the board but softer. */
+@Composable
+fun warningContainerColor(): Color = AapsTheme.glucoseFieldColors.high.container.copy(alpha = WARNING_TINT_ALPHA).compositeOver(MaterialTheme.colorScheme.surfaceContainer)
+
+private const val WARNING_TINT_ALPHA = 0.50f
 
 internal val LocalGlucoseFieldColors = compositionLocalOf { LightGlucoseFieldColors }

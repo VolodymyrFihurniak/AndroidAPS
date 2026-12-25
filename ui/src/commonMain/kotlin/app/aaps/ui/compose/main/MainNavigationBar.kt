@@ -42,7 +42,8 @@ import app.aaps.ui.compose.overview.FitText
  * so the same spot opened something else from day to day, and there was no button that leads home. What is urgent is
  * now said in words under the glucose board, see `AttentionList`.
  *
- * Home and Manage are pages of the same screen, so the bar stays and marks the one that is open.
+ * It stays on all four pages and marks the one that is open. The log and the statistics are screens of their own, they
+ * have it from [PlaceBar].
  *
  * Every label has one line and one size. The bar does not follow a big system font, five buttons do not fit then, and
  * a label that is still too long gets smaller (`FitText`) instead of breaking in the middle of a word.
@@ -59,8 +60,8 @@ fun MainNavigationBar(
     /** The "+" button in the middle of the bar, which opens the treatments sheet. Null leaves it out. */
     onTreatmentClick: (() -> Unit)? = null,
     onNavigate: (NavigationRequest) -> Unit = {},
-    /** The Manage page is open, else the home page is */
-    manageSelected: Boolean = false,
+    /** The page that is open. Its button does nothing, except Home, which closes the search as well. */
+    place: MainPlace = MainPlace.HOME,
     /** The user has shortcuts. They are behind the "+", so it stays for a role with no treatments. */
     hasShortcuts: Boolean = false
 ) {
@@ -95,14 +96,15 @@ fun MainNavigationBar(
                 label = stringResource(UiStrings.nav_home),
                 onClick = onHomeClick,
                 colors = navColors,
-                selected = !manageSelected
+                selected = place == MainPlace.HOME
             )
             // 2. The treatment log. It needs a profile.
             BarItem(
                 icon = ElementType.TREATMENTS.icon(),
                 label = stringResource(UiStrings.nav_treatments_log),
-                onClick = { onNavigate(NavigationRequest.Element(ElementType.TREATMENTS)) },
+                onClick = { if (place != MainPlace.LOG) onNavigate(NavigationRequest.Element(ElementType.TREATMENTS)) },
                 colors = navColors,
+                selected = place == MainPlace.LOG,
                 enabled = treatmentsHistoryEnabled
             )
             // 3. The "+" opens the treatments sheet. It is always in the middle.
@@ -137,8 +139,9 @@ fun MainNavigationBar(
             BarItem(
                 icon = ElementType.STATISTICS.icon(),
                 label = stringResource(CoreUiStrings.statistics),
-                onClick = { onNavigate(NavigationRequest.Element(ElementType.STATISTICS)) },
-                colors = navColors
+                onClick = { if (place != MainPlace.STATISTICS) onNavigate(NavigationRequest.Element(ElementType.STATISTICS)) },
+                colors = navColors,
+                selected = place == MainPlace.STATISTICS
             )
             // 5. Manage, the menu of the app
             BarItem(
@@ -146,7 +149,7 @@ fun MainNavigationBar(
                 label = stringResource(CoreUiStrings.manage),
                 onClick = onManageClick,
                 colors = navColors,
-                selected = manageSelected
+                selected = place == MainPlace.MANAGE
             )
         }
     }

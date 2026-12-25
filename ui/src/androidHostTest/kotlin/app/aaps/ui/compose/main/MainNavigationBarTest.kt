@@ -59,14 +59,14 @@ class MainNavigationBarTest {
 
     /** The bar with the "+", as the home screen builds it */
     @Composable
-    private fun Bar(treatmentsHistoryEnabled: Boolean = true, manageSelected: Boolean = false, onHomeClick: () -> Unit = {}, onManageClick: () -> Unit = {}, onNavigate: (NavigationRequest) -> Unit = {}) =
+    private fun Bar(treatmentsHistoryEnabled: Boolean = true, place: MainPlace = MainPlace.HOME, onHomeClick: () -> Unit = {}, onManageClick: () -> Unit = {}, onNavigate: (NavigationRequest) -> Unit = {}) =
         MainNavigationBar(
             onHomeClick = onHomeClick,
             onManageClick = onManageClick,
             onTreatmentClick = {},
             onNavigate = onNavigate,
             treatmentsHistoryEnabled = treatmentsHistoryEnabled,
-            manageSelected = manageSelected
+            place = place
         )
 
     private fun show(bar: @Composable () -> Unit) {
@@ -77,7 +77,7 @@ class MainNavigationBarTest {
     fun theFivePlacesNeverMoveAndThePlusIsInTheMiddle() {
         val states: List<@Composable () -> Unit> = listOf(
             { Bar() },
-            { Bar(manageSelected = true) },
+            { Bar(place = MainPlace.MANAGE) },
             { Bar(treatmentsHistoryEnabled = false) }
         )
         show {
@@ -115,6 +115,29 @@ class MainNavigationBarTest {
     }
 
     @Test
+    fun theBarStaysUnderTheLogAndLeavesWordForTheHomeScreen() {
+        var home = 0
+        val opened = mutableListOf<String>()
+        show { PlaceBar(MainPlace.LOG, toHome = { home++ }, onNavigate = { opened += (it as NavigationRequest.Element).type.name }) }
+
+        compose.onNode(hasText("Home")).assertIsNotSelected()
+        val buttons = compose.onAllNodes(hasClickAction())
+        // The page that is open does nothing
+        buttons[1].assertIsSelected().performClick()
+        assertEquals(0, home)
+
+        buttons[3].performClick()
+        assertEquals(listOf(ElementType.STATISTICS.name), opened)
+
+        for ((button, asked) in listOf(0 to MainPlace.HOME.name, 2 to MainPlaces.ADD, 4 to MainPlace.MANAGE.name)) {
+            buttons[button].performClick()
+            assertEquals(asked, MainPlaces.asked)
+        }
+        assertEquals(3, home)
+        MainPlaces.asked = null
+    }
+
+    @Test
     fun thePlusStaysForShortcutsOnAClientThatIsNotPaired() {
         // Without shortcuts there is nothing behind the "+" for it, with them it is the way to them
         show {
@@ -133,7 +156,7 @@ class MainNavigationBarTest {
         show {
             Column {
                 Box(Modifier.testTag("home")) { Bar() }
-                Box(Modifier.testTag("manage")) { Bar(manageSelected = true) }
+                Box(Modifier.testTag("manage")) { Bar(place = MainPlace.MANAGE) }
             }
         }
 

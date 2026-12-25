@@ -333,6 +333,8 @@
     <string name="tdd_carbs">Вуглеводів %1$s на добу</string>
     <string name="stats_load_failed">Не вдалося завантажити дані глюкози.</string>
     <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Середня ГК, %1$s</string>
+    <string name="stats_variation">Коливання (CV)</string>
+    <string name="stats_variation_goal">мета до 36%</string>
     <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
     <string name="stats_insulin_per_day">Інсулін на добу</string>
     <string name="stats_insulin_average" comment="%1$s=average insulin a day with its unit, for example 36.80 U. %2$d=number of days that have data">У середньому %1$s, днів із даними: %2$d</string>

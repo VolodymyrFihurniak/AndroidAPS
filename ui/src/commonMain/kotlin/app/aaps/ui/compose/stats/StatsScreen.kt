@@ -60,7 +60,9 @@ import app.aaps.ui.compose.stats.viewmodels.StatsViewModel
 @Composable
 fun StatsScreen(
     viewModel: StatsViewModel,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    /** autoISF build: the bar of the home screen, under the first page */
+    bottomBar: @Composable () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -90,7 +92,8 @@ fun StatsScreen(
                     }
                 }
             )
-        }
+        },
+        bottomBar = { if (detail == null) bottomBar() }
     ) { paddingValues ->
         Box(
             modifier = Modifier

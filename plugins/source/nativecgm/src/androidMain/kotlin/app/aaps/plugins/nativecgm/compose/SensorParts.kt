@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -34,6 +33,7 @@ import app.aaps.core.data.time.T
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.GROUP_SHAPE
+import app.aaps.core.ui.compose.warningContainerColor
 import app.aaps.plugins.nativecgm.R
 
 /** What a card says at a glance. Only a warning and an error have a colour, as on every other page. */
@@ -43,7 +43,7 @@ internal enum class Tone { PLAIN, INFO, WARNING, BAD }
 internal fun Tone.container(): Color = when (this) {
     Tone.PLAIN,
     Tone.INFO    -> MaterialTheme.colorScheme.surfaceContainer
-    Tone.WARNING -> AapsTheme.generalColors.statusWarning.copy(alpha = WARNING_ALPHA).compositeOver(MaterialTheme.colorScheme.surfaceContainer)
+    Tone.WARNING -> warningContainerColor()
     Tone.BAD     -> MaterialTheme.colorScheme.errorContainer
 }
 
@@ -147,7 +147,6 @@ internal fun durationText(ms: Long): String {
 /** A time that is left, rounded up: "0 min left" would be wrong until it is over. */
 internal fun leftMs(untilMs: Long, now: Long): Long = (untilMs - now).let { if (it <= 0) 0 else it + T.mins(1).msecs() - 1 }
 
-private const val WARNING_ALPHA = 0.18f
 private val CARD_PADDING = 14.dp
 private val STATE_ICON = 34.dp
 private val BUTTON_HEIGHT = 48.dp

@@ -26,6 +26,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -177,6 +178,23 @@ fun MainScreen(
     val automationState by scenesViewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = LocalSnackbarHostState.current
 
+    fun openAddSheet() {
+        treatmentViewModel.refreshState()
+        manageViewModel.refreshState()
+        scenesViewModel.refreshState()
+        showTreatmentSheet = true
+    }
+
+    // autoISF build: a button of the bar was pressed under the log or the statistics, see [MainPlaces]
+    LaunchedEffect(MainPlaces.asked) {
+        val asked = MainPlaces.asked ?: return@LaunchedEffect
+        MainPlaces.asked = null
+        onSearchActiveChange(false)
+        manageOpen = asked == MainPlace.MANAGE.name
+        if (manageOpen) manageViewModel.refreshState()
+        if (asked == MainPlaces.ADD) openAddSheet()
+    }
+
     // autoISF build: Back leaves the Manage page, after it has closed an open search
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),
@@ -234,6 +252,11 @@ fun MainScreen(
             val masterReachable by mainViewModel.masterReachable.collectAsStateWithLifecycle()
             // Stable pairing signal — hides the mutating nav buttons on an unpaired client.
             val masterOrPairedClient by mainViewModel.masterOrPairedClient.collectAsStateWithLifecycle()
+            SideEffect {
+                MainPlaces.paired = masterOrPairedClient
+                MainPlaces.hasShortcuts = quickLaunchItems.isNotEmpty()
+                MainPlaces.hasLog = uiState.isProfileLoaded
+            }
             // (Probe-while-offline is now global — see ComposeMainActivity. This screen still reads
             // masterReachable for its own gating.)
             Box(modifier = Modifier.fillMaxSize()) {
@@ -460,17 +483,12 @@ fun MainScreen(
                             if (!manageOpen) manageViewModel.refreshState()
                             manageOpen = true
                         },
-                        manageSelected = manageOpen,
+                        place = if (manageOpen) MainPlace.MANAGE else MainPlace.HOME,
                         hasShortcuts = quickLaunchItems.isNotEmpty(),
                         masterOrPairedClient = masterOrPairedClient,
                         treatmentsHistoryEnabled = uiState.isProfileLoaded,
                         // autoISF build: the "+" in the middle of the bar opens the treatments sheet
-                        onTreatmentClick = {
-                            treatmentViewModel.refreshState()
-                            manageViewModel.refreshState()
-                            scenesViewModel.refreshState()
-                            showTreatmentSheet = true
-                        },
+                        onTreatmentClick = ::openAddSheet,
                         onNavigate = onNavigate,
                         modifier = Modifier.onSizeChanged {
                             if (it.height > 0 && it.height != bottomBarHeightPx) bottomBarHeightPx = it.height

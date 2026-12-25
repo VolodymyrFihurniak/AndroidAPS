@@ -240,18 +240,18 @@ private fun ModeTiles(state: LoopSheetState, commandsAllowed: Boolean, onMode: (
 
 private val TILE_MODES = listOf(RM.Mode.CLOSED_LOOP, RM.Mode.OPEN_LOOP, RM.Mode.CLOSED_LOOP_LGS, RM.Mode.DISABLED_LOOP)
 
-/** One mode: its icon (in the colour of the mode when it is in effect, and always for "off") and its short name. */
+/** One mode: its icon ("off" always in its colour) and its short name. The one in effect is drawn in ink, like every choice. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ModeTile(mode: RM.Mode, selected: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val content = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
-    val iconTint = if (selected || mode == RM.Mode.DISABLED_LOOP) mode.toColor() else content
+    val content = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+    val iconTint = if (!selected && mode == RM.Mode.DISABLED_LOOP) mode.toColor() else content
     Surface(
         selected = selected,
         onClick = onClick,
         enabled = enabled,
         shape = MaterialTheme.shapes.medium,
-        color = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+        color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
         contentColor = content,
         border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier

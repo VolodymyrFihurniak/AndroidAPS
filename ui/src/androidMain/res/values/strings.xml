@@ -354,6 +354,8 @@
     <string name="tdd_carbs" comment="%1$s=carbs with unit">Carbs %1$s a day</string>
     <string name="stats_load_failed">Could not load glucose data.</string>
     <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Mean glucose, %1$s</string>
+    <string name="stats_variation" comment="Coefficient of variation: how much the glucose swings around its mean">Variation (CV)</string>
+    <string name="stats_variation_goal">goal up to 36%</string>
     <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
     <string name="stats_insulin_per_day">Insulin per day</string>
     <string name="stats_insulin_average" comment="%1$s=average insulin a day with its unit, for example 36.80 U. %2$d=number of days that have data">Average %1$s, days with data: %2$d</string>

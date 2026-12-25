@@ -78,11 +78,15 @@ internal fun StatsOverview(
             NoticeCard(
                 icon = Icons.Default.Info,
                 title = stringResource(UiStrings.stats_coverage, data.availableDays.roundToInt().coerceAtLeast(1), state.periodDays),
-                text = stringResource(UiStrings.stats_coverage_detail)
+                text = stringResource(UiStrings.stats_coverage_detail),
+                warning = true
             )
         }
         TimeInRangeCard(state, onOpen, onRetry)
-        state.periodGlucose?.takeIf { it.readingCount > 0 }?.let { MeanAndGmi(it) }
+        state.periodGlucose?.takeIf { it.readingCount > 0 }?.let {
+            MeanAndGmi(it)
+            Variation(it)
+        }
         InsulinCard(state, onOpen)
         OverviewCard {
             PageLink(stringResource(UiStrings.stats_link_agp)) { onOpen(StatsDetail.GLUCOSE) }
@@ -243,6 +247,15 @@ private fun MeanAndGmi(data: AgpStatsData) {
         )
     }
 }
+
+/** autoISF build: how much the glucose swings around its mean. The goal of 36 % is the one of the time in range consensus. */
+@Composable
+private fun Variation(data: AgpStatsData) = NumberCard(
+    name = stringResource(UiStrings.stats_variation),
+    value = stringResource(UiStrings.agp_percent, data.coefficientOfVariation),
+    second = stringResource(UiStrings.stats_variation_goal),
+    modifier = Modifier.fillMaxWidth()
+)
 
 @Composable
 private fun NumberCard(name: String, value: String, modifier: Modifier = Modifier, second: String? = null) {

@@ -66,7 +66,7 @@ class BottomChromeScreenshotTest {
         onManageClick = {},
         onTreatmentClick = {},
         treatmentsHistoryEnabled = history,
-        manageSelected = manage,
+        place = if (manage) MainPlace.MANAGE else MainPlace.HOME,
         modifier = Modifier.fillMaxWidth()
     )
 

@@ -32,11 +32,13 @@ import app.aaps.ui.compose.treatments.viewmodels.TreatmentsViewModel
  *
  * @param viewModel ViewModel containing all dependencies and child ViewModels
  * @param onNavigateBack Callback when back navigation is requested
+ * @param bottomBar autoISF build: the bar of the home screen, it stays under this page
  */
 @Composable
 fun TreatmentsScreen(
     viewModel: TreatmentsViewModel,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    bottomBar: @Composable () -> Unit = {}
 ) {
     val showExtendedBolus = viewModel.showExtendedBolusTab()
     val filters = remember(showExtendedBolus) { JournalFilter.entries.filter { it != JournalFilter.EXTENDED || showExtendedBolus } }
@@ -77,7 +79,8 @@ fun TreatmentsScreen(
                 navigationIcon = { activeToolbar.navigationIcon() },
                 actions = { activeToolbar.actions(this) }
             )
-        }
+        },
+        bottomBar = bottomBar
     ) { paddingValues ->
         Column(
             modifier = Modifier

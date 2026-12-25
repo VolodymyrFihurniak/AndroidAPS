@@ -581,6 +581,7 @@ limit or PIN is changed, and every confirmation stays.
 - **The glucose stays in sight** in every dialog and sheet that gives insulin or carbs.
 - **What needs you** (a request of the loop, a problem of the glucose source, permissions, a pump that is not set up) stands
   in words under the board, all of it at once. The bottom bar never changes: *Home*, *Log*, *+*, *Statistics*, *Manage*.
+  It stays under the log and the statistics too.
 - **Notifications** are in two groups: what needs an act, and what is good to know.
 - **Settings** have a page of their own for each heading, a search over all of them, and the limits beside the values. A
   warning says when the alarm for lost glucose is off.
