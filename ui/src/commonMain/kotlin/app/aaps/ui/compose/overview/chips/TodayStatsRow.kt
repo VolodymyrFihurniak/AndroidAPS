@@ -94,7 +94,7 @@ private fun StatCard(title: String, value: String, fraction: Float, color: Color
             verticalArrangement = Arrangement.spacedBy(AapsSpacing.small),
             modifier = Modifier.padding(AapsSpacing.large)
         ) {
-            Text(text = title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            FitText(text = title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             // The unit goes on its own line when there is no room for it. In a row it was cut to "mm" with a big font.
             FlowRow(itemVerticalAlignment = Alignment.Bottom) {
                 Text(text = value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)

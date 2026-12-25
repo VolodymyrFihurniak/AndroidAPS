@@ -1,17 +1,26 @@
 package app.aaps.ui.compose.notificationsSheet
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import app.aaps.core.interfaces.notifications.NotificationLevel
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.stringResource
@@ -34,18 +43,26 @@ fun NotificationBell(
     val spoken = stringResource(UiStrings.a11y_notifications, notificationCount)
     val urgency = highestLevel?.toDescription()?.let { stringResource(it) }
 
-    IconButton(
-        onClick = onClick,
-        modifier = if (urgency != null) modifier.semantics { stateDescription = urgency } else modifier
+    // Not an IconButton: that one cuts its content to a circle, and the badge of a two digit count or with a big font
+    // lost its edge, and part of the number.
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = (if (urgency != null) modifier.semantics { stateDescription = urgency } else modifier)
+            .size(BELL_SIZE)
+            .clickable(interactionSource = null, indication = ripple(bounded = false, radius = BELL_SIZE / 2), role = Role.Button, onClick = onClick)
     ) {
+        val density = LocalDensity.current
         BadgedBox(
             badge = {
-                Badge(
-                    containerColor = highestLevel?.toColor() ?: AapsTheme.generalColors.notificationInfo,
-                    contentColor = AapsTheme.generalColors.onNotification
-                ) {
-                    // The count is part of the spoken name below.
-                    Text(text = notificationCount.toString(), modifier = Modifier.clearAndSetSemantics { })
+                // The number does not follow the biggest system fonts, else the badge covers the bell
+                CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(MAX_BADGE_FONT_SCALE))) {
+                    Badge(
+                        containerColor = highestLevel?.toColor() ?: AapsTheme.generalColors.notificationInfo,
+                        contentColor = AapsTheme.generalColors.onNotification
+                    ) {
+                        // The count is part of the spoken name below.
+                        Text(text = notificationCount.toString(), modifier = Modifier.clearAndSetSemantics { })
+                    }
                 }
             }
         ) {
@@ -56,3 +73,6 @@ fun NotificationBell(
         }
     }
 }
+
+private val BELL_SIZE = 48.dp
+private const val MAX_BADGE_FONT_SCALE = 1.3f
