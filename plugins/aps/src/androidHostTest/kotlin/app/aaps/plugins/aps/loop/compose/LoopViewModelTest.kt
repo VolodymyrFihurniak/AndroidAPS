@@ -7,7 +7,7 @@ import app.aaps.core.interfaces.rx.bus.RxBus
 import app.aaps.core.interfaces.rx.events.EventLoopUpdateGui
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.keys.interfaces.Preferences
-import app.aaps.core.ui.R
+import app.aaps.plugins.aps.ApsStrings
 import app.aaps.plugins.aps.loop.events.EventLoopSetLastRunGui
 import app.aaps.shared.tests.stubTextRefResolution
 import com.google.common.truth.Truth.assertThat
@@ -18,6 +18,7 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.whenever
 
 internal class LoopViewModelTest {
@@ -49,20 +50,20 @@ internal class LoopViewModelTest {
         LoopViewModel(loop, rxBus, rh, dateUtil, aapsLogger, preferences, CoroutineScope(Dispatchers.Unconfined))
 
     @Test
-    fun uiState_showsNotAvailable_whenNoLastRun() {
+    fun uiState_saysWhy_whenNoLastRun() {
         whenever(loop.lastRun).thenReturn(null)
-        whenever(rh.gs(R.string.not_available_full)).thenReturn("N/A")
+        doReturn("No run yet").whenever(rh).gs(ApsStrings.loop_no_run_yet)
 
         val sut = viewModel()
 
-        assertThat(sut.uiState.value.statusMessage).isEqualTo("N/A")
+        assertThat(sut.uiState.value.statusMessage).isEqualTo("No run yet")
         assertThat(sut.uiState.value.lastRun).isEmpty()
     }
 
     @Test
     fun onRefresh_setsRefreshingState() {
         whenever(loop.lastRun).thenReturn(null)
-        whenever(rh.gs(R.string.not_available_full)).thenReturn("N/A")
+        doReturn("No run yet").whenever(rh).gs(ApsStrings.loop_no_run_yet)
 
         val sut = viewModel()
         sut.onRefresh()

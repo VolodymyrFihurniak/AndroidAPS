@@ -11,9 +11,8 @@ import app.aaps.core.interfaces.rx.bus.RxBus
 import app.aaps.core.interfaces.rx.events.EventLoopUpdateGui
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.keys.interfaces.Preferences
-import app.aaps.core.ui.R
+import app.aaps.plugins.aps.ApsStrings
 import app.aaps.plugins.aps.loop.events.EventLoopSetLastRunGui
-import app.aaps.shared.tests.stubTextRefResolution
 import kotlinx.coroutines.flow.emptyFlow
 import org.junit.Rule
 import org.junit.Test
@@ -37,16 +36,13 @@ class LoopComposeContentTest {
     val compose = createComposeRule()
 
     @Test
-    fun render_showsNotAvailable_whenNoLastRun() {
+    fun render_saysWhy_whenNoLastRun() {
         val loop = mock<Loop> { whenever(it.lastRun).thenReturn(null) }
         val rxBus = mock<RxBus> {
             whenever(it.toFlow(EventLoopUpdateGui::class)).thenReturn(emptyFlow())
             whenever(it.toFlow(EventLoopSetLastRunGui::class)).thenReturn(emptyFlow())
         }
-        val rh = mock<ResourceHelper> { whenever(it.gs(R.string.not_available_full)).thenReturn("N/A") }
-        // The view model names its strings instead of numbering them, so the mock has to answer the
-        // TextRef form. This routes it back to the gs(Int) stub above.
-        stubTextRefResolution(rh)
+        val rh = mock<ResourceHelper> { whenever(it.gs(ApsStrings.loop_no_run_yet)).thenReturn("No run yet") }
         val content = LoopComposeContent(
             loop = loop,
             rxBus = rxBus,
@@ -63,6 +59,6 @@ class LoopComposeContentTest {
         }
         compose.waitForIdle()
 
-        compose.onNodeWithText("N/A").assertIsDisplayed()
+        compose.onNodeWithText("No run yet").assertIsDisplayed()
     }
 }

@@ -9,10 +9,16 @@ import app.aaps.plugins.automation.triggers.TriggerIob
 import app.aaps.plugins.automation.triggers.TriggerRecurringTime
 import app.aaps.plugins.automation.triggers.TriggerTestBase
 import com.google.common.truth.Truth.assertThat
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.kotlin.whenever
 
 /** autoISF build: a rule has to say in words exactly what it does, so nobody has to open it to know. */
 class RuleInWordsTest : TriggerTestBase() {
+
+    @BeforeEach fun units() {
+        whenever(profileFunction.getUnits()).thenReturn(GlucoseUnit.MMOL)
+    }
 
     private val low: Trigger get() = TriggerBg(triggerDeps).setUnits(GlucoseUnit.MMOL).setValue(4.0).comparator(Comparator.Compare.IS_LESSER)
     private val iob: Trigger get() = TriggerIob(triggerDeps).setValue(1.5).comparator(Comparator.Compare.IS_GREATER)

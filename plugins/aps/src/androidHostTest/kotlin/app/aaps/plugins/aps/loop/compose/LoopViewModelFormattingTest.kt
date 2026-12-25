@@ -298,7 +298,7 @@ internal class LoopViewModelFormattingTest {
         whenever(loop.lastRun).thenReturn(null)
 
         val sut = viewModel()
-        assertThat(sut.uiState.value.statusMessage).isEqualTo("Not available")
+        assertThat(sut.uiState.value.statusMessage).isEqualTo("No run yet")
 
         whenever(loop.lastRun).thenReturn(lastRunWith())
         updateGuiFlow.emit(EventLoopUpdateGui())
@@ -326,7 +326,7 @@ internal class LoopViewModelFormattingTest {
             app.aaps.core.ui.R.string.duration to ("duration" to "Duration"),
             app.aaps.core.ui.R.string.percent to ("percent" to "Percent"),
             app.aaps.core.ui.R.string.absolute to ("absolute" to "Absolute"),
-            app.aaps.core.ui.R.string.not_available_full to ("not_available_full" to "Not available"),
+            app.aaps.plugins.aps.R.string.loop_no_run_yet to ("loop_no_run_yet" to "No run yet"),
             app.aaps.core.interfaces.R.string.confirmation_line to ("confirmation_line" to "%1\$s: %2\$s"),
             app.aaps.core.interfaces.R.string.format_insulin_units to ("format_insulin_units" to "%1\$.2f U"),
             app.aaps.core.ui.R.string.format_mins to ("format_mins" to "%1\$d min"),

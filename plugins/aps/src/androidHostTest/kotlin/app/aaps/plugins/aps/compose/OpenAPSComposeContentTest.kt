@@ -8,7 +8,7 @@ import app.aaps.core.interfaces.aps.APS
 import app.aaps.core.interfaces.resources.ResourceHelper
 import app.aaps.core.interfaces.rx.bus.RxBus
 import app.aaps.core.interfaces.utils.DateUtil
-import app.aaps.core.ui.CoreUiStrings
+import app.aaps.plugins.aps.ApsStrings
 import app.aaps.plugins.aps.events.EventOpenAPSUpdateGui
 import app.aaps.plugins.aps.events.EventResetOpenAPSGui
 import kotlinx.coroutines.flow.emptyFlow
@@ -34,13 +34,13 @@ class OpenAPSComposeContentTest {
     val compose = createComposeRule()
 
     @Test
-    fun render_showsNotAvailable_whenNoApsResult() {
+    fun render_saysWhy_whenNoApsResult() {
         val apsPlugin = mock<APS> { whenever(it.lastAPSResult).thenReturn(null) }
         val rxBus = mock<RxBus> {
             whenever(it.toFlow(EventOpenAPSUpdateGui::class)).thenReturn(emptyFlow())
             whenever(it.toFlow(EventResetOpenAPSGui::class)).thenReturn(emptyFlow())
         }
-        val rh = mock<ResourceHelper> { whenever(it.gs(CoreUiStrings.not_available_full)).thenReturn("N/A") }
+        val rh = mock<ResourceHelper> { whenever(it.gs(ApsStrings.aps_no_run_yet)).thenReturn("No run yet") }
         val content = OpenAPSComposeContent(apsPlugin, rxBus, rh, mock<DateUtil>())
 
         compose.setContent {
@@ -50,6 +50,6 @@ class OpenAPSComposeContentTest {
         }
         compose.waitForIdle()
 
-        compose.onNodeWithText("N/A").assertIsDisplayed()
+        compose.onNodeWithText("No run yet").assertIsDisplayed()
     }
 }

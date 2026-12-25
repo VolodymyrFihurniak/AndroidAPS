@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       parts: ${{ steps.p.outputs.parts }}
+      walks: ${{ steps.p.outputs.walks }}
     steps:
       - id: p
         env:
@@ -32,6 +33,10 @@ jobs:
           [ -n "$P" ] || P="quick"
           P=$(printf '%s' "$P" | tr -cd 'a-z ')
           echo "parts= $P " >> "$GITHUB_OUTPUT"
+          # [walks: menu-light tiles-small] runs only these sections of the part walk
+          W=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[walks: \([a-z -]*\)\].*/\1/p' | head -1)
+          [ -n "$W" ] || W="menu-light manage-light treatments-light tiles-light settings-light config-light loop-light sizes-light tiles-small manage-small treatments-small settings-small"
+          echo "walks=$(printf '%s\n' $W | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
   tests:
     needs: plan
@@ -41,7 +46,7 @@ jobs:
       matrix:
         include:
           - { part: quick, name: quick, tasks: ":ui:testAndroidHostTest :core:ui:testAndroidHostTest" }
-          - { part: quick, name: quick-rest, tasks: ":core:objects:testAndroidHostTest :appshell:testAndroidHostTest :implementation:testAndroidHostTest :plugins:sync:testAndroidHostTest :plugins:automation:testAndroidHostTest :plugins:source:testAndroidHostTest :plugins:constraints:testAndroidHostTest :plugins:aps:testAndroidHostTest :plugins:configuration:testAndroidHostTest" }
+          - { part: quick, name: quick-rest, tasks: ":core:objects:testAndroidHostTest :appshell:testAndroidHostTest :implementation:testAndroidHostTest :plugins:sync:testAndroidHostTest :plugins:automation:testAndroidHostTest :plugins:source:testAndroidHostTest :plugins:source:nativecgm:testAndroidHostTest :plugins:constraints:testAndroidHostTest :plugins:aps:testAndroidHostTest :plugins:configuration:testAndroidHostTest" }
           - { part: quick, name: quick-app, tasks: ":app:compileFullReleaseKotlin :app:compileAapsclientReleaseKotlin" }
           - { part: unit, name: unit-android, tasks: "testFullDebugUnitTest testDebugUnitTest" }
           - { part: unit, name: unit-kmp, tasks: "testAndroidHostTest" }
@@ -104,7 +109,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
-          key: native-cgm-debug-keystore
+          key: mock-devices-debug-keystore
       - name: Build the test APK
         run: |
           mkdir -p ~/.gradle ~/.android out
@@ -112,25 +117,30 @@ jobs:
           [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           set +e
-          bash .github/native-cgm/gradle.sh :app:assembleFullRelease -PaapsSensorTest \
+          bash .github/native-cgm/gradle.sh :app:assembleFullRelease -PaapsTestApp \
             -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android \
             -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
           RC=$?
           grep -E "^e: |BUILD (SUCCESSFUL|FAILED)|What went wrong" -A3 build.log | head -200 > out/build.txt; tail -60 build.log >> out/build.txt
           if [ $RC = 0 ]; then
-            cp app/build/outputs/apk/full/release/*.apk aaps-sensor.apk
+            cp app/build/outputs/apk/full/release/*.apk aaps-design.apk
             BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-            { ls -l aaps-sensor.apk; sha256sum aaps-sensor.apk; "$BT/aapt2" dump badging aaps-sensor.apk | head -5; "$BT/apksigner" verify --print-certs aaps-sensor.apk | head -4; } > out/apk.txt 2>&1
-            split -b 45m -d aaps-sensor.apk out/aaps-sensor.apk.
+            { ls -l aaps-design.apk; sha256sum aaps-design.apk; "$BT/aapt2" dump badging aaps-design.apk | head -5; "$BT/apksigner" verify --print-certs aaps-design.apk | head -4; } > out/apk.txt 2>&1
+            split -b 45m -d aaps-design.apk out/aaps-design.apk.
           fi
           bash .github/native-cgm/push.sh apk
           exit $RC
       - uses: actions/upload-artifact@v4
-        with: { name: aaps-design-apk, path: aaps-sensor.apk, retention-days: 30 }
+        with: { name: aaps-design-apk, path: aaps-design.apk, retention-days: 30 }
 
   walk:
     needs: [plan, apk]
     if: ${{ always() && contains(needs.plan.outputs.parts, ' walk ') && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        walk: ${{ fromJson(needs.plan.outputs.walks) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -142,13 +152,13 @@ jobs:
             RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=aaps-design-apk&per_page=1" --jq '.artifacts[0].workflow_run.id')
           fi
           gh run download "$RUN" -n aaps-design-apk -R "$GITHUB_REPOSITORY"
-          sha256sum aaps-sensor.apk
+          sha256sum aaps-design.apk
       - name: Start the emulator
         run: bash .github/native-cgm/emulator.sh "system-images;android-35;google_apis;x86_64"
       - name: Walk through the screens
-        run: timeout 45m python3 .github/native-cgm/walk.py aaps-sensor.apk out
+        run: timeout 50m python3 .github/mock-devices/walk.py aaps-design.apk out ${{ matrix.walk }}
       - name: Push the pictures
         if: always()
         run: |
           mkdir -p out; tail -50 emulator.log > out/emulator-tail.txt || true
-          bash .github/native-cgm/push.sh walk
+          bash .github/native-cgm/push.sh walk-${{ matrix.walk }}

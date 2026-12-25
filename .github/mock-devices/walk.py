@@ -66,6 +66,7 @@ class Node:
         self.clickable = e.get("clickable") == "true"
         self.enabled = e.get("enabled") == "true"
         self.scrollable = e.get("scrollable") == "true"
+        self.selected = e.get("selected") == "true"
         self.b = tuple(map(int, re.findall(r"-?\d+", e.get("bounds", "[0,0][0,0]"))))
         self.kids = list(e)
         self.e = e
@@ -224,9 +225,23 @@ def launch():
 
 
 def on_main(nodes, lang=None):
-    """The main screen is the bottom bar with no Back arrow over it. The Manage page has one."""
-    s = STR[lang] if lang else {"statistics": L("statistics"), "back": L("back")}
-    return bool(match(nodes, s["statistics"]) and match(nodes, s["manage"] if lang else L("manage"))) and not match(nodes, s["back"])
+    """The main screen is the bottom bar with the first button chosen: the bar stays on the pages behind it."""
+    s = STR[lang] if lang else STR[LANG]
+    tabs = [n for n in nodes if n.selected and n.pkg == PKG and s["nav_home"].casefold() in n.label().casefold()]
+    return bool(tabs) and bool(match(nodes, s["manage"]))
+
+
+def confirm():
+    """Presses the button of a question. It says what it does now, so it is found by its place: the lowest, on the right."""
+    settle(4)
+    nodes = [n for n in tree() if n.pkg == PKG and n.clickable and n.enabled and n.label()]
+    if not nodes:
+        return False
+    low = max(n.center[1] for n in nodes)
+    n = max((n for n in nodes if low - n.center[1] < 40), key=lambda n: n.center[0])
+    log("confirm:", n.label())
+    tap_node(n)
+    return True
 
 
 def home():
@@ -237,6 +252,10 @@ def home():
             if not match(nodes, "Close sheet") and not match(nodes, "Закрити аркуш"):
                 return True
             back()
+            continue
+        tabs = match(nodes, L("nav_home"))
+        if tabs and match(nodes, L("manage")) and tabs[-1].center[1] > size()[1] * 0.8:
+            tap_node(tabs[-1])
             continue
         if nodes and not any(n.pkg == PKG for n in nodes):
             launch()
@@ -322,7 +341,7 @@ def setup():
         if match(nodes, "Next"):
             break
         time.sleep(1)
-    shot("wizard welcome")
+    shot_all("wizard welcome", 2)
     next_to("End User License Agreement")
     tap_node(scroll_find("I understand and agree"))
     next_to("Permissions")
@@ -341,15 +360,15 @@ def setup():
     next_to("Units")
     tap("mmol/L")
     next_to("Display Settings")
-    next_to("Communication")
-    next_to("Client control")
     next_to("Who is using this phone?")
-    next_to("Patient type")
-    tap("Adult")
-    next_to("Insulin")
     next_to("BG Source")
     pick(STR["en"]["test_sensor"])
     shot("wizard test sensor picked")
+    next_to("Communication")
+    next_to("Client control")
+    next_to("Patient type")
+    tap("Adult")
+    next_to("Insulin")
     next_to("Profile")
     for _ in range(4):
         tap("Profile", lowest=True)
@@ -387,11 +406,11 @@ def setup():
     next_to("Sensitivity detection")
     for _ in range(4):
         nodes = tree()
-        if match(nodes, "FINISH"):
+        if match(nodes, "Finish"):
             break
         tap("Next")
         time.sleep(1)
-    tap("FINISH")
+    tap("Finish")
     time.sleep(6)
     log("setup finished, main screen:", home())
 
@@ -660,28 +679,30 @@ def loop_check():
         tap(L("sheet_loop_short_closed"))
         settle()
         shot("петля закрити питання")
-        hits = match(tree(), "OK")
-        if hits:
-            tap_node(hits[0])
+        confirm()
         time.sleep(20)
         shot("петля після закриття")
         log("closed loop:", main_texts())
 
     def bolus():
-        tile(L("bolus_card"))
-        tap("+1")
+        home()
+        tap(L("add"), lowest=True)
+        settle()
+        tap(L("bolus_card"))
+        settle()
+        shot("болюс вікно")
+        tap("+1", contains=True)
         settle()
         shot("болюс обрано 1")
-        tap(L("sheet_give").replace("%1$s", ""), contains=True, lowest=True)
+        confirm()
         settle()
         shot("болюс підтвердження")
-        hits = match(tree(), "OK")
-        if hits:
-            tap_node(hits[0])
+        confirm()
         time.sleep(12)
         shot("болюс подається")
         time.sleep(15)
         log("after the bolus:", main_texts())
+        shot("після болюсу")
 
     def scenario(key):
         home()

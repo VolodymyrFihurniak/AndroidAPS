@@ -3,6 +3,7 @@ package app.aaps.plugins.aps.compose
 import app.aaps.core.interfaces.aps.APS
 import app.aaps.core.interfaces.rx.bus.RxBus
 import app.aaps.core.interfaces.utils.DateUtil
+import app.aaps.plugins.aps.ApsStringsValues
 import app.aaps.plugins.aps.events.EventOpenAPSUpdateGui
 import app.aaps.plugins.aps.events.EventResetOpenAPSGui
 import app.aaps.shared.tests.generatedTextResolver
@@ -41,15 +42,15 @@ internal class OpenAPSViewModelTest {
     // check, so it escaped this test and tripped "UncaughtExceptionsBeforeTest" in whatever runTest ran next
     // in the same fork. Real text cannot be null, so that whole hazard is gone.
     private fun viewModel() =
-        OpenAPSViewModel(apsPlugin, rxBus, generatedTextResolver(), dateUtil, CoroutineScope(Dispatchers.Unconfined))
+        OpenAPSViewModel(apsPlugin, rxBus, generatedTextResolver("aps" to ApsStringsValues::textOf), dateUtil, CoroutineScope(Dispatchers.Unconfined))
 
     @Test
-    fun uiState_showsNotAvailable_whenNoApsResult() {
+    fun uiState_saysWhy_whenNoApsResult() {
         whenever(apsPlugin.lastAPSResult).thenReturn(null)
 
         val sut = viewModel()
 
-        assertThat(sut.uiState.value.statusMessage).isEqualTo("Not available")
+        assertThat(sut.uiState.value.statusMessage).startsWith("Nothing has been calculated yet.")
         assertThat(sut.uiState.value.sections).isEmpty()
     }
 

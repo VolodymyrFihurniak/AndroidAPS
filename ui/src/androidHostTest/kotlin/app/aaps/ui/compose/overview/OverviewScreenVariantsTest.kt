@@ -4,8 +4,9 @@ import android.content.Context
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
@@ -71,6 +72,7 @@ class OverviewScreenVariantsTest {
     private lateinit var suppliesHeading: String
     private lateinit var sensorLabel: String
     private lateinit var pumpLabel: String
+    private lateinit var noGlucose: String
 
     private val clockText = OverviewViewModelFixture.CLOCK_TIME + OverviewViewModelFixture.CLOCK_AGO
 
@@ -81,8 +83,9 @@ class OverviewScreenVariantsTest {
         viewModels = OverviewViewModelFixture(screen)
         context = RuntimeEnvironment.getApplication()
         suppliesHeading = context.getString(app.aaps.ui.R.string.sheet_supplies)
-        sensorLabel = context.getString(app.aaps.core.ui.R.string.sensor_label)
-        pumpLabel = context.getString(app.aaps.core.ui.R.string.pump_management)
+        sensorLabel = context.getString(app.aaps.ui.R.string.device_sensor)
+        pumpLabel = context.getString(app.aaps.ui.R.string.device_pump)
+        noGlucose = context.getString(app.aaps.ui.R.string.board_no_data)
     }
 
     @After
@@ -105,7 +108,7 @@ class OverviewScreenVariantsTest {
         compose.setAapsContent(screen) {
             when (variant) {
                 Variant.STACKED -> OverviewScreenStacked(
-                    profileName = PROFILE_NAME, isProfileModified = false, profileProgress = 0f,
+                    header = null, profileName = PROFILE_NAME, isProfileModified = false, profileProgress = 0f,
                     tempTargetText = TT_TEXT, tempTargetState = TempTargetChipState.None,
                     tempTargetProgress = 0f, tempTargetReason = null,
                     runningMode = RM.Mode.OPEN_LOOP, runningModeText = RM_TEXT,
@@ -117,7 +120,7 @@ class OverviewScreenVariantsTest {
                 )
 
                 Variant.SPLIT   -> OverviewScreenSplit(
-                    profileName = PROFILE_NAME, isProfileModified = false, profileProgress = 0f,
+                    header = null, profileName = PROFILE_NAME, isProfileModified = false, profileProgress = 0f,
                     tempTargetText = TT_TEXT, tempTargetState = TempTargetChipState.None,
                     tempTargetProgress = 0f, tempTargetReason = null,
                     runningMode = RM.Mode.OPEN_LOOP, runningModeText = RM_TEXT,
@@ -129,7 +132,7 @@ class OverviewScreenVariantsTest {
                 )
 
                 Variant.TABLET  -> OverviewScreenTablet(
-                    profileName = PROFILE_NAME, isProfileModified = false, profileProgress = 0f,
+                    header = null, profileName = PROFILE_NAME, isProfileModified = false, profileProgress = 0f,
                     tempTargetText = TT_TEXT, tempTargetState = TempTargetChipState.None,
                     tempTargetProgress = 0f, tempTargetReason = null,
                     runningMode = RM.Mode.OPEN_LOOP, runningModeText = RM_TEXT,
@@ -146,41 +149,42 @@ class OverviewScreenVariantsTest {
     // ---------------------------------------------------------------- BG circle
 
     @Test
-    fun `stacked layout shows the placeholder when there is no BG reading`() {
+    fun `stacked layout says that there is no glucose yet when there is no BG reading`() {
         setScreen(Variant.STACKED)
 
-        compose.onNodeWithText(NO_BG_PLACEHOLDER).assertIsDisplayed()
+        compose.onNodeWithText(noGlucose).assertIsDisplayed()
         compose.onNodeWithText(OverviewViewModelFixture.BG_TEXT).assertDoesNotExist()
     }
 
+    /** The value, the change and the age are one sentence of the board for a screen reader. */
+    private fun assertBoard() {
+        listOf(OverviewViewModelFixture.BG_TEXT, OverviewViewModelFixture.DELTA_TEXT, BOARD_AGE).forEach {
+            compose.onNodeWithContentDescription(it, substring = true).assertIsDisplayed()
+        }
+        compose.onNodeWithText(noGlucose).assertDoesNotExist()
+    }
+
     @Test
-    fun `stacked layout shows BG value, delta and time ago once a reading arrives`() {
+    fun `stacked layout shows the BG value, its change and its age once a reading arrives`() {
         viewModels.withBg()
         setScreen(Variant.STACKED)
-
-        compose.onNodeWithText(OverviewViewModelFixture.BG_TEXT).assertIsDisplayed()
-        compose.onNodeWithText(OverviewViewModelFixture.DELTA_TEXT, substring = true).assertIsDisplayed()
-        compose.onNodeWithText(OverviewViewModelFixture.TIME_AGO, substring = true).assertIsDisplayed()
-        compose.onNodeWithText(NO_BG_PLACEHOLDER).assertDoesNotExist()
+        assertBoard()
     }
 
     @Test
     @Config(qualifiers = WIDE)
-    fun `split layout keeps the BG time ago line`() {
+    fun `split layout shows the BG value, its change and its age`() {
         viewModels.withBg()
         setScreen(Variant.SPLIT)
-
-        compose.onNodeWithText(OverviewViewModelFixture.TIME_AGO, substring = true).assertIsDisplayed()
+        assertBoard()
     }
 
     @Test
     @Config(qualifiers = WIDE)
-    fun `tablet layout keeps the BG time ago line`() {
+    fun `tablet layout shows the BG value, its change and its age`() {
         viewModels.withBg()
         setScreen(Variant.TABLET)
-
-        compose.onNodeWithText(OverviewViewModelFixture.BG_TEXT).assertIsDisplayed()
-        compose.onNodeWithText(OverviewViewModelFixture.TIME_AGO, substring = true).assertIsDisplayed()
+        assertBoard()
     }
 
     // ---------------------------------------------------------------- clock
@@ -209,7 +213,7 @@ class OverviewScreenVariantsTest {
         viewModels.withBg()
         setScreen(Variant.TABLET)
 
-        // The BG card under it already shows the age, see `tablet layout keeps the BG time ago line`.
+        // The glucose board under it already shows the age, see `tablet layout shows the BG value, its change and its age`.
         compose.onNodeWithText(OverviewViewModelFixture.CLOCK_TIME).assertIsDisplayed()
         compose.onNodeWithText(clockText).assertDoesNotExist()
     }
@@ -284,6 +288,6 @@ class OverviewScreenVariantsTest {
         private const val PROFILE_NAME = "Profile A"
         private const val TT_TEXT = "100"
         private const val RM_TEXT = "Open Loop"
-        private const val NO_BG_PLACEHOLDER = "---"
+        private const val BOARD_AGE = "5m ago"
     }
 }
