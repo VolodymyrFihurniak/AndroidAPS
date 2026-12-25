@@ -241,7 +241,7 @@
     <string name="native_cgm_keys_sha256">Checksum, SHA-256</string>
     <string name="native_cgm_keys_not_yet">The address starts with https, and the checksum has 64 digits and letters A to F.</string>
     <string name="native_cgm_keys_other_file">This is another file</string>
-    <string name="native_cgm_keys_other_file_text">The checksum does not fit, so AAPS did not open it. The keys from before still count.</string>
+    <string name="native_cgm_keys_other_file_text">The checksum does not fit, so AAPS did not open it.</string>
     <string name="native_cgm_keys_no_answer">The file was not downloaded</string>
     <string name="native_cgm_keys_no_answer_text">Check the address and the internet connection.</string>
     <string name="native_cgm_keys_remove">Remove the keys</string>
