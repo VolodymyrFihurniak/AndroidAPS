@@ -854,7 +854,6 @@
     <string name="device_sensor">датчик</string>
     <string name="device_cannula">канюля</string>
     <string name="device_with_note">%1$s, %2$s</string>
-    <string name="nav_home">Головна</string>
     <string name="attention_loop">Петля пропонує зміну</string>
     <string name="attention_loop_text">Перегляньте й прийміть або відхиліть</string>
     <string name="attention_glucose_source">Перевірте джерело глюкози</string>

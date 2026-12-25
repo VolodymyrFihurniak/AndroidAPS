@@ -17,6 +17,16 @@ FULL, CLIENT = "info.nightscout.androidaps.test", "info.nightscout.aapsclient"
 sys.argv = ["walk.py", FULL_APK, OUT_DIR, VARIANT]
 source = pathlib.Path(".github/mock-devices/walk.py").read_text()
 exec(compile(source[:source.rindex("\ntry:\n    main()")], "walk.py", "exec"), globals())
+_node_init = Node.__init__
+
+
+def _clean_node(self, e):
+    """A setting that syncs with the main phone has a small picture after its name, in the text a strange character."""
+    _node_init(self, e)
+    self.text = re.sub(r"\s*[\ufffc\ufffd\ue000-\uf8ff]\s*$", "", self.text)
+
+
+Node.__init__ = _clean_node
 TOKEN = pathlib.Path("ns-token.txt").read_text().strip()
 
 
