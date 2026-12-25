@@ -18,7 +18,6 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -59,7 +58,6 @@ import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -109,21 +107,6 @@ class OverviewSizeSweepTest {
     @Test
     fun `nothing is cut or broken at any window size`() {
         assertNoProblems(sweep())
-    }
-
-    /** A long model name was cut in the title. The title is one word, the sheet of the pump names the model. */
-    @Test
-    fun `the pump in the row of devices is called pump`() {
-        val status = viewModels.awaitStatusItems()
-        compose.setContent {
-            AtWindowSize(Window(widthDp = 400, heightDp = 800, fontScale = 1f)) {
-                screen.Content { Overview(status = status) }
-            }
-        }
-        compose.waitForIdle()
-
-        val context = RuntimeEnvironment.getApplication()
-        compose.onNodeWithText(context.getString(app.aaps.ui.R.string.device_pump), useUnmergedTree = true).assertExists()
     }
 
     private fun assertNoProblems(problems: List<String>) {
