@@ -24,9 +24,20 @@ class Libre3Scan(private val keys: Libre3Keys, private val clock: () -> Long, pr
         val nowSeconds = (clock() / 1000.0).roundToLong()
         val command = if (info.isNotActivated) Libre3Nfc.CMD_ACTIVATE else Libre3Nfc.CMD_SWITCH_RECEIVER
         val step = if (info.isNotActivated) LibreScanResult.Failed.Step.START else LibreScanResult.Failed.Step.BLUETOOTH
-        // Only once: after a start whose answer was lost, the next scan finds the sensor started, and takes it over
-        val answer = ask(tag, Libre3Nfc.activationCommand(command, nowSeconds, keys.receiver), 1) { it } ?: return failed(step)
-        return when (val result = Libre3Nfc.parseActivationResponse(answer, nowSeconds)) {
+        // A new sensor takes the number it gets. One that was started answers only the number it knows
+        val numbers = if (info.isNotActivated) listOf(keys.receiver) else keys.receiversFor(info.serial)
+        var number = numbers.first()
+        var result: Libre3Nfc.ActivationResult? = null
+        for (candidate in numbers) {
+            number = candidate
+            // Only once: after a start whose answer was lost, the next scan finds the sensor started, and takes it over
+            val answer = ask(tag, Libre3Nfc.activationCommand(command, nowSeconds, number), 1) { it } ?: return failed(step)
+            result = Libre3Nfc.parseActivationResponse(answer, nowSeconds)
+            if ((result as? Libre3Nfc.ActivationResult.SensorError)?.isWrongReceiver != true) break
+        }
+        if (result is Libre3Nfc.ActivationResult.Success) keys.connected(info.serial, number)
+        return when (result) {
+            null                                      -> failed(step)
             is Libre3Nfc.ActivationResult.Malformed   -> failed(step, "${result.length} bytes")
             is Libre3Nfc.ActivationResult.SensorError ->
                 if (result.isWrongReceiver) LibreScanResult.NotSupported(LibreScanResult.NotSupported.Kind.LIBRE_3_OTHER_APP) else failed(step, "error ${result.code}")

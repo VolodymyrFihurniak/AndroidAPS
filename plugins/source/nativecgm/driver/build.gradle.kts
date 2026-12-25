@@ -19,6 +19,8 @@ kotlin {
         androidMain.dependencies {
             // Android is the only target of the Dexcom modules, so they cannot be in commonMain
             api(project(":plugins:source:dexcomg7:driver"))
+            // A key file for Libre 3 can come packed
+            implementation(libs.org.tukaani.xz)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

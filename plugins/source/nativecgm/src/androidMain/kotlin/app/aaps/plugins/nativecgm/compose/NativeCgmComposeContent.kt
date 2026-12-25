@@ -56,6 +56,8 @@ import app.aaps.plugins.nativecgm.driver.SensorFamily
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.dexcomg7.DexcomG7Driver
 import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
+import app.aaps.plugins.nativecgm.driver.libre3.Libre3KeySource
+import app.aaps.plugins.nativecgm.driver.libre3.LibreViewLogin
 import app.aaps.plugins.source.compose.BgSourceComposeContent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -77,8 +79,8 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         // Dexcom G7
         CERTIFICATE, CERTIFICATE_CAMERA, CODE, CODE_CAMERA, FIND,
 
-        // Libre 3, before its first scan
-        IDENTITY,
+        // Libre 3, from its scan
+        ACCOUNT, KEYS,
 
         // All the others
         CONNECT, CONNECT_CAMERA, FINGERSTICK
@@ -111,7 +113,11 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         /** The family that is being connected. */
         var family by rememberSaveable { mutableStateOf(SensorFamily.LIBRE_2) }
         var input by remember { mutableStateOf(ConnectInput()) }
-        var identityRefused by remember { mutableStateOf(false) }
+        var libre3 by remember { mutableStateOf(plugin.libre3Setup()) }
+        // Not kept when the system ends the app: a password is in it
+        var account by remember { mutableStateOf(AccountInput()) }
+        var keys by remember { mutableStateOf(KeyInput()) }
+        var removingKeys by remember { mutableStateOf(false) }
         var typedFingerstick by rememberSaveable { mutableStateOf("") }
         /** The serial number of the sensor and what it was given, as text. */
         var fingerstick by rememberSaveable { mutableStateOf<Pair<String, String>?>(null) }
@@ -140,11 +146,8 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             family = picked
             before = if (page == Page.CHOICE) Page.CHOICE else Page.SENSOR
             when (picked) {
-                SensorFamily.LIBRE_2   -> scan()
-                SensorFamily.LIBRE_3   -> {
-                    identityRefused = false
-                    if (plugin.libre3Keys.identities.isEmpty()) asked = Page.IDENTITY else scan()
-                }
+                SensorFamily.LIBRE_2,
+                SensorFamily.LIBRE_3   -> scan()
 
                 SensorFamily.DEXCOM_G7 -> {
                     // The same sensor again has the same code
@@ -161,6 +164,17 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             }
         }
 
+        fun signIn(replaceOther: Boolean) {
+            val sent = account
+            account = sent.copy(asking = true, problem = null)
+            scope.launch {
+                val result = plugin.libreViewAccount(sent.email, sent.password, replaceOther)
+                libre3 = plugin.libre3Setup()
+                // The password is needed again only when the user has to agree first
+                account = if (asked != Page.ACCOUNT) AccountInput() else if (result == LibreViewLogin.Result.OtherPhone) sent.copy(problem = result) else sent.copy(password = "", problem = result.takeIf { it !is LibreViewLogin.Result.Account })
+            }
+        }
+
         val back: () -> Unit = {
             when (page) {
                 home                    -> onNavigateBack()
@@ -168,8 +182,12 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 Page.CODE_CAMERA,
                 Page.FIND               -> asked = Page.CODE
                 Page.CONNECT_CAMERA     -> asked = Page.CONNECT
+                Page.ACCOUNT, Page.KEYS -> {
+                    account = AccountInput()
+                    scan()
+                }
+
                 Page.SCAN, Page.ERRORS,
-                Page.IDENTITY,
                 Page.CONNECT,
                 Page.CERTIFICATE,
                 Page.CODE               -> asked = before
@@ -186,11 +204,11 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             }
         }
 
-        val identityFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        val keyFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) scope.launch {
                 val taken = withContext(Dispatchers.IO) { textOf(context, uri)?.let { plugin.libre3Keys.take(it) } == true }
-                identityRefused = !taken
-                if (taken) scan()
+                keys = KeyInput(problem = KeyProblem.NO_KEYS.takeIf { !taken })
+                libre3 = plugin.libre3Setup()
             }
         }
 
@@ -235,12 +253,20 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                                 asked = Page.NEW_SENSOR
                             }
 
-                        else                           -> progress = ScanProgress.Problem(result)
+                        else                           -> {
+                            // Also when it was taken for a Libre 2: what is missing can be added on the page of a Libre 3
+                            if ((result as? LibreScanResult.NotSupported)?.kind in LIBRE_3_KINDS) family = SensorFamily.LIBRE_3
+                            progress = ScanProgress.Problem(result)
+                        }
                     }
                 }
                 SensorScanScreen(
                     nfc, bluetoothOn = adapter != AdapterState.OFF, progress, starting = startSerial != null,
-                    onNfcSettings = { context.startActivity(Intent(Settings.ACTION_NFC_SETTINGS)) }, onCancel = back
+                    onNfcSettings = { context.startActivity(Intent(Settings.ACTION_NFC_SETTINGS)) }, onCancel = back,
+                    setup = { if (family == SensorFamily.LIBRE_3) Libre3SetupRows(libre3, onAccount = { asked = Page.ACCOUNT }, onKeys = {
+                        keys = keys.copy(problem = null)
+                        asked = Page.KEYS
+                    }) }
                 )
             }
 
@@ -307,7 +333,38 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 FindScreen(sensors, scanned = identity?.serial != null, bluetoothOn = adapter != AdapterState.OFF, onPick = { pick(it) }, onCancel = back)
             }
 
-            Page.IDENTITY           -> IdentityScreen(identityRefused, onChoose = { identityFile.launch(arrayOf("*/*")) }, onCancel = back)
+            Page.ACCOUNT            -> Libre3AccountScreen(
+                libre3.hasAccount, account, onInput = { account = it }, onSignIn = { signIn(replaceOther = false) },
+                onNumber = { number ->
+                    plugin.libre3Keys.setAccount(number)
+                    libre3 = plugin.libre3Setup()
+                    account = AccountInput()
+                },
+                onForget = {
+                    plugin.libre3Keys.setAccount(null)
+                    libre3 = plugin.libre3Setup()
+                },
+                onDone = back
+            )
+
+            Page.KEYS               -> Libre3KeysScreen(
+                libre3, keys, onInput = { keys = it },
+                onUseAccount = {
+                    plugin.libre3Keys.useAccount = it
+                    libre3 = plugin.libre3Setup()
+                },
+                onFile = { keyFile.launch(arrayOf("*/*")) },
+                onDownload = { source ->
+                    val sent = keys
+                    keys = sent.copy(loading = true, problem = null)
+                    scope.launch {
+                        val problem = plugin.libre3KeysFrom(source)
+                        libre3 = plugin.libre3Setup()
+                        keys = if (problem == null) KeyInput() else sent.copy(problem = problem)
+                    }
+                },
+                onRemove = { removingKeys = true }, onDone = back
+            )
 
             Page.CONNECT            -> remember(family) { connectForm(family) }?.let { form ->
                 val names by remember(form, adapter) {
@@ -361,6 +418,21 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             Page.READINGS   -> BgSourceComposeContent(stringResource(R.string.native_cgm_readings)).Render(setToolbarConfig, back, onSettings)
         }
 
+        if (page == Page.ACCOUNT && account.problem == LibreViewLogin.Result.OtherPhone) OkCancelDialog(
+            title = stringResource(R.string.native_cgm_account_other), message = stringResource(R.string.native_cgm_account_other_text),
+            onConfirm = { signIn(replaceOther = true) }, onDismiss = { account = account.copy(password = "", problem = null) }
+        )
+
+        if (removingKeys) OkCancelDialog(
+            title = stringResource(R.string.native_cgm_keys_remove), message = stringResource(R.string.native_cgm_keys_remove_text),
+            onConfirm = {
+                removingKeys = false
+                plugin.libre3Keys.removeIdentities()
+                libre3 = plugin.libre3Setup()
+            },
+            onDismiss = { removingKeys = false }
+        )
+
         if (disconnecting) OkCancelDialog(
             title = stringResource(R.string.native_cgm_disconnect),
             message = stringResource(if (sensor?.family?.isLibre() == true) R.string.native_cgm_disconnect_text else R.string.native_cgm_disconnect_text_code),
@@ -380,6 +452,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             Page.CHOICE      -> stringResource(R.string.native_cgm_new_sensor)
             Page.ERRORS      -> stringResource(R.string.native_cgm_errors)
             Page.FINGERSTICK -> stringResource(R.string.native_cgm_fingerstick)
+            Page.ACCOUNT     -> stringResource(R.string.native_cgm_account)
             Page.SENSOR,
             Page.READINGS    -> stringResource(R.string.native_cgm_sensor)
             else             -> SensorChoice.of(family).title
@@ -452,7 +525,8 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         const val CLOCK_MS = 10_000L
         const val NFC_CHECK_MS = 1_000L
         const val DONE_MS = 250L
-        const val LONGEST_FILE = 64 * 1024
+        const val LONGEST_FILE = Libre3KeySource.LONGEST
+        val LIBRE_3_KINDS = setOf(LibreScanResult.NotSupported.Kind.LIBRE_3_NO_IDENTITY, LibreScanResult.NotSupported.Kind.LIBRE_3_OTHER_APP)
         val FAILED_PATTERN = longArrayOf(0, 80, 80, 80)
     }
 }

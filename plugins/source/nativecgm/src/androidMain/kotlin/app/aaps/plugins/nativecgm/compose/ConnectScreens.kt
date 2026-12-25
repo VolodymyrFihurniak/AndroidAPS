@@ -10,7 +10,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.WaterDrop
@@ -176,24 +175,6 @@ private fun Field(value: String, @StringRes label: Int, last: Boolean, onValue: 
     keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii, imeAction = if (last) ImeAction.Done else ImeAction.Next),
     modifier = Modifier.fillMaxWidth()
 )
-
-/** Once on a phone: the file a Libre 3 needs. AAPS does not have it, so the user brings it in. */
-@Composable
-internal fun IdentityScreen(refused: Boolean, onChoose: () -> Unit, onCancel: () -> Unit) {
-    SensorPage(
-        buttons = {
-            MainButton(stringResource(R.string.native_cgm_identity_choose), onChoose)
-            OtherButton(stringResource(R.string.native_cgm_cancel), onCancel)
-        }
-    ) {
-        if (refused) StateCard(Tone.WARNING, Icons.Default.Warning, stringResource(R.string.native_cgm_identity_no), stringResource(R.string.native_cgm_identity_no_text))
-        StateCard(Tone.INFO, Icons.Default.Key, stringResource(R.string.native_cgm_identity), stringResource(R.string.native_cgm_identity_text))
-        SensorCard {
-            Text(text = stringResource(R.string.native_cgm_identity_what), style = MaterialTheme.typography.titleSmall)
-            Text(text = stringResource(R.string.native_cgm_identity_what_text), style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
 
 /**
  * A fingerstick for the sensor. [typed] is in the units of the user, [mgdl] the same in mg/dL or null when it is no usable

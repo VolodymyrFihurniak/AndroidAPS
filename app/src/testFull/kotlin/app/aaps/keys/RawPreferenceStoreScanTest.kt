@@ -114,6 +114,9 @@ class RawPreferenceStoreScanTest {
         "pump/combov2/src/main/kotlin/info/nightscout/pump/combov2/Delegates.kt" to "ComboV2, same migration",
         "pump/insight/src/main/kotlin/app/aaps/pump/insight/utils/PairingDataStorage.kt" to
             "Insight pump pairing. Open question 6.2: moving it into registered keys would make 'restore pump configuration' work after a reinstall, but it would also put a pump secret in the export file. Needs an answer before it moves.",
+        // Comes with the Dexcom driver of AAPS 4.1, whose list has it too
+        "plugins/source/dexcomg7/driver/src/androidMain/kotlin/app/aaps/plugins/dexcomg7/driver/identity/G7SensorPrefsAndroid.kt" to
+            "Dexcom ONE+ / G7 sensor identity with the pairing key. Live state of the sensor in a file of its own, so it needs a migration, and as a registered key the pairing key would be in the export file.",
     )
 
     @Test

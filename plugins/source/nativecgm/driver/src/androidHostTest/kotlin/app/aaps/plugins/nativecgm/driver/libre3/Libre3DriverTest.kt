@@ -278,6 +278,62 @@ class Libre3DriverTest {
     }
 
     @Test
+    fun `a sensor of Abbott's app moves here with the number of the account`() = runTest {
+        val b = Bench(this)
+        assertTrue(b.keys.take(IDENTITY))
+        b.sensor.state = 4
+        b.sensor.startedAtMs = b.link.now
+        b.sensor.receiver = ACCOUNT
+        assertEquals(LibreScanResult.NotSupported.Kind.LIBRE_3_OTHER_APP, assertIs<LibreScanResult.NotSupported>(b.scan.scan(b.sensor, null, null)).kind)
+        b.keys.setAccount(ACCOUNT)
+        assertTrue(b.keys.useAccount)
+        assertFalse(assertIs<LibreScanResult.Libre3Paired>(b.scan.scan(b.sensor, null, null)).justStarted)
+        assertEquals(0, b.sensor.starts)
+        // It keeps this number, whatever is chosen or forgotten later
+        b.keys.useAccount = false
+        b.keys.setAccount(null)
+        assertFalse(b.keys.hasAccount)
+        assertIs<LibreScanResult.Libre3Paired>(b.scan.scan(b.sensor, null, null))
+    }
+
+    @Test
+    fun `a sensor started with the number of this phone keeps it when an account is added`() = runTest {
+        val store = LinkBench.Kept()
+        val b = Bench(this)
+        b.connect()
+        val number = b.sensor.receiver
+        b.keys.setAccount(ACCOUNT)
+        assertEquals(ACCOUNT, b.keys.receiver)
+        assertIs<LibreScanResult.Libre3Paired>(b.scan.scan(b.sensor, null, null))
+        assertEquals(number, b.sensor.receiver)
+
+        // The version before this one kept only its number and the file, and not which sensor has which number
+        store.save("{\"receiver\":$number,\"identities\":${kotlinx.serialization.json.JsonPrimitive(IDENTITY)}}")
+        val old = Libre3Keys(store)
+        assertEquals(number, old.receiver)
+        old.setAccount(ACCOUNT)
+        assertIs<LibreScanResult.Libre3Paired>(Libre3Scan(old, { b.link.now }).scan(b.sensor, null, null))
+        assertEquals(number, Libre3Keys(store).receiversFor(b.sensor.serial).first())
+        // Without an account the number is the one of the phone again
+        old.setAccount(null)
+        assertEquals(number, Libre3Keys(store).receiver)
+    }
+
+    @Test
+    fun `a new sensor is started with the chosen number, and with no other`() = runTest {
+        val b = Bench(this)
+        b.keys.setAccount(ACCOUNT)
+        b.connect()
+        assertEquals(ACCOUNT, b.sensor.receiver)
+        assertEquals(1, b.sensor.starts)
+        val device = b.keys.device
+        assertEquals(device, b.keys.device)
+        b.keys.removeIdentities()
+        assertTrue(b.keys.identities.isEmpty())
+        assertEquals(ACCOUNT, b.keys.receiver)
+    }
+
+    @Test
     fun `gives values after the warm-up, and fills a gap once`() = runTest {
         val b = Bench(this)
         b.connect()
@@ -388,6 +444,8 @@ class Libre3DriverTest {
     }
 
     private companion object {
+
+        const val ACCOUNT = 0x12345678L
 
         /** Made up: the private key is 0x4444, and the certificate holds its public key and nothing of the maker. */
         val IDENTITY = """{"format":1,"curve":"P-256","identities":[{"label":"made up","privateKeyHex":"${"0".repeat(60)}4444","certificateHex":"${

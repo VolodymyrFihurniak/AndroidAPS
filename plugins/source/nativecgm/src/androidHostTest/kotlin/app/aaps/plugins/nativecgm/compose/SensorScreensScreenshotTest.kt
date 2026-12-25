@@ -10,12 +10,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.interfaces.profile.ProfileUtil
@@ -39,6 +42,7 @@ import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
 import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
+import app.aaps.plugins.nativecgm.driver.libre3.LibreViewLogin
 import com.google.common.truth.Truth.assertThat
 import org.junit.Assert.assertEquals
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -195,7 +199,81 @@ class SensorScreensScreenshotTest {
     @Test fun connectAiDexF() = connect("55_connect_aidex_f", SensorFamily.AIDEX, ConnectInput("AiDEX F-222227A2BC"))
     @Test fun connectAnytime() = connect("56_connect_anytime", SensorFamily.ANYTIME, ConnectInput("SN0312345678"), nearby = listOf("SN0312345678"))
     @Test fun connectGlutec() = connect("57_connect_glutec", SensorFamily.GLUTEC, ConnectInput("MQ-0001"), nearby = listOf("MQ-0001"))
-    @Test fun libre3File() = shot("58_libre3_file", title = "Libre 3 / 3 Plus") { IdentityScreen(refused = true, {}, {}) }
+
+    // Libre 3: the scan with what is missing, the account, the number and the keys
+
+    private fun libre3Scan(name: String, setup: Libre3Setup, dark: Boolean = false, problem: LibreScanResult? = null, clicked: (String) -> Unit = {}) = shot(name, dark, "Libre 3 / 3 Plus") {
+        SensorScanScreen(SensorNfc.State.READY, true, problem?.let { ScanProgress.Problem(it) } ?: ScanProgress.Waiting, false, {}, {}) { Libre3SetupRows(setup, { clicked("account") }, { clicked("keys") }) }
+    }
+
+    private fun account(name: String, input: AccountInput = AccountInput(), has: Boolean = false, dark: Boolean = false, clicked: (String) -> Unit = {}) = shot(name, dark, "Акаунт LibreView") {
+        Libre3AccountScreen(has, input, {}, { clicked("sign in") }, { clicked("$it") }, { clicked("forget") }, { clicked("done") })
+    }
+
+    private fun keys(name: String, setup: Libre3Setup, input: KeyInput = KeyInput(), dark: Boolean = false, clicked: (String) -> Unit = {}) = shot(name, dark, "Libre 3 / 3 Plus") {
+        Libre3KeysScreen(setup, input, {}, { clicked("account $it") }, { clicked("file") }, { clicked("download") }, { clicked("remove") }, { clicked("done") })
+    }
+
+    private val nothing = Libre3Setup(0, hasAccount = false, useAccount = false)
+    private val everything = Libre3Setup(2, hasAccount = true, useAccount = true)
+    private val signIn = AccountInput("ivan@example.com", "made up")
+    private val address = KeyInput(open = true, url = "https://example.com/libre3.json", sha256 = "0123456789abcdef".repeat(4))
+
+    @Test fun libre3ScanEmpty() = libre3Scan("70_libre3_scan_empty", nothing)
+    @Test fun libre3ScanEmptyDark() = libre3Scan("70_libre3_scan_empty", nothing, dark = true)
+    @Test fun libre3ScanReady() = libre3Scan("70_libre3_scan_ready", everything)
+    @Test @Config(qualifiers = "uk-w393dp-h1150dp-port-xhdpi") fun libre3ScanOther() =
+        libre3Scan("70_libre3_scan_other_app", everything.copy(hasAccount = false, useAccount = false), problem = LibreScanResult.NotSupported(LibreScanResult.NotSupported.Kind.LIBRE_3_OTHER_APP))
+    @Test @Config(qualifiers = "uk-w320dp-h700dp-port-xhdpi", fontScale = 1.5f) fun libre3ScanSmall() = libre3Scan("75_small_scan", everything)
+
+    @Test fun accountEmpty() = account("71_account_empty")
+    @Test fun accountTyped() = account("71_account_typed", signIn)
+    @Test fun accountTypedDark() = account("71_account_typed", signIn, dark = true)
+    @Test fun accountAsking() = account("71_account_asking", signIn.copy(asking = true))
+    @Test fun accountRefused() = account("71_account_refused", signIn.copy(password = "", problem = LibreViewLogin.Result.Refused("notAuthenticated")))
+    @Test fun accountLocked() = account("71_account_locked", signIn.copy(password = "", problem = LibreViewLogin.Result.Locked(300)), dark = true)
+    @Test fun accountManual() = account("71_account_manual", AccountInput(manual = true, id = "0a1b2c3d-4e5f"))
+    @Test fun accountHas() = account("71_account_has", has = true)
+    @Test @Config(qualifiers = "uk-w320dp-h700dp-port-xhdpi", fontScale = 1.5f) fun accountSmall() = account("75_small_account", signIn)
+
+    @Test fun keysNone() = keys("72_keys_none", nothing)
+    @Test fun keysNoneDark() = keys("72_keys_none", nothing, dark = true)
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-xhdpi") fun keysAddress() = keys("72_keys_address", nothing, address)
+    @Test @Config(qualifiers = "uk-w393dp-h1000dp-port-xhdpi") fun keysOtherFile() = keys("72_keys_other_file", nothing, address.copy(sha256 = "0123", problem = KeyProblem.OTHER_FILE), dark = true)
+    @Test fun keysHas() = keys("72_keys_has", everything)
+    @Test @Config(qualifiers = "uk-w320dp-h700dp-port-xhdpi", fontScale = 1.5f) fun keysSmall() = keys("75_small_keys", everything)
+
+    @Test
+    fun thePasswordIsNotShown() {
+        account("71_account_password", signIn)
+        fun drawn(text: String) = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString(text))).fetchSemanticsNodes().size
+        assertEquals(0, drawn("made up"))
+        assertEquals(1, drawn("•".repeat("made up".length)))
+        assertEquals(1, drawn("ivan@example.com"))
+    }
+
+    @Test
+    fun anAccountIdIsSavedOnlyWhenItIsWhole() {
+        val clicked = mutableListOf<String>()
+        account("71_account_manual_whole", AccountInput(manual = true, id = "123456789")) { clicked += it }
+        compose.onNodeWithText("Зберегти").performClick()
+        assertThat(clicked).containsExactly("123456789")
+    }
+
+    @Test
+    fun theKeysAreDownloadedOnlyFromAWholeAddress() {
+        val clicked = mutableListOf<String>()
+        keys("72_keys_address_click", nothing, address) { clicked += it }
+        compose.onNodeWithText("Завантажити").performClick()
+        assertThat(clicked).containsExactly("download")
+    }
+
+    @Test
+    fun aHalfAddressHasNoButton() {
+        keys("72_keys_address_half", nothing, address.copy(sha256 = "0123"))
+        compose.onNodeWithText("Завантажити").assertDoesNotExist()
+    }
+
     @Test fun fingerstick() = shot("60_fingerstick", title = "Проба з пальця") { FingerstickScreen("9,8", 9.8 * 18, 122.0, {}, {}, {}) }
 
     private fun other(family: SensorFamily, model: String, phase: SensorPhase, problem: SensorProblem? = null, hint: SensorHint? = null, startedAgo: Long? = 3 * day, valueAgo: Long? = minute) = SensorSnapshot(
