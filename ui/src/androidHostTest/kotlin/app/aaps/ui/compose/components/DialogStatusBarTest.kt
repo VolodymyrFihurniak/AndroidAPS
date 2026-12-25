@@ -1,9 +1,22 @@
 package app.aaps.ui.compose.components
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.TrendArrow
 import app.aaps.core.interfaces.overview.graph.BgInfoData
 import app.aaps.core.interfaces.overview.graph.BgRange
@@ -12,6 +25,8 @@ import app.aaps.ui.UiStringIds
 import app.aaps.ui.compose.overview.chips.CobUiState
 import app.aaps.ui.compose.overview.chips.IobUiState
 import app.aaps.ui.compose.overview.graphs.BgInfoUiState
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -85,5 +100,30 @@ class DialogStatusBarTest {
 
         compose.onNodeWithContentDescription("Glucose: 12.4, stable, delta +0.1, 1 min ago", useUnmergedTree = true)
             .assertIsDisplayed()
+    }
+
+    /** autoISF build: on a narrow screen with a big font the COB was cut off at the edge. */
+    @Test
+    fun allValuesAreOnANarrowScreenWithABigFont() {
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 1.5f)) {
+                MaterialTheme {
+                    Box(Modifier.width(300.dp).testTag("screen")) {
+                        DialogStatusBar(
+                            bgInfo = BgInfoUiState(bgInfo = bg(isOutdated = false, range = BgRange.IN_RANGE), timeAgoText = "1 min ago"),
+                            iob = IobUiState(text = "12.45 U"),
+                            cob = CobUiState(text = "120 g")
+                        )
+                    }
+                }
+            }
+        }
+
+        val screen = compose.onNodeWithTag("screen").getUnclippedBoundsInRoot()
+        val cob = compose.onNodeWithText("120 g", useUnmergedTree = true)
+        val layouts = mutableListOf<TextLayoutResult>()
+        cob.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
+        assertFalse(layouts.single().isLineEllipsized(0))
+        assertTrue(cob.getUnclippedBoundsInRoot().right <= screen.right)
     }
 }
