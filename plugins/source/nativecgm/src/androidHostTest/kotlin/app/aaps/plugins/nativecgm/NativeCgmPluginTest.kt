@@ -105,6 +105,30 @@ class NativeCgmPluginTest : TestBaseWithProfile() {
     }
 
     @Test
+    fun `the settings for a Libre do not change the values of the others`() = runTest {
+        whenever(preferences.get(DoubleKey.FslCalSlope)).thenReturn(1.1)
+        plugin.store(SourceSensor.CARESENS_AIR, listOf(reading(1, 100.0)))
+        assertThat(stored().single().value).isEqualTo(100.0)
+    }
+
+    @Test
+    fun `a five minute history fits between values that are there`() = runTest {
+        val other = GV(timestamp = now - 60 * minute, value = 100.0, raw = null, noise = null, trendArrow = TrendArrow.FLAT, sourceSensor = SourceSensor.SINOCARE)
+        whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any())).thenReturn(listOf(other))
+        plugin.store(SourceSensor.SINOCARE, listOf(reading(58, 110.0, fromHistory = true), reading(55, 111.0, fromHistory = true), reading(50, 112.0, fromHistory = true)))
+        assertThat(stored().map { it.timestamp }).containsExactly(now - 55 * minute, now - 50 * minute)
+    }
+
+    @Test
+    fun `every family is stored under its own name, and its values are found again`() {
+        val sources = SensorFamily.entries.map { family ->
+            NativeCgmPlugin.sourceOf(SensorSnapshot(family, "", "", SensorPhase.WORKING, linked = true, startedAtMs = 1, warmupEndsAtMs = 2, endsAtMs = 3, lastReading = null, lastContactMs = 4))
+        }
+        assertThat(sources).containsNoDuplicates()
+        assertThat(NativeCgmPlugin.OWN_SENSORS).containsAtLeastElementsIn(sources)
+    }
+
+    @Test
     fun `a reading from the future is not stored`() = runTest {
         plugin.store(SourceSensor.LIBRE_2, listOf(reading(-3, 110.0)))
         verify(persistenceLayer, never()).insertCgmSourceData(any(), any(), any(), anyOrNull())

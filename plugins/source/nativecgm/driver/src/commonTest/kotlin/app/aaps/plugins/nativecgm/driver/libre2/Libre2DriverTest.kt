@@ -78,9 +78,9 @@ class Libre2DriverTest {
 
         fun hold(start: Boolean = false) = scan.scan(sensor, sensor.uid, driver.paired, if (start) sensor.serial else null)
 
-        suspend fun pair(start: Boolean = false): Libre2ScanResult.Paired {
+        suspend fun pair(start: Boolean = false): LibreScanResult.Paired {
             val result = hold(start)
-            assertIs<Libre2ScanResult.Paired>(result, log.joinToString("\n"))
+            assertIs<LibreScanResult.Paired>(result, log.joinToString("\n"))
             driver.paired(result)
             return result
         }
@@ -116,11 +116,11 @@ class Libre2DriverTest {
     fun aNewSensorIsStartedOnlyWhenTheUserSaysSo() = forEach(startedMinutesAgo = null) { b ->
         b.start()
         assertNull(b.driver.snapshot.value)
-        val found = assertIs<Libre2ScanResult.NotStarted>(b.hold())
+        val found = assertIs<LibreScanResult.NotStarted>(b.hold())
         assertEquals(b.sensor.serial, found.serial)
         assertEquals(60, found.warmupMinutes)
         // The user has confirmed another one, and holds the phone to this one by mistake.
-        assertIs<Libre2ScanResult.NotStarted>(b.scan.scan(b.sensor, b.sensor.uid, null, "3MH0000000"))
+        assertIs<LibreScanResult.NotStarted>(b.scan.scan(b.sensor, b.sensor.uid, null, "3MH0000000"))
         assertNull(b.sensor.startedAtMs)
 
         assertTrue(b.pair(start = true).justStarted)
@@ -324,7 +324,7 @@ class Libre2DriverTest {
         assertTrue(!b.snapshot.linked)
         val last = b.readings.maxOf { it.timeMs }
         assertTrue(last <= b.sensor.startedAtMs!! + (wear + 12 * 60) * 60_000L)
-        assertIs<Libre2ScanResult.Over>(b.hold())
+        assertIs<LibreScanResult.Over>(b.hold())
         b.checkReadings(tolerance = 15.0)
     }
 
@@ -360,7 +360,7 @@ class Libre2DriverTest {
         b.pair()
         b.pass(5)
         b.sensor.loseNfcAnswers = Int.MAX_VALUE
-        assertIs<Libre2ScanResult.Failed>(b.hold())
+        assertIs<LibreScanResult.Failed>(b.hold())
         val before = b.readings.size
         b.pass(5)
         assertEquals(before + 5, b.readings.size)
@@ -374,7 +374,7 @@ class Libre2DriverTest {
         b.start()
         b.pair()
         b.sensor.failed = true
-        val over = assertIs<Libre2ScanResult.Over>(b.hold())
+        val over = assertIs<LibreScanResult.Over>(b.hold())
         assertTrue(over.failed)
         b.driver.over(over.serial, over.failed)
         assertEquals(SensorPhase.FAILED, b.snapshot.phase)
@@ -410,9 +410,9 @@ class Libre2DriverTest {
     fun otherSensorsAreNamed() = runTest {
         val scan = Libre2Scan(clock = { NOW }, random = {})
         fun kind(uid6: Int, info: ByteArray?) = scan.scan({ info?.let { byteArrayOf(0) + it } }, ByteArray(8).also { it[6] = uid6.toByte(); it[7] = 0xe0.toByte() }, null, null)
-        assertEquals<Libre2ScanResult>(Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.LIBRE_3), kind(0x7a, null))
-        assertEquals<Libre2ScanResult>(Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.LIBRE_1, "patch type df 0"), kind(7, byteArrayOf(0xdf.toByte(), 0, 0, 1, 1, 0)))
-        assertEquals<Libre2ScanResult>(Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.UNKNOWN), kind(4, null))
+        assertEquals<LibreScanResult>(LibreScanResult.NotSupported(LibreScanResult.NotSupported.Kind.LIBRE_3_NO_IDENTITY), kind(0x7a, null))
+        assertEquals<LibreScanResult>(LibreScanResult.NotSupported(LibreScanResult.NotSupported.Kind.LIBRE_1, "patch type df 0"), kind(7, byteArrayOf(0xdf.toByte(), 0, 0, 1, 1, 0)))
+        assertEquals<LibreScanResult>(LibreScanResult.NotSupported(LibreScanResult.NotSupported.Kind.UNKNOWN), kind(4, null))
     }
 
     @Test
