@@ -3,7 +3,6 @@ package app.aaps.core.ui.compose.dialogs
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -26,10 +25,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -38,8 +39,8 @@ import app.aaps.core.data.ui.ConfirmationRole
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
-import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.stringResource
+import kotlin.math.max
 
 /**
  * autoISF build: what a confirmation is about, read from its lines. Kept apart from the drawing, so it can be tested.
@@ -201,13 +202,36 @@ fun ActionConfirmationContent(
 /** Cancel and the action, as wide as the dialog. Side by side while both texts fit, else under each other. */
 @Composable
 internal fun DialogButtons(confirmText: String, onConfirm: () -> Unit, onDismiss: () -> Unit, cancelText: String = stringResource(CoreUiStrings.cancel)) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
-        verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+    Layout(
+        content = {
+            OutlinedButton(onClick = onDismiss, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(cancelText, textAlign = TextAlign.Center) }
+            Button(onClick = onConfirm, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
+        },
         modifier = Modifier.fillMaxWidth()
-    ) {
-        OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = BUTTON_HEIGHT)) { Text(cancelText, textAlign = TextAlign.Center) }
-        Button(onClick = onConfirm, modifier = Modifier.weight(1.3f).heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
+    ) { (cancel, confirm), constraints ->
+        // Each button gets the width its words need and half of what is left. Fixed shares broke "Скасувати" into two lines.
+        val width = constraints.maxWidth
+        val gap = AapsSpacing.medium.roundToPx()
+        val cancelNeeds = cancel.maxIntrinsicWidth(Constraints.Infinity)
+        val left = width - gap - cancelNeeds - confirm.maxIntrinsicWidth(Constraints.Infinity)
+        if (left >= 0) {
+            val cancelWidth = cancelNeeds + left / 2
+            val confirmWidth = width - gap - cancelWidth
+            val height = max(cancel.maxIntrinsicHeight(cancelWidth), confirm.maxIntrinsicHeight(confirmWidth))
+            val first = cancel.measure(Constraints(cancelWidth, cancelWidth, height))
+            val second = confirm.measure(Constraints(confirmWidth, confirmWidth, height))
+            layout(width, max(first.height, second.height)) {
+                first.placeRelative(0, 0)
+                second.placeRelative(cancelWidth + gap, 0)
+            }
+        } else {
+            val first = cancel.measure(Constraints(width, width))
+            val second = confirm.measure(Constraints(width, width))
+            layout(width, first.height + gap + second.height) {
+                first.placeRelative(0, 0)
+                second.placeRelative(0, first.height + gap)
+            }
+        }
     }
 }
 

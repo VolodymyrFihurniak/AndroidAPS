@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -183,9 +184,15 @@ private fun BandLine(band: Band) {
         horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
     ) {
         Dot(band.color)
-        Text(band.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        // A share of a day in minutes and hours says more than a percent
-        Text(timeOfDay(band.percent), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // A share of a day in minutes and hours says more than a percent. With a big font it goes under the name, beside it
+        // the name broke inside a word.
+        val time: @Composable () -> Unit = { Text(timeOfDay(band.percent), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        val isBigFont = LocalDensity.current.fontScale > BIG_FONT
+        Column(modifier = Modifier.weight(1f)) {
+            Text(band.name, style = MaterialTheme.typography.bodyMedium)
+            if (isBigFont) time()
+        }
+        if (!isBigFont) time()
         Text(stringResource(UiStrings.agp_percent, band.percent), style = MaterialTheme.typography.titleSmall)
     }
 }
@@ -371,3 +378,5 @@ private fun PageLink(text: String, onClick: () -> Unit) {
 
 private const val ENOUGH_DATA = 0.9
 private const val BAR_SHARE = 0.7f
+
+private const val BIG_FONT = 1.15f

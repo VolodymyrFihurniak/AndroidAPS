@@ -612,9 +612,10 @@ def tap_any(*labels, timeout=15, contains=False):
 
 
 def tile(title):
+    """A tile of the main screen. The loop is a button on the board now ("Петля вимкнена"), the pump a part of the row under the tiles."""
     home()
     scroll_top()
-    tap_node(scroll_find(title))
+    tap_node(scroll_find(title, contains=title in (L("loop"), L("pump"))))
     settle()
 
 
