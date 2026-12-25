@@ -1,5 +1,6 @@
 package app.aaps.plugins.aps.learned.train
 
+import app.aaps.plugins.aps.learned.TrainingSchedule
 import app.aaps.plugins.aps.learned.grid.HistoryGrid
 import app.aaps.plugins.aps.learned.nearestTo
 import app.aaps.plugins.aps.learned.model.CARB_HOURS
@@ -23,6 +24,8 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
@@ -53,7 +56,9 @@ class Trainer(
     private val bg: (Double) -> String,
     private val expectedCurve: ExpectedCurveTrainer.Settings = ExpectedCurveTrainer.Settings(),
     private val threads: Int = 4,
-    private val timeSource: TimeSource = TimeSource.Monotonic
+    private val timeSource: TimeSource = TimeSource.Monotonic,
+    /** The whole training is stopped from outside after this, so the parts share it; see [gruLimit] */
+    private val budget: Duration = TrainingSchedule.TIME_LIMIT_MS.milliseconds
 ) {
 
     suspend fun train(grid: HistoryGrid, now: Long, windowDays: Int, autoIsfRuns: List<StoredRun>): LearnedModel? =
@@ -61,6 +66,7 @@ class Trainer(
 
     /** [grids] holds one grid per phase, phase 0 first. The GRU starts from the one of [previous] when it fits. */
     suspend fun train(grids: List<HistoryGrid>, now: Long, windowDays: Int, autoIsfRuns: List<StoredRun>, previous: LearnedModel? = null): LearnedModel? {
+        val started = timeSource.markNow()
         val grid = grids.first()
         val effects = Effects(grid)
         val first = max(Samples.LEAD_STEPS, grid.indexOf(now - windowDays * DAY_MS))
@@ -98,6 +104,11 @@ class Trainer(
         samples.forEach { weights[it] = Samples.weight(now - grid.timeOf(it)) }
         val futures = HashMap<Int, DoubleArray>(samples.size * 2)
         samples.forEach { futures[it] = Samples.futureBg(grid, it)!! }
+        // The networks and the yardstick count a moment with a low ahead more, so a curve that never goes low is not
+        // the one with the smallest loss. The linear part keeps the plain weights: its job is the personal ISF, and
+        // leaning it towards the lows would move that.
+        val networkWeights = DoubleArray(grid.size)
+        samples.forEach { networkWeights[it] = weights[it] * Samples.hypoWeight(futures.getValue(it)) }
 
         // Linear part, both fits in one pass
         progress("Linear fit")
@@ -127,19 +138,19 @@ class Trainer(
                 if (i + HORIZONS < validationFrom) accLearn.add(x, y, weights[i])
             }
         }
-        val linearLearn = LinearModel(RidgeFit.solve(accLearn, LinearFeatures.PRIOR, LinearFeatures.NON_NEGATIVE).toList())
-        val linearAll = LinearModel(RidgeFit.solve(accAll, LinearFeatures.PRIOR, LinearFeatures.NON_NEGATIVE).toList())
+        val linearLearn = LinearModel(RidgeFit.solve(accLearn, LinearFeatures.PRIOR, LinearFeatures.NON_NEGATIVE, pullFactor = LinearFeatures.PULL_FACTOR).toList())
+        val linearAll = LinearModel(RidgeFit.solve(accAll, LinearFeatures.PRIOR, LinearFeatures.NON_NEGATIVE, pullFactor = LinearFeatures.PULL_FACTOR).toList())
         log("Meals not entered: ${mealStarts(meals)} found, ${if (rows > 0) (mealRows * 100L / rows) else 0} % of the rows left out of the linear fit")
         logLinear(linearAll)
         // The yardstick that reads only BG, on the same learning days
         val dayMeans = CgmOnlyBaseline.dayMeans(grid)
-        val cgmOnly = CgmOnlyBaseline.fit(grid, dayMeans, learn, futures, weights)
+        val cgmOnly = CgmOnlyBaseline.fit(grid, dayMeans, learn, futures, networkWeights)
         times.add(LINEAR, linearStart)
 
         // Network on the learning days, early stop on the validation days
         val networkStart = timeSource.markNow()
-        val learnSet = networkSet(grid, effects, unexplained, linearLearn, learn, futures, weights)
-        val validationSet = networkSet(grid, effects, unexplained, linearLearn, validation, futures, weights)
+        val learnSet = networkSet(grid, effects, unexplained, linearLearn, learn, futures, networkWeights)
+        val validationSet = networkSet(grid, effects, unexplained, linearLearn, validation, futures, networkWeights)
         val scaling = Scaling.of(learnSet.x)
         scaling.apply(learnSet.x)
         scaling.apply(validationSet.x)
@@ -160,7 +171,8 @@ class Trainer(
             yield()
         }
         network.setParameters(best)
-        log("Network: best epoch $bestEpoch, validation error ${bg(sqrt(bestLoss) * LearnedModel.OUTPUT_SCALE)}")
+        // The loss sums the squared error over the knots, as the GRU loss does over its points: divide before the root
+        log("Network: best epoch $bestEpoch, validation error ${bg(sqrt(bestLoss / Samples.KNOTS.size) * LearnedModel.OUTPUT_SCALE)}")
         times.add(NETWORK, networkStart)
 
         // GRU of the expected curve on the learning days of all phases, early stop on the validation days. The GRU of
@@ -172,7 +184,7 @@ class Trainer(
         val gruData = gru.prepare(grids, now, windowStart, validationFromMs, testFromMs)
         val unseen = previous?.takeIf { it.trainedAt <= validationFromMs }?.expected
         if (previous?.expected != null && unseen == null) log("Expected curve: measured from a new start, the last model saw the test days")
-        val gruFit = gru.learn(gruData, linearLearn, unseen)
+        val gruFit = gru.learn(gruData, linearLearn, unseen, limit = gruLimit(started, passesLeft = 2))
         times.add(GRU, gruStart)
 
         // Measure on the test days, as live
@@ -194,7 +206,7 @@ class Trainer(
         // The model used: the linear part of all days, the network trained again on all days
         progress("Final training")
         val finalStart = timeSource.markNow()
-        val allSet = networkSet(grid, effects, unexplained, linearAll, samples, futures, weights)
+        val allSet = networkSet(grid, effects, unexplained, linearAll, samples, futures, networkWeights)
         val finalScaling = Scaling.of(allSet.x)
         finalScaling.apply(allSet.x)
         val finalNetwork = ResidualNetwork(inputs = Samples.INPUTS, seed = SEED)
@@ -207,7 +219,9 @@ class Trainer(
 
         // And the GRU trained again on all days
         val finalGruStart = timeSource.markNow()
-        val finalGru = gruFit?.let { gru.final(gruData, linearAll, max(ExpectedCurveTrainer.MIN_FINAL_EPOCHS, it.bestEpoch), previous?.expected) }
+        val finalGru = gruFit?.let {
+            gru.final(gruData, linearAll, max(ExpectedCurveTrainer.MIN_FINAL_EPOCHS, it.bestEpoch), previous?.expected, limit = gruLimit(started, passesLeft = 1))
+        }
         times.add(GRU, finalGruStart)
         val seconds = times.mapValues { it.value.inWholeSeconds.toInt() }
         log(
@@ -251,6 +265,16 @@ class Trainer(
             lows = evaluation.lows,
             versusAutoIsf60 = evaluation.versusAutoIsf60
         )
+    }
+
+    /**
+     * How long a pass of the expected curve may run now: its own limit, but never more than what is left of [budget]
+     * once [RESERVE] is kept for measuring and saving, shared by the [passesLeft] passes still to come. Without this a
+     * slow phone can spend the whole budget on the first pass and be stopped from outside with nothing saved.
+     */
+    private fun gruLimit(started: TimeMark, passesLeft: Int): Duration {
+        val left = budget - started.elapsedNow() - RESERVE
+        return if (left <= Duration.ZERO) Duration.ZERO else minOf(ExpectedCurveTrainer.LOOP_LIMIT, left / passesLeft)
     }
 
     private fun MutableMap<String, Duration>.add(part: String, start: TimeMark) {
@@ -303,7 +327,13 @@ class Trainer(
             for (curve in listOf(LearnedModel.EXPECTED, LearnedModel.LINEAR))
                 if (pairedLows.containsKey(curve) && !evaluation.seesLows(curve)) log("Test days: the ${curveName(curve)} curve sees fewer lows coming than AutoISF -> not ready")
         }
-        if (evaluation.clampHits > 0) log("Warning: the network hit its limit of ${bg(Samples.MAX_RESIDUAL)} ${evaluation.clampHits} times")
+        if (evaluation.clampHits > 0) {
+            // Per value, not per moment: each test moment has one value per knot. A large share means the linear part
+            // leaves more over than the network may correct, so the curve is held by the limit, not by the data.
+            val values = evaluation.testMoments * Samples.KNOTS.size
+            val share = if (values > 0) (evaluation.clampHits * 100.0 / values).roundToInt() else 0
+            log("Warning: the network hit its limit of ${bg(Samples.MAX_RESIDUAL)} ${evaluation.clampHits} times, $share % of its test values")
+        }
     }
 
     private fun readyText(ready: Boolean) = if (ready) "ready" else "not ready"
@@ -360,7 +390,7 @@ class Trainer(
 
     private class Evaluation(
         val model: Metrics, val naive: Metrics, val autoIsf: Metrics?, val modelOnAutoIsf: Metrics?, val naiveOnAutoIsf: Metrics?,
-        val coverage: Double, val perHorizon: DoubleArray, val clampHits: Int,
+        val coverage: Double, val perHorizon: DoubleArray, val clampHits: Int, val testMoments: Int,
         val expected: Metrics?, val expectedOnAutoIsf: Metrics?, val expectedPerHorizon: DoubleArray?,
         /** Per test day, oldest first: the part of its moments with a stored AutoISF run */
         val coveragePerDay: List<Double>,
@@ -507,6 +537,7 @@ class Trainer(
             coverage = covered.toDouble() / test.size,
             perHorizon = perHorizon,
             clampHits = clampHits,
+            testMoments = test.size,
             expected = expectedPerHorizon?.let { metrics(it) },
             expectedOnAutoIsf = if (expected != null) paired(pairedExpectedSum) else null,
             expectedPerHorizon = expectedPerHorizon,
@@ -565,6 +596,9 @@ class Trainer(
         /** With fewer lows on the moments with an AutoISF run, the test days cannot tell which curve sees them better */
         const val MIN_LOWS = 20
         private const val RUN_MATCH_MS = 5 * 60_000L
+
+        /** Kept out of the budget of the expected curve: measuring the test days, the final network and saving */
+        private val RESERVE = 3.minutes
         private const val MIN_BG = 39.0
         private const val MAX_BG = 400.0
 

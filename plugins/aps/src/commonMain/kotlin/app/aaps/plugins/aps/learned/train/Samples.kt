@@ -67,6 +67,16 @@ object Samples {
     /** Older days count less: half the weight every this many days */
     const val HALF_LIFE_DAYS = 90.0
 
+    /**
+     * A moment whose next 2 hours hold a low counts this much more in the loss of both networks. Lows are about one
+     * moment in 70, so a plain mean error is smallest for a curve that never goes low: both curves saw none of the 55
+     * lows of the test days on made-up closed loop data, fewer than "BG stays the same" saw.
+     */
+    const val HYPO_WEIGHT = 8.0
+
+    /** A little above the low mark, so the way down to a low is learned too, not only the low itself */
+    const val HYPO_LEARN_MGDL = 80.0
+
     private const val DAY_MS = 86_400_000.0
     private const val CAP_MINUTES = 360f
 
@@ -107,6 +117,13 @@ object Samples {
 
     /** The weight of a sample [ageMs] old */
     fun weight(ageMs: Long): Double = 0.5.pow(ageMs / DAY_MS / HALF_LIFE_DAYS)
+
+    /** [HYPO_WEIGHT] when the next 2 hours ([futureBg]) reach [HYPO_LEARN_MGDL] or below, else 1.0 */
+    fun hypoWeight(future: DoubleArray): Double = if (future.any { it <= HYPO_LEARN_MGDL }) HYPO_WEIGHT else 1.0
+
+    /** The weight of the moment [i] of [grid] in the loss of a network: its age, more when a low follows */
+    fun networkWeight(grid: HistoryGrid, now: Long, i: Int): Double =
+        weight(now - grid.timeOf(i)) * (futureBg(grid, i)?.let { hypoWeight(it) } ?: 1.0)
 
     /**
      * The network inputs at step [i], in this order: BG, the change over 5, 15 and 30 minutes (per step), their

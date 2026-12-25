@@ -20,6 +20,7 @@ import app.aaps.plugins.aps.learned.train.MealInProgress
 import app.aaps.plugins.aps.learned.train.SequenceFeatures
 import app.aaps.plugins.aps.learned.train.UnannouncedMeals
 import kotlinx.datetime.TimeZone
+import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -102,6 +103,12 @@ object Forecaster {
         val weights = model.linear.carbWeights()
         val carbsLeft = CARB_HOURS.indices.sumOf { k -> weights[k] * effects.cob(end, CARB_HOURS[k]) }
         val eventual = (points.last().mgdl - isfNow * effects.iob(end) + csf * carbsLeft).coerceIn(MIN_BG, MAX_BG)
+        // The same end point with the insulin never weaker than the profile says, for the dose advice: a learned ISF
+        // below the profile makes both the curve and the insulin still on board look weak, and the ISF floor of the
+        // advice alone does not cover that.
+        val lastAtProfile = (bg + model.linear.deltaAtLeastProfileIsf(grid, effects, i, HORIZONS) + meal[HORIZONS - 1] +
+            Samples.residualAt(knots, HORIZONS)).coerceIn(MIN_BG, MAX_BG)
+        val eventualAtProfile = (lastAtProfile - max(isfNow, grid.isf[i]) * effects.iob(end) + csf * carbsLeft).coerceIn(MIN_BG, MAX_BG)
 
         return LearnedForecast(
             timestamp = time,
@@ -110,6 +117,7 @@ object Forecaster {
             // The band of how fast BG changes now: steady, moderate or fast
             typicalErrorMgdl = ErrorBands.pick(model.typicalErrorByChange, group, model.typicalErrorMgdl),
             eventualMgdl = eventual,
+            eventualAtProfileIsfMgdl = eventualAtProfile,
             isfMgdl = isfNow,
             ic = grid.ic[i],
             targetMgdl = grid.target[i],

@@ -12,18 +12,27 @@ a bigger change.
   the loop never waits for it. Keep it that way; a change that would cross this line needs the
   owner's explicit OK.
 - A dose advice never asks for more than the profile would: the ISF used is never below the
-  profile ISF, the amount is rounded towards 0 to the pump step, and the guards (BG low now, no
-  fresh forecast, not ready, a low on either curve in 2 h, BG falling) come first.
+  profile ISF, the eventual BG is the lower of the curve's own end point and the one with the
+  insulin counted at the profile ISF (`LinearModel.deltaAtLeastProfileIsf`; the ISF floor alone
+  leaves the end point too high), the amount is rounded towards 0 to the pump step, and the guards
+  (BG low now, no fresh forecast, not ready, a low on either curve in 2 h, BG falling) come first.
 - The expected (GRU) curve gives no dose. Only the "no more insulin" curve does.
 - A curve is *ready* only after a fair comparison with AutoISF on the same moments of the kept-back
   test days, and it must not see fewer lows coming than AutoISF there (from 20 lows on). A dose
-  needs the live check too. Do not loosen these to make a curve look ready.
+  needs the live check too: `LearnedPredictionPlugin` gives the forecast `ready` only when the
+  model's own flag **and** the live check agree, so neither check may be dropped. Do not loosen
+  these to make a curve look ready.
 - The test days only measure. Early stopping uses the validation days before them; 2 hours at each
   edge are left out; the measured GRU never starts from a model that saw the validation or test
   days. A change that lets the test days choose anything (an epoch, a setting) makes the ready flag
   too kind.
 - In closed loop data insulin follows rising BG, so a free model learns that insulin raises BG.
   The insulin effect keeps a known curve and a fixed sign. Do not let a network learn it freely.
+- Lows are about one moment in 70, so a plain mean error is smallest for a curve that never goes low.
+  Two things keep them in view: a moment with a low in its next 2 hours weighs `Samples.HYPO_WEIGHT`
+  in the loss of both networks (not in the linear fit, which carries the personal ISF), and the low
+  warning uses `ForecastAlerts.LOW_BAND_SHARE` of the measured band as its margin. Do not drop either
+  without measuring the lows caught and the false warnings again.
 - Everything is plain Kotlin in `commonMain`. The owner chose no Rust and no ML library.
 - Training runs in the background with a time limit and can be stopped; the old model stays until
   a new one is ready.

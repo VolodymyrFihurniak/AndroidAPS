@@ -60,7 +60,12 @@ data class LearnedForecast(
     /** True when the expected curve was better than AutoISF on the test days */
     val expectedReady: Boolean = false,
     /** What makes the linear curve change by +60 minutes; null without it */
-    val parts60: LearnedParts? = null
+    val parts60: LearnedParts? = null,
+    /**
+     * [eventualMgdl] with the insulin never weaker than the profile ISF says. The dose advice takes the lower of the
+     * two, so a learned ISF below the profile cannot ask for more insulin than the profile would.
+     */
+    val eventualAtProfileIsfMgdl: Double = eventualMgdl
 ) {
 
     /** The point [minutes] after [timestamp], for 5, 10, ... 120 */

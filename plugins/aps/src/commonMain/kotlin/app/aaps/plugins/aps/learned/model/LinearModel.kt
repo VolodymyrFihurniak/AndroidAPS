@@ -41,6 +41,18 @@ object LinearFeatures {
     /** The carb weights must not be below 0 */
     val NON_NEGATIVE: Set<Int> = (CARBS until DRIFT).toSet()
 
+    /**
+     * How much harder the time-of-day terms of the insulin effect are pulled towards 0 than the other weights. A
+     * personal ISF that swings over the day needs good evidence: in closed loop data the insulin of a meal nobody
+     * entered lands in one part of the day, and a free fit then makes insulin look weak exactly there (measured: 0.40
+     * of the true ISF at 20:00 on made-up days with meals nobody entered). The constant term is pulled as before, so
+     * the overall personal ISF still moves with the data.
+     */
+    const val INSULIN_DAY_PULL = 10.0
+
+    /** The pull of each weight towards its prior, relative to the others, for [RidgeFit.solve] */
+    val PULL_FACTOR: DoubleArray = DoubleArray(SIZE) { 1.0 }.also { for (k in INSULIN + 1 until CARBS) it[k] = INSULIN_DAY_PULL }
+
     /** The 1, sin, cos, sin 2x, cos 2x terms of a time of day */
     fun dayTerms(angle: Double) = doubleArrayOf(1.0, sin(angle), cos(angle), sin(2 * angle), cos(2 * angle))
 
@@ -108,6 +120,20 @@ data class LinearModel(val theta: List<Double>) {
             drift = driftPerHour(angle) * h * 5.0 / 60.0,
             trend = trend
         )
+    }
+
+    /**
+     * [delta] with the insulin never weaker than the profile says: the personal multiplier is floored at 1.0, the rest
+     * of the curve stays as it is. The dose advice needs it, because a learned ISF below the profile makes the curve
+     * end too high and would ask for more insulin than the profile would.
+     */
+    fun deltaAtLeastProfileIsf(grid: HistoryGrid, effects: Effects, i: Int, h: Int): Double {
+        val parts = parts(grid, effects, i, h)
+        // parts.insulin is x[INSULIN] (minus profile ISF times the insulin that acts) times the multiplier, which is
+        // at least MIN_ISF_MULTIPLIER, so dividing by it gives the same part at the profile ISF
+        val multiplier = isfMultiplier(grid.dayAngle[i])
+        val atProfile = if (multiplier < 1.0) parts.insulin / multiplier else parts.insulin
+        return parts.sum - parts.insulin + atProfile
     }
 
     /** The personal ISF is the profile ISF times this, at the time of day [angle]. Kept in 0.5..2.0. */

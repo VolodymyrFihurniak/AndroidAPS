@@ -14,6 +14,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 import kotlin.random.Random
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.TimeSource
 
@@ -24,8 +25,8 @@ import kotlin.time.TimeSource
  * It learns from the valid steps of every phase grid, at most [Settings.maxSamples] of them, each kept with the same
  * chance.
  * The validation days stop the training once they stop getting better; the test days only measure it. Then the GRU is
- * trained again on all days for the same number of epochs. Each of the two loops stops after [LOOP_LIMIT], so a slow phone still gets a model inside the
- * time limit of the whole training.
+ * trained again on all days for the same number of epochs. Each of the two loops stops after its `limit`, at most
+ * [LOOP_LIMIT], so a slow phone still gets a model inside the time limit of the whole training.
  */
 class ExpectedCurveTrainer(
     private val settings: Settings,
@@ -88,7 +89,8 @@ class ExpectedCurveTrainer(
                 step += i
             }
         }
-        val weight = FloatArray(phase.size) { Samples.weight(now - grids[phase[it]].timeOf(step[it])).toFloat() }
+        // A moment with a low in its next 2 hours weighs more, as for the other network ([Samples.networkWeight])
+        val weight = FloatArray(phase.size) { Samples.networkWeight(grids[phase[it]], now, step[it]).toFloat() }
         val role = ByteArray(phase.size) { roleOf(grids[phase[it]].timeOf(step[it]), validationFrom, testFrom) }
         log("Expected curve: ${phase.size} of $count samples from ${grids.size} phases")
         return Data(grids, effects, rows, stepScaling, phase.toIntArray(), step.toIntArray(), weight, role)
@@ -98,7 +100,7 @@ class ExpectedCurveTrainer(
      * Trains on the learning days and stops when the validation days stop getting better. Null with too few samples.
      * Starts from [start] when it has the same size; it must be a GRU that never saw the validation and test days.
      */
-    suspend fun learn(data: Data, linear: LinearModel, start: GruState? = null): Fit? {
+    suspend fun learn(data: Data, linear: LinearModel, start: GruState? = null, limit: Duration = LOOP_LIMIT): Fit? {
         val learn = data.indicesOf(LEARN)
         val validation = data.indicesOf(VALIDATE)
         if (learn.isEmpty() || validation.isEmpty() || data.indicesOf(TEST).isEmpty()) {
@@ -125,7 +127,7 @@ class ExpectedCurveTrainer(
                 bestEpoch = epoch
                 best = network.parameters()
             } else if (epoch - bestEpoch >= PATIENCE) break
-            if (epoch < settings.maxEpochs && start.elapsedNow() >= LOOP_LIMIT) {
+            if (epoch < settings.maxEpochs && start.elapsedNow() >= limit) {
                 log("Expected curve: time limit reached after $epoch epochs")
                 break
             }
@@ -136,8 +138,8 @@ class ExpectedCurveTrainer(
         return Fit(network, contextScaling, bestEpoch)
     }
 
-    /** Trains a GRU on all days for [epochs] epochs, or until the time limit, from [start] when it has the same size */
-    suspend fun final(data: Data, linear: LinearModel, epochs: Int, start: GruState? = null): Fit {
+    /** Trains a GRU on all days for [epochs] epochs, or until [limit], from [start] when it has the same size */
+    suspend fun final(data: Data, linear: LinearModel, epochs: Int, start: GruState? = null, limit: Duration = LOOP_LIMIT): Fit {
         progress("Expected curve: final training")
         val contexts = contexts(data, linear)
         val contextScaling = Scaling.of(contexts)
@@ -148,7 +150,7 @@ class ExpectedCurveTrainer(
         for (epoch in 1..epochs) {
             currentCoroutineContext().ensureActive()
             network.trainEpoch(data.phase.size, { sample(data, contexts, it) }, batch = BATCH, lr = LEARNING_RATE, epoch = epoch, threads = threads)
-            if (epoch < epochs && start.elapsedNow() >= LOOP_LIMIT) {
+            if (epoch < epochs && start.elapsedNow() >= limit) {
                 log("Expected curve: final training reached the time limit after $epoch of $epochs epochs")
                 break
             }

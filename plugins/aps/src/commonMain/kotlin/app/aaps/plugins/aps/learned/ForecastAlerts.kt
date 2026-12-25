@@ -21,14 +21,33 @@ object ForecastAlerts {
     /** The same warning is not given again sooner than this */
     const val REPEAT_MS = 30 * 60_000L
 
+    /**
+     * How much of the typical error band of a point counts as the margin of a low warning. Measured on 60 made-up days
+     * with meals nobody entered, a noisy sensor and 601 lows: the point alone saw 497, half the band 549 (with 141
+     * false warnings instead of 59), the whole band 579 (with 279). Half is the best of those.
+     */
+    const val LOW_BAND_SHARE = 0.5
+
     enum class Kind { LOW, HIGH }
 
     /** The first point beyond the mark: its BG in mg/dl and how many minutes from the start of the forecast */
     data class Alert(val kind: Kind, val mgdl: Double, val minutes: Int)
 
+    /**
+     * A low warns once a point minus [LOW_BAND_SHARE] of its typical error band goes below the mark, not only the point
+     * itself: a curve fitted on the mean error lands above a real low more often than in it, and the band is what the
+     * test days measured. That edge is the value the warning names. Without a measured band it is the point itself.
+     */
     fun low(forecast: LearnedForecast, lowMgdl: Double): Alert? {
         if (forecast.bgMgdl < lowMgdl) return null
-        return first(forecast, LOW_WITHIN_MIN) { it.mgdl < lowMgdl }?.let { Alert(Kind.LOW, it.mgdl, minutesOf(forecast, it)) }
+        val curve = forecast.expectedPoints.ifEmpty { forecast.points }
+        val band = if (forecast.expectedPoints.isNotEmpty()) forecast.expectedTypicalErrorMgdl else forecast.typicalErrorMgdl
+        curve.forEachIndexed { k, point ->
+            if (point.timestamp - forecast.timestamp > LOW_WITHIN_MIN * 60_000L) return null
+            val edge = point.mgdl - LOW_BAND_SHARE * (band.getOrNull(k) ?: 0.0)
+            if (edge < lowMgdl) return Alert(Kind.LOW, edge, minutesOf(forecast, point))
+        }
+        return null
     }
 
     fun high(forecast: LearnedForecast, highMgdl: Double): Alert? {

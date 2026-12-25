@@ -24,6 +24,15 @@ import kotlin.test.assertTrue
 
 class SequenceFeaturesTest {
 
+    /** A moment with a low in its next 2 hours weighs more in the loss of both networks */
+    @Test
+    fun `the weight of a moment with a low ahead`() {
+        assertEquals(1.0, Samples.hypoWeight(DoubleArray(24) { 120.0 }), 1e-9)
+        assertEquals(Samples.HYPO_WEIGHT, Samples.hypoWeight(DoubleArray(24) { if (it == 20) 68.0 else 120.0 }), 1e-9)
+        // A little above the low mark counts too: the way down is learned, not only the low itself
+        assertEquals(Samples.HYPO_WEIGHT, Samples.hypoWeight(DoubleArray(24) { if (it == 5) Samples.HYPO_LEARN_MGDL else 120.0 }), 1e-9)
+    }
+
     private val t0 = 1_700_000_100_000L / STEP_MS * STEP_MS
     private val rapid = ICfg("Rapid", peak = 75, dia = 8.0, concentration = 1.0)
     private val profile = ProfileValues(isfMgdl = 50.0, ic = 10.0, basal = 0.7, targetMgdl = 100.0, iCfg = rapid)

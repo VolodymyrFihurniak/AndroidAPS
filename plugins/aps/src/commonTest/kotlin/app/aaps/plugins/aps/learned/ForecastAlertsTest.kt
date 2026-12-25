@@ -28,6 +28,17 @@ class ForecastAlertsTest {
         assertEquals(ForecastAlerts.Alert(ForecastAlerts.Kind.LOW, 65.0, 25), fast)
     }
 
+    /** The band of the test days counts: a point above the mark whose lower edge is below it warns, with that edge */
+    @Test
+    fun `the lower edge of the band warns`() {
+        val slow = forecast(100.0, gru = List(24) { 100.0 - 4 * (it + 1) }).copy(expectedTypicalErrorMgdl = List(24) { 20.0 })
+        // 100 - 4 * 6 = 76 at +30 min, its lower edge with half the band of 20 is 66
+        assertEquals(ForecastAlerts.Alert(ForecastAlerts.Kind.LOW, 66.0, 30), ForecastAlerts.low(slow, lowMgdl = 70.0))
+        // A curve that stays well above the mark still does not warn
+        val flat = forecast(100.0, gru = List(24) { 100.0 }).copy(expectedTypicalErrorMgdl = List(24) { 20.0 })
+        assertNull(ForecastAlerts.low(flat, lowMgdl = 70.0))
+    }
+
     @Test
     fun `no warning when BG is already low`() =
         assertNull(ForecastAlerts.low(forecast(60.0, gru = List(24) { 55.0 }), lowMgdl = 70.0))
