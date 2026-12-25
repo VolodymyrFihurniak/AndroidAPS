@@ -1136,6 +1136,9 @@
     <string name="search_plugin_disabled">Plugin %1$s disabled</string>
     <string name="search_recent">Recent searches</string>
     <string name="search_history_remove">Remove from recent searches</string>
+    <string name="value_from_to" comment="The lowest and the highest value of a setting, with units. Example: 0.1 U to 25 U">%1$s to %2$s</string>
+    <string name="value_on" comment="The state of a switch in a list of settings">on</string>
+    <string name="value_off" comment="The state of a switch in a list of settings">off</string>
 
     <!--    Food Management -->
     <string name="food_management">Food</string>
@@ -1326,4 +1329,12 @@
     <string name="scene_action_loop_end_above" comment="%1$s=BG with unit. Example: End above 10.0 mmol/L">End above %1$s</string>
     <string name="scene_action_loop_end_below" comment="%1$s=BG with unit. Example: End below 4.5 mmol/L">End below %1$s</string>
     <string name="basal_shortname" comment="Short label for Basal, used in graph labels">BAS</string>
+
+    <!-- autoISF build: the confirmation of an action, with the amount on the button -->
+    <string name="confirm_give_question" comment="Title of the confirmation of a bolus: the pump will give it">Give with the pump?</string>
+    <string name="confirm_record_question" comment="Title of the confirmation of insulin that is only written down (a pen)">Record without the pump?</string>
+    <string name="confirm_carbs_question" comment="Title of the confirmation of carbs">Record carbs?</string>
+    <string name="confirm_give" comment="Button of the confirmation of a bolus. %1$s = the dose with its unit. Example: Give 3.45 U">Give %1$s</string>
+    <string name="confirm_record" comment="Button of the confirmation of something that is written down. Example: Record 45 g">Record %1$s</string>
+    <string name="confirm_start" comment="Button of the confirmation of a temp basal. Example: Start 120%">Start %1$s</string>
 </resources>

@@ -56,3 +56,6 @@ actual fun is24HourClock(): Boolean {
  */
 @Composable
 actual fun LockPortraitOrientation() = Unit
+
+@Composable
+actual fun StatusBarIcons(lightBackground: Boolean, lightTheme: Boolean) = Unit

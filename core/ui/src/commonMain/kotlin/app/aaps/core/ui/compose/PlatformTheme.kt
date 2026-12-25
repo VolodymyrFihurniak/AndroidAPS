@@ -62,3 +62,10 @@ expect fun is24HourClock(): Boolean
  */
 @Composable
 expect fun LockPortraitOrientation()
+
+/**
+ * autoISF build: the icons of the status bar for a screen whose top has a colour of its own (the glucose board).
+ * [lightBackground] asks for dark icons. When the screen goes away, the icons are those of the theme again ([lightTheme]).
+ */
+@Composable
+expect fun StatusBarIcons(lightBackground: Boolean, lightTheme: Boolean)

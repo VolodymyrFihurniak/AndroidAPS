@@ -47,6 +47,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.WordsText
+import app.aaps.core.ui.compose.inkSegmentColors
+import app.aaps.ui.compose.components.GlucoseStrip
 import kotlin.math.roundToInt
 
 /*
@@ -82,23 +84,27 @@ internal fun TileSheetBody(
     status: String,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
-        modifier = Modifier
-            .verticalScroll(rememberScrollState())
-            .padding(start = AapsSpacing.large, end = AapsSpacing.large, bottom = AapsSpacing.large)
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
-            Icon(imageVector = icon, contentDescription = null, tint = iconColor)
-            // The status goes under the title when both do not fit in one line. In a plain row it squeezed a long pump
-            // name into four lines.
-            FlowRow(horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                Text(text = title, style = MaterialTheme.typography.titleLarge)
-                if (status.isNotEmpty())
-                    Text(text = status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Column {
+        // autoISF build: the sheet covers the glucose board, so the glucose stays in sight on top of it
+        GlucoseStrip(Modifier.padding(bottom = AapsSpacing.large))
+        Column(
+            verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(start = AapsSpacing.large, end = AapsSpacing.large, bottom = AapsSpacing.large)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                Icon(imageVector = icon, contentDescription = null, tint = iconColor)
+                // The status goes under the title when both do not fit in one line. In a plain row it squeezed a long pump
+                // name into four lines.
+                FlowRow(horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                    Text(text = title, style = MaterialTheme.typography.titleLarge)
+                    if (status.isNotEmpty())
+                        Text(text = status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
+            content()
         }
-        content()
     }
 }
 
@@ -181,6 +187,7 @@ internal fun SheetSegments(options: List<String>, selected: Int, enabled: Boolea
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         options.forEachIndexed { index, text ->
             SegmentedButton(
+                colors = inkSegmentColors(),
                 selected = index == selected,
                 onClick = { onSelect(index) },
                 enabled = enabled,

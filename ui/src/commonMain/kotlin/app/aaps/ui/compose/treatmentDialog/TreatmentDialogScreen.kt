@@ -50,6 +50,7 @@ import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
+import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.DialogStatusBar
 import app.aaps.ui.compose.components.RecordOnlyBanner
 import app.aaps.ui.compose.components.SmbBeingDeliveredBanner
@@ -170,6 +171,7 @@ internal fun TreatmentDialogContent(
                     },
                     actions = {}
                 )
+                DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
                 if (uiState.forcedRecordOnly) RecordOnlyBanner()
                 if (uiState.waitsForSmb) SmbBeingDeliveredBanner()
             }
@@ -190,7 +192,7 @@ internal fun TreatmentDialogContent(
                     .fillMaxWidth()
                     .bottomBarSafeArea()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { contentDescription = confirmDescription }
+                    .semantics { if (!hasAction) contentDescription = confirmDescription }
             ) {
                 Icon(
                     imageVector = Icons.Filled.Check,
@@ -198,18 +200,17 @@ internal fun TreatmentDialogContent(
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                if (uiState.insulin > 0.0) {
-                    Text(stringResource(InterfacesStrings.format_insulin_units, uiState.insulin))
-                }
-                if (uiState.insulin > 0.0 && uiState.carbs > 0) {
-                    Spacer(modifier = Modifier.width(4.dp))
-                }
-                if (uiState.carbs > 0) {
-                    Text(stringResource(InterfacesStrings.format_carbs, uiState.carbs))
-                }
-                if (!hasAction) {
-                    Text(stringResource(CoreUiStrings.ok))
-                }
+                // autoISF build: the verb and all amounts, "Give 2.00 U + 20 g". Insulin a pen gave is recorded, not given.
+                val insulin = if (uiState.insulin > 0.0) stringResource(InterfacesStrings.format_insulin_units, uiState.insulin) else null
+                val carbs = if (uiState.carbs > 0) stringResource(InterfacesStrings.format_carbs, uiState.carbs) else null
+                val amount = if (insulin != null && carbs != null) stringResource(UiStrings.values_with_plus, insulin, carbs) else insulin ?: carbs
+                Text(
+                    when {
+                        amount == null                                -> stringResource(CoreUiStrings.ok)
+                        insulin == null || uiState.forcedRecordOnly -> stringResource(CoreUiStrings.confirm_record, amount)
+                        else                                          -> stringResource(CoreUiStrings.confirm_give, amount)
+                    }
+                )
             }
         }
     ) { paddingValues ->
@@ -227,9 +228,6 @@ internal fun TreatmentDialogContent(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // --- Status Bar ---
-            DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
-
             // --- Single Card: Insulin + Carbs ---
             Card(
                 modifier = Modifier.fillMaxWidth(),

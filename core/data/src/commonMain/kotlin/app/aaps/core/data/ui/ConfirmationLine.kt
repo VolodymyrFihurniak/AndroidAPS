@@ -19,16 +19,21 @@ enum class ConfirmationRole {
  * **complete, already-localized** [text]. The caller must assemble [text] from string-resource templates
  * (e.g. `format_insulin_units`, `format_carbs`, `confirmation_line` for `label: value`) — never by joining
  * label/value/unit in code, which breaks RTL and translation. The renderer tints the whole line by [role].
+ *
+ * autoISF build: [amount] is the value of the line alone with its unit ("3.45 U"), for a line that says what is given,
+ * eaten or set. The producer makes it from the same number as [text], after the limits and the rounding, so the large
+ * amount of the dialog and its button say exactly what will be done. Null: the line has no such value, or it came from
+ * a master of an older version. [recordedOnly]: the insulin of the line is only written down, the pump gives nothing.
  */
-data class ConfirmationLine(val role: ConfirmationRole, val text: String)
+data class ConfirmationLine(val role: ConfirmationRole, val text: String, val amount: String? = null, val recordedOnly: Boolean = false)
 
 /** Builder collected by [confirmationLines]. */
 class ConfirmationLinesBuilder {
 
     private val lines = mutableListOf<ConfirmationLine>()
 
-    fun line(role: ConfirmationRole, text: String) {
-        lines.add(ConfirmationLine(role, text))
+    fun line(role: ConfirmationRole, text: String, amount: String? = null, recordedOnly: Boolean = false) {
+        lines.add(ConfirmationLine(role, text, amount, recordedOnly))
     }
 
     fun build(): List<ConfirmationLine> = lines

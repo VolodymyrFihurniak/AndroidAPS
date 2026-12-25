@@ -1,12 +1,14 @@
 package app.aaps.ui.compose.preferences
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -14,11 +16,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEventInfo
@@ -36,27 +36,29 @@ import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.DoubleKey
 import app.aaps.core.keys.IntKey
 import app.aaps.core.keys.StringKey
-import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.AapsSearchField
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.ui.compose.ComposeScreenContent
+import app.aaps.core.ui.compose.ListGroup
+import app.aaps.core.ui.compose.ListHeading
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.core.ui.compose.LocalConfig
 import app.aaps.core.ui.compose.LocalPreferences
-import app.aaps.core.ui.compose.LocalSnackbarHostState
 import app.aaps.core.ui.compose.MasterOfflineBanner
+import app.aaps.core.ui.compose.NoticeCard
 import app.aaps.core.ui.compose.masterEditingEnabled
-import app.aaps.core.ui.compose.preference.LocalNavigateToCompose
+import app.aaps.core.ui.compose.preference.PreferencePages
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.core.ui.compose.preference.ProvidePreferenceTheme
-import app.aaps.core.ui.compose.preference.addPreferenceContent
-import app.aaps.core.ui.compose.preference.rememberPreferenceSectionState
+import app.aaps.core.ui.compose.preference.namesOfItems
+import app.aaps.core.ui.compose.preference.preferenceValueText
+import app.aaps.core.ui.compose.preference.rememberPreferenceBooleanState
 import app.aaps.core.ui.compose.preference.verticalScrollIndicators
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.labelRef
 import app.aaps.ui.search.BuiltInSearchables
-import kotlinx.coroutines.launch
 
 /**
  * Screen for displaying all preferences from all plugins.
@@ -157,66 +159,82 @@ fun AllPreferencesScreen(
         SettingsSection(builtInSearchables.maintenance)
     )
 
-    val snackbarHostState = LocalSnackbarHostState.current
-    val snackbarScope = rememberCoroutineScope()
-    val onShowMessage: (String) -> Unit = { message ->
-        snackbarScope.launch { snackbarHostState.showSnackbar(message) }
-    }
-    var composeScreen: ComposeScreenContent? by remember { mutableStateOf(null) }
-
-    NavigationBackHandler(
-        state = rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = composeScreen != null,
-        onBackCompleted = { composeScreen = null }
+    val groups = listOf(
+        UiStrings.settings_group_treatment to treatment,
+        UiStrings.settings_group_devices to devices,
+        UiStrings.settings_group_app to app
     )
 
-    composeScreen?.let { screen ->
-        screen.Content(onBack = { composeScreen = null })
+    // autoISF build: a section opens on a page of its own, "back" returns to the same place of the list
+    val listState = rememberLazyListState()
+    var query by rememberSaveable { mutableStateOf("") }
+    var openedKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var searchedKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val opened = openedKey?.let { key -> groups.firstNotNullOfOrNull { (_, sections) -> sections.firstOrNull { it.content.key == key } } }
+    fun open(section: PreferenceSubScreenDef, setting: String? = null) {
+        searchedKey = setting
+        openedKey = section.key
+    }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = opened != null || query.isNotEmpty(),
+        onBackCompleted = { if (opened != null) openedKey = null else query = "" }
+    )
+    if (opened != null) {
+        PreferencePages(root = opened.content, title = stringResource(opened.content.title), onBackClick = { openedKey = null }, highlightKey = searchedKey)
         return
     }
 
-    CompositionLocalProvider(
-        LocalNavigateToCompose provides { screen -> composeScreen = screen }
-    ) {
-        ProvidePreferenceTheme {
-            Scaffold(
-                topBar = {
-                    AapsTopAppBar(
-                        title = {
-                            Text(
-                                text = stringResource(CoreUiStrings.settings),
-                                style = MaterialTheme.typography.titleLarge
+    // The state of the settings on this page lives in the theme
+    ProvidePreferenceTheme {
+        Scaffold(
+            topBar = {
+                AapsTopAppBar(
+                    title = { Text(stringResource(CoreUiStrings.settings)) },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(CoreUiStrings.back)
                             )
-                        },
-                        navigationIcon = {
-                            IconButton(onClick = onBackClick) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = stringResource(CoreUiStrings.back)
-                                )
-                            }
                         }
+                    }
+                )
+            }
+        ) { paddingValues ->
+            val found = if (query.isBlank()) null else findSettings(query, groups.flatMap { (_, sections) -> sections.map { it.content } })
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .verticalScrollIndicators(listState),
+                contentPadding = PaddingValues(vertical = AapsSpacing.medium),
+                state = listState
+            ) {
+                item { MasterOfflineBanner(editingEnabled = masterEditingEnabled()) }
+                item(key = "search") {
+                    AapsSearchField(
+                        query = query,
+                        onQueryChange = { query = it },
+                        placeholder = stringResource(UiStrings.settings_search_hint),
+                        modifier = Modifier.padding(start = AapsSpacing.large, end = AapsSpacing.large, bottom = AapsSpacing.medium)
                     )
                 }
-            ) { paddingValues ->
-                val listState = rememberLazyListState()
-                val sectionState = rememberPreferenceSectionState()
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(paddingValues)
-                        .verticalScrollIndicators(listState),
-                    state = listState
-                ) {
-                    item { MasterOfflineBanner(editingEnabled = masterEditingEnabled()) }
-                    listOf(
-                        UiStrings.settings_group_treatment to treatment,
-                        UiStrings.settings_group_devices to devices,
-                        UiStrings.settings_group_app to app
-                    ).forEach { (title, sections) ->
-                        item { GroupHeading(title) }
-                        sections.forEach { section ->
-                            addPreferenceContent(section.content, onShowMessage, sectionState, section.value)
+                if (found != null) item(key = "found") { FoundSettings(found) { open(it.section, it.key.key) } }
+                else {
+                    item(key = "glucose_alarm") { GlucoseAlarmOff() }
+                    groups.forEach { (title, sections) ->
+                        item { ListHeading(stringResource(title)) }
+                        item {
+                            ListGroup {
+                                for (section in sections) ListRow(
+                                    title = stringResource(section.content.title),
+                                    icon = section.content.icon,
+                                    text = section.value?.invoke() ?: section.content.namesOfItems(),
+                                    maxTextLines = if (section.value == null) 2 else Int.MAX_VALUE,
+                                    onClick = { open(section.content) }
+                                )
+                            }
                         }
                     }
                 }
@@ -225,23 +243,45 @@ fun AllPreferencesScreen(
     }
 }
 
+/**
+ * autoISF build: when the alarm for lost glucose is off, nobody hears that the sensor went silent, and the loop then runs
+ * on without glucose until it stops. So this is said at the top of the settings, with the switch right there.
+ */
+@Composable
+internal fun GlucoseAlarmOff() {
+    var enabled by rememberPreferenceBooleanState(BooleanKey.AlertMissedBgReading)
+    if (!enabled) NoticeCard(
+        icon = Icons.Default.NotificationsOff,
+        title = stringResource(UiStrings.settings_glucose_alarm_off),
+        text = stringResource(UiStrings.settings_glucose_alarm_off_text),
+        strong = true
+    ) {
+        Button(onClick = { enabled = true }, modifier = Modifier.padding(top = AapsSpacing.small)) { Text(stringResource(UiStrings.settings_turn_on)) }
+    }
+}
+
+@Composable
+internal fun FoundSettings(found: List<FoundSetting>, onOpen: (FoundSetting) -> Unit) {
+    if (found.isEmpty()) Text(
+        text = stringResource(UiStrings.settings_nothing_found),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(AapsSpacing.extraLarge)
+    ) else ListGroup {
+        for (setting in found) ListRow(
+            title = setting.title,
+            text = setting.path.joinToString(", "),
+            value = preferenceValueText(setting.key),
+            onClick = { onOpen(setting) }
+        )
+    }
+}
+
 /** autoISF build: one section of the settings and, when there is one to say, its current value */
 private class SettingsSection(
     val content: PreferenceSubScreenDef,
     val value: (@Composable () -> String?)? = null
 )
-
-@Composable
-private fun GroupHeading(title: TextRef) {
-    Text(
-        text = stringResource(title),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
-    )
-}
 
 @Composable
 private fun safetyValue(): String {
@@ -268,6 +308,10 @@ private fun apsValue(def: PreferenceSubScreenDef): String {
 @Composable
 private fun alertsValue(): String {
     val preferences = LocalPreferences.current
+    // A client has no pump of its own, only the glucose alarm works there
+    if (LocalConfig.current.AAPSCLIENT) return if (preferences.get(BooleanKey.AlertMissedBgReading))
+        stringResource(UiStrings.settings_value_glucose_alarm, stringResource(CoreUiStrings.format_mins, preferences.get(IntKey.AlertsStaleDataThreshold)))
+    else stringResource(UiStrings.settings_value_glucose_alarm_off)
     return if (preferences.get(BooleanKey.AlertPumpUnreachable))
         stringResource(UiStrings.settings_value_pump_alarm, stringResource(CoreUiStrings.format_mins, preferences.get(IntKey.AlertsPumpUnreachableThreshold)))
     else stringResource(UiStrings.settings_value_pump_alarm_off)

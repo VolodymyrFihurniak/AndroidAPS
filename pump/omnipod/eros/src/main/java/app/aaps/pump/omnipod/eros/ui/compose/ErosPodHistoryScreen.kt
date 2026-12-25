@@ -39,16 +39,17 @@ import app.aaps.core.interfaces.profile.Profile.ProfileValue
 import app.aaps.core.interfaces.profile.ProfileUtil
 import app.aaps.core.interfaces.resources.ResourceHelper
 import app.aaps.core.interfaces.utils.DateUtil
+import app.aaps.core.ui.R as CoreUiR
 import app.aaps.core.ui.compose.AapsCard
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.LocalDateUtil
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.pump.common.defs.PumpHistoryEntryGroup
 import app.aaps.pump.common.defs.TempBasalPair
 import app.aaps.pump.omnipod.eros.R
 import app.aaps.pump.omnipod.eros.definition.PodHistoryEntryType
 import app.aaps.pump.omnipod.eros.history.database.ErosHistoryRecordEntity
 import app.aaps.pump.omnipod.eros.util.AapsOmnipodUtil
-import app.aaps.core.ui.R as CoreUiR
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalLayoutApi::class)
 @Composable
@@ -85,6 +86,7 @@ fun ErosPodHistoryScreen(
         ) {
             groups.forEach { group ->
                 FilterChip(
+                    colors = inkChipColors(),
                     selected = selectedGroup == group,
                     onClick = { selectedGroup = group },
                     label = { Text(group.translated ?: "") }

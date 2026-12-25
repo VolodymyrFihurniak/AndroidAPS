@@ -263,6 +263,12 @@ object AapsTheme {
         @ReadOnlyComposable
         get() = LocalSnackbarColors.current
 
+    /** autoISF build: the full colours of the glucose board, see [GlucoseFieldColors]. */
+    val glucoseFieldColors: GlucoseFieldColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalGlucoseFieldColors.current
+
     /**
      * Custom typography scale for domain-specific text styles.
      * Provides styles for BG display, treatments, chips, and section headers.
@@ -319,8 +325,8 @@ fun AapsTheme(
     val darkModeValue by preferences.observe(StringKey.GeneralDarkMode).collectAsState()
     val uiMode = UiMode.fromString(darkModeValue)
 
-    val lightColors = GraphiteLight
-    val darkColors = GraphiteDark
+    val lightColors = BoardLight
+    val darkColors = BoardDark
 
     val isDark = when (uiMode) {
         UiMode.LIGHT  -> false
@@ -338,6 +344,7 @@ fun AapsTheme(
     val treatmentIconColors = if (isDark) DarkElementColors else LightElementColors
     val generalColors = if (isDark) DarkGeneralColors else LightGeneralColors
     val snackbarColors = if (isDark) DarkSnackbarColors else LightSnackbarColors
+    val glucoseFieldColors = if (isDark) DarkGlucoseFieldColors else LightGlucoseFieldColors
 
     // Scale typography up on tablets, as far as the room allows. Orientation-independent.
     val typographyScale = typographyScaleFor(smallestScreenWidthDp(), longestScreenSideDp())
@@ -348,6 +355,7 @@ fun AapsTheme(
         LocalElementColors provides treatmentIconColors,
         LocalGeneralColors provides generalColors,
         LocalSnackbarColors provides snackbarColors,
+        LocalGlucoseFieldColors provides glucoseFieldColors,
         LocalAapsScale provides typographyScale,
     ) {
         MaterialTheme(
@@ -372,87 +380,88 @@ fun AapsTheme(
 }
 
 /**
- * autoISF build: the "Graphite" palette the user chose for the white theme: a pure white page, cool light grey
- * surfaces and one blue accent.
+ * autoISF build: the palette of the design the user chose on 2026-12-25 for the white theme. Colour is only for a state
+ * (glucose, insulin, food, a target); buttons and what is chosen are black, everything else is grey. The colours of the
+ * states are in [GlucoseFieldColors] and [GeneralColors].
  */
-private val GraphiteLight = lightColorScheme(
-    primary = Color(0xFF2F5FD0),
+private val BoardLight = lightColorScheme(
+    primary = Color(0xFF0F1B1E),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFDCE6FB),
-    onPrimaryContainer = Color(0xFF0E2A6B),
-    secondary = Color(0xFF4F5B73),
+    primaryContainer = Color(0xFFDFE6E6),
+    onPrimaryContainer = Color(0xFF0F1B1E),
+    secondary = Color(0xFF4A5A5E),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE3E8F2),
-    onSecondaryContainer = Color(0xFF1A2233),
-    tertiary = Color(0xFF0E8282),
+    secondaryContainer = Color(0xFFDFE6E6),
+    onSecondaryContainer = Color(0xFF0F1B1E),
+    tertiary = Color(0xFF0A7A70),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFD5F0F0),
-    onTertiaryContainer = Color(0xFF053B3B),
-    error = Color(0xFFC8283E),
+    tertiaryContainer = Color(0xFFD5ECE9),
+    onTertiaryContainer = Color(0xFF06302B),
+    error = Color(0xFF8A0A30),
     onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFFCE1E4),
-    onErrorContainer = Color(0xFF5C0A16),
+    errorContainer = Color(0xFFFBD9E1),
+    onErrorContainer = Color(0xFF4D0319),
     background = Color(0xFFFFFFFF),
-    onBackground = Color(0xFF14161A),
+    onBackground = Color(0xFF0F1B1E),
     surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF14161A),
-    surfaceVariant = Color(0xFFE3E6EB),
-    onSurfaceVariant = Color(0xFF5F6675),
-    surfaceTint = Color(0xFF2F5FD0),
-    inverseSurface = Color(0xFF24272D),
-    inverseOnSurface = Color(0xFFECEEF2),
-    inversePrimary = Color(0xFF7FA7FF),
-    outline = Color(0xFF8A909C),
-    outlineVariant = Color(0xFFE3E6EB),
+    onSurface = Color(0xFF0F1B1E),
+    surfaceVariant = Color(0xFFDFE6E6),
+    onSurfaceVariant = Color(0xFF4A5A5E),
+    surfaceTint = Color(0xFF0F1B1E),
+    inverseSurface = Color(0xFF0F1B1E),
+    inverseOnSurface = Color(0xFFEEF3F3),
+    inversePrimary = Color(0xFFEEF3F3),
+    outline = Color(0xFF4A5A5E),
+    outlineVariant = Color(0xFFD3DCDC),
     scrim = Color(0xFF000000),
     surfaceBright = Color(0xFFFFFFFF),
-    surfaceDim = Color(0xFFE3E6EB),
+    surfaceDim = Color(0xFFDFE6E6),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF7F8FA),
-    surfaceContainer = Color(0xFFF4F5F8),
-    surfaceContainerHigh = Color(0xFFF2F4F7),
-    surfaceContainerHighest = Color(0xFFE9ECF0)
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFEFF3F3),
+    surfaceContainerHigh = Color(0xFFEFF3F3),
+    surfaceContainerHighest = Color(0xFFDFE6E6)
 )
 
 /**
- * autoISF build: the "Graphite" palette for the black theme: a pure black page (dark pixels are off on an OLED screen),
- * surfaces of a cool near-black and one blue accent.
+ * autoISF build: the same palette for the black theme: a pure black page (dark pixels are off on an OLED screen), white
+ * buttons.
  */
-private val GraphiteDark = darkColorScheme(
-    primary = Color(0xFF7FA7FF),
-    onPrimary = Color(0xFF0B1020),
-    primaryContainer = Color(0xFF1A2747),
-    onPrimaryContainer = Color(0xFFD6E2FF),
-    secondary = Color(0xFFA9B4CC),
-    onSecondary = Color(0xFF141A26),
-    secondaryContainer = Color(0xFF262C38),
-    onSecondaryContainer = Color(0xFFDCE2F0),
-    tertiary = Color(0xFF56C6C6),
-    onTertiary = Color(0xFF032020),
-    tertiaryContainer = Color(0xFF123333),
-    onTertiaryContainer = Color(0xFFC6F0F0),
-    error = Color(0xFFF2667A),
-    onError = Color(0xFF2A0008),
-    errorContainer = Color(0xFF4A1520),
-    onErrorContainer = Color(0xFFFFD9DE),
+private val BoardDark = darkColorScheme(
+    primary = Color(0xFFEEF3F3),
+    onPrimary = Color(0xFF0B1113),
+    primaryContainer = Color(0xFF232B2E),
+    onPrimaryContainer = Color(0xFFEEF3F3),
+    secondary = Color(0xFFA9B8BB),
+    onSecondary = Color(0xFF0B1113),
+    secondaryContainer = Color(0xFF232B2E),
+    onSecondaryContainer = Color(0xFFEEF3F3),
+    tertiary = Color(0xFF5CCFC0),
+    onTertiary = Color(0xFF04201C),
+    tertiaryContainer = Color(0xFF0D3A36),
+    onTertiaryContainer = Color(0xFFD5ECE9),
+    error = Color(0xFFFF8FA8),
+    onError = Color(0xFF2B000D),
+    errorContainer = Color(0xFF4A0A1E),
+    onErrorContainer = Color(0xFFFFD9E2),
     background = Color(0xFF000000),
-    onBackground = Color(0xFFECEEF2),
+    onBackground = Color(0xFFEEF3F3),
     surface = Color(0xFF000000),
-    onSurface = Color(0xFFECEEF2),
-    surfaceVariant = Color(0xFF24272D),
-    onSurfaceVariant = Color(0xFF8A90A0),
-    surfaceTint = Color(0xFF7FA7FF),
-    inverseSurface = Color(0xFFECEEF2),
-    inverseOnSurface = Color(0xFF15171B),
-    inversePrimary = Color(0xFF2F5FD0),
-    outline = Color(0xFF5A606C),
-    outlineVariant = Color(0xFF24272D),
+    onSurface = Color(0xFFEEF3F3),
+    surfaceVariant = Color(0xFF232B2E),
+    onSurfaceVariant = Color(0xFFA9B8BB),
+    surfaceTint = Color(0xFFEEF3F3),
+    inverseSurface = Color(0xFFEEF3F3),
+    inverseOnSurface = Color(0xFF0B1113),
+    inversePrimary = Color(0xFF0F1B1E),
+    outline = Color(0xFFA9B8BB),
+    outlineVariant = Color(0xFF2A3336),
     scrim = Color(0xFF000000),
-    surfaceBright = Color(0xFF24272D),
+    surfaceBright = Color(0xFF232B2E),
     surfaceDim = Color(0xFF000000),
     surfaceContainerLowest = Color(0xFF000000),
-    surfaceContainerLow = Color(0xFF0C0D10),
-    surfaceContainer = Color(0xFF111317),
-    surfaceContainerHigh = Color(0xFF15171B),
-    surfaceContainerHighest = Color(0xFF1C1F24)
+    surfaceContainerLow = Color(0xFF000000),
+    surfaceContainer = Color(0xFF14191B),
+    surfaceContainerHigh = Color(0xFF14191B),
+    surfaceContainerHighest = Color(0xFF232B2E)
 )

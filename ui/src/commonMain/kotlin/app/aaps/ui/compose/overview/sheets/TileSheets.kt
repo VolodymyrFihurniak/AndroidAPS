@@ -70,6 +70,7 @@ import app.aaps.ui.compose.insulinDialog.ModelAdviceKind
 import app.aaps.ui.compose.insulinDialog.modelAdviceHeadline
 import app.aaps.ui.compose.overview.chips.BolusRecommendation
 import app.aaps.ui.compose.overview.chips.BolusRecommendationKind
+import app.aaps.ui.compose.overview.chips.ExerciseModeUiState
 import app.aaps.ui.compose.overview.chips.isWarning
 import app.aaps.ui.compose.overview.chips.toColor
 import app.aaps.ui.compose.overview.statusLights.StatusItem
@@ -222,7 +223,12 @@ internal fun BgSheetBody(
 
 @Composable
 @Suppress("UNUSED_PARAMETER") // autoISF build: onCustom is now the same link as onAll
-internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, onStart: (String) -> Unit, onCancel: () -> Unit, onCustom: () -> Unit, onAll: () -> Unit) {
+internal fun TargetSheetBody(
+    state: TargetSheetState, commandsAllowed: Boolean, onStart: (String) -> Unit, onCancel: () -> Unit, onCustom: () -> Unit, onAll: () -> Unit,
+    /** autoISF build: the exercise mode, which works only together with a high target. Null where the algorithm has none. */
+    activity: ExerciseModeUiState? = null,
+    onToggleActivity: () -> Unit = {}
+) {
     TileSheetBody(
         icon = IcTarget,
         iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -262,7 +268,30 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
                 if (state.nextChangeTime != null && state.nextChangeText != null)
                     SheetValue(stringResource(UiStrings.sheet_target_from, state.nextChangeTime), state.nextChangeText)
             }
+        if (activity != null && activity.visible) ActivityCard(activity, commandsAllowed, onToggleActivity)
         SheetLink(stringResource(UiStrings.sheet_target_own_and_all), onAll)
+    }
+}
+
+/**
+ * autoISF build: the exercise mode in the sheet of the target. It was a tile of its own, though it does nothing without a
+ * high target. The switch, what it does to basal and ISF, and the steps and heart rate of the last hour when a watch
+ * sends them. The activity target itself is one of the presets above.
+ */
+@Composable
+private fun ActivityCard(activity: ExerciseModeUiState, commandsAllowed: Boolean, onToggle: () -> Unit) {
+    SheetCard {
+        SheetSwitch(stringResource(UiStrings.exercise_mode), stringResource(UiStrings.activity_mode_summary), activity.enabled, commandsAllowed) { onToggle() }
+        val effect = when {
+            !activity.enabled                                                       -> stringResource(UiStrings.activity_effect_off)
+            activity.basalPercent != null && activity.effectTargetText.isNotEmpty() ->
+                stringResource(UiStrings.activity_effect, activity.effectTargetText, activity.basalPercent, activity.isfFactorText)
+
+            else                                                                    -> ""
+        }
+        SheetCaption(effect, MaterialTheme.colorScheme.onSurface)
+        val lastHour = listOfNotNull(activity.steps?.let { stringResource(UiStrings.activity_steps, it) }, activity.heartRate?.let { stringResource(UiStrings.activity_heart_rate, it) })
+        if (lastHour.isNotEmpty()) SheetValue(stringResource(UiStrings.activity_last_hour), lastHour.joinToString(", "))
     }
 }
 

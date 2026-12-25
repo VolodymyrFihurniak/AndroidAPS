@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -23,6 +22,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
@@ -33,6 +33,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -45,7 +46,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -62,6 +62,7 @@ import app.aaps.core.data.ui.ConfirmationLine
 import app.aaps.core.graph.InsulinGraphCompose
 import app.aaps.core.interfaces.insulin.InsulinType
 import app.aaps.core.interfaces.navigation.ElementType
+import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsFab
 import app.aaps.core.ui.compose.AapsFloatingToolbar
@@ -69,9 +70,10 @@ import app.aaps.core.ui.compose.AapsFloatingToolbarDeleteButton
 import app.aaps.core.ui.compose.AapsFloatingToolbarRow
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.keys.interfaces.ClientRole
+import app.aaps.core.ui.compose.ListGroup
 import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.MasterOfflineBanner
+import app.aaps.core.ui.compose.NoticeCard
 import app.aaps.core.ui.compose.NumberInputRow
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.clearFocusOnTap
@@ -83,8 +85,8 @@ import app.aaps.core.ui.compose.insulin.ConcentrationDropdown
 import app.aaps.core.ui.compose.masterEditingEnabled
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
-import app.aaps.ui.compose.components.ManagementCarousel
-import kotlinx.coroutines.flow.first
+import app.aaps.ui.compose.components.ManagementList
+import app.aaps.ui.compose.components.rememberListSelection
 
 /**
  * Main insulin management screen with carousel and editor.
@@ -283,66 +285,78 @@ fun InsulinManagementScreen(
                 .padding(paddingValues)
                 .clearFocusOnTap(focusManager)
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            // The list and what is under it scroll together: a long list would leave no room for the rest
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(top = AapsSpacing.medium)
+            ) {
                 MasterOfflineBanner(editingEnabled = editingEnabled)
                 if (cardCount > 0) {
-                    // Carousel
-                    val pagerState = rememberPagerState(
+                    val selection = rememberListSelection(
                         initialPage = uiState.currentCardIndex.coerceIn(0, (cardCount - 1).coerceAtLeast(0)),
                         pageCount = { cardCount }
                     )
 
-                    // Sync pager to ViewModel
-                    LaunchedEffect(pagerState.currentPage, pagerState.isScrollInProgress) {
-                        if (!pagerState.isScrollInProgress) {
-                            viewModel.updateCurrentCardIndex(pagerState.currentPage)
-                        }
-                    }
+                    LaunchedEffect(selection.currentPage) { viewModel.updateCurrentCardIndex(selection.currentPage) }
 
-                    // Snap pager back when pending navigation is dismissed (Cancel)
-                    // pendingNavigation becoming null means dialog was dismissed without switching
-                    LaunchedEffect(uiState.pendingNavigation) {
-                        if (uiState.pendingNavigation != null) return@LaunchedEffect
-                        if (pagerState.currentPage == uiState.currentCardIndex) return@LaunchedEffect
-                        // Wait for the first measure: this effect runs after the composition, the pager
-                        // is measured after that, and animateScrollToPage takes the last page the pager
-                        // has laid out. See the same wait in ProfileManagementScreen.
-                        snapshotFlow { pagerState.layoutInfo.visiblePagesInfo.isNotEmpty() }.first { it }
-                        pagerState.animateScrollToPage(uiState.currentCardIndex)
+                    // Back to the insulin with the unsaved changes when the question about them was answered with Cancel
+                    LaunchedEffect(uiState.pendingNavigation, uiState.currentCardIndex) {
+                        if (uiState.pendingNavigation == null) selection.select(uiState.currentCardIndex)
                     }
 
                     // Handle programmatic scroll
                     LaunchedEffect(scrollToPage, cardCount) {
                         scrollToPage?.let { page ->
                             if (page < cardCount) {
-                                pagerState.animateScrollToPage(page)
+                                selection.select(page)
                                 scrollToPage = null
                             }
                         }
                     }
 
-                    ManagementCarousel(state = pagerState) { itemState ->
+                    ManagementList(selection = selection, itemCount = cardCount) { itemState ->
                         val iCfg = insulins[itemState.page]
-                        val isActive = iCfg.insulinLabel == uiState.activeInsulinLabel
-
-                        InsulinCarouselCard(
+                        InsulinRow(
                             iCfg = iCfg,
-                            isActive = isActive,
-                            isSelected = itemState.isSelected
+                            isActive = iCfg.insulinLabel == uiState.activeInsulinLabel,
+                            isSelected = itemState.isSelected,
+                            onClick = { selection.select(itemState.page) }
                         )
                     }
 
+                    // autoISF build: how the chosen insulin acts, also where nothing can be changed. The insulin in use
+                    // cannot be changed at all, so instead of a row of grey fields it says so and offers a copy.
+                    val readOnly = isPlayMode || isCurrentActive
+                    if (readOnly) {
+                        val shown = viewModel.buildEditorICfg()
+                        ListGroup {
+                            Column(modifier = Modifier.padding(AapsSpacing.large), verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                                Text(
+                                    text = stringResource(UiStrings.insulin_how_it_acts, stored?.insulinLabel ?: ""),
+                                    style = MaterialTheme.typography.titleSmall
+                                )
+                                InsulinGraphCompose(iCfg = shown, modifier = Modifier.fillMaxWidth().height(200.dp))
+                            }
+                        }
+                        if (!isPlayMode) NoticeCard(
+                            icon = Icons.Default.Lock,
+                            title = stringResource(UiStrings.insulin_active_locked),
+                            text = stringResource(UiStrings.insulin_active_locked_text)
+                        ) {
+                            OutlinedButton(onClick = { viewModel.addNewInsulin() }) { Text(stringResource(UiStrings.insulin_make_copy)) }
+                        }
+                        Spacer(modifier = Modifier.height(AapsSpacing.fabClearance))
+                    }
+
                     // Editor section (only in EDIT mode)
-                    if (!isPlayMode) {
+                    if (!readOnly) {
                         Column(
                             modifier = Modifier
-                                .weight(1f)
-                                .verticalScroll(rememberScrollState())
                                 .padding(horizontal = 16.dp)
                         ) {
                             Spacer(modifier = Modifier.height(8.dp))
-
-                            val editorEnabled = !isCurrentActive
 
                             // Name field
                             Row(
@@ -354,7 +368,6 @@ fun InsulinManagementScreen(
                                     onValueChange = { viewModel.updateEditorNickname(it) },
                                     label = { Text(stringResource(CoreUiStrings.insulin_nickname_label)) },
                                     singleLine = true,
-                                    enabled = editorEnabled,
                                     modifier = Modifier.weight(1f)
                                 )
 
@@ -379,8 +392,7 @@ fun InsulinManagementScreen(
                                 ConcentrationDropdown(
                                     selected = uiState.editorConcentration,
                                     concentrations = viewModel.concentrationList(),
-                                    onSelect = { viewModel.updateEditorConcentration(it) },
-                                    enabled = editorEnabled
+                                    onSelect = { viewModel.updateEditorConcentration(it) }
                                 )
                             }
 
@@ -394,19 +406,16 @@ fun InsulinManagementScreen(
                                 valueRange = viewModel.peakRange(),
                                 step = 1.0,
                                 unitLabel = CoreUiStrings.units_min,
-                                enabled = editorEnabled,
                                 modifier = Modifier.fillMaxWidth()
                             )
 
                             // "Load peak from" preset chips
-                            if (editorEnabled) {
-                                PeakPresetChips(
-                                    presets = viewModel.presetList(),
-                                    onPresetClick = { viewModel.loadPeakFromPreset(it) },
-                                    brands = INSULIN_BRANDS,
-                                    onBrandClick = { viewModel.loadPeakFromBrand(it) }
-                                )
-                            }
+                            PeakPresetChips(
+                                presets = viewModel.presetList(),
+                                onPresetClick = { viewModel.loadPeakFromPreset(it) },
+                                brands = INSULIN_BRANDS,
+                                onBrandClick = { viewModel.loadPeakFromBrand(it) }
+                            )
 
                             Spacer(modifier = Modifier.height(8.dp))
 
@@ -419,7 +428,6 @@ fun InsulinManagementScreen(
                                 step = 0.1,
                                 decimalPlaces = 1,
                                 unitLabel = CoreUiStrings.units_hours,
-                                enabled = editorEnabled,
                                 modifier = Modifier.fillMaxWidth()
                             )
 
@@ -437,9 +445,6 @@ fun InsulinManagementScreen(
                             // Bottom spacing for floating toolbar
                             Spacer(modifier = Modifier.height(AapsSpacing.fabClearance))
                         }
-                    } else {
-                        // In PLAY mode, fill the remaining space
-                        Spacer(modifier = Modifier.weight(1f))
                     }
                 }
             }

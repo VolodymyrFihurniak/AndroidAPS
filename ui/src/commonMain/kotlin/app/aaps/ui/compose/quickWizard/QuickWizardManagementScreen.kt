@@ -1,6 +1,7 @@
 package app.aaps.ui.compose.quickWizard
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -8,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,21 +33,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.aaps.core.interfaces.navigation.ElementType
+import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsFab
 import app.aaps.core.ui.compose.AapsFloatingToolbar
@@ -54,20 +59,22 @@ import app.aaps.core.ui.compose.AapsFloatingToolbarRow
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.keys.interfaces.ClientRole
+import app.aaps.core.ui.compose.ListGroup
 import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.MasterOfflineBanner
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.masterEditingEnabled
+import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
-import app.aaps.ui.compose.components.CarouselReorderConfig
 import app.aaps.ui.compose.components.ContentContainer
-import app.aaps.ui.compose.components.ManagementCarousel
+import app.aaps.ui.compose.components.ListReorderConfig
+import app.aaps.ui.compose.components.ManagementList
+import app.aaps.ui.compose.components.rememberListSelection
 import app.aaps.ui.compose.quickWizard.viewmodels.QuickWizardManagementViewModel
 import kotlinx.coroutines.launch
 
@@ -119,10 +126,16 @@ fun QuickWizardManagementScreen(
         }
     }
 
+    // autoISF build: the page of one quick bolus is open
+    var opened by rememberSaveable { mutableStateOf(false) }
+
     // Dialog states
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showUnsavedChangesDialog by remember { mutableStateOf(false) }
-    var pendingPageChange by remember { mutableIntStateOf(-1) }
+    // From the page of one quick bolus back to the list, from the list back to where the user came from
+    fun leave() {
+        if (opened) opened = false else onNavigateBack()
+    }
 
     // Delete confirmation dialog
     if (showDeleteDialog) {
@@ -133,6 +146,7 @@ fun QuickWizardManagementScreen(
             onConfirm = {
                 viewModel.deleteCurrentEntry()
                 showDeleteDialog = false
+                opened = false
             },
             onDismiss = { showDeleteDialog = false }
         )
@@ -146,24 +160,13 @@ fun QuickWizardManagementScreen(
             onConfirm = {
                 viewModel.saveCurrentEntry()
                 showUnsavedChangesDialog = false
-                if (pendingPageChange >= 0) {
-                    scrollToPage = pendingPageChange
-                    pendingPageChange = -1
-                } else {
-                    onNavigateBack()
-                }
+                leave()
             },
             onDismiss = {
                 showUnsavedChangesDialog = false
-                if (pendingPageChange >= 0) {
-                    // User chose not to save, proceed with page change anyway
-                    // Reset unsaved changes flag and navigate
-                    viewModel.selectEntry(pendingPageChange)
-                    scrollToPage = pendingPageChange
-                    pendingPageChange = -1
-                } else {
-                    onNavigateBack()
-                }
+                // Not saved: the editor goes back to what is stored
+                viewModel.selectEntry(uiState.selectedIndex)
+                leave()
             }
         )
     }
@@ -190,7 +193,7 @@ fun QuickWizardManagementScreen(
             if (!isPlayMode && viewModel.hasUnsavedChanges()) {
                 showUnsavedChangesDialog = true
             } else {
-                onNavigateBack()
+                leave()
             }
         }
     )
@@ -200,8 +203,7 @@ fun QuickWizardManagementScreen(
         onDispose { viewModel.cancelReorder() }
     }
 
-    // Track current page for floating toolbar actions
-    var currentPage by remember { mutableIntStateOf(0) }
+    val showsEntry = opened && !isReorderMode && uiState.selectedIndex in uiState.entries.indices
 
     AapsTheme {
         Scaffold(
@@ -228,13 +230,13 @@ fun QuickWizardManagementScreen(
                     )
                 } else {
                     AapsTopAppBar(
-                        title = { Text((stringResourceOrNull(ElementType.QUICK_WIZARD_MANAGEMENT.label()) ?: "")) },
+                        title = { Text(if (showsEntry) uiState.entries[uiState.selectedIndex].buttonText().ifEmpty { "?" } else stringResourceOrNull(ElementType.QUICK_WIZARD_MANAGEMENT.label()) ?: "") },
                         navigationIcon = {
                             IconButton(onClick = {
                                 if (!isPlayMode && viewModel.hasUnsavedChanges()) {
                                     showUnsavedChangesDialog = true
                                 } else {
-                                    onNavigateBack()
+                                    leave()
                                 }
                             }) {
                                 Icon(
@@ -266,20 +268,31 @@ fun QuickWizardManagementScreen(
                                         )
                                     }
                                 }
-                                // A button as well as the long-press: the long-press is
-                                // undiscoverable on its own, and this is the only route a screen
-                                // reader can take.
-                                IconButton(
-                                    onClick = {
-                                        focusManager.clearFocus()
-                                        viewModel.enterReorderMode()
-                                    },
-                                    enabled = canEnterReorder
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.SwapVert,
-                                        contentDescription = stringResource(CoreUiStrings.reorder)
-                                    )
+                                if (!showsEntry) {
+                                    // A button as well as the long-press: the long-press is
+                                    // undiscoverable on its own, and this is the only route a screen
+                                    // reader can take.
+                                    IconButton(
+                                        onClick = {
+                                            focusManager.clearFocus()
+                                            viewModel.enterReorderMode()
+                                        },
+                                        enabled = canEnterReorder
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.SwapVert,
+                                            contentDescription = stringResource(CoreUiStrings.reorder)
+                                        )
+                                    }
+                                    IconButton(onClick = {
+                                        viewModel.addNewEntry()
+                                        opened = true
+                                    }) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Add,
+                                            contentDescription = stringResource(CoreUiStrings.add)
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -299,12 +312,22 @@ fun QuickWizardManagementScreen(
                 ) {
                     ContentContainer(
                         isLoading = uiState.isLoading,
-                        isEmpty = uiState.entries.isEmpty()
+                        isEmpty = uiState.entries.isEmpty(),
+                        emptyContent = {
+                            QuickBolusEmpty(
+                                onCreate = if (isPlayMode) null else {
+                                    {
+                                        viewModel.addNewEntry()
+                                        opened = true
+                                    }
+                                }
+                            )
+                        }
                     ) {
                         val cardCount = uiState.entries.size
 
                         // Use saved card index from ViewModel (survives rotation via @Singleton)
-                        val pagerState = rememberPagerState(
+                        val selection = rememberListSelection(
                             initialPage = uiState.currentCardIndex.coerceIn(0, (cardCount - 1).coerceAtLeast(0)),
                             pageCount = { cardCount }
                         )
@@ -313,7 +336,7 @@ fun QuickWizardManagementScreen(
                         LaunchedEffect(scrollToPage, cardCount) {
                             scrollToPage?.let { page ->
                                 if (page < cardCount && !isReorderMode) {
-                                    pagerState.animateScrollToPage(page)
+                                    selection.select(page)
                                     scrollToPage = null
                                 }
                             }
@@ -323,89 +346,74 @@ fun QuickWizardManagementScreen(
                         // index rather than the mode, so toggling the mode never starts or cancels a
                         // scroll of its own.
                         LaunchedEffect(uiState.currentCardIndex) {
-                            if (!isReorderMode && pagerState.currentPage != uiState.currentCardIndex) {
-                                pagerState.animateScrollToPage(uiState.currentCardIndex.coerceIn(0, (cardCount - 1).coerceAtLeast(0)))
+                            if (!isReorderMode && selection.currentPage != uiState.currentCardIndex) {
+                                selection.select(uiState.currentCardIndex.coerceIn(0, (cardCount - 1).coerceAtLeast(0)))
                             }
                         }
 
-                        // Update selected entry when pager changes
-                        LaunchedEffect(pagerState.currentPage, pagerState.isScrollInProgress) {
-                            // A reorder step moves the carousel too. It changes no editor field, so
-                            // the unsaved-changes prompt below must not fire — it would interrupt the
-                            // sort with a modal and scroll the moved card back.
-                            if (isReorderMode) {
-                                currentPage = pagerState.currentPage
-                                return@LaunchedEffect
-                            }
-                            if (!pagerState.isScrollInProgress) {
-                                val newPage = pagerState.currentPage
-                                // Check if we have unsaved changes before switching
-                                if (newPage != currentPage && viewModel.hasUnsavedChanges()) {
-                                    // Show dialog and save pending page change
-                                    pendingPageChange = newPage
-                                    showUnsavedChangesDialog = true
-                                    // Scroll back to current page
-                                    pagerState.scrollToPage(currentPage)
-                                } else {
-                                    viewModel.updateCurrentCardIndex(newPage)
-                                    viewModel.selectEntry(newPage)
-                                    currentPage = newPage
-                                }
-                            }
+                        LaunchedEffect(selection.currentPage) {
+                            if (isReorderMode) return@LaunchedEffect
+                            viewModel.updateCurrentCardIndex(selection.currentPage)
+                            viewModel.selectEntry(selection.currentPage)
                         }
 
                         Column(
                             modifier = Modifier.fillMaxSize()
                         ) {
-                            // QuickWizard Entry Carousel
                             val workingOrder = reorderOrder
                             val moveEarlierLabel = stringResource(CoreUiStrings.carousel_move_earlier)
                             val moveLaterLabel = stringResource(CoreUiStrings.carousel_move_later)
 
-                            ManagementCarousel(
-                                state = pagerState,
-                                // Swiping stays available while sorting even with unsaved changes:
-                                // it is how you reach the card you want to move, and it cannot lose
-                                // an edit because the veto above is skipped in this mode.
-                                userScrollEnabled = isReorderMode || !viewModel.hasUnsavedChanges(),
-                                reorder = workingOrder?.let { order ->
-                                    CarouselReorderConfig(
-                                        isActive = true,
-                                        itemCount = order.size,
-                                        onMove = viewModel::moveReorderItem,
-                                        moveEarlierLabel = moveEarlierLabel,
-                                        moveLaterLabel = moveLaterLabel,
-                                        positionLabel = { page ->
-                                            viewModel.rh.gs(CoreUiStrings.carousel_position, page + 1, order.size)
-                                        },
-                                        positionDescription = { page ->
-                                            viewModel.rh.gs(CoreUiStrings.carousel_position_description, page + 1, order.size)
-                                        }
-                                    )
-                                }
-                            ) { itemState ->
-                                // While sorting, the card at a position shows the entry the working
-                                // order puts there — not the one at that index in the stored list.
-                                val dataIndex = workingOrder?.getOrNull(itemState.page) ?: itemState.page
-                                val entry = uiState.entries.getOrNull(dataIndex)
-                                if (entry != null) {
-                                    QuickWizardCarouselCard(
-                                        entry = entry,
-                                        isSelected = itemState.isSelected
-                                    )
+                            if (!showsEntry) Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(vertical = AapsSpacing.medium)
+                            ) {
+                                Text(
+                                    text = stringResource(UiStrings.quick_intro),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(start = AapsSpacing.extraLarge, end = AapsSpacing.extraLarge, bottom = AapsSpacing.large)
+                                )
+                                ManagementList(
+                                    selection = selection,
+                                    itemCount = cardCount,
+                                    reorder = workingOrder?.let { order ->
+                                        ListReorderConfig(
+                                            itemCount = order.size,
+                                            itemKey = { page -> order[page] },
+                                            onMove = viewModel::moveReorderItem,
+                                            moveEarlierLabel = moveEarlierLabel,
+                                            moveLaterLabel = moveLaterLabel,
+                                            positionDescription = { page -> viewModel.rh.gs(CoreUiStrings.carousel_position_description, page + 1, order.size) }
+                                        )
+                                    }
+                                ) { itemState ->
+                                    // While sorting, the row shows the entry the working order puts there, not the one at
+                                    // that index in the stored list.
+                                    uiState.entries.getOrNull(workingOrder?.getOrNull(itemState.page) ?: itemState.page)?.let { entry ->
+                                        QuickWizardRow(
+                                            entry = entry,
+                                            orderButtons = itemState.orderButtons,
+                                            onClick = if (itemState.isReordering) null else {
+                                                {
+                                                    selection.select(itemState.page)
+                                                    opened = true
+                                                }
+                                            }
+                                        )
+                                    }
                                 }
                             }
-
-                            // QuickWizard Editor (hidden in PLAY mode)
-                            Column(
+                            else Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .weight(1f)
                                     .verticalScroll(rememberScrollState())
                             ) {
-                                // Editor hidden while sorting: Save has given up its toolbar slot to
-                                // Done, so an edit made there would have nowhere to go.
-                                if (!isPlayMode && !isReorderMode && uiState.selectedIndex >= 0 && uiState.selectedIndex < uiState.entries.size) {
+                                ListGroup(modifier = Modifier.padding(top = AapsSpacing.medium)) { QuickWizardRow(uiState.entries[uiState.selectedIndex]) }
+                                if (!isPlayMode) {
                                     QuickWizardEditor(
                                         mode = uiState.editorMode,
                                         buttonText = uiState.editorButtonText,
@@ -467,17 +475,10 @@ fun QuickWizardManagementScreen(
 
                     // Floating Toolbar with FAB (M3 style) — both are absolutely positioned over the
                     // cards, so they are hidden while sorting rather than left floating over the sort controls.
-                    if (!isReorderMode) AapsFloatingToolbarRow(modifier = Modifier.align(Alignment.BottomCenter)) {
+                    if (showsEntry) AapsFloatingToolbarRow(modifier = Modifier.align(Alignment.BottomCenter)) {
                         // Floating Toolbar — hidden in PLAY mode
                         if (!isPlayMode) {
                             AapsFloatingToolbar {
-                                // Add button
-                                IconButton(onClick = { viewModel.addNewEntry() }) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Add,
-                                        contentDescription = stringResource(CoreUiStrings.add)
-                                    )
-                                }
                                 // Clone button
                                 IconButton(
                                     onClick = { viewModel.cloneCurrentEntry() },
@@ -518,5 +519,23 @@ fun QuickWizardManagementScreen(
                 }
             }
         }
+    }
+}
+
+/** autoISF build: says what a quick bolus is for and how to begin, where there was only "no records". */
+@Composable
+private fun QuickBolusEmpty(onCreate: (() -> Unit)?) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(AapsSpacing.large, Alignment.CenterVertically),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(AapsSpacing.xxLarge)
+    ) {
+        Icon(ElementType.QUICK_WIZARD.icon(), contentDescription = null, modifier = Modifier.size(48.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(UiStrings.quick_empty_title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Text(stringResource(UiStrings.quick_empty_text), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+        if (onCreate != null) Button(onClick = onCreate) { Text(stringResource(UiStrings.quick_create)) }
     }
 }

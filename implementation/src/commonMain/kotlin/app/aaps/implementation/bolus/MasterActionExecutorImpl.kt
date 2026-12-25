@@ -927,7 +927,7 @@ class MasterActionExecutorImpl(
             val insulinText =
                 if (recordOnly) rh.gs(InterfacesStrings.format_insulin_units, insulin)
                 else decimalFormatter.toPumpSupportedBolusWithUnits(insulin, pumpDescription.bolusStep)
-            out += ConfirmationLine(ConfirmationRole.BOLUS, rh.gs(InterfacesStrings.confirmation_line, rh.gs(InterfacesStrings.bolus), insulinText))
+            out += ConfirmationLine(ConfirmationRole.BOLUS, rh.gs(InterfacesStrings.confirmation_line, rh.gs(InterfacesStrings.bolus), insulinText), amount = insulinText, recordedOnly = recordOnly)
             if (recordOnly) {
                 out += ConfirmationLine(ConfirmationRole.WARNING, rh.gs(InterfacesStrings.bolus_recorded_only))
                 bolus.iCfg?.let { out += ConfirmationLine(ConfirmationRole.NORMAL, rh.gs(CoreUiStrings.selected_insulin, it.insulinLabel)) }
@@ -936,7 +936,8 @@ class MasterActionExecutorImpl(
             }
         }
         if (carbs != 0) {
-            out += ConfirmationLine(ConfirmationRole.CARBS, rh.gs(InterfacesStrings.confirmation_line, rh.gs(InterfacesStrings.carbs), rh.gs(InterfacesStrings.format_carbs, carbs)))
+            val carbsText = rh.gs(InterfacesStrings.format_carbs, carbs)
+            out += ConfirmationLine(ConfirmationRole.CARBS, rh.gs(InterfacesStrings.confirmation_line, rh.gs(InterfacesStrings.carbs), carbsText), amount = carbsText)
             if (!recordOnly && carbs != bolus.carbs)
                 out += ConfirmationLine(ConfirmationRole.WARNING, rh.gs(CoreUiStrings.constraint_applied))
             // Delayed/extended carbs (e.g. wear eCarbs): show the scheduled start time on the general line so every
@@ -1187,7 +1188,7 @@ class MasterActionExecutorImpl(
     private fun buildTempBasalLine(capped: BatchAction.TempBasal, original: BatchAction.TempBasal?): List<ConfirmationLine> {
         val out = mutableListOf<ConfirmationLine>()
         val rateStr = if (capped.isPercent) rh.gs(CoreUiStrings.units_format_percent, capped.rate.toInt()) else rh.gs(CoreUiStrings.pump_base_basal_rate, capped.rate)
-        out += ConfirmationLine(ConfirmationRole.PRIMARY, rh.gs(InterfacesStrings.confirmation_line, rh.gs(CoreUiStrings.tempbasal_label), rateStr))
+        out += ConfirmationLine(ConfirmationRole.PRIMARY, rh.gs(InterfacesStrings.confirmation_line, rh.gs(CoreUiStrings.tempbasal_label), rateStr), amount = rateStr)
         out += ConfirmationLine(ConfirmationRole.NORMAL, rh.gs(InterfacesStrings.confirmation_line, rh.gs(CoreUiStrings.duration), rh.gs(CoreUiStrings.format_mins, capped.durationMinutes)))
         if (original != null && capped.rate != original.rate) out += ConfirmationLine(ConfirmationRole.WARNING, rh.gs(CoreUiStrings.constraint_applied))
         return out
@@ -1207,7 +1208,8 @@ class MasterActionExecutorImpl(
     /** The extended-bolus line(s) — insulin + duration, with a cap warning when reduced. */
     private fun buildExtendedBolusLine(capped: BatchAction.ExtendedBolus, original: BatchAction.ExtendedBolus?): List<ConfirmationLine> {
         val out = mutableListOf<ConfirmationLine>()
-        out += ConfirmationLine(ConfirmationRole.BOLUS, rh.gs(InterfacesStrings.format_insulin_units, capped.insulin))
+        val insulinText = rh.gs(InterfacesStrings.format_insulin_units, capped.insulin)
+        out += ConfirmationLine(ConfirmationRole.BOLUS, insulinText, amount = insulinText)
         out += ConfirmationLine(ConfirmationRole.NORMAL, rh.gs(InterfacesStrings.confirmation_line, rh.gs(CoreUiStrings.duration), rh.gs(CoreUiStrings.format_mins, capped.durationMinutes)))
         if (original != null && abs(capped.insulin - original.insulin) > 0.01) out += ConfirmationLine(ConfirmationRole.WARNING, rh.gs(CoreUiStrings.constraint_applied))
         return out

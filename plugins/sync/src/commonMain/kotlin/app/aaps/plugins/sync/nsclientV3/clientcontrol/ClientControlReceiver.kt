@@ -625,7 +625,7 @@ class ClientControlReceiver(
             is MasterActionExecutor.PrepareResult.Preview -> {
                 val preview = BolusPreview(
                     bolusId = result.bolusId,
-                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text) },
+                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text, it.amount, it.recordedOnly) },
                     advisorApplies = false,
                     advisorLines = emptyList()
                 )
@@ -704,9 +704,9 @@ class ClientControlReceiver(
             is MasterActionExecutor.PrepareResult.Preview -> {
                 val preview = BolusPreview(
                     bolusId = result.bolusId,
-                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text) },
+                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text, it.amount, it.recordedOnly) },
                     advisorApplies = result.advisorApplies,
-                    advisorLines = result.advisorLines.map { ConfirmationLineDto(it.role.name, it.text) },
+                    advisorLines = result.advisorLines.map { ConfirmationLineDto(it.role.name, it.text, it.amount, it.recordedOnly) },
                     wizardDetail = result.wizardDetail?.toDto(),
                 )
                 nsClientRepository.addLog("◄ CLIENTCTL", "bolus.prepare from ${entry.name}: ${result.insulin}U ${result.carbs}g" + if (result.advisorApplies) " advisor" else "")
@@ -808,9 +808,9 @@ class ClientControlReceiver(
             is MasterActionExecutor.PrepareResult.Preview -> {
                 val preview = BolusPreview(
                     bolusId = result.bolusId,
-                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text) },
+                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text, it.amount, it.recordedOnly) },
                     advisorApplies = result.advisorApplies,
-                    advisorLines = result.advisorLines.map { ConfirmationLineDto(it.role.name, it.text) },
+                    advisorLines = result.advisorLines.map { ConfirmationLineDto(it.role.name, it.text, it.amount, it.recordedOnly) },
                     wizardDetail = result.wizardDetail?.toDto(),
                 )
                 nsClientRepository.addLog("◄ CLIENTCTL", "wizard.prepare from ${entry.name}: ${result.insulin}U ${result.carbs}g" + if (result.advisorApplies) " advisor" else "")
@@ -841,7 +841,7 @@ class ClientControlReceiver(
             is MasterActionExecutor.PrepareResult.Preview -> {
                 val preview = BolusPreview(
                     bolusId = result.bolusId,
-                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text) },
+                    lines = result.lines.map { ConfirmationLineDto(it.role.name, it.text, it.amount, it.recordedOnly) },
                     advisorApplies = false,
                     advisorLines = emptyList()
                 )

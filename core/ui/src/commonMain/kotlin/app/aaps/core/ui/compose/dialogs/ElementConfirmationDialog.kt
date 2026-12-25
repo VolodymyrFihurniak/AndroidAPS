@@ -33,13 +33,7 @@ fun ElementConfirmationDialog(
     onDismiss: () -> Unit,
     closeAt: TimeMark? = null
 ) {
-    if (closeAt != null) {
-        val dismiss by rememberUpdatedState(onDismiss)
-        LaunchedEffect(closeAt) {
-            delay(-closeAt.elapsedNow())
-            dismiss()
-        }
-    }
+    CloseAt(closeAt, onDismiss)
     OkCancelDialog(
         title = (stringResourceOrNull(elementType.label()) ?: ""),
         message = message,
@@ -50,7 +44,11 @@ fun ElementConfirmationDialog(
     )
 }
 
-/** Structured overload — the [lines] are tinted with theme colors here (render time). */
+/**
+ * Structured overload — the [lines] are tinted with theme colors here (render time).
+ *
+ * autoISF build: shown by [ActionConfirmationDialog], with the amount large and on the button.
+ */
 @Composable
 fun ElementConfirmationDialog(
     elementType: ElementType,
@@ -59,13 +57,28 @@ fun ElementConfirmationDialog(
     onDismiss: () -> Unit,
     closeAt: TimeMark? = null
 ) {
-    ElementConfirmationDialog(
-        elementType = elementType,
-        message = lines.toAnnotatedString(primaryColor = elementType.color()),
+    CloseAt(closeAt, onDismiss)
+    ActionConfirmationDialog(
+        title = stringResourceOrNull(elementType.label()),
+        lines = lines,
+        icon = elementType.icon(),
+        iconTint = elementType.color(),
         onConfirm = onConfirm,
         onDismiss = onDismiss,
-        closeAt = closeAt
+        // An extended bolus runs for hours, and the insulin of a fill does not go into the body: their names say it
+        askAsDose = elementType != ElementType.EXTENDED_BOLUS && elementType != ElementType.FILL
     )
+}
+
+/** Dismisses once [closeAt] has passed. */
+@Composable
+private fun CloseAt(closeAt: TimeMark?, onDismiss: () -> Unit) {
+    if (closeAt == null) return
+    val dismiss by rememberUpdatedState(onDismiss)
+    LaunchedEffect(closeAt) {
+        delay(-closeAt.elapsedNow())
+        dismiss()
+    }
 }
 
 /** Plain-text overload, for confirmations whose summary isn't a colored [AnnotatedString] (yet). */

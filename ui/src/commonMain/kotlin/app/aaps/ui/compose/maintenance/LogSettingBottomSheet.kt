@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import app.aaps.core.interfaces.logging.LogElement
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.consumeOverscroll
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -88,6 +89,7 @@ internal fun LogSettingBottomSheetContent(
             logElements.forEach { element ->
                 val selected = checkedStates[element.name] ?: element.enabled
                 FilterChip(
+                    colors = inkChipColors(),
                     selected = selected,
                     onClick = {
                         val newValue = !selected

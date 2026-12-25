@@ -35,8 +35,8 @@ data class ProfileHelperColors(
  * Uses Material Design Blue 500 and Red 500 for optimal contrast on light backgrounds.
  */
 internal val LightProfileHelperColors = ProfileHelperColors(
-    profile1 = Color(0xFF2196F3), // Material Blue 500
-    profile2 = Color(0xFFF44336)  // Material Red 500
+    profile1 = Color(0xFF1F62C9), // the blue of insulin
+    profile2 = Color(0xFF4A5A5E)  // grey: the profile to compare with
 )
 
 /**
@@ -45,8 +45,8 @@ internal val LightProfileHelperColors = ProfileHelperColors(
  * Future enhancement: May adjust brightness for better dark mode visibility.
  */
 internal val DarkProfileHelperColors = ProfileHelperColors(
-    profile1 = Color(0xFF2196F3), // Material Blue 500 (same as light mode)
-    profile2 = Color(0xFFF44336)  // Material Red 500 (same as light mode)
+    profile1 = Color(0xFF7EB0FF), // the blue of insulin
+    profile2 = Color(0xFFA9B8BB)  // grey: the profile to compare with
 )
 
 /**

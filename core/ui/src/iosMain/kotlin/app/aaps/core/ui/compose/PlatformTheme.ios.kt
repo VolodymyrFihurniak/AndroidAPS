@@ -59,3 +59,6 @@ actual fun is24HourClock(): Boolean {
 /** See the expect declaration: iOS cannot pin orientation from inside a view, so this does nothing. */
 @Composable
 actual fun LockPortraitOrientation() = Unit
+
+@Composable
+actual fun StatusBarIcons(lightBackground: Boolean, lightTheme: Boolean) = Unit

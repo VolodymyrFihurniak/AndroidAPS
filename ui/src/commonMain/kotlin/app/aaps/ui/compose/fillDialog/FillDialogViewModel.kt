@@ -298,7 +298,7 @@ class FillDialogViewModel(
                         ch.bolusWithVolume(state.insulinAfterConstraints)
                     else
                         decimalFormatter.toPumpSupportedBolusWithUnits(state.insulinAfterConstraints, bolusStep)
-                line(ConfirmationRole.BOLUS, rh.gs(InterfacesStrings.confirmation_line, rh.gs(UiStrings.fill_prime_amount), bolusValue))
+                line(ConfirmationRole.BOLUS, rh.gs(InterfacesStrings.confirmation_line, rh.gs(UiStrings.fill_prime_amount), bolusValue), amount = bolusValue)
                 if (state.constraintApplied) {
                     line(
                         ConfirmationRole.WARNING,

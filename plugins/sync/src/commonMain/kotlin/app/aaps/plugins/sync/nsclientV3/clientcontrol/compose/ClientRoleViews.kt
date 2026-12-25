@@ -29,6 +29,7 @@ import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.clientcontrol.label
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
 
 /**
@@ -45,6 +46,7 @@ internal fun ClientRoleSelector(
     SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
         ClientRole.entries.forEach { role ->
             SegmentedButton(
+                colors = inkSegmentColors(),
                 selected = selected == role,
                 onClick = { onSelect(role) },
                 shape = SegmentedButtonDefaults.itemShape(index = role.ordinal, count = ClientRole.entries.size),

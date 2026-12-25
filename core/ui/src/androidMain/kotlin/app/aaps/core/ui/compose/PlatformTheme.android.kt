@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -55,5 +56,18 @@ actual fun LockPortraitOrientation() {
         onDispose {
             activity?.requestedOrientation = originalOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
+    }
+}
+
+@Composable
+actual fun StatusBarIcons(lightBackground: Boolean, lightTheme: Boolean) {
+    val view = LocalView.current
+    val activity = LocalActivity.current
+    if (view.isInEditMode || activity == null) return
+    val controller = remember(activity, view) { WindowInsetsControllerCompat(activity.window, view) }
+    // After every change, also after the theme has set its own icons in [SystemBarAppearance]
+    SideEffect { controller.isAppearanceLightStatusBars = lightBackground }
+    DisposableEffect(controller, lightTheme) {
+        onDispose { controller.isAppearanceLightStatusBars = lightTheme }
     }
 }

@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalProfileUtil
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.labelRef
@@ -60,6 +61,7 @@ fun AGPStats(
         SingleChoiceSegmentedButtonRow(modifier = Modifier.align(Alignment.CenterHorizontally)) {
             AgpStatsRange.entries.forEachIndexed { index, range ->
                 SegmentedButton(
+                    colors = inkSegmentColors(),
                     selected = selectedRange == range,
                     onClick = { onSelectRange(range) },
                     shape = SegmentedButtonDefaults.itemShape(index = index, count = AgpStatsRange.entries.size),

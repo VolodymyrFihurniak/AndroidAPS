@@ -977,7 +977,7 @@
     <string name="quick_launch_configure">Налаштувати швидкий запуск</string>
     <string name="quick_launch_configure_desc">Налаштуйте кнопки швидких дій на екрані огляду</string>
     <!-- Alerts -->
-    <string name="localalertsettings_title">Локальні сповіщення</string>
+    <string name="localalertsettings_title">Сигнали</string>
     <!-- Actions Screen -->
     <string name="add">Додати</string>
     <string name="remove">Видалити</string>
@@ -1076,6 +1076,9 @@
     <string name="search_plugin_disabled">Плагін %1$s вимкнено</string>
     <string name="search_recent">Нещодавні пошуки</string>
     <string name="search_history_remove">Видалити з нещодавніх пошуків</string>
+    <string name="value_from_to">від %1$s до %2$s</string>
+    <string name="value_on">увімкнено</string>
+    <string name="value_off">вимкнено</string>
     <!--    Food Management -->
     <string name="food_management">Їжа</string>
     <string name="food_deleted">Їжу видалено</string>
@@ -1261,4 +1264,12 @@
     <string name="scene_action_loop_iob_th">iobTH %1$d%%</string>
     <string name="scene_action_loop_end_above">Закінчити вище %1$s</string>
     <string name="scene_action_loop_end_below">Закінчити нижче %1$s</string>
+
+    <!-- autoISF build: the confirmation of an action, with the amount on the button -->
+    <string name="confirm_give_question">Ввести помпою?</string>
+    <string name="confirm_record_question">Записати без помпи?</string>
+    <string name="confirm_carbs_question">Записати вуглеводи?</string>
+    <string name="confirm_give">Ввести %1$s</string>
+    <string name="confirm_record">Записати %1$s</string>
+    <string name="confirm_start">Почати %1$s</string>
 </resources>

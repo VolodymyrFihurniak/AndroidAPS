@@ -467,9 +467,9 @@ class ClientControlRoundTrip(
             ?: return ActionProgress.Rejected(FailureReason.Internal)
         return ActionProgress.Prepared(
             id = preview.bolusId,
-            lines = preview.lines.map { ConfirmationLine(roleOf(it.role), it.text) },
+            lines = preview.lines.map { ConfirmationLine(roleOf(it.role), it.text, it.amount, it.recordedOnly) },
             advisorApplies = preview.advisorApplies,
-            advisorLines = preview.advisorLines.map { ConfirmationLine(roleOf(it.role), it.text) },
+            advisorLines = preview.advisorLines.map { ConfirmationLine(roleOf(it.role), it.text, it.amount, it.recordedOnly) },
             wizardDetail = preview.wizardDetail?.toDomain(),
         )
     }

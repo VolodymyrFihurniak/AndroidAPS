@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import app.aaps.core.ui.compose.inkChipColors
 
 /**
  * autoISF build: one choice of a row of chips.
@@ -35,6 +36,7 @@ internal fun ChoiceChips(choices: List<Choice>, modifier: Modifier = Modifier) {
     ) {
         choices.forEach { choice ->
             FilterChip(
+                colors = inkChipColors(),
                 selected = choice.selected,
                 onClick = choice.onClick,
                 enabled = choice.enabled,

@@ -7,7 +7,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 
 /**
  * AAPS TopAppBar component with proper elevation visibility in dark mode.
@@ -54,7 +57,7 @@ fun AapsTopAppBar(
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     TopAppBar(
-        title = title,
+        title = { BarTitle(title) },
         modifier = modifier,
         navigationIcon = navigationIcon,
         actions = actions,
@@ -92,7 +95,7 @@ fun AapsTopAppBar(
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     TopAppBar(
-        title = title,
+        title = { BarTitle(title) },
         modifier = modifier,
         navigationIcon = navigationIcon,
         actions = actions,
@@ -103,3 +106,17 @@ fun AapsTopAppBar(
         )
     )
 }
+
+/**
+ * autoISF build: the bar has a fixed height, so its title is one line and grows with the font only as far as it fits.
+ * With the biggest font a long title was drawn on two lines and cut in half.
+ */
+@Composable
+private fun BarTitle(title: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(MAX_BAR_FONT_SCALE))
+    ) { title() }
+}
+
+private const val MAX_BAR_FONT_SCALE = 1.3f

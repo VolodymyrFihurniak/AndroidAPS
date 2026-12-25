@@ -3,6 +3,7 @@ package app.aaps.ui.compose.overview.chips
 import app.aaps.core.data.model.RM
 import app.aaps.core.interfaces.aps.LearnedPrediction
 import app.aaps.core.interfaces.aps.Loop
+import app.aaps.core.interfaces.aps.RT
 import app.aaps.core.interfaces.configuration.Config
 import app.aaps.core.interfaces.constraints.ConstraintsChecker
 import app.aaps.core.interfaces.iob.IobCobCalculator
@@ -63,11 +64,14 @@ class BolusRecommendationSource(
         }.getOrElse { ModelAdvice(ModelAdviceKind.NO_DATA) }
     }
 
+    /** The last run of the algorithm and when it was (0 without one). On a client the run of the master. */
+    fun lastRun(): Pair<RT?, Long> =
+        if (config.AAPSCLIENT) processedDeviceStatusData.openAPSData.suggested to processedDeviceStatusData.openApsTimestamp
+        else loop.lastRun?.let { it.request?.algorithmResult to it.lastAPSRun } ?: (null to 0L)
+
     private suspend fun input(): BolusRecommendationInput {
         val now = dateUtil.now()
-        val (result, runAt) =
-            if (config.AAPSCLIENT) processedDeviceStatusData.openAPSData.suggested to processedDeviceStatusData.openApsTimestamp
-            else loop.lastRun?.let { it.request?.algorithmResult to it.lastAPSRun } ?: (null to 0L)
+        val (result, runAt) = lastRun()
         val closedLoop = loop.runningMode() == RM.Mode.CLOSED_LOOP
         return BolusRecommendationInput(
             bgMgdl = iobCobCalculator.ads.actualBg()?.value,

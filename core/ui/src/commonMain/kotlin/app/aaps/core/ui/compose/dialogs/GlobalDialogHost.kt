@@ -1,6 +1,5 @@
 package app.aaps.core.ui.compose.dialogs
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -90,13 +89,12 @@ fun GlobalDialogHost(rxBus: RxBus) {
             // properties can smart-cast.
             val lines = event.confirmationLines
             val msg = event.message
-            // No element on a bare EventShowDialog — wizard lines don't use PRIMARY, so the default is unused.
-            val themed = if (lines != null) lines.toAnnotatedString(primaryColor = MaterialTheme.colorScheme.primary) else null
             when {
-                themed != null         ->
-                    OkCancelDialog(
+                // autoISF build: with the amount large and on the button
+                lines != null         ->
+                    ActionConfirmationDialog(
                         title = event.title,
-                        message = themed,
+                        lines = lines,
                         secondMessage = event.secondMessage,
                         icon = event.icon,
                         onConfirm = { choice.complete(true) },

@@ -47,6 +47,7 @@ import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.icons.IcTbrHigh
 import app.aaps.core.ui.compose.icons.IcTbrLow
+import app.aaps.core.ui.compose.inkSegmentColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.overview.chips.BolusRecommendationInput
@@ -171,10 +172,12 @@ private fun isTypable(value: String, asRate: Boolean): Boolean =
 private fun UnitSwitch(asRate: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
     SingleChoiceSegmentedButtonRow {
         SegmentedButton(
+            colors = inkSegmentColors(),
             selected = !asRate, onClick = { onChange(false) }, enabled = enabled,
             shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2), icon = {}
         ) { Text("%") }
         SegmentedButton(
+            colors = inkSegmentColors(),
             selected = asRate, onClick = { onChange(true) }, enabled = enabled,
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2), icon = {}
         ) { Text(stringResource(CoreUiStrings.units_insulin_rate), maxLines = 1, softWrap = false) }

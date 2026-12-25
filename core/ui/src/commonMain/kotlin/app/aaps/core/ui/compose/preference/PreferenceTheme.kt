@@ -96,7 +96,8 @@ fun preferenceTheme(
     dividerHeight: Dp = 32.dp,
     // Card styling
     cardPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-    cardElevation: Dp = 4.dp,
+    // autoISF build: no shadows, a surface is told from the background by its colour
+    cardElevation: Dp = 0.dp,
     cardContentBottomPadding: Dp = 8.dp,
     // Nested content
     nestedContentIndent: Dp = 16.dp,

@@ -24,6 +24,7 @@ import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.manageSheet.ManageViewModel
+import app.aaps.ui.compose.overview.board.BoardHeaderActions
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
@@ -31,6 +32,8 @@ import app.aaps.ui.compose.scenes.ActiveSceneBanner
 
 @Composable
 fun OverviewScreenSplit(
+    /** autoISF build: the top line of the glucose board: loop, search, notifications */
+    header: BoardHeaderActions?,
     profileName: String,
     isProfileModified: Boolean,
     profileProgress: Float,
@@ -72,17 +75,6 @@ fun OverviewScreenSplit(
             .fillMaxSize()
             .padding(paddingValues)
     ) {
-        ActiveSceneBanner(
-            activeState = activeSceneState,
-            expired = sceneExpired,
-            chainTargetName = activeSceneChainTargetName,
-            onEndClick = onEndScene,
-            onDismiss = onDismissScene,
-            endEnabled = endSceneEnabled,
-            formatDuration = formatDuration
-        )
-        eatReminderBanner()
-
         Row(
             modifier = Modifier
                 .fillMaxSize()
@@ -97,6 +89,7 @@ fun OverviewScreenSplit(
                     .verticalScroll(rememberScrollState())
             ) {
                 OverviewMainCards(
+                    header = header,
                     profileName = profileName,
                     isProfileModified = isProfileModified,
                     profileProgress = profileProgress,
@@ -116,7 +109,19 @@ fun OverviewScreenSplit(
                     statusLightsDef = statusLightsDef,
                     onNavigate = onNavigate,
                     onIobChipClick = onIobChipClick,
-                    commandsAllowed = commandsAllowed
+                    commandsAllowed = commandsAllowed,
+                    banners = {
+                        ActiveSceneBanner(
+                            activeState = activeSceneState,
+                            expired = sceneExpired,
+                            chainTargetName = activeSceneChainTargetName,
+                            onEndClick = onEndScene,
+                            onDismiss = onDismissScene,
+                            endEnabled = endSceneEnabled,
+                            formatDuration = formatDuration
+                        )
+                        eatReminderBanner()
+                    }
                 )
                 // The QuickLaunch toolbar is centred over both columns, so this one needs space at its end too,
                 // like the graphs column has

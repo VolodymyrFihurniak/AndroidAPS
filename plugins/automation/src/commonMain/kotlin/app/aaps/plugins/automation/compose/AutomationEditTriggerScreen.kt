@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsCard
+import app.aaps.core.ui.compose.inkChipColors
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.plugins.automation.AutomationStrings
 import app.aaps.plugins.automation.compose.triggers.TriggerEditor
@@ -161,6 +162,7 @@ private fun ConnectorCard(
                     ) {
                         TriggerConnector.Type.entries.forEach { type ->
                             FilterChip(
+                                colors = inkChipColors(),
                                 selected = connector.currentType() == type,
                                 onClick = { connector.setType(type); onChange() },
                                 label = { Text(stringResource(type.stringRes)) }
