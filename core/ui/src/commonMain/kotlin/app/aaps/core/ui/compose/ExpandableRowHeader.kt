@@ -48,7 +48,8 @@ fun ExpandableRowHeader(
             horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
+            // autoISF build: a word wider than the row gets smaller letters, it is not broken in the middle
+            WordsText(
                 text = stringResource(CoreUiStrings.label_with_colon, label),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
