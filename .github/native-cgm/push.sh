@@ -1,8 +1,8 @@
 #!/bin/bash
-# Puts out/ into the folder $1 of the branch claude/native-cgm-ci. The branch always has one commit, so the
+# Puts out/ into the folder $1 of the branch claude/native-cgm-ci, or of CI_BRANCH. The branch always has one commit, so the
 # public repo does not keep old APKs. Used by native-cgm-ci.yml only, drop it before a merge.
 set -e
-DIR="$1"; WS="$GITHUB_WORKSPACE"; BRANCH=claude/native-cgm-ci
+DIR="$1"; WS="$GITHUB_WORKSPACE"; BRANCH=${CI_BRANCH:-claude/native-cgm-ci}
 for attempt in 1 2 3 4 5 6; do
   rm -rf /tmp/ci-results && mkdir -p /tmp/ci-results && cd /tmp/ci-results
   git init -q
