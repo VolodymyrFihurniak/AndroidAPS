@@ -50,8 +50,7 @@ data class Libre2Sensor(
     val endsAtMs: Long get() = startedAtMs + patch.wearMinutes * SensorClock.MINUTE_MS
     val warmupEndsAtMs: Long get() = startedAtMs + patch.warmupMinutes * SensorClock.MINUTE_MS
 
-    /** "Libre 2" or "Libre 2 Plus": the Plus is the one for 15 days. */
-    val model: String get() = if (patch.wearMinutes == 15 * 24 * 60) "Libre 2 Plus" else "Libre 2"
+    val model: String get() = modelOf(patch)
 
     val clock: SensorClock? get() = if (clockOriginMs == 0L) null else SensorClock(clockOriginMs, lastMinute)
 
@@ -69,6 +68,9 @@ data class Libre2Sensor(
         /** Null for text that is not a sensor, or whose state is damaged. */
         fun load(text: String): Libre2Sensor? =
             runCatching { JSON.decodeFromString(serializer(), text).takeIf { it.uidBytes.size == 8 && it.patch.generation != 0 && it.decodedState() != null } }.getOrNull()
+
+        /** "Libre 2" or "Libre 2 Plus": the Plus is the one for 15 days. */
+        internal fun modelOf(patch: Libre2PatchInfo): String = if (patch.wearMinutes == 15 * 24 * 60) "Libre 2 Plus" else "Libre 2"
 
         internal fun text(bytes: ByteArray): String = Base64.encode(bytes)
     }

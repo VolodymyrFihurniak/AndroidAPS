@@ -2,6 +2,8 @@ package app.aaps.plugins.nativecgm.driver.libre2
 
 import app.aaps.core.interfaces.pump.ble.AdapterState
 import app.aaps.core.interfaces.pump.ble.EmulatedBleCentral
+import app.aaps.plugins.nativecgm.driver.SensorErrorKind
+import app.aaps.plugins.nativecgm.driver.SensorErrors
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
@@ -49,9 +51,16 @@ class Libre2DriverTest {
                 saved = value
             }
         }
+        private var savedErrors: String? = null
+        val errors = SensorErrors(object : SensorStore {
+            override fun load(): String? = savedErrors
+            override fun save(value: String?) {
+                savedErrors = value
+            }
+        }, { now })
         private var seed = 1
         private val random: (ByteArray) -> Unit = { a -> for (i in a.indices) a[i] = (seed++ * 37).toByte() }
-        private fun newDriver() = Libre2Driver(central, store, { now }, random, { readings += it }, log = { log += it })
+        private fun newDriver() = Libre2Driver(central, store, { now }, random, { readings += it }, errors = errors, log = { log += it })
         var driver = newDriver()
         private var running: Job? = null
         val scan = Libre2Scan(clock = { now }, random = random, log = { log += it })
@@ -67,7 +76,7 @@ class Libre2DriverTest {
             start()
         }
 
-        fun hold(start: Boolean = false) = scan.scan(sensor, sensor.uid, driver.paired, start)
+        fun hold(start: Boolean = false) = scan.scan(sensor, sensor.uid, driver.paired, if (start) sensor.serial else null)
 
         suspend fun pair(start: Boolean = false): Libre2ScanResult.Paired {
             val result = hold(start)
@@ -82,6 +91,7 @@ class Libre2DriverTest {
         }
 
         val snapshot get() = assertNotNull(driver.snapshot.value)
+        val kinds get() = errors.all.value.map { it.kind }
 
         /** Each reading has the value of its minute, is not stored twice, and is not from the future. */
         fun checkReadings(tolerance: Double = 6.0) {
@@ -108,6 +118,9 @@ class Libre2DriverTest {
         assertNull(b.driver.snapshot.value)
         val found = assertIs<Libre2ScanResult.NotStarted>(b.hold())
         assertEquals(b.sensor.serial, found.serial)
+        assertEquals(60, found.warmupMinutes)
+        // The user has confirmed another one, and holds the phone to this one by mistake.
+        assertIs<Libre2ScanResult.NotStarted>(b.scan.scan(b.sensor, b.sensor.uid, null, "3MH0000000"))
         assertNull(b.sensor.startedAtMs)
 
         assertTrue(b.pair(start = true).justStarted)
@@ -139,6 +152,7 @@ class Libre2DriverTest {
         // The calculation makes up for the time glucose needs to reach the skin, so a moving value runs ahead of the signal.
         b.checkReadings(tolerance = 20.0)
         assertEquals(1, b.sensor.logins)
+        assertTrue(b.errors.all.value.isEmpty(), "${b.errors.all.value}")
     }
 
     @Test
@@ -201,6 +215,7 @@ class Libre2DriverTest {
         b.sensor.takenByAnotherApp()
         b.pass(3)
         assertEquals(SensorPhase.NEEDS_SCAN, b.snapshot.phase, b.log.takeLast(12).joinToString("\n"))
+        assertTrue(b.kinds.containsAll(listOf(SensorErrorKind.LOGIN_REFUSED, SensorErrorKind.NEEDS_SCAN)), "${b.errors.all.value}")
         val before = b.readings.size
         b.pair()
         b.pass(20)
@@ -233,6 +248,8 @@ class Libre2DriverTest {
         b.pass(20)
         assertEquals(before, b.readings.size)
         assertEquals(SensorPhase.SIGNAL_LOST, b.snapshot.phase)
+        for (e in b.errors.all.value) assertTrue(b.sensor.serial !in e.code && ":" !in e.code, e.code)
+        assertTrue(SensorErrorKind.DAMAGED in b.kinds, "${b.errors.all.value}")
         b.sensor.damageMessages = false
         b.pass(5)
         assertEquals(SensorPhase.WORKING, b.snapshot.phase)
@@ -247,6 +264,7 @@ class Libre2DriverTest {
         b.sensor.silent = true
         b.pass(10)
         assertTrue(b.sensor.logins >= 3, "${b.sensor.logins}")
+        assertTrue(SensorErrorKind.SILENT in b.kinds, "${b.errors.all.value}")
         b.sensor.silent = false
         b.pass(5)
         assertEquals(SensorPhase.WORKING, b.snapshot.phase)
@@ -267,6 +285,9 @@ class Libre2DriverTest {
         assertEquals(SensorPhase.NO_VALUE, b.snapshot.phase)
         assertEquals(SensorProblem.TOO_COLD, b.snapshot.problem)
         assertTrue(assertNotNull(b.snapshot.problemSinceMs) < b.now - 20 * 60_000)
+        assertEquals(12.0, assertNotNull(b.snapshot.temperature), 1.5)
+        val error = b.errors.all.value.single { it.kind == SensorErrorKind.TOO_COLD }
+        assertTrue(error.count >= 20 && error.lastMs - error.firstMs >= 19 * 60_000 && error.code.startsWith("0x") && "°C" in error.code, "$error")
         b.sensor.temperature = { 32.0 }
         b.pass(60)
         assertEquals(SensorPhase.WORKING, b.snapshot.phase)
@@ -326,6 +347,7 @@ class Libre2DriverTest {
         b.central.setAdapterState(AdapterState.OFF)
         b.pass(20)
         assertEquals(SensorPhase.SIGNAL_LOST, b.snapshot.phase)
+        assertTrue(SensorErrorKind.BLUETOOTH_OFF in b.kinds, "${b.errors.all.value}")
         b.central.setAdapterState(AdapterState.ON)
         b.pass(4)
         assertEquals(SensorPhase.WORKING, b.snapshot.phase)
@@ -356,6 +378,7 @@ class Libre2DriverTest {
         assertTrue(over.failed)
         b.driver.over(over.serial, over.failed)
         assertEquals(SensorPhase.FAILED, b.snapshot.phase)
+        assertEquals(listOf(SensorErrorKind.FAILED), b.kinds)
     }
 
     @Test
@@ -386,9 +409,9 @@ class Libre2DriverTest {
     @Test
     fun otherSensorsAreNamed() = runTest {
         val scan = Libre2Scan(clock = { NOW }, random = {})
-        fun kind(uid6: Int, info: ByteArray?) = scan.scan({ info?.let { byteArrayOf(0) + it } }, ByteArray(8).also { it[6] = uid6.toByte(); it[7] = 0xe0.toByte() }, null, false)
+        fun kind(uid6: Int, info: ByteArray?) = scan.scan({ info?.let { byteArrayOf(0) + it } }, ByteArray(8).also { it[6] = uid6.toByte(); it[7] = 0xe0.toByte() }, null, null)
         assertEquals<Libre2ScanResult>(Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.LIBRE_3), kind(0x7a, null))
-        assertEquals<Libre2ScanResult>(Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.LIBRE_1), kind(7, byteArrayOf(0xdf.toByte(), 0, 0, 1, 1, 0)))
+        assertEquals<Libre2ScanResult>(Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.LIBRE_1, "patch type df 0"), kind(7, byteArrayOf(0xdf.toByte(), 0, 0, 1, 1, 0)))
         assertEquals<Libre2ScanResult>(Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.UNKNOWN), kind(4, null))
     }
 

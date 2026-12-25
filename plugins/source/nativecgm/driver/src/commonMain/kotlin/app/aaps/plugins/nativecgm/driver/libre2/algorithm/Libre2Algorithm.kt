@@ -35,7 +35,7 @@ class Libre2Result internal constructor(
     val rate: Float?,
     /** Why there is no glucose, for the log. 0 when there is. */
     val quality: Int,
-    /** The temperature under the sensor, in degrees. */
+    /** The temperature under the sensor in degrees, also when it is the reason for no value. */
     val temperature: Float?,
     /** Good history points, the oldest first. */
     val history: List<Point>
@@ -155,7 +155,7 @@ class Libre2Algorithm(private val rules: Libre2Rules = Libre2Rules.LOOP) {
                 glucose = r.glucose.takeIf { r.quality == 0 && it > 0 },
                 rate = (r.rateHundredths / 100f).takeIf { r.quality == 0 && r.rateQuality == 0 },
                 quality = r.quality,
-                temperature = (r.temperatureTenths / 10f).takeIf { r.temperatureTenths != 999 },
+                temperature = r.measuredTemperature,
                 history = r.history.take(r.historyCount).filter { it.quality == 0 && it.glucose > 0 }.map { Libre2Result.Point(it.minute, it.glucose) }
             )
         )

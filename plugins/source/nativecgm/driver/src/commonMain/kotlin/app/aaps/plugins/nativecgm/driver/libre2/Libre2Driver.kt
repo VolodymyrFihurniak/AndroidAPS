@@ -19,6 +19,8 @@ import app.aaps.core.interfaces.pump.ble.WriteType
 import app.aaps.plugins.nativecgm.driver.KeepAwake
 import app.aaps.plugins.nativecgm.driver.SensorClock
 import app.aaps.plugins.nativecgm.driver.SensorDriver
+import app.aaps.plugins.nativecgm.driver.SensorErrorKind
+import app.aaps.plugins.nativecgm.driver.SensorErrors
 import app.aaps.plugins.nativecgm.driver.SensorFamily
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
@@ -53,6 +55,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -65,6 +68,7 @@ import kotlin.time.Duration.Companion.seconds
  *
  * @param onReadings stores readings, the oldest first. When it returns they are stored, and the driver does not give them
  * again. It must leave out a reading from the history where AAPS has a value of that time already, from any source.
+ * @param errors gets what goes wrong, for the user to see
  * @param random fills the array with numbers nobody can guess
  */
 class Libre2Driver(
@@ -75,6 +79,7 @@ class Libre2Driver(
     private val onReadings: suspend (List<SensorReading>) -> Unit,
     private val keepAwake: KeepAwake = KeepAwake.None,
     private val algorithm: Libre2Algorithm = Libre2Algorithm(),
+    private val errors: SensorErrors? = null,
     private val log: (String) -> Unit = {}
 ) : SensorDriver {
 
@@ -136,6 +141,7 @@ class Libre2Driver(
     suspend fun over(serial: String, failed: Boolean) {
         changing.withLock {
             val current = sensor.value?.takeIf { it.serial == serial } ?: return
+            errors?.add(if (failed) SensorErrorKind.FAILED else SensorErrorKind.ENDED)
             keep(current.copy(ended = !failed, failed = failed))
         }
         publish()
@@ -155,10 +161,16 @@ class Libre2Driver(
         var failures = 0
         var refusedLogins = 0
         while (true) {
+            when (central.adapterState.value) {
+                AdapterState.OFF          -> errors?.add(SensorErrorKind.BLUETOOTH_OFF)
+                AdapterState.UNAUTHORIZED -> errors?.add(SensorErrorKind.NOT_ALLOWED)
+                else                      -> Unit
+            }
             central.adapterState.first { it == AdapterState.ON || it == AdapterState.UNKNOWN }
             val end = when (val connected = connect(failures)) {
                 is BleResult.Failed -> {
                     log("libre2: no link: ${connected.failure}")
+                    errors?.add(SensorErrorKind.NOT_FOUND, codeOf(connected.failure))
                     End.NO_LINK
                 }
 
@@ -169,6 +181,7 @@ class Libre2Driver(
             when (end) {
                 End.LOGIN_REFUSED -> if (++refusedLogins == REFUSED_LOGINS) {
                     log("libre2: the sensor refused $REFUSED_LOGINS logins, it must be scanned again")
+                    errors?.add(SensorErrorKind.NEEDS_SCAN)
                     changing.withLock { sensor.value?.let { keep(it.copy(needsScan = true)) } }
                     publish()
                 }
@@ -213,6 +226,8 @@ class Libre2Driver(
     private suspend fun talk(link: BleLink): End {
         var hadData = false
         var loggedIn = false
+        var silent = false
+        loginFailure = null
         try {
             linked = true
             publish()
@@ -233,6 +248,7 @@ class Libre2Driver(
                     }
                 } catch (_: TimeoutCancellationException) {
                     log("libre2: nothing came in time")
+                    silent = true
                 } finally {
                     inbox.cancel()
                 }
@@ -243,14 +259,28 @@ class Libre2Driver(
         }
         val lost = (link.state.value as? LinkState.Lost)?.failure
         log("libre2: link ended${lost?.let { ": $it" } ?: ""}")
-        return when {
+        val end = when {
             hadData                                                             -> End.HAD_DATA
             // The first generation answers a wrong login by hanging up as soon as its data is asked for.
             !loggedIn && lost?.platformStatus !in LINK_TROUBLE                  -> End.LOGIN_REFUSED
             lost?.platformStatus == PEER_HUNG_UP                                -> End.LOGIN_REFUSED
             else                                                                -> End.NO_DATA
         }
+        val code = lost?.let { codeOf(it) }.orEmpty()
+        when {
+            sensor.value?.let { it.ended || it.failed } != false -> Unit
+            end == End.LOGIN_REFUSED                             -> errors?.add(SensorErrorKind.LOGIN_REFUSED, loginFailure ?: code)
+            silent                                               -> errors?.add(SensorErrorKind.SILENT)
+            else                                                 -> errors?.add(SensorErrorKind.LINK_LOST, code)
+        }
+        return end
     }
+
+    /** Why the sensor refused the last login, as far as it said so. */
+    private var loginFailure: String? = null
+
+    /** The kind and the number of the platform. Not the message: it may hold the address of the sensor. */
+    private fun codeOf(failure: BleFailure): String = listOfNotNull(failure.kind.name, failure.platformStatus?.let { "status $it" }).joinToString(", ")
 
     /** Turns a frame of 46 bytes into 44 readable ones, or null when it is damaged. */
     private fun interface Session {
@@ -286,6 +316,7 @@ class Libre2Driver(
         val answer = login.answerChallenge(uid, current.loginBytes, challenge)
         if (answer == null) {
             log("libre2: ${login.failure}")
+            loginFailure = login.failure
             return null
         }
         if (!link.send(answer)) return null
@@ -293,6 +324,7 @@ class Libre2Driver(
         while (reply == Libre2Gen2BleLogin.Reply.NEED_MORE) reply = login.onReplyPart(inbox.answer() ?: return null)
         if (reply != Libre2Gen2BleLogin.Reply.ACCEPTED) {
             log("libre2: ${login.failure}")
+            loginFailure = login.failure
             return null
         }
         if (link.subscribe(DATA, Subscription.NOTIFY) !is BleResult.Ok) return null
@@ -351,6 +383,7 @@ class Libre2Driver(
         val plain = session.open(frame)
         if (plain == null) {
             log("libre2: a damaged message")
+            errors?.add(SensorErrorKind.DAMAGED)
             return
         }
         try {
@@ -360,6 +393,7 @@ class Libre2Driver(
         } catch (e: Exception) {
             // The readings could not be stored. The state is still the old one, so the next message fills the gap.
             log("libre2: a message was not stored: $e")
+            errors?.add(SensorErrorKind.NOT_STORED, e::class.simpleName.orEmpty())
         }
         publish()
     }
@@ -373,9 +407,13 @@ class Libre2Driver(
             is Libre2Outcome.Refused -> {
                 log("libre2: message refused: ${outcome.reason}")
                 when (outcome.reason) {
-                    Libre2Refusal.PAST_WEAR -> keep(current.copy(ended = true, lastContactMs = now))
+                    Libre2Refusal.PAST_WEAR -> {
+                        errors?.add(SensorErrorKind.ENDED)
+                        keep(current.copy(ended = true, lastContactMs = now))
+                    }
+
                     Libre2Refusal.CLOCK     -> trouble(SensorProblem.PHONE_CLOCK, now)
-                    Libre2Refusal.DAMAGED,
+                    Libre2Refusal.DAMAGED   -> errors?.add(SensorErrorKind.DAMAGED)
                     Libre2Refusal.OLD       -> Unit
                 }
             }
@@ -389,9 +427,9 @@ class Libre2Driver(
                 when {
                     result.glucose != null                          -> trouble(null, now)
                     result.minute < current.patch.warmupMinutes     -> trouble(null, now)
-                    result.tooCold                                  -> trouble(SensorProblem.TOO_COLD, now)
-                    result.tooWarm                                  -> trouble(SensorProblem.TOO_WARM, now)
-                    else                                            -> trouble(SensorProblem.UNSTABLE, now)
+                    result.tooCold                                  -> trouble(SensorProblem.TOO_COLD, now, codeOf(result))
+                    result.tooWarm                                  -> trouble(SensorProblem.TOO_WARM, now, codeOf(result))
+                    else                                            -> trouble(SensorProblem.UNSTABLE, now, codeOf(result))
                 }
                 log("libre2: minute ${result.minute}, ${result.glucose ?: "no value, quality ${result.quality.toString(16)}"}, ${fresh.size} new")
                 // First stored, then forgotten: a reading that comes twice has the same time, one that is lost is lost.
@@ -428,7 +466,18 @@ class Libre2Driver(
 
     // ---- The picture --------------------------------------------------------------------------------------------------
 
-    private fun trouble(now: SensorProblem?, atMs: Long) {
+    /** The sensor's own quality bits, and the temperature it measured. */
+    private fun codeOf(result: Libre2Result): String =
+        listOfNotNull("0x${result.quality.toString(16)}", result.temperature?.let { "${(it * 10).roundToInt() / 10.0} °C" }).joinToString(", ")
+
+    private fun trouble(now: SensorProblem?, atMs: Long, code: String = "") {
+        when (now) {
+            SensorProblem.TOO_COLD    -> errors?.add(SensorErrorKind.TOO_COLD, code)
+            SensorProblem.TOO_WARM    -> errors?.add(SensorErrorKind.TOO_WARM, code)
+            SensorProblem.UNSTABLE    -> errors?.add(SensorErrorKind.UNSTABLE, code)
+            SensorProblem.PHONE_CLOCK -> errors?.add(SensorErrorKind.PHONE_CLOCK)
+            null                      -> Unit
+        }
         if (now == null) problemSinceMs = null
         else if (problem == null) problemSinceMs = atMs
         problem = now

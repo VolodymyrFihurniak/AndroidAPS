@@ -61,6 +61,8 @@ internal class NumericResult(
     val arrow: Int,
     val rangeCategory: Int,
     val temperatureTenths: Int,
+    /** The temperature also when there is no value. AAPS shows it; the original gives it only with a value. */
+    val measuredTemperature: Float?,
     val filteredGlucose: Float,
     val filteredRate: Float,
     val historyCount: Int,
@@ -166,7 +168,7 @@ internal class Libre2Numeric(private val c: ByteArray, private val isScan: Boole
         if (rules.rejectHistoryChanges && Libre2Temporal.historyChangesTooFast(historyGlucose, hq, latest)) {
             return NumericResult(
                 reference = savedReference, historyGlucose = historyGlucose, historySourceStatus = hq, rejected = true, glucose = 0, secondaryGlucose = 0,
-                quality = 0x400, rateQuality = INVALID, rateHundredths = 0, arrow = 0, rangeCategory = 0, temperatureTenths = 999,
+                quality = 0x400, rateQuality = INVALID, rateHundredths = 0, arrow = 0, rangeCategory = 0, temperatureTenths = 999, measuredTemperature = null,
                 filteredGlucose = 0f, filteredRate = 0f, historyCount = 0, history = Array(31) { HistoryPoint(0, 0, 0, 0f) }
             )
         }
@@ -260,7 +262,7 @@ internal class Libre2Numeric(private val c: ByteArray, private val isScan: Boole
         return NumericResult(
             reference = reference, historyGlucose = historyGlucose, historySourceStatus = hq, rejected = false, glucose = glucose, secondaryGlucose = secondary,
             quality = quality, rateQuality = rateQuality, rateHundredths = rateHundredths, arrow = arrow, rangeCategory = category,
-            temperatureTenths = temperatureTenths, filteredGlucose = filteredGlucose, filteredRate = filteredRate, historyCount = historyCount,
+            temperatureTenths = temperatureTenths, measuredTemperature = temperature.takeIf { it > 0f && it < 50f }, filteredGlucose = filteredGlucose, filteredRate = filteredRate, historyCount = historyCount,
             history =
                 if (historyCount == 0) Array(31) { HistoryPoint(0, 0, 0, 0f) }
                 else Libre2Temporal.reportHistory(

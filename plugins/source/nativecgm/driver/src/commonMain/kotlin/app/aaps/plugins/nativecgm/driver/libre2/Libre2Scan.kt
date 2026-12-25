@@ -18,7 +18,7 @@ fun interface NfcTag {
 sealed interface Libre2ScanResult {
 
     /** Not a sensor this driver can use. */
-    data class NotSupported(val kind: Kind) : Libre2ScanResult {
+    data class NotSupported(val kind: Kind, val detail: String = "") : Libre2ScanResult {
 
         enum class Kind {
 
@@ -34,13 +34,13 @@ sealed interface Libre2ScanResult {
     }
 
     /** The phone was moved away, or the answer was damaged. Scanning again is safe. */
-    data class Failed(val step: Step) : Libre2ScanResult {
+    data class Failed(val step: Step, val detail: String = "") : Libre2ScanResult {
 
         enum class Step { IDENTIFY, READ, START, BLUETOOTH }
     }
 
-    /** A new sensor. Starting it cannot be undone, so it is done only when the user has said so: scan again with `start`. */
-    data class NotStarted(val serial: String, val wearMinutes: Int) : Libre2ScanResult
+    /** A new sensor. Starting it cannot be undone, so it is done only when the user has said so for this very sensor: scan again with its serial number. */
+    data class NotStarted(val serial: String, val model: String, val warmupMinutes: Int, val wearMinutes: Int) : Libre2ScanResult
 
     /** Its time is over, or it has stopped itself. */
     data class Over(val serial: String, val failed: Boolean) : Libre2ScanResult
@@ -61,9 +61,9 @@ class Libre2Scan(
     /**
      * @param uid the NFC id as the phone gives it
      * @param known the sensor paired now, if any. The same one keeps its calculation and its start.
-     * @param start the user has confirmed that a new sensor may be started
+     * @param startSerial the new sensor the user has confirmed to start. Any other new one is only reported.
      */
-    fun scan(tag: NfcTag, uid: ByteArray, known: Libre2Sensor?, start: Boolean): Libre2ScanResult {
+    fun scan(tag: NfcTag, uid: ByteArray, known: Libre2Sensor?, startSerial: String?): Libre2ScanResult {
         if (uid.size != 8) return Libre2ScanResult.NotSupported(Libre2ScanResult.NotSupported.Kind.UNKNOWN)
         if (uid[6].toInt() and 0xff != TI_MANUFACTURER) return Libre2ScanResult.NotSupported(
             if (uid[6].toInt() and 0xff == LIBRE_3_MANUFACTURER) Libre2ScanResult.NotSupported.Kind.LIBRE_3 else Libre2ScanResult.NotSupported.Kind.UNKNOWN
@@ -74,7 +74,8 @@ class Libre2Scan(
         if (patch.generation == 0) {
             log("scan: patch type ${info[0].toInt() and 0xff}/${info[2].toInt() and 0xff} is not supported")
             return Libre2ScanResult.NotSupported(
-                if (info[0].toInt() and 0xff in LIBRE_1_TYPES) Libre2ScanResult.NotSupported.Kind.LIBRE_1 else Libre2ScanResult.NotSupported.Kind.UNKNOWN
+                if (info[0].toInt() and 0xff in LIBRE_1_TYPES) Libre2ScanResult.NotSupported.Kind.LIBRE_1 else Libre2ScanResult.NotSupported.Kind.UNKNOWN,
+                "patch type ${(info[0].toInt() and 0xff).toString(16)} ${(info[2].toInt() and 0xff).toString(16)}"
             )
         }
         val serial = libreSerial(patch.family, uid)
@@ -91,7 +92,7 @@ class Libre2Scan(
         }
         var justStarted = false
         if (memory.needsActivation) {
-            if (!start) return Libre2ScanResult.NotStarted(serial, patch.wearMinutes)
+            if (startSerial != serial) return Libre2ScanResult.NotStarted(serial, Libre2Sensor.modelOf(patch), patch.warmupMinutes, patch.wearMinutes)
             if (!activate(tag, uid, gen2)) return failed(Libre2ScanResult.Failed.Step.START, gen2)
             justStarted = true
             log("scan: $serial started")
@@ -170,7 +171,7 @@ class Libre2Scan(
 
     private fun failed(step: Libre2ScanResult.Failed.Step, gen2: Libre2Gen2Nfc? = null): Libre2ScanResult {
         log("scan: failed at $step${gen2?.lastFailure?.let { ": $it" } ?: ""}")
-        return Libre2ScanResult.Failed(step)
+        return Libre2ScanResult.Failed(step, gen2?.lastFailure.orEmpty())
     }
 
     private companion object {
