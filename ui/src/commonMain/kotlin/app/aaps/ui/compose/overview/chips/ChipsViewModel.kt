@@ -95,7 +95,8 @@ class ChipsViewModel(
         val total = bolusIob.iob + basalIob.basaliob
         IobUiState(
             text = rh.gs(InterfacesStrings.format_insulin_units, total),
-            iobTotal = total
+            iobTotal = total,
+            bolusText = rh.gs(InterfacesStrings.format_insulin_units, bolusIob.iob)
         )
     }.stateIn(
         scope = viewModelScope,
@@ -108,6 +109,7 @@ class ChipsViewModel(
         var cobText = cobInfo.displayText(rh, decimalFormatter)
             ?: rh.gs(CoreUiStrings.value_unavailable_short)
         var carbsReq = 0
+        val activeText = cobText
 
         val constraintsProcessed = loop.lastRun?.constraintsProcessed
         val lastRun = loop.lastRun
@@ -121,7 +123,7 @@ class ChipsViewModel(
             }
         }
 
-        CobUiState(text = cobText, carbsReq = carbsReq, cobValue = cobInfo.displayCob ?: 0.0)
+        CobUiState(text = cobText, carbsReq = carbsReq, cobValue = cobInfo.displayCob ?: 0.0, activeText = activeText)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -209,7 +211,7 @@ class ChipsViewModel(
 
     private fun rateText(rate: Double): String = rh.gs(CoreUiStrings.pump_base_basal_rate, rate)
 
-    private fun basalUiState(card: BasalCardState): BasalUiState {
+    internal fun basalUiState(card: BasalCardState): BasalUiState {
         val unknown = rh.gs(UiStrings.basal_unknown)
         val percentText = card.percentOfProfile?.let { rh.gs(UiStrings.basal_percent_of_profile, it) } ?: unknown
         val stateText = when (card.status) {
@@ -226,10 +228,16 @@ class ChipsViewModel(
             else                                 -> stateText
         }
         card.profileSwitchPercentage?.let { statusText = rh.gs(UiStrings.basal_status_join, statusText, rh.gs(UiStrings.basal_profile_switch_short, it)) }
+        // autoISF build: the tile shows the time left of a temp basal, or else what the basal does
+        val shortText =
+            if (card.status == BasalStatus.TBR && card.pendingRate == null)
+                rh.gs(UiStrings.sheet_left, rh.gs(CoreUiStrings.format_mins, card.tbrRemainingMinutes ?: 0))
+            else stateText
         return BasalUiState(
             visible = true,
             rateText = card.rate?.let { rateText(it) } ?: unknown,
             statusText = statusText,
+            shortText = shortText,
             direction = card.direction,
             isWarning = card.status != BasalStatus.PROFILE && card.status != BasalStatus.TBR
         )

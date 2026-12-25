@@ -39,7 +39,6 @@ import app.aaps.core.ui.compose.smallestScreenWidthDp
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.notificationsSheet.NotificationBottomSheet
-import app.aaps.ui.compose.notificationsSheet.NotificationFab
 import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
@@ -87,10 +86,9 @@ fun OverviewScreen(
     /** The "time to eat" bar, shown under the scene bar in every layout. */
     eatReminderBanner: @Composable () -> Unit = {},
     paddingValues: PaddingValues,
-    fabBottomOffset: Dp = 0.dp,
     /**
      * Height of the bars drawn over the content instead of beside it (preview mode). The columns add it to the
-     * space at their end, so their last row can be scrolled clear of the bars and the toolbar while these show.
+     * space at their end, so their last row can be scrolled clear of the bars while these show.
      */
     overlaidBarsHeight: Dp = 0.dp,
     bolusState: BolusProgressState? = null,
@@ -276,18 +274,9 @@ fun OverviewScreen(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(paddingValues)
-                .padding(end = 16.dp, bottom = 128.dp + fabBottomOffset)
+                .padding(end = 16.dp, bottom = 128.dp)
         )
 
-        NotificationFab(
-            notificationCount = notifications.size,
-            highestLevel = notifications.minByOrNull { it.level.ordinal }?.level,
-            onClick = { showNotificationSheet = true },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(paddingValues)
-                .padding(end = 16.dp, bottom = 72.dp + fabBottomOffset)
-        )
     }
 
     if (showPumpActivityDialog) {

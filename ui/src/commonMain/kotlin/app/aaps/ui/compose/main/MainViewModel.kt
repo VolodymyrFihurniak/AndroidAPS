@@ -154,7 +154,7 @@ class MainViewModel(
     private val clientControlDispatcher: ClientControlActionDispatcher
 ) : ViewModel() {
 
-    // Event-driven state (drawer, dialogs, simple-mode preference). Imperative .update{} calls
+    // Event-driven state (dialogs, simple-mode preference). Imperative .update{} calls
     // from user actions and preference observers land here.
     private val _eventState = MutableStateFlow(EventState())
 
@@ -246,7 +246,6 @@ class MainViewModel(
      */
     val uiState: StateFlow<MainUiState> = combine(_eventState, chipStateFlow) { ev, chip ->
         MainUiState(
-            isDrawerOpen = ev.isDrawerOpen,
             isSimpleMode = ev.isSimpleMode,
             showAboutDialog = ev.showAboutDialog,
             showMaintenanceSheet = ev.showMaintenanceSheet,
@@ -608,15 +607,6 @@ class MainViewModel(
         TempTargetState.ADJUSTED -> TempTargetChipState.Adjusted
     }
 
-    // Drawer state
-    fun openDrawer() {
-        _eventState.update { it.copy(isDrawerOpen = true) }
-    }
-
-    fun closeDrawer() {
-        _eventState.update { it.copy(isDrawerOpen = false) }
-    }
-
     // About dialog state
     fun setShowAboutDialog(show: Boolean) {
         _eventState.update { it.copy(showAboutDialog = show) }
@@ -656,7 +646,7 @@ class MainViewModel(
     val showBatteryHelp: Boolean get() = config.platform == AppPlatform.Android
 
     /**
-     * Whether the drawer offers "Exit".
+     * Whether "Manage" offers "Exit".
      *
      * Not on iOS, where `IosAppExit` refuses on purpose - Apple's guidance is that an app must not
      * terminate itself, and one that does is recorded as a crash. The row was drawn there anyway, so
@@ -993,7 +983,6 @@ class MainViewModel(
  * observers. Kept in a MutableStateFlow because these fields are not derived from other flows.
  */
 private data class EventState(
-    val isDrawerOpen: Boolean = false,
     val isSimpleMode: Boolean = true,
     val showAboutDialog: Boolean = false,
     val showMaintenanceSheet: Boolean = false,

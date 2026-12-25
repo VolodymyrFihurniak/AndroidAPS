@@ -271,6 +271,8 @@
     <string name="history_now">Зараз</string>
     <string name="a11y_history_previous_window">Попередній період</string>
     <string name="a11y_history_next_window">Наступний період</string>
+    <!-- autoISF build: the day summary on the History screen -->
+    <string name="history_coverage" comment="Warning that readings cover only part of the shown day. %1$d=hours with readings, %2$d=hours of the day that have passed">Дані глюкози є лише за %1$d з %2$d год</string>
     <string name="additional_ecarbs">Додати eCarbs</string>
     <string name="calculator_options">Параметри калькулятора</string>
     <string name="use_bg">Використовувати ГК</string>
@@ -309,6 +311,37 @@
     <string name="permission_nav_label">Дозволи</string>
     <!--    TDD Cycle Pattern -->
     <string name="stats_tab_cycle" comment="Short tab label on the Statistics screen. The tab shows daily insulin totals laid over 28-day cycles (TDD Cycle Pattern).">Цикл</string>
+    <!-- autoISF build: statistics on one page -->
+    <string name="stats_period_days" comment="%1$d=number of days shown on the Statistics page: 7, 14, 30 or 90">%1$d днів</string>
+    <string name="stats_for_days" comment="Line under a card title on the Statistics page. %1$d=number of days: 7, 14, 30 or 90">за %1$d днів</string>
+    <string name="stats_in_range_title" comment="Card title. %1$s=lower glucose value, %2$s=upper glucose value. Example: Time in range 3.9–10.0">Час у діапазоні %1$s–%2$s</string>
+    <string name="stats_percent_whole" comment="%1$d=share of glucose readings in range, a whole number. Example: 74%">%1$d%%</string>
+    <string name="stats_band_very_high" comment="Name of a glucose band, the highest one">Дуже високо</string>
+    <string name="stats_band_high" comment="Name of a glucose band above the range">Високо</string>
+    <string name="stats_band_in_range" comment="Name of the glucose band that is the target range">У діапазоні</string>
+    <string name="stats_band_low" comment="Name of a glucose band below the range">Низько</string>
+    <string name="stats_band_very_low" comment="Name of a glucose band, the lowest one">Дуже низько</string>
+    <string name="stats_coverage" comment="Warning that readings cover only part of the period. %1$d=days with readings, %2$d=days of the period">Дані глюкози є лише за %1$d з %2$d днів</string>
+    <string name="stats_load_failed">Не вдалося завантажити дані глюкози.</string>
+    <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Середня ГК, %1$s</string>
+    <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
+    <string name="stats_insulin_per_day">Інсулін на добу</string>
+    <string name="stats_insulin_average" comment="%1$s=average insulin a day with its unit, for example 36.80 U. %2$d=number of days that have data">У середньому %1$s, днів із даними: %2$d</string>
+    <string name="stats_insulin_chart" comment="Spoken description of a bar chart">Графік інсуліну по днях</string>
+    <string name="stats_no_insulin">Немає даних інсуліну за цей період.</string>
+    <string name="stats_link_tir_days" comment="Link and page title">Час у діапазоні по днях</string>
+    <string name="stats_link_insulin_days" comment="Link and page title">Інсулін по днях</string>
+    <string name="stats_link_agp" comment="Link and page title. AGP=Ambulatory Glucose Profile">Профіль доби (AGP)</string>
+    <string name="stats_link_cycle" comment="Link and page title: daily insulin totals laid over 28-day cycles">Цикл за тижнями</string>
+    <!-- autoISF build: the journal with filter chips -->
+    <string name="journal_filter_all" comment="Journal filter chip: every record. Keep it short.">Усе</string>
+    <string name="journal_filter_target" comment="Journal filter chip: temporary targets. Keep it short.">Ціль</string>
+    <string name="journal_filter_events" comment="Journal filter chip: careportal events, such as notes and sensor changes. Keep it short.">Події</string>
+    <string name="journal_filter_mode" comment="Journal filter chip: changes of the loop running mode. Keep it short.">Режим</string>
+    <string name="journal_filter_actions" comment="Journal filter chip: the log of actions of the user. Keep it short.">Дії</string>
+    <string name="journal_day_totals" comment="Header of one day in the journal. %1$s=bolus insulin, for example 6.20 U. %2$s=carbs, for example 110 g">Болюси %1$s, вуглеводи %2$s</string>
+    <string name="journal_detail_pair" comment="Two short facts on the second line of a journal row, for example reason and duration: %1$s=first, %2$s=second">%1$s, %2$s</string>
+    <string name="journal_open_list" comment="Screen reader hint on a journal row. %1$s=name of a filter chip, for example Carbs">Відкрити в «%1$s»</string>
     <string name="cycle_offset">Зсув циклу</string>
     <string name="raw_tdd">Необроблена TDD</string>
     <string name="cleaned_tdd">Очищена TDD</string>
@@ -377,9 +410,8 @@
     <string name="today_cv_short">КВ</string>
     <string name="nav_home">Головна</string>
     <string name="nav_history">Історія</string>
-    <string name="graph_card_title">Глюкоза та інсулін</string>
-    <string name="graph_card_history">Історія</string>
     <string name="graph_range_hours">%1$d год</string>
+    <string name="graph_layers">Шари</string>
     <string name="graph_layer_predictions">Прогнози</string>
     <string name="graph_layer_parabola">Парабола</string>
     <string name="graph_layer_gru">GRU</string>
@@ -467,8 +499,30 @@
     <string name="food_per_100">%1$s вуглеводів на 100 %2$s</string>
     <string name="food_row_detail">%1$s · %2$s</string>
     <string name="target_tile">Ціль</string>
-    <string name="bg_tile_age">%1$s · %2$s</string>
     <string name="bg_tile_deltas">Δ %1$s / %2$s / %3$s</string>
+    <string name="bg_tile_delta_5m">за 5 хв %1$s</string>
+    <string name="tile_target_profile">із профілю</string>
+    <string name="tile_iob_bolus">болюс %1$s</string>
+    <string name="tile_carbs_active">активні</string>
+    <string name="tile_carbs_needed">потрібно %1$s</string>
+    <!-- autoISF build: the Add sheet -->
+    <string name="add_bolus_sub">ввести дозу</string>
+    <string name="add_carbs_sub">без інсуліну</string>
+    <string name="add_calculator">Калькулятор</string>
+    <string name="add_calculator_sub">порахувати дозу</string>
+    <string name="add_temp_target">Тимч. ціль</string>
+    <string name="add_temp_target_sub">їжа, спорт, гіпо</string>
+    <string name="add_care">Догляд і записи</string>
+    <string name="add_fill">Заповнити канюлю</string>
+    <string name="add_shortcuts">Мої ярлики</string>
+    <!-- autoISF build: the Manage page and the header -->
+    <string name="a11y_simple_mode">Простий режим</string>
+    <string name="manage_therapy">Терапія</string>
+    <string name="manage_devices">Пристрої</string>
+    <string name="manage_app">Застосунок</string>
+    <string name="tile_low_insulin">мало інсуліну</string>
+    <string name="tile_change_cannula">замінити канюлю</string>
+    <string name="tile_cannula_age">канюля %1$s</string>
     <string name="graph_target_label">ціль %1$s</string>
     <string name="activity_tile">Активність</string>
     <string name="activity_waiting">чекає цілі активності</string>
@@ -506,8 +560,8 @@
     <string name="sheet_target_all">Усі тимчасові цілі</string>
     <string name="sheet_last">останній %1$s</string>
     <string name="sheet_bolus_reason">ГК %1$s, IOB %2$s, COB %3$s</string>
-    <string name="sheet_advice">Порада циклу: %1$s</string>
-    <string name="sheet_advice_loop">Цикл дасть це сам SMB-ами. Вручну не треба.</string>
+    <string name="sheet_advice">Порада петлі: %1$s</string>
+    <string name="sheet_advice_loop">Петля дасть це сама SMB-ами. Вручну не треба.</string>
     <string name="sheet_give">Ввести %1$s</string>
     <string name="sheet_record">Записати %1$s</string>
     <string name="sheet_other_dose">Інша доза</string>
@@ -557,7 +611,7 @@
     <string name="sheet_minutes_left_of">ще %1$d хв з %2$d</string>
     <string name="sheet_basal_profile">профіль %1$s</string>
     <string name="sheet_basal_own">Свій тимчасовий базал</string>
-    <string name="sheet_basal_own_sub">У замкненому циклі цикл може його змінити</string>
+    <string name="sheet_basal_own_sub">Закрита петля може його змінити</string>
     <string name="sheet_for">На</string>
     <string name="sheet_basal_profile_link">Базал профілю</string>
     <string name="sheet_basal_pump_old">Останні дані помпи %1$d хв тому</string>
@@ -643,6 +697,8 @@
     <string name="sheet_profile_percent">Відсоток і тривалість</string>
     <string name="sheet_profile_percent_sub">Відсоток змінює базал, ISF і IC разом</string>
     <string name="sheet_switch">Перемкнути</string>
+    <string name="sheet_profile_none">Профіль ще не активований</string>
+    <string name="sheet_load_failed">Не вдалося завантажити дані. Пробую ще раз.</string>
     <string name="sheet_profile_view">Перегляд</string>
     <string name="sheet_pump_connected">з’єднано %1$s</string>
     <string name="sheet_pump_reservoir">Резервуар</string>
@@ -652,7 +708,7 @@
     <string name="sheet_pump_refresh">Оновити стан</string>
     <string name="sheet_pump_history">Історія</string>
     <string name="sheet_pump_disconnect">Від’єднати помпу</string>
-    <string name="sheet_pump_disconnect_sub">На душ чи плавання: цикл стає на паузу</string>
+    <string name="sheet_pump_disconnect_sub">На душ чи плавання: петля стає на паузу</string>
     <string name="sheet_pump_screen">Екран помпи</string>
     <string name="advice_why">Чому?</string>
     <string name="advice_hide">Сховати</string>
@@ -683,18 +739,45 @@
     <string name="tile_loop_gives_smb">петля дасть сама (SMB)</string>
     <string name="tile_profile_temporary">тимчасово</string>
     <string name="tile_profile_temporary_left">тимчасово · %1$s</string>
-    <string name="tile_reservoir">Резерв. %1$s</string>
     <string name="tile_battery">Батарея %1$s</string>
     <string name="notifications_dismiss_all">Закрити всі (%1$d)</string>
     <string name="profile_reset_title">Скинути незбережені зміни?</string>
     <string name="profile_reset_message">Зміни після останнього збереження буде втрачено.</string>
-    <string name="wizard_toggle_bg">BG</string>
-    <string name="wizard_toggle_tt">ТЦ</string>
+    <string name="wizard_toggle_bg">ГК</string>
+    <string name="wizard_toggle_tt">Ціль</string>
     <string name="wizard_toggle_trend">Тренд</string>
-    <string name="wizard_toggle_iob">IOB</string>
+    <string name="wizard_toggle_iob">Інсулін у тілі</string>
     <string name="wizard_toggle_cob">COB</string>
+    <string name="settings_group_treatment">Лікування</string>
+    <string name="settings_group_devices">Пристрої та дані</string>
+    <string name="settings_group_app">Застосунок</string>
+    <string name="settings_value_safety">Макс. болюс %1$s, макс. %2$s</string>
+    <string name="settings_value_aps">Макс. базал %1$s, макс. IOB %2$s</string>
+    <string name="settings_value_general_simple">%1$s, простий режим</string>
+    <string name="settings_value_pump_alarm">Тривога без помпи через %1$s</string>
+    <string name="settings_value_pump_alarm_off">Без тривоги помпи</string>
+    <string name="settings_value_bolus_protection">Болюс: %1$s</string>
+    <string name="wizard_food_type">Тип їжі</string>
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>
     <string name="wizard_carbs_type_fatty">Жирна</string>
     <string name="tile_long_click_label">Відкрити повністю</string>
+    <string name="carbs_when">Коли</string>
+    <string name="carbs_time_other">Інший час</string>
+    <string name="carbs_duration_more">Інше</string>
+    <string name="carbs_tt_none">Немає</string>
+    <string name="carbs_meal_total">разом %1$s</string>
+    <string name="carbs_meal_sum_hint">Сума зі страви. Введене вручну число замінить список.</string>
+    <string name="carbs_meal_clear">Очистити страву</string>
+    <string name="button_record">Записати %1$s</string>
+    <string name="button_record_both">Записати %1$s і %2$s</string>
+    <string name="wizard_button_deliver">Ввести %1$s</string>
+    <string name="wizard_button_deliver_carbs">Ввести %1$s, записати %2$s</string>
+    <string name="wizard_result_steps">Усі кроки розрахунку</string>
+    <string name="wizard_include">Враховувати</string>
+    <string name="wizard_part">%1$s %2$s</string>
+    <string name="wizard_from_meal">Зі страви</string>
+    <string name="wizard_more">Корекція, відсоток, ГК</string>
+    <string name="wizard_more_values">%1$s, %2$s</string>
+    <string name="wizard_more_values_time">%1$s, %2$s, %3$s</string>
 </resources>

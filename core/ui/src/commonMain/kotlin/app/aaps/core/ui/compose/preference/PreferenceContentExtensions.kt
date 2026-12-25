@@ -35,10 +35,12 @@ import kotlinx.coroutines.delay
 fun LazyListScope.addPreferenceContent(
     content: Any,
     onShowMessage: (String) -> Unit,
-    sectionState: PreferenceSectionState? = null
+    sectionState: PreferenceSectionState? = null,
+    // autoISF build: the current value of the section, under its title
+    summary: (@Composable () -> String?)? = null
 ) {
     when (content) {
-        is PreferenceSubScreenDef -> addPreferenceSubScreenDef(content, onShowMessage, sectionState)
+        is PreferenceSubScreenDef -> addPreferenceSubScreenDef(content, onShowMessage, sectionState, summary)
     }
 }
 
@@ -50,7 +52,8 @@ fun LazyListScope.addPreferenceContent(
 fun LazyListScope.addPreferenceSubScreenDef(
     def: PreferenceSubScreenDef,
     onShowMessage: (String) -> Unit,
-    sectionState: PreferenceSectionState? = null
+    sectionState: PreferenceSectionState? = null,
+    summary: (@Composable () -> String?)? = null
 ) {
     val sectionKey = "${def.key}_main"
     item(key = sectionKey) {
@@ -62,7 +65,8 @@ fun LazyListScope.addPreferenceSubScreenDef(
             summaryItems = def.effectiveSummaryItems(),
             expanded = isExpanded,
             onToggle = { sectionState?.toggle(sectionKey, SectionLevel.TOP_LEVEL) },
-            icon = def.icon
+            icon = def.icon,
+            summary = summary?.invoke()
         ) {
             // Render items in order, preserving the original structure
             RenderPreferenceItems(

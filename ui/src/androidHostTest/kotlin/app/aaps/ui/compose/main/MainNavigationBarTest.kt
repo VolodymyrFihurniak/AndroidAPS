@@ -9,9 +9,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -247,5 +249,26 @@ class MainNavigationBarTest {
             // Every place is where it is in every other state
             row.forEachIndexed { place, x -> assertEquals("state $i place $place", centers[0][place], x, 1f) }
         }
+    }
+
+    @Test
+    fun thePlusStaysForShortcutsOnAClientThatIsNotPaired() {
+        // Without shortcuts there is nothing behind the "+" for it, with them it is the way to them
+        show {
+            Column {
+                Box(Modifier.testTag("none")) { MainNavigationBar(onManageClick = {}, masterOrPairedClient = false, onTreatmentClick = {}) }
+                Box(Modifier.testTag("some")) { MainNavigationBar(onManageClick = {}, masterOrPairedClient = false, onTreatmentClick = {}, hasShortcuts = true) }
+            }
+        }
+
+        compose.onAllNodes(hasText("Add") and hasAnyAncestor(hasTestTag("none"))).assertCountEquals(0)
+        compose.onAllNodes(hasText("Add") and hasAnyAncestor(hasTestTag("some"))).assertCountEquals(1)
+    }
+
+    @Test
+    fun manageIsMarkedWhileItsPageIsOpen() {
+        show { MainNavigationBar(onManageClick = {}, manageSelected = true) }
+
+        compose.onNodeWithText("Manage").assertIsSelected()
     }
 }

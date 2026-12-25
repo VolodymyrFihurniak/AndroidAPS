@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.aaps.core.data.format.NumberFormat
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.model.TT
@@ -82,30 +83,45 @@ import kotlinx.coroutines.delay
 /** How often an open sheet reads its state again, so the numbers, the ages and the time left follow the clock. */
 internal const val SHEET_REFRESH_MS = 10_000L
 
+/** What a sheet has read: the last state, or [failed] when there is none yet and the last read failed. */
+private data class Loaded<T>(val state: T? = null, val failed: Boolean = false)
+
 /**
  * Reads a sheet state when the sheet opens and again every [SHEET_REFRESH_MS] while it stays open. A read that fails
  * keeps the last state on the screen, and the next read tries again.
  */
 @Composable
-private fun <T> loaded(load: suspend () -> T): T? = produceState<T?>(null) {
+private fun <T> loaded(load: suspend () -> T): Loaded<T> = produceState(Loaded<T>()) {
     while (true) {
         try {
-            value = load()
+            value = Loaded(load())
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             // The last state stays
+            if (value.state == null) value = Loaded(failed = true)
         }
         delay(SHEET_REFRESH_MS)
     }
 }.value
 
+/**
+ * autoISF build: the sheet opens only when there is something to show. Opened empty, it measured itself with no height
+ * and could stay at the bottom edge of the screen.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun <T> LoadingSheet(load: suspend () -> T, onDismiss: () -> Unit, body: @Composable (T) -> Unit) {
-    val state = loaded(load)
+    val read = loaded(load)
+    val state = read.state
+    if (state == null && !read.failed) return
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        state?.let { body(it) }
+        if (state != null) body(state)
+        else Text(
+            text = stringResource(UiStrings.sheet_load_failed),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(AapsSpacing.large)
+        )
     }
 }
 
@@ -131,21 +147,18 @@ private fun offsetText(minutes: Int): String = when {
 
 private fun Double.roundTo(step: Double): Double = (this / step).roundToInt() * step
 
-/** The value with as many decimals as [step] needs: 132, 7.2, 1.50. Digits only, the unit is a resource. */
-private fun Double.text(step: Double): String {
-    val decimals = when {
-        step >= 1.0 -> 0
-        step >= 0.1 -> 1
-        else        -> 2
-    }
-    if (decimals == 0) return roundToInt().toString()
-    var factor = 1
-    repeat(decimals) { factor *= 10 }
-    val scaled = (this * factor).roundToInt()
-    val whole = scaled / factor
-    val fraction = (scaled % factor).toString().padStart(decimals, '0')
-    return "$whole.$fraction"
-}
+/**
+ * The value with as many decimals as [step] needs, with the decimal sign of the language: 132, 7,2, 1,50. Digits
+ * only, the unit is a resource.
+ */
+internal fun Double.sheetText(step: Double): String = when {
+    step >= 1.0 -> NumberFormat.INTEGER
+    step >= 0.1 -> NumberFormat.DECIMAL_1
+    else        -> NumberFormat.DECIMAL_2
+}.format(this)
+
+/** The amount on a "+" chip: 1, 0,5. */
+internal fun stepChipText(step: Double): String = step.sheetText(if (step % 1.0 == 0.0) 1.0 else 0.1)
 
 // ----- BG
 
@@ -184,7 +197,7 @@ internal fun BgSheetBody(
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_bg_meter), stringResource(UiStrings.sheet_bg_meter_sub))
             SheetStepper(
-                value = value.text(state.step), unit = unit, enabled = commandsAllowed,
+                value = value.sheetText(state.step), unit = unit, enabled = commandsAllowed,
                 onMinus = { value = (value - state.step).coerceAtLeast(state.step).roundTo(state.step) },
                 onPlus = { value = (value + state.step).roundTo(state.step) }
             )
@@ -212,7 +225,7 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
         if (state.runningText.isNotEmpty())
             SheetCard(MaterialTheme.colorScheme.primaryContainer) {
                 SheetTitleRow(stringResource(UiStrings.sheet_target_running), state.runningText) {
-                    OutlinedButton(onClick = onCancel, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.cancel)) }
+                    Button(onClick = onCancel, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.cancel)) }
                 }
             }
         SheetCard {
@@ -310,13 +323,13 @@ internal fun BolusSheetBody(
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_other_dose))
             SheetStepper(
-                value = amount.text(state.step.coerceAtMost(0.01)),
+                value = amount.sheetText(state.step.coerceAtMost(0.01)),
                 unit = units, enabled = commandsAllowed,
                 onMinus = { amount = (amount - state.step).coerceAtLeast(0.0).roundTo(state.step) },
                 onPlus = { amount = (amount + state.step).coerceAtMost(state.maxBolus).roundTo(state.step) }
             )
             SheetCaption(stringResource(UiStrings.sheet_max, stringResource(InterfacesStrings.format_insulin_units, state.maxBolus)))
-            SheetChips(INSULIN_STEPS.map { "+" + (if (it % 1.0 == 0.0) it.roundToInt().toString() else it.text(0.1)) }, -1, commandsAllowed) { i ->
+            SheetChips(INSULIN_STEPS.map { stringResource(CoreUiStrings.value_with_plus_sign, stepChipText(it)) }, -1, commandsAllowed) { i ->
                 amount = (amount + INSULIN_STEPS[i]).coerceAtMost(state.maxBolus).roundTo(state.step)
             }
             SheetSegments(
@@ -478,7 +491,7 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
                     SheetCaption(state.detailText)
                     if (state.warningText.isNotEmpty()) SheetCaption(state.warningText, AapsTheme.generalColors.statusWarning)
                 }
-                if (running) OutlinedButton(onClick = onCancel, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.cancel)) }
+                if (running) Button(onClick = onCancel, enabled = commandsAllowed) { Text(stringResource(CoreUiStrings.cancel)) }
                 else SheetCaption(state.nextChangeText)
             }
             state.runningProgress?.let { SheetBar(it, basalColor) }
@@ -558,6 +571,11 @@ internal fun SuppliesSheetBody(
     }
 }
 
+/** The colour of a value that needs a hand, null for the normal text colour. */
+@Composable
+private fun alarmColor(level: StatusLevel): Color? =
+    level.takeIf { it == StatusLevel.WARNING || it == StatusLevel.CRITICAL }?.let { statusLevelToColor(it) }
+
 /** One supply: its age (and level), a bar toward the time to change, and "Change". What is due is in the warning colour. */
 @Composable
 private fun SupplyCard(item: StatusItem, icon: ImageVector, onChange: (() -> Unit)?) {
@@ -598,7 +616,8 @@ internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean
         icon = ElementType.PROFILE_MANAGEMENT.icon(),
         iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
         title = stringResource(CoreUiStrings.profile),
-        status = listOf(state.activeName, state.activeText).filter { it.isNotEmpty() }.joinToString(stringResource(UiStrings.sheet_separator))
+        status = if (state.isActive) listOf(state.activeName, state.activeText).filter { it.isNotEmpty() }.joinToString(stringResource(UiStrings.sheet_separator))
+        else stringResource(UiStrings.sheet_profile_none)
     ) {
         SheetCard {
             SheetTitle(stringResource(UiStrings.sheet_profile_switch_to))
@@ -614,7 +633,7 @@ internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean
             SheetTitle(stringResource(UiStrings.sheet_profile_percent), stringResource(UiStrings.sheet_profile_percent_sub))
             val now = stringResource(UiStrings.sheet_now)
             SheetChips(
-                percents.map { p -> stringResource(UiStrings.sheet_percent, p).let { if (p == state.percentage) stringResource(UiStrings.sheet_two_parts, it, now) else it } },
+                percents.map { p -> stringResource(UiStrings.sheet_percent, p).let { if (state.isActive && p == state.percentage) stringResource(UiStrings.sheet_two_parts, it, now) else it } },
                 percent, commandsAllowed
             ) { percent = it }
             SheetChips(PROFILE_MINUTES.map { durationText(it) }, minutes, commandsAllowed) { minutes = it }
@@ -658,6 +677,9 @@ internal fun PumpSheetBody(
                 status.insulinStatus.levelPercent.takeIf { it >= 0f }?.let { SheetBar(1f - it, insulinColor) }
             }
             status.batteryStatus?.let { battery -> SheetValue(stringResource(UiStrings.sheet_pump_battery), battery.level ?: battery.age) }
+            // autoISF build: the pump tile on the home screen has no place for these two ages
+            status.cannulaStatus?.let { SheetValue(it.label, it.age, alarmColor(it.ageStatus)) }
+            status.insulinStatus?.let { SheetValue(it.label, it.age, alarmColor(it.ageStatus)) }
             if (state.basalText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_basal), state.basalText)
             if (state.lastBolusText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_last_bolus), state.lastBolusText)
         }

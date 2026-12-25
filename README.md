@@ -109,23 +109,24 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   accent. The BG ranges, the predictions, the loop, insulin, carbs and basal have colours of the same lightness and a
   little muted (in range green, high amber, low red), so they no longer fight each other like the neon green and
   yellow did. Only the Compose screens use them; the old XML screens keep the AAPS colours.
-* On a phone the top of the overview is a grid of tiles. Each tile has an icon, a title and a small
-  arrow. A tap opens the sheet of the tile (see *Tile sheets* below); a long press opens the full
-  screen the tile showed before:
-  - *BG* (wide): the value in the colour of its range, its unit, the trend, the age of the reading and
-    the changes over 5, 15 and 40 minutes; it opens the BG check. Beside it *Target*: the temp target
-    with its time left and the colour of its reason, or the profile target the loop corrects toward
-    when no temp target runs; it opens the temp targets. The BG tile has no title line.
-  - *Bolus* (the advice of the loop, see below), *Carbs* and *IOB* (opens the IOB details).
-  - *Basal* (the temp basal; opens the basal sheet, also from its status line), *Loop*
-    (opens the running modes; shows when the loop last ran, in the warning colour after 15 minutes,
-    the running mode and the autosens ratio, which opens the sensitivity details) and *Sensor* (opens
-    a sheet with the status: sensor, insulin, cannula, battery).
-  - *Profile*: the name, the time left of a temporary profile with a bar, yellow when the profile is
-    changed; it opens the profile management. *Pump*: the pump name, the reservoir, the age of the
-    cannula and of the insulin; the pump battery is shown only when it is critical (the AAPS warning
-    level is 51 %, so a half full battery was always shown). It opens the
-    screen of the active pump, or the status sheet where the Manage sheet has no pump (AAPSClient).
+* On a phone the top of the overview is a grid of tiles. Each tile has an icon, a title, a value and one short line.
+  A tap opens the sheet of the tile (see *Tile sheets* below); a long press opens the full screen the tile showed
+  before:
+  - *BG* (wide): the value in the colour of its range, the trend, the age of the reading and the change over 5 minutes
+    (the changes over 15 and 40 minutes are in its sheet); it opens the BG check. Beside it *Target*: the temp target
+    with its time left and the colour of its reason, or "from profile" when no temp target runs; it opens the temp
+    targets. The BG tile has no title line.
+  - *Bolus* (the advice of the loop, see below), *IOB* (and under it the part from boluses; opens the IOB details) and
+    *Basal* (the temp basal with the time left; opens the basal sheet).
+  - *Carbs* (the carbs on board; "15 g needed" in the warning colour when the loop asks for carbs), *Activity* (see
+    below) and *Loop* (*Closed*, *Open*, *LGS* or *Off*, or a paused or disconnected mode; under it the time left of a
+    temporary mode, or else when the loop last ran, in the warning colour after 15 minutes; it opens the running modes).
+    The autosens ratio is in the Loop sheet, and a tap on it opens the sensitivity details.
+  - *Pump*: the reservoir and one line: low insulin, change cannula, the pump battery when it is critical (the AAPS
+    warning level is 51 %, so a half full battery was always shown), or the age of the cannula. It opens the pump sheet.
+    *Sensor* opens a sheet with the status: sensor, insulin, cannula and battery. *Profile*: the name, and the
+    percentage or the time left of a temporary profile with a bar, yellow when the profile is changed; it opens the
+    profile management.
     *Activity* (only while AutoISF or SMB is the active APS): *Off*, *On* (waits for a high temp target),
     or, while a high temp target runs with the mode on, the basal share and the ISF factor the loop
     uses (e.g. *basal 60 %, ISF ×1.7*). It opens a sheet with the mode switch, the activity target
@@ -179,14 +180,13 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   - *Sensor*: sensor, insulin, cannula and battery with their age and a *Change* button where it
     applies, a link to the status light settings.
   - *Profile*: the profiles to switch to, the percentage and the time, *Switch*, *View*.
-  - *Pump*: the connection, reservoir, battery, basal now and last bolus, *Refresh*, *History*,
-    *Disconnect pump* (30 min), the pump screen.
+  - *Pump*: the connection, reservoir, battery, age of the cannula and of the insulin, basal now and last bolus,
+    *Refresh*, *History*, *Disconnect pump* (the time is chosen in the Loop sheet), the pump screen.
   Every action closes the sheet, asks for the PIN when the element is protected and shows the same
   confirm dialog as the full screen. An AAPSClient that is not paired, or a role that may not do it,
   sees the sheet with the buttons off.
-  The titles of the tiles are small and grey, the values large. The texts stay on one line and get
-  smaller with a big system font. The graph card has no title row on a phone either: the ranges and
-  the history button are in one row, so the graph gets the height.
+  The titles of the tiles are small and grey, the values large. With a big system font a line of words goes onto a
+  second line. The graph card has no title row: the ranges and *Layers* are in one row, so the graph gets the height.
   The *Bolus* tile shows the advice of the loop, and a
   tap opens the Insulin dialog, where the same advice stands at the top with its numbers (BG in 1 h,
   eventual BG, insulin the loop needs, ISF, age of the run). The advice comes from the last algorithm
@@ -198,12 +198,12 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   capped by the max bolus and rounded down to the pump step, and a button puts it into the amount
   field. Nothing is given until the user confirms with OK. A run older than 15 minutes gives no
   advice. The
-  graphs sit in one card *Glucose and insulin*: a button to the history, the ranges 3 h, 6 h, 12 h
-  and 24 h (their labels stay on one line and get smaller with a big system font on a narrow screen,
-  as on Samsung phones), one row of layer switches, the BG graph and a strip under it. Each switch
-  (*Predictions*, *Parabola*, *GRU*, *Linear*, *IOB*, *COB*, *Basal*, *Activity*) has the colour and
-  the line of its layer, so the row is the legend too, and a tap shows or hides the layer (in simple
-  mode the switches only show what is drawn). The predictions of the loop are dashed lines in the
+  graphs sit in one card: the ranges 3 h, 6 h, 12 h and 24 h and the button *Layers* (the labels stay on one line and
+  get smaller with a big system font on a narrow screen, as on Samsung phones; a very narrow screen shows *Layers* as
+  its icon), the BG graph and a strip under it. The menu of *Layers* has a switch for each layer (*Predictions*,
+  *Parabola*, *GRU*, *Linear*, *IOB*, *COB*, *Basal*, *Activity*) with the colour and the line of the layer, so it is
+  the legend too. It stays open while you switch (in simple mode the switches only show what is drawn). The history
+  browser is in the bottom menu and in *Manage*. The predictions of the loop are dashed lines in the
   usual AAPS colours (IOB blue, COB orange, UAM yellow, zero-temp cyan) instead of dots, so the COB
   prediction is no longer mixed up with high readings. The strip under BG holds IOB (U, left axis),
   COB (g, right axis, in its colour), the SMBs and boluses, the insulin activity and, at the bottom,
@@ -225,16 +225,17 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   overview's range, CV and the average, each with a bar; tap opens the statistics).
 * **Landscape and tablets** show the same cards: on the left the cards (a tablet has a large clock
   above them), on the right the graph card with the statistics of today. The BG graph there fills the
-  height of the screen too. The card has no title there: the ranges and the history button are in
-  one row, so the graph gets the height. Before, a turned phone showed the old screen with the BG circle and the
+  height of the screen too. The card has no title there: the ranges and *Layers* are in one row, so
+  the graph gets the height. Before, a turned phone showed the old screen with the BG circle and the
   chips. The status (sensor, insulin, cannula, battery) opens from the *Sensor* tile.
 * The bottom menu has **five places that never move**: *Log* (the treatment history), *Statistics*, a *+* in the
-  middle (the treatments sheet, a pill of 56 x 32 dp like the Material indicator), one changing place and *Manage*.
+  middle (the *Add* sheet, a pill of 56 x 32 dp like the Material indicator), one changing place and *Manage* (the
+  menu of the app, see "Redesign, part 3").
   The changing place shows the first of these that applies: a loop request waits, the BG source has a problem,
   permissions are missing, the pump needs setup, objectives are not finished (*Objectives 3/12*), scenes exist; when
   none applies it shows *History*. When the first one goes away, the next one shows up, and nothing else moves. Before,
   the number of buttons depended on how many setup buttons were visible, so the menu rearranged itself when for
-  example the objectives were finished. All of them are in the side menu too. There is no *Home*: the menu belongs to the
+  example the objectives were finished. There is no *Home*: the menu belongs to the
   home screen, so Home did nothing. Every label has one line and one size, and the labels do not follow a system font
   bigger than 100 %, five buttons do not fit then. A label that is still too long gets smaller instead of breaking in the
   middle of a word. The *+* is painted behind a normal icon slot, so its label is on the same line as the others.
@@ -424,8 +425,8 @@ on a phone yet; the screenshot tests draw them.
   depend on each other: 1 time, 2 value, 3 the advice of the loop for that time. The quick percent chips stay
   (0 % is kept as a fast way to stop the basal).
 - **Main screen tiles (Ф15, П5, П6).** When the loop gives the insulin itself, the Bolus tile says "≈1.20 U, loop
-  gives it (SMB)" in a muted colour, so it does not read as a dose to give. The pump tile says "Res. 142 U" and, when
-  low, "Battery 12 %" in words. A changed profile says "temporary · 1h 20min" in words, not only by its colour.
+  gives it (SMB)" in a muted colour, so it does not read as a dose to give. The pump tile says "low insulin" or
+  "Battery 12 %" in words. A changed profile says "temporary · 1h 20min" in words, not only by its colour.
   A screen reader names the long press of a tile ("Open full screen").
 - **Notifications (П19).** "Dismiss all (3)" over the list closes the routine notifications. An urgent or important
   one, and one with its own action, stays.
@@ -434,6 +435,86 @@ on a phone yet; the screenshot tests draw them.
 - **Bolus wizard (П5).** The toggles of what the calculation uses have a word under their icons (BG, TT, Trend, IOB,
   COB), and so do the carb types (Normal, Some fat, Fatty). The calculation is not changed.
 - **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
+
+### Redesign, part 1: fixes (not tested on a phone)
+
+Findings of a visual check of 2026-12-24. They change the screens only: no dose calculation, limit, PIN or
+confirmation is changed. The screenshot and size tests draw them.
+
+- **Numbers in the tile sheets** use the decimal sign of the language of the phone (0,80 in Ukrainian, 0.80 in
+  English), also on the "+0,5" chips.
+- **Basal tile.** The second line of a running temp basal is only the time left, "28 min left".
+- **Pump tile.** The title is "Pump". Before, a long model name was cut.
+- **Big system font.** A tile grows and a line of words goes onto a second line. A word that is wider than the tile
+  gets smaller letters, it is not broken in the middle.
+- **"Cancel"** of a running temp target, temp basal or activity target is a filled button.
+- **A tile sheet opens when its data is there.** Opened empty, it could stay at the bottom edge of the screen. When
+  the data cannot be loaded, the sheet says so.
+- **Profile sheet with no active profile** says "No profile is active yet". No profile is picked in advance, and
+  "Switch" works after you pick one.
+- **Ukrainian** texts of the sheets say "петля" for the loop.
+
+### Redesign, part 2: home screen and header (not tested on a phone)
+
+Screens only: no dose calculation, limit, PIN or confirmation is changed.
+
+- **Header.** The name of the app, search, and a bell with the number of notifications. The round bell button over the
+  graph is gone. The menu and the settings button go away in part 3.
+- **Tiles** have the same three lines and are grouped: insulin; food, activity and the loop; pump, sensor and profile.
+  What left the tiles is in their sheets: the autosens ratio (Loop sheet), the pump model and the age of the insulin
+  (pump sheet), the changes over 15 and 40 minutes (BG sheet).
+- **Graph card.** The ranges and *Layers* are in one row, the layer switches are in its menu. The calendar button is
+  gone: the history browser is in the bottom menu, and in *Manage* when another item takes its place there.
+
+### Redesign, part 3: "Add" and "Manage" (not tested on a phone)
+
+Screens only: no dose calculation, limit, PIN or confirmation is changed. The same actions open the same screens.
+
+- **The + is "Add".** Its sheet has everything that gives insulin or writes a record: your shortcuts and quick
+  wizards at the top, then *Bolus*, *Carbs*, *Calculator* and *Temp target* as large cards, then the pump (temp basal,
+  extended bolus, their cancel buttons, actions of the pump) and *Care and records* (sensor, cannula, battery, BG check,
+  exercise, note, question, announcement). The floating row of shortcuts over the home screen is gone: the shortcuts
+  are in this sheet, and *Change* opens their settings. A long press on a shortcut says what it does.
+- **"Manage" is the only menu.** It is a page over the home screen with *Therapy* (profile, insulin, temp target,
+  quick wizard, automation, scenes, food, profile helper, history browser), *Devices* (pump, BG source, site rotation,
+  clients) and *App* (settings, configuration, maintenance, setup wizard, about, exit). Back, the arrow in the header,
+  or *Manage* again goes back to the home screen.
+- **Gone:** the side menu, its button in the header and the settings button. In simple mode the header still shows the
+  crossed gear, which is not a button now.
+- **Narrow screen or big font:** cards go from two columns to one, so no word is broken.
+
+### Redesign, part 4: carbs and calculator (not tested on a phone)
+
+Screens only: no dose calculation, limit, PIN or confirmation is changed. A test checks that the same input asks
+the calculator for the same dose as before.
+
+- **Carbs.** The grams are a large number with *−* and *+*. *When* is one choice: now, +15 min, +30 min or another time.
+  *Duration* is one choice: 0 to 3 h, or *More*. The temp target is one choice (none, hypo, eating soon, activity).
+  With a meal, the number is the sum of the meal, and *Clear meal* empties it. The button says what it records
+  ("Record 24 g").
+- **Calculator.** The dose is in a card with the parts that make it (carbs, BG, IOB and so on). *All calculation steps*
+  shows the full calculation. What the calculation uses is switched by words. Correction, percentage, BG, carb time,
+  profile and notes are folded under one row, which opens by itself when the BG is old or missing. *From meal* adds the
+  carbs of a food. It adds no fat and protein, for that use the Carbs screen. The button says what it does
+  ("Deliver 1.90 U, record 24 g").
+- **Food type** (Normal, Some fat, Fatty) is chosen by words; the icons are gone.
+
+### Redesign, part 5: settings, statistics, history, journal (not tested on a phone)
+
+Screens only: no dose calculation, limit, PIN or confirmation is changed.
+
+- **Settings** stand in three groups: *Treatment*, *Devices and data*, *App*. Under most headings is the current value,
+  for example the highest bolus and carbs, or the kind of bolus protection.
+- **Statistics** is one page for the last 7, 14, 30 or 90 days: time in range (3.9 to 10 mmol/l) with five bands,
+  mean glucose, GMI and insulin per day. It says when the glucose readings cover only part of the period. The old
+  four tabs are now pages linked from it: time in range by day, insulin by day, daily profile (AGP) and cycle by
+  weeks. The screen remembers the chosen number of days.
+- **History** has the day between two arrows, and *Now* in the top bar. Under it are three numbers for that day:
+  time in range, mean glucose and insulin. It says when the glucose readings cover only part of the day.
+- **Journal** (the old treatment history) opens on *All*: every record of the last 30 days in one list, by day, with
+  the bolus insulin and the carbs of each day. Basal insulin is not in that sum. Filter chips show one kind, with
+  boluses and carbs now apart. Records are removed, and removed records shown, under their chip; a tap on a record in
+  *All* opens it. With a closed loop, *All* holds many temporary basals.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

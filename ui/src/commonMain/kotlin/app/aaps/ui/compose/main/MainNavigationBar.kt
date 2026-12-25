@@ -56,7 +56,9 @@ import app.aaps.ui.compose.overview.FitText
  *
  * The fourth place shows the first of these that applies: a loop request waits, the glucose source has a problem,
  * permissions are missing, the pump needs setup, objectives are not finished, scenes exist. When none applies it
- * shows the history. When the first one goes away, the next one shows up. All of them are in the side menu too.
+ * shows the history. When the first one goes away, the next one shows up.
+ *
+ * Manage is a page over the home screen, not a screen of its own: the bar stays, with Manage marked as chosen.
  *
  * Every label has one line and one size. The bar does not follow a big system font, five buttons do not fit then, and
  * a label that is still too long gets smaller (`FitText`) instead of breaking in the middle of a word.
@@ -67,7 +69,7 @@ fun MainNavigationBar(
     modifier: Modifier = Modifier,
     /** On a client, hide the mutating nav button (Scenes) until paired. Always true on master. */
     masterOrPairedClient: Boolean = true,
-    /** autoISF build: the treatment history needs a profile, as in the side menu */
+    /** autoISF build: the treatment history needs a profile */
     treatmentsHistoryEnabled: Boolean = true,
     /**
      * autoISF build: the "+" button in the middle of the bar, which opens the treatments sheet. Null leaves it out.
@@ -95,7 +97,11 @@ fun MainNavigationBar(
     permissionsMissing: Boolean = false,
     onPermissionsClick: () -> Unit = {},
     loopActionAvailable: Boolean = false,
-    onLoopActionClick: () -> Unit = {}
+    onLoopActionClick: () -> Unit = {},
+    /** autoISF build: the Manage page is open */
+    manageSelected: Boolean = false,
+    /** autoISF build: the user has shortcuts. They are behind the "+", so it stays for a role with no treatments. */
+    hasShortcuts: Boolean = false
 ) {
     val navColors = NavigationBarItemDefaults.colors(
         selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -108,7 +114,7 @@ fun MainNavigationBar(
 
     // A client whose role cannot use what a button opens does not get the button: the master would refuse it.
     val role = LocalClientRole.current
-    val showTreatmentsSheet = onTreatmentClick != null && masterOrPairedClient && role.allows(ElementType.TREATMENT.role)
+    val showTreatmentsSheet = onTreatmentClick != null && (hasShortcuts || (masterOrPairedClient && role.allows(ElementType.TREATMENT.role)))
     val showScenes = masterOrPairedClient && role.allows(ElementType.SCENE.role) && automationTotal > 0
 
     // The labels do not grow with the system font. Five buttons cannot take more on a phone.
@@ -120,7 +126,7 @@ fun MainNavigationBar(
             windowInsets = WindowInsets(0),
             modifier = modifier
         ) {
-            // 1. The treatment log. It needs a profile, as in the side menu.
+            // 1. The treatment log. It needs a profile.
             BarItem(
                 icon = ElementType.TREATMENTS.icon(),
                 label = stringResource(UiStrings.nav_treatments_log),
@@ -159,7 +165,7 @@ fun MainNavigationBar(
                         Icon(imageVector = Icons.Filled.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(ICON_SIZE))
                     }
                 },
-                label = { FitText(stringResource(CoreUiStrings.treatments), MaterialTheme.typography.labelMedium, LocalContentColor.current) },
+                label = { FitText(stringResource(CoreUiStrings.add), MaterialTheme.typography.labelMedium, LocalContentColor.current) },
                 colors = navColors
             )
 
@@ -258,12 +264,13 @@ fun MainNavigationBar(
                 )
             }
 
-            // 5. Manage opens a bottom sheet
+            // 5. Manage, the menu of the app
             BarItem(
                 icon = Icons.Default.ManageAccounts,
                 label = stringResource(CoreUiStrings.manage),
                 onClick = onManageClick,
-                colors = navColors
+                colors = navColors,
+                selected = manageSelected
             )
         }
     }
@@ -278,10 +285,11 @@ private fun RowScope.BarItem(
     colors: NavigationBarItemColors,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    badge: (@Composable BoxScope.() -> Unit)? = null
+    badge: (@Composable BoxScope.() -> Unit)? = null,
+    selected: Boolean = false
 ) {
     NavigationBarItem(
-        selected = false,
+        selected = selected,
         enabled = enabled,
         onClick = onClick,
         modifier = modifier,
@@ -308,7 +316,7 @@ private fun RowScope.BarItem(
  * [stateDescription] rather than a content description, because this modifier lands on the
  * selectable node outside the cleared slot: a content description there is announced *before* the
  * item's own name instead of replacing it, which stutters the name, and clearing semantics would
- * take the click with it. Every item in this bar is `selected = false`, so nothing is given up by
+ * take the click with it. No item with a badge is ever selected, so nothing is given up by
  * setting a state - on a genuinely selectable item this would need to keep the framework's
  * "Selected" as well.
  */

@@ -47,6 +47,8 @@ import app.aaps.core.objects.wizard.BolusWizard
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.clientcontrol.failText
 import app.aaps.core.ui.compose.icons.IcCalculator
+import app.aaps.ui.food.FoodItem
+import app.aaps.ui.food.MealRepository
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
@@ -66,6 +68,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.time.TimeSource
 
 @Stable
@@ -94,7 +97,9 @@ class WizardDialogViewModel(
     // Unqualified: the graph binds the one application scope with and without @ApplicationScope
     // (AppCoroutineBindings), so this is the same instance.
     private val appScope: CoroutineScope,
-    private val commandQueue: CommandQueue
+    private val commandQueue: CommandQueue,
+    // autoISF build: "From meal" picks a food like the carbs dialog does
+    val mealRepository: MealRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(WizardDialogUiState())
@@ -280,6 +285,12 @@ class WizardDialogViewModel(
         val newValue = (state.carbs + increment).coerceIn(0, state.maxCarbs)
         _uiState.update { it.copy(carbs = newValue) }
         recalculate()
+    }
+
+    /** autoISF build: "From meal" types the carbs of a food. Its fat and protein are not taken: the carbs dialog does that. */
+    fun addFoodCarbs(food: FoodItem, grams: Double) {
+        if (grams <= 0.0) return
+        addCarbs(food.nutrients(grams).carbs.roundToInt())
     }
 
     fun updatePercentage(value: Int) {

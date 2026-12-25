@@ -46,6 +46,8 @@ fun CollapsibleCardSectionContent(
     onToggle: () -> Unit,
     icon: ImageVector? = null,
     collapsible: Boolean = true,
+    /** autoISF build: see the header */
+    summary: String? = null,
     content: @Composable () -> Unit
 ) {
     val theme = LocalPreferenceTheme.current
@@ -66,7 +68,8 @@ fun CollapsibleCardSectionContent(
                 onToggle = onToggle,
                 insideCard = true,
                 icon = icon,
-                collapsible = collapsible
+                collapsible = collapsible,
+                summary = summary
             )
 
             AnimatedVisibility(

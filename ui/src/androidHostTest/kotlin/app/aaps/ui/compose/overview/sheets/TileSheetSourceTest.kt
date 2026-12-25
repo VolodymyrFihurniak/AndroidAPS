@@ -6,12 +6,15 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import app.aaps.core.data.model.RM
 import app.aaps.core.data.pump.defs.PumpDescription
+import app.aaps.core.interfaces.profile.ProfileRepository
 import app.aaps.core.keys.IntKey
 import app.aaps.core.objects.constraints.ConstraintObject
 import app.aaps.ui.compose.testing.TileSheetSourceFixture
 import app.aaps.ui.compose.testing.setAapsContent
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -19,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.any
+import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -87,6 +91,17 @@ class TileSheetSourceTest {
         assertEquals(above, number(s.todayDifferenceText), 0.03)
     }
 
+    /** autoISF build: a phone where no profile was activated yet. The sheet must not offer a made up name. */
+    @Test
+    fun withoutAnActiveProfileNothingIsPicked() {
+        val profiles: ProfileRepository = mock()
+        whenever(profiles.profiles).thenReturn(MutableStateFlow(emptyList()))
+        val s = runBlocking { fixture.source(profiles).profileSheet() }
+        assertFalse(s.isActive)
+        assertEquals("", s.activeName)
+        assertEquals("", s.activeText)
+    }
+
     @Test
     fun noTempBasalRunsTheProfile() {
         fixture.noTbrNow()
@@ -124,7 +139,7 @@ class TileSheetSourceTest {
 
     @Test
     fun aPumpThatNeverAnsweredIsSaid() {
-        whenever(fixture.overview.activePump.lastDataTime).thenReturn(kotlinx.coroutines.flow.MutableStateFlow(0L))
+        whenever(fixture.overview.activePump.lastDataTime).thenReturn(MutableStateFlow(0L))
         assertTrue(basal().warningText.isNotEmpty())
     }
 

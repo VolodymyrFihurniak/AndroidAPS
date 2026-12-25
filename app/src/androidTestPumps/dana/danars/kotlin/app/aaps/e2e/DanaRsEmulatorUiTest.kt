@@ -312,9 +312,9 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
 
     /** Bolus, temp basal, extended bolus through the UI, each checked on the pump and in AAPS. */
     private fun deliverInsulinFromUi() {
-        bolusFromUi()                      // Treatments → Insulin → bolus → the emulator
-        applyTempBasalFromUi()             // Manage → Temp basal → the emulator (TEMP_START)
-        applyExtendedBolusFromUi()         // Manage → Extended bolus → the emulator (EXTENDED_START)
+        bolusFromUi()                      // Add → Bolus → the emulator
+        applyTempBasalFromUi()             // Add → Temp basal → the emulator (TEMP_START)
+        applyExtendedBolusFromUi()         // Add → Extended bolus → the emulator (EXTENDED_START)
         readBackDeliveredHistory()         // the same deliveries, read back off the pump as history
     }
 
@@ -356,7 +356,7 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
     }
 
     /**
-     * The main overview → Treatments → Insulin → a `BOLUS_UNITS` bolus, confirmed and delivered to the
+     * The main overview → Add → Bolus → a `BOLUS_UNITS` bolus, confirmed and delivered to the
      * emulated pump. The path a user actually boluses through, and the most safety-critical one in the
      * app: InsulinDialog → `CommandQueue.bolus` → QueueWorker → `DanaRSPlugin.deliverTreatment` →
      * `DanaRSService` → `BLEComm` → emulator. The dialog refuses to bolus without a profile, so the
@@ -367,9 +367,9 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         assertThat(lastBolusAmount()).isEqualTo(0.0)
         val startedAt = System.currentTimeMillis() - CLOCK_MARGIN_MS
 
-        openVia("Treatments", expect = "Insulin")
+        openVia("Add", expect = "Calculator")
         // The quick-add chip is formatted to the pump's bolus step (Dana-i 0.05 → "+1.00").
-        openVia("Insulin", expect = BOLUS_CHIP)
+        openVia("enter a dose", expect = BOLUS_CHIP) // autoISF build: the Bolus card; the home screen has "Bolus" too
         click(BOLUS_CHIP)
         // The confirm button is labelled "OK" only while no dose is set; picking one relabels it to
         // the dose itself (InsulinDialogScreen), which doubles as proof the chip registered.
@@ -379,14 +379,14 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
     }
 
     /**
-     * Overview → Manage → Temp basal: raise the rate above 100% and commit it to the pump —
-     * `setTempBasalPercent` end to end. Only reachable once the pump is initialized (Manage gates the
+     * Overview → Add → Temp basal: raise the rate above 100% and commit it to the pump —
+     * `setTempBasalPercent` end to end. Only reachable once the pump is initialized (the sheet gates the
      * action on it), which the earlier legs establish.
      */
     private fun applyTempBasalFromUi() {
         assertThat(isTempBasalRunning()).isFalse()
         waitForQueueIdle()
-        openManageAction("Temp basal")
+        openAddAction("Temp basal")
         openViaDescContains("Temp basal", expect = DECREMENT)   // the TBR dialog (its steppers)
         // Raise the percent above 100 so the confirm button enables; the duration is pre-set to the
         // pump's step. The first plus stepper is the percent (duration is the second).
@@ -396,11 +396,11 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         checkTempBasalRunsAndRecorded()
     }
 
-    /** Overview → Manage → Extended bolus: set an amount and commit it to the pump. */
+    /** Overview → Add → Extended bolus: set an amount and commit it to the pump. */
     private fun applyExtendedBolusFromUi() {
         assertThat(isExtendedBolusRunning()).isFalse()
         waitForQueueIdle()
-        openManageAction("Extended bolus")
+        openAddAction("Extended bolus")
         openViaDescContains("Extended bolus", expect = DECREMENT)
         // First plus stepper is the insulin amount; raise it above 0 to enable the confirm.
         repeat(EXTENDED_INCREASE_TAPS) { withStaleRetry { device.findObjects(byDescContains(INCREMENT)).first().click() } }

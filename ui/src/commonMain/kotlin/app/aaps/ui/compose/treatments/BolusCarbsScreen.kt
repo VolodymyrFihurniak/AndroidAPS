@@ -60,9 +60,10 @@ import app.aaps.ui.compose.components.ContentContainer
 import app.aaps.ui.compose.treatments.viewmodels.BolusCarbsViewModel
 
 /**
- * Composable screen displaying boluses and carbs in a combined list.
+ * Composable screen displaying either the boluses (with the calculator records) or the carbs.
  *
  * @param viewModel ViewModel managing state and business logic
+ * @param carbsOnly autoISF build: the journal has a chip for each of the two
  * @param setToolbarConfig Lambda to set toolbar configuration
  * @param onNavigateBack Lambda to handle back navigation
  */
@@ -70,6 +71,7 @@ import app.aaps.ui.compose.treatments.viewmodels.BolusCarbsViewModel
 @Composable
 fun BolusCarbsScreen(
     viewModel: BolusCarbsViewModel,
+    carbsOnly: Boolean,
     setToolbarConfig: (ToolbarConfig) -> Unit,
     onNavigateBack: () -> Unit = { }
 ) {
@@ -79,6 +81,9 @@ fun BolusCarbsScreen(
     var showInfoBcr by remember { mutableStateOf<BCR?>(null) }
 
     val profile by produceState<Profile?>(null, uiState.mealLinks) { value = viewModel.getProfile() }
+
+    // Each record is a link of its own, so the carbs ones are those that hold carbs
+    val shown = remember(uiState.mealLinks, carbsOnly) { uiState.mealLinks.filter { (it.carbs != null) == carbsOnly } }
 
     // Update toolbar configuration whenever state changes
     LaunchedEffect(uiState.isRemovingMode, uiState.selectedItems.size, uiState.showInvalidated) {
@@ -106,12 +111,12 @@ fun BolusCarbsScreen(
         Box(modifier = Modifier.fillMaxSize()) {
             ContentContainer(
                 isLoading = uiState.isLoading,
-                isEmpty = uiState.mealLinks.isEmpty()
+                isEmpty = shown.isEmpty()
             ) {
                 val haptic = LocalHapticFeedback.current
 
                 TreatmentLazyColumn(
-                    items = uiState.mealLinks,
+                    items = shown,
                     getTimestamp = { it.bolusCalculatorResult?.timestamp ?: it.bolus?.timestamp ?: it.carbs?.timestamp ?: 0L },
                     getItemKey = { "b${it.bolus?.id}_c${it.carbs?.id}_bcr${it.bolusCalculatorResult?.id}" },
                     rh = viewModel.rh,

@@ -227,7 +227,9 @@ data class ProfileSheetState(
     val activeName: String = "",
     val percentage: Int = 100,
     /** "100 %" or "110 % · 1 h 20 min left" */
-    val activeText: String = ""
+    val activeText: String = "",
+    /** autoISF build: false while no profile was activated yet */
+    val isActive: Boolean = true
 )
 
 @Immutable

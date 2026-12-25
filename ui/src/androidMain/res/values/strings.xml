@@ -213,7 +213,6 @@
     <!-- Treatments -->
     <string name="no_records_available">No records available</string>
     <string name="treatments_iob_label_string">IOB:</string>
-    <string name="carbs_and_bolus">Carbs and bolus</string>
     <string name="show_invalidated">Show invalidated</string>
     <string name="hide_invalidated">Hide invalidated</string>
     <string name="careportal_remove_started_events">Remove AAPS started entries</string>
@@ -290,6 +289,10 @@
     <string name="history_now">Now</string>
     <string name="a11y_history_previous_window">Previous window</string>
     <string name="a11y_history_next_window">Next window</string>
+    <!-- autoISF build: the day summary on the History screen -->
+    <string name="history_no_value" translatable="false">—</string>
+    <string name="history_loading_value" translatable="false">…</string>
+    <string name="history_coverage" comment="Warning that readings cover only part of the shown day. %1$d=hours with readings, %2$d=hours of the day that have passed">Glucose data for only %1$d of %2$d hours</string>
     <string name="additional_ecarbs">Add eCarbs</string>
     <string name="calculator_options">Calculator Options</string>
     <string name="use_bg">Use BG</string>
@@ -329,7 +332,37 @@
     <string name="permission_nav_label">Permissions</string>
 
     <!--    TDD Cycle Pattern -->
-    <string name="stats_tab_cycle" comment="Short tab label on the Statistics screen. The tab shows daily insulin totals laid over 28-day cycles (TDD Cycle Pattern).">Cycle</string>
+    <!-- autoISF build: statistics on one page -->
+    <string name="stats_period_days" comment="%1$d=number of days shown on the Statistics page: 7, 14, 30 or 90">%1$d days</string>
+    <string name="stats_for_days" comment="Line under a card title on the Statistics page. %1$d=number of days: 7, 14, 30 or 90">last %1$d days</string>
+    <string name="stats_in_range_title" comment="Card title. %1$s=lower glucose value, %2$s=upper glucose value. Example: Time in range 3.9–10.0">Time in range %1$s–%2$s</string>
+    <string name="stats_percent_whole" comment="%1$d=share of glucose readings in range, a whole number. Example: 74%">%1$d%%</string>
+    <string name="stats_band_very_high" comment="Name of a glucose band, the highest one">Very high</string>
+    <string name="stats_band_high" comment="Name of a glucose band above the range">High</string>
+    <string name="stats_band_in_range" comment="Name of the glucose band that is the target range">In range</string>
+    <string name="stats_band_low" comment="Name of a glucose band below the range">Low</string>
+    <string name="stats_band_very_low" comment="Name of a glucose band, the lowest one">Very low</string>
+    <string name="stats_coverage" comment="Warning that readings cover only part of the period. %1$d=days with readings, %2$d=days of the period">Glucose data for only %1$d of %2$d days</string>
+    <string name="stats_load_failed">Could not load glucose data.</string>
+    <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Mean glucose, %1$s</string>
+    <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
+    <string name="stats_insulin_per_day">Insulin per day</string>
+    <string name="stats_insulin_average" comment="%1$s=average insulin a day with its unit, for example 36.80 U. %2$d=number of days that have data">Average %1$s, days with data: %2$d</string>
+    <string name="stats_insulin_chart" comment="Spoken description of a bar chart">Insulin per day chart</string>
+    <string name="stats_no_insulin">No insulin data for this period.</string>
+    <string name="stats_link_tir_days" comment="Link and page title">Time in range by day</string>
+    <string name="stats_link_insulin_days" comment="Link and page title">Insulin by day</string>
+    <string name="stats_link_agp" comment="Link and page title. AGP=Ambulatory Glucose Profile">Daily profile (AGP)</string>
+    <string name="stats_link_cycle" comment="Link and page title: daily insulin totals laid over 28-day cycles">Cycle by weeks</string>
+    <!-- autoISF build: the journal with filter chips -->
+    <string name="journal_filter_all" comment="Journal filter chip: every record. Keep it short.">All</string>
+    <string name="journal_filter_target" comment="Journal filter chip: temporary targets. Keep it short.">Target</string>
+    <string name="journal_filter_events" comment="Journal filter chip: careportal events, such as notes and sensor changes. Keep it short.">Events</string>
+    <string name="journal_filter_mode" comment="Journal filter chip: changes of the loop running mode. Keep it short.">Mode</string>
+    <string name="journal_filter_actions" comment="Journal filter chip: the log of actions of the user. Keep it short.">Actions</string>
+    <string name="journal_day_totals" comment="Header of one day in the journal. %1$s=bolus insulin, for example 6.20 U. %2$s=carbs, for example 110 g">Boluses %1$s, carbs %2$s</string>
+    <string name="journal_detail_pair" comment="Two short facts on the second line of a journal row, for example reason and duration: %1$s=first, %2$s=second">%1$s, %2$s</string>
+    <string name="journal_open_list" comment="Screen reader hint on a journal row. %1$s=name of a filter chip, for example Carbs">Open in %1$s</string>
     <string name="cycle_offset">Cycle offset</string>
     <string name="raw_tdd">Raw TDD</string>
     <string name="cleaned_tdd">Cleaned TDD</string>
@@ -409,9 +442,8 @@
     <string name="today_percent_whole" comment="%1$d=percent. Example: 51%">%1$d%%</string>
     <string name="today_percent_one_decimal" comment="%1$.1f=percent with one decimal. Example: 39.5%">%1$.1f%%</string>
     <string name="nav_history" comment="Bottom menu: opens the history browser. Keep it short.">History</string>
-    <string name="graph_card_title">Glucose and insulin</string>
-    <string name="graph_card_history" comment="Spoken name of the button that opens the history browser from the graph card">History</string>
     <string name="graph_range_hours" comment="Button that shows the last hours on the graph. %1$d=hours. Example: 6 h">%1$d h</string>
+    <string name="graph_layers" comment="Button of the graph card that opens the menu with the switches of the layers, keep it short">Layers</string>
     <string name="graph_layer_predictions" comment="Switch of a graph layer, keep it short: the predictions of the loop">Predictions</string>
     <string name="graph_layer_parabola" comment="Switch of a graph layer, keep it short: the BG parabola of autoISF">Parabola</string>
     <string name="graph_layer_gru" comment="Switch of a graph layer, keep it short: the GRU model of the personal prediction. GRU is a name, do not translate">GRU</string>
@@ -500,8 +532,30 @@
     <string name="food_per_100" comment="%1$s=carbs with unit, %2$s=unit of the food. Example: 12 g carbs per 100 g">%1$s carbs per 100 %2$s</string>
     <string name="food_row_detail" comment="%1$s=carbs per 100, %2$s=where the food comes from. Example: 12 g carbs per 100 g · Common foods">%1$s · %2$s</string>
     <string name="target_tile" comment="Name of the overview tile that shows the BG target the loop works toward now (the temp target, or the target of the profile)">Target</string>
-    <string name="bg_tile_age" comment="Line under the trend on the BG tile of the overview. %1$s=age of the reading, %2$s=the BG changes (bg_tile_deltas). Example: 5 min · Δ +4 / +3.5 / +2.0">%1$s · %2$s</string>
     <string name="bg_tile_deltas" comment="The BG changes over 5, 15 and 40 minutes on the BG tile. %1$s, %2$s, %3$s=the changes. Example: Δ +4 / +3.5 / +2.0">Δ %1$s / %2$s / %3$s</string>
+    <string name="bg_tile_delta_5m" comment="The BG change over 5 minutes on the BG tile. %1$s=the change. Example: 5 min: -0.2">5 min: %1$s</string>
+    <string name="tile_target_profile">from profile</string>
+    <string name="tile_iob_bolus" comment="The part of the insulin on board that comes from boluses. %1$s=amount with unit. Example: bolus 1.80 U">bolus %1$s</string>
+    <string name="tile_carbs_active">active</string>
+    <string name="tile_carbs_needed" comment="Carbs the loop asks for. %1$s=amount with unit. Example: 15 g needed">%1$s needed</string>
+    <!-- autoISF build: the Add sheet -->
+    <string name="add_bolus_sub" comment="Under the Bolus card of the Add sheet, a few words">enter a dose</string>
+    <string name="add_carbs_sub" comment="Under the Carbs card of the Add sheet: carbs are only recorded, no insulin is given">no insulin</string>
+    <string name="add_calculator" comment="Card of the Add sheet that opens the bolus wizard, keep it short">Calculator</string>
+    <string name="add_calculator_sub" comment="Under the Calculator card of the Add sheet">work out a dose</string>
+    <string name="add_temp_target" comment="Card of the Add sheet, keep it short">Temp target</string>
+    <string name="add_temp_target_sub" comment="Under the Temp target card of the Add sheet: the usual reasons for a temporary target">meal, sport, hypo</string>
+    <string name="add_care">Care and records</string>
+    <string name="add_fill" comment="Card of the Add sheet: fill the tube or the cannula of the pump, keep it short, without a slash">Fill cannula</string>
+    <string name="add_shortcuts">My shortcuts</string>
+    <!-- autoISF build: the Manage page and the header -->
+    <string name="a11y_simple_mode">Simple mode</string>
+    <string name="manage_therapy" comment="Title of a group of the Manage page">Therapy</string>
+    <string name="manage_devices" comment="Title of a group of the Manage page">Devices</string>
+    <string name="manage_app" comment="Title of a group of the Manage page: the application itself">App</string>
+    <string name="tile_low_insulin">low insulin</string>
+    <string name="tile_change_cannula">change cannula</string>
+    <string name="tile_cannula_age" comment="Age of the cannula. %1$s=age. Example: cannula 2d3h">cannula %1$s</string>
     <string name="graph_target_label" comment="Label of the target line on the BG graph. %1$s=target value. Example: target 100">target %1$s</string>
     <string name="activity_tile" comment="Name of the overview tile for the autoISF exercise mode and the activity temp target">Activity</string>
     <string name="activity_waiting" comment="Activity tile: the exercise mode is on, but no high temp target runs">waits for an activity target</string>
@@ -677,6 +731,8 @@
     <string name="sheet_profile_percent">Percentage and time</string>
     <string name="sheet_profile_percent_sub">The percentage changes basal, ISF and IC together</string>
     <string name="sheet_switch">Switch</string>
+    <string name="sheet_profile_none">No profile is active yet</string>
+    <string name="sheet_load_failed">Could not load the data. Trying again.</string>
     <string name="sheet_profile_view">View</string>
     <string name="sheet_pump_connected" comment="%1$s=time ago. Example: connected 1 min ago">connected %1$s</string>
     <string name="sheet_pump_reservoir">Reservoir</string>
@@ -717,18 +773,46 @@
     <string name="tile_loop_gives_smb" comment="Bolus tile: the loop gives this insulin itself as small boluses">loop gives it (SMB)</string>
     <string name="tile_profile_temporary" comment="The profile tile: a percentage or time shift runs">temporary</string>
     <string name="tile_profile_temporary_left" comment="%1$s=time left. Example: temporary · 1h 20min">temporary · %1$s</string>
-    <string name="tile_reservoir" comment="Short for reservoir on the pump tile. %1$s=insulin left. Example: Res. 142 U">Res. %1$s</string>
     <string name="tile_battery" comment="%1$s=battery level. Example: Battery 12 %">Battery %1$s</string>
     <string name="notifications_dismiss_all" comment="Dismisses the routine notifications, not the urgent or important ones. %1$d=how many">Dismiss all (%1$d)</string>
     <string name="profile_reset_title">Discard unsaved changes?</string>
     <string name="profile_reset_message">The changes made since the last save are lost.</string>
     <string name="wizard_toggle_bg" comment="Short word under the BG toggle of the bolus wizard">BG</string>
-    <string name="wizard_toggle_tt" comment="Short word under the temp target toggle of the bolus wizard">TT</string>
+    <string name="wizard_toggle_tt" comment="Short word on the temp target toggle of the bolus wizard">Target</string>
     <string name="wizard_toggle_trend">Trend</string>
     <string name="wizard_toggle_iob">IOB</string>
     <string name="wizard_toggle_cob">COB</string>
+    <string name="settings_group_treatment" comment="Heading of a group of settings">Treatment</string>
+    <string name="settings_group_devices" comment="Heading of a group of settings">Devices and data</string>
+    <string name="settings_group_app" comment="Heading of a group of settings">App</string>
+    <string name="settings_value_safety" comment="Under the Safety heading in settings. %1$s = max bolus with unit, %2$s = max carbs with unit">Max bolus %1$s, max %2$s</string>
+    <string name="settings_value_aps" comment="Under the loop algorithm heading in settings. %1$s = max basal with unit, %2$s = max insulin on board with unit">Max basal %1$s, max IOB %2$s</string>
+    <string name="settings_value_general_simple" comment="Under the General heading in settings. %1$s = BG units">%1$s, simple mode</string>
+    <string name="settings_value_pump_alarm" comment="Under the Alerts heading in settings. %1$s = minutes. Example: Pump alarm after 30 min">Pump alarm after %1$s</string>
+    <string name="settings_value_pump_alarm_off">No pump alarm</string>
+    <string name="settings_value_bolus_protection" comment="Under the Protection heading in settings. %1$s = the kind of protection, for example: PIN">Bolus: %1$s</string>
+    <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>
     <string name="wizard_carbs_type_fatty" comment="Carb type: more of the carbs later (pizza)">Fatty</string>
     <string name="tile_long_click_label" comment="What a long press on a tile of the main screen does, read by a screen reader">Open full screen</string>
+    <!-- autoISF build: carbs dialog and bolus calculator, redesign part 4 -->
+    <string name="carbs_when">When</string>
+    <string name="carbs_time_other">Other time</string>
+    <string name="carbs_duration_more">More</string>
+    <string name="carbs_tt_none" comment="Choice of the carbs dialog: set no temporary target">None</string>
+    <string name="carbs_meal_total" comment="Right of the Meal heading. %1$s = carbs with unit. Example: total 24 g">total %1$s</string>
+    <string name="carbs_meal_sum_hint">Sum of the meal. A typed number replaces the list.</string>
+    <string name="carbs_meal_clear">Clear meal</string>
+    <string name="button_record" comment="Button that saves an entry. %1$s = what is saved, with unit. Example: Record 24 g">Record %1$s</string>
+    <string name="button_record_both" comment="Button that saves insulin and carbs without the pump. %1$s = insulin with unit, %2$s = carbs with unit">Record %1$s and %2$s</string>
+    <string name="wizard_button_deliver" comment="Button of the bolus calculator. %1$s = insulin with unit. Example: Deliver 1.90 U">Deliver %1$s</string>
+    <string name="wizard_button_deliver_carbs" comment="Button of the bolus calculator. %1$s = insulin with unit, %2$s = carbs with unit. Example: Deliver 1.90 U, record 24 g">Deliver %1$s, record %2$s</string>
+    <string name="wizard_result_steps">All calculation steps</string>
+    <string name="wizard_include">Include</string>
+    <string name="wizard_part" comment="A part of the bolus calculation: its name and its value. Example: Carbs 24 g">%1$s %2$s</string>
+    <string name="wizard_from_meal" comment="Chip of the bolus calculator: add the carbs of a food">From meal</string>
+    <string name="wizard_more">Correction, percentage, BG</string>
+    <string name="wizard_more_values" comment="Right of the folded row. %1$s = percentage, %2$s = correction. Example: 100 %, 0.00 U">%1$s, %2$s</string>
+    <string name="wizard_more_values_time" comment="Right of the folded row. %1$s = percentage, %2$s = correction, %3$s = carb time. Example: 100 %, 0.00 U, +15 min">%1$s, %2$s, %3$s</string>
 </resources>

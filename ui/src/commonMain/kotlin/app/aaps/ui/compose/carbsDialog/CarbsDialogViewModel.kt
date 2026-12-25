@@ -130,6 +130,7 @@ class CarbsDialogViewModel(
                 durationHours = 0,
                 hypoTtChecked = autoHypo,
                 canSetTempTarget = canSetTempTarget,
+                autoHypo = autoHypo,
                 eatingSoonTtChecked = false,
                 activityTtChecked = false,
                 alarmChecked = false,
@@ -236,6 +237,11 @@ class CarbsDialogViewModel(
                 proteinGrams = if (parts.isEmpty()) state.proteinGrams else total.protein
             ).withFpu()
         }
+    }
+
+    /** Empty the meal and what came from it, so the next entry starts clean */
+    fun clearMeal() {
+        _uiState.update { it.copy(mealParts = emptyList(), carbs = 0, fatGrams = 0.0, proteinGrams = 0.0).withFpu() }
     }
 
     fun updateFat(grams: Double) {

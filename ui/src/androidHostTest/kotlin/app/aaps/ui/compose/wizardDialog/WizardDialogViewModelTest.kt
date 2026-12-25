@@ -106,7 +106,7 @@ internal class WizardDialogViewModelTest {
             SavedStateHandle(), bolusWizardProvider, constraintChecker, profileFunction, profileUtil,
             profileRepository, activePlugin, ch, iobCobCalculator, persistenceLayer, preferences, config,
             rh, dateUtil, decimalFormatter, aapsLogger, runningModeGuard, automation, wizardExecutor, rxBus,
-            CoroutineScope(UnconfinedTestDispatcher()), commandQueue
+            CoroutineScope(UnconfinedTestDispatcher()), commandQueue, mock()
         )
     }
 

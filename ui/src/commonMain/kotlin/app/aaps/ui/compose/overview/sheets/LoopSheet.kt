@@ -2,6 +2,7 @@ package app.aaps.ui.compose.overview.sheets
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -121,7 +122,7 @@ private fun RM.Mode.label(): String = stringResource(
 
 /** The short name of a mode in its tile. */
 @Composable
-private fun RM.Mode.shortLabel(): String = stringResource(
+internal fun RM.Mode.shortLabel(): String = stringResource(
     when (this) {
         RM.Mode.CLOSED_LOOP     -> UiStrings.sheet_loop_short_closed
         RM.Mode.OPEN_LOOP       -> UiStrings.sheet_loop_short_open
@@ -139,7 +140,9 @@ internal fun LoopSheetBody(
     onMode: (RM.Mode, Int) -> Unit,
     onRunNow: () -> Unit,
     onDetails: () -> Unit,
-    untilText: (Int) -> String = { "" }
+    untilText: (Int) -> String = { "" },
+    /** autoISF build: opens the explanation of the sensitivity; null when there is none */
+    onAutosens: (() -> Unit)? = null
 ) {
     val mode = state.mode
     TileSheetBody(
@@ -180,7 +183,7 @@ internal fun LoopSheetBody(
                 }
             }
         if (state.lastRun != null || state.canRunNow)
-            LastRunCard(state, autosensText, commandsAllowed, onRunNow)
+            LastRunCard(state, autosensText, commandsAllowed, onRunNow, onAutosens)
         SheetLink(stringResource(if (state.apsClassName != null) UiStrings.sheet_loop_details else UiStrings.sheet_loop_modes), onDetails)
     }
 }
@@ -316,7 +319,7 @@ internal fun TimeChip(text: String, enabled: Boolean, modifier: Modifier, onClic
 
 /** The last run: what it asked for, the runs of the last hour, and the button to run now. The numbers are dimmed when the loop does not run. */
 @Composable
-private fun LastRunCard(state: LoopSheetState, autosensText: String, commandsAllowed: Boolean, onRunNow: () -> Unit) {
+private fun LastRunCard(state: LoopSheetState, autosensText: String, commandsAllowed: Boolean, onRunNow: () -> Unit, onAutosens: (() -> Unit)?) {
     val running = state.mode?.isLoopRunning() ?: true
     val last = state.lastRun
     SheetCard {
@@ -338,7 +341,7 @@ private fun LastRunCard(state: LoopSheetState, autosensText: String, commandsAll
                 if (last.tbrText.isEmpty() && last.smbText.isEmpty())
                     RunValue(null, MaterialTheme.colorScheme.onSurfaceVariant, stringResource(UiStrings.sheet_loop_decision), stringResource(UiStrings.sheet_no_change))
                 if (autosensText.isNotEmpty())
-                    RunValue(IcAs, MaterialTheme.colorScheme.onSurfaceVariant, stringResource(UiStrings.sheet_loop_autosens), autosensText)
+                    RunValue(IcAs, MaterialTheme.colorScheme.onSurfaceVariant, stringResource(UiStrings.sheet_loop_autosens), autosensText, onAutosens)
             }
         if (!state.runStrip.isEmpty) {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.padding(vertical = AapsSpacing.small))
@@ -367,8 +370,14 @@ private fun LastRunCard(state: LoopSheetState, autosensText: String, commandsAll
 
 /** A value of the last run: [icon] (none keeps the place free), the name on the left and the value on the right. */
 @Composable
-private fun RunValue(icon: ImageVector?, color: Color, label: String, value: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium), modifier = Modifier.heightIn(min = 24.dp)) {
+private fun RunValue(icon: ImageVector?, color: Color, label: String, value: String, onClick: (() -> Unit)? = null) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+        modifier = Modifier
+            .heightIn(min = 24.dp)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+    ) {
         if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(ICON_ROW)) else Spacer(Modifier.size(ICON_ROW))
         Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
         Text(value, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium))

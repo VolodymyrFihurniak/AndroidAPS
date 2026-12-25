@@ -20,10 +20,12 @@ fun QuickAddButtons(
     increment2: Int,
     increment3: Int,
     onAddCarbs: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** autoISF build: one more button after the amounts */
+    trailing: (@Composable () -> Unit)? = null
 ) {
     val increments = listOf(increment1, increment2, increment3).filter { it > 0 }
-    if (increments.isEmpty()) return
+    if (increments.isEmpty() && trailing == null) return
 
     val focusManager = LocalFocusManager.current
 
@@ -42,5 +44,6 @@ fun QuickAddButtons(
                 Text(stringResource(CoreUiStrings.value_with_plus_sign, amount.toString()))
             }
         }
+        trailing?.invoke()
     }
 }
