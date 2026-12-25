@@ -22,7 +22,6 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -151,19 +150,15 @@ fun SceneListScreen(
                         IconButton(onClick = { onRequestEditMode { screenMode = ScreenMode.EDIT } }, enabled = masterOfflineBanner == null) {
                             Icon(Icons.Default.Edit, contentDescription = stringResource(CoreUiStrings.switch_to_edit))
                         }
+                    // Hidden when the master is unreachable on AAPSCLIENT, same reasoning as the per-card lock: a new
+                    // scene definition would need to sync to master to be useful. A new scene is a preset, so it is also
+                    // hidden from a role below admin, and in PLAY mode.
+                    if (!isPlayMode && masterOfflineBanner == null && canDefine)
+                        IconButton(onClick = onNavigateToWizard) {
+                            Icon(Icons.Default.Add, contentDescription = stringResource(CoreUiStrings.scene))
+                        }
                 }
             )
-        },
-        floatingActionButton = {
-            // FAB is hidden when the master is unreachable on AAPSCLIENT — same reasoning as
-            // the per-card lock: a new scene definition would need to sync to master to be
-            // useful, so don't surface the affordance when sync can't happen. A new scene is a preset, so it is
-            // also hidden from a role below admin, and in PLAY mode.
-            if (!isPlayMode && masterOfflineBanner == null && canDefine) {
-                FloatingActionButton(onClick = onNavigateToWizard) {
-                    Icon(Icons.Default.Add, contentDescription = stringResource(CoreUiStrings.scene))
-                }
-            }
         }
     ) { paddingValues ->
         Column(
@@ -186,7 +181,7 @@ fun SceneListScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = AapsSpacing.medium, top = AapsSpacing.medium, end = AapsSpacing.medium, bottom = AapsSpacing.fabClearance),
+                    contentPadding = PaddingValues(start = AapsSpacing.medium, top = AapsSpacing.medium, end = AapsSpacing.medium, bottom = AapsSpacing.large),
                     verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
                 ) {
                     items(scenes, key = { it.id }) { scene ->

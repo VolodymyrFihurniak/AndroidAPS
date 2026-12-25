@@ -74,8 +74,8 @@ class ExtendedBolusDialogViewModel(
         val pumpDescription = activePlugin.activePump.pumpDescription
         val maxInsulin = constraintChecker.getMaxExtendedBolusAllowed().value()
 
-        // Default to showing the loop-stop warning until the async closed-loop check resolves, so a closed-loop user
-        // can't briefly see the form and start typing before the warning gate appears.
+        // Show the loop-stop warning until the async closed-loop check resolves, so a closed-loop user never sees the
+        // form without it.
         _uiState.update {
             ExtendedBolusDialogUiState(
                 insulin = pumpDescription.extendedBolusMinAmount,
@@ -86,22 +86,12 @@ class ExtendedBolusDialogViewModel(
                 extendedDurationStep = pumpDescription.extendedBolusDurationStep,
                 extendedMaxDuration = pumpDescription.extendedBolusMaxDuration,
                 showLoopStopWarning = true,
-                loopStopWarningAccepted = false,
             )
         }
         viewModelScope.launch {
             val isClosedLoop = constraintChecker.isClosedLoopAllowed().value()
-            _uiState.update {
-                it.copy(
-                    showLoopStopWarning = isClosedLoop,
-                    loopStopWarningAccepted = !isClosedLoop
-                )
-            }
+            _uiState.update { it.copy(showLoopStopWarning = isClosedLoop) }
         }
-    }
-
-    fun acceptLoopStopWarning() {
-        _uiState.update { it.copy(loopStopWarningAccepted = true) }
     }
 
     fun updateInsulin(value: Double) {

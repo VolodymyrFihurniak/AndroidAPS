@@ -621,6 +621,10 @@ internal fun SuppliesSheetBody(
 private fun alarmColor(level: StatusLevel): Color? =
     level.takeIf { it == StatusLevel.WARNING || it == StatusLevel.CRITICAL }?.let { statusLevelToColor(it) }
 
+/** The age of a supply. While no change is written down it is "-", and then the sheet says so. */
+@Composable
+private fun ageOrUnknown(age: String): String = if (age.any { it.isDigit() }) age else stringResource(UiStrings.sheet_supply_unknown)
+
 /** One supply: its age (and level), a bar toward the time to change, and "Change". What is due is in the warning colour. */
 @Composable
 private fun SupplyCard(item: StatusItem, icon: ImageVector, onChange: (() -> Unit)?) {
@@ -721,10 +725,10 @@ internal fun PumpSheetBody(
                 SheetValue(stringResource(UiStrings.sheet_pump_reservoir), level, status.insulinStatus.levelStatus.takeIf { it != StatusLevel.UNSPECIFIED && it != StatusLevel.NORMAL }?.let { statusLevelToColor(it) })
                 status.insulinStatus.levelPercent.takeIf { it >= 0f }?.let { SheetBar(1f - it, insulinColor) }
             }
-            status.batteryStatus?.let { battery -> SheetValue(stringResource(UiStrings.sheet_pump_battery), battery.level ?: battery.age) }
+            status.batteryStatus?.let { battery -> SheetValue(stringResource(UiStrings.sheet_pump_battery), battery.level ?: ageOrUnknown(battery.age)) }
             // autoISF build: the pump tile on the home screen has no place for these two ages
-            status.cannulaStatus?.let { SheetValue(it.label, it.age, alarmColor(it.ageStatus)) }
-            status.insulinStatus?.let { SheetValue(it.label, it.age, alarmColor(it.ageStatus)) }
+            status.cannulaStatus?.let { SheetValue(it.label, ageOrUnknown(it.age), alarmColor(it.ageStatus)) }
+            status.insulinStatus?.let { SheetValue(it.label, ageOrUnknown(it.age), alarmColor(it.ageStatus)) }
             if (state.basalText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_basal), state.basalText)
             if (state.lastBolusText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_last_bolus), state.lastBolusText)
         }

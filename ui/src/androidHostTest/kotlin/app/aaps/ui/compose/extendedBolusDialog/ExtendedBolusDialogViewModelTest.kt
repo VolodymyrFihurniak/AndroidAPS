@@ -13,6 +13,7 @@ import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -38,13 +39,15 @@ internal class ExtendedBolusDialogViewModelTest {
     private val pump: PumpWithConcentration = mock()
     private val pumpDescription: PumpDescription = mock()
     private val maxConstraint: Constraint<Double> = mock()
+    private val closedLoop: Constraint<Boolean> = mock()
+    private val mainDispatcher = StandardTestDispatcher()
 
     private lateinit var sut: ExtendedBolusDialogViewModel
 
     @BeforeEach
     fun setUp() {
         MockitoAnnotations.openMocks(this)
-        Dispatchers.setMain(StandardTestDispatcher())
+        Dispatchers.setMain(mainDispatcher)
         whenever(activePlugin.activePump).thenReturn(pump)
         whenever(pump.pumpDescription).thenReturn(pumpDescription)
         whenever(maxConstraint.value()).thenReturn(10.0)
@@ -68,8 +71,26 @@ internal class ExtendedBolusDialogViewModelTest {
     }
 
     @Test
-    fun `acceptLoopStopWarning marks the warning accepted`() {
-        sut.acceptLoopStopWarning()
-        assertThat(sut.uiState.value.loopStopWarningAccepted).isTrue()
+    fun `the loop warning shows until the check says there is no closed loop`() {
+        givenClosedLoop(false)
+        assertThat(sut.uiState.value.showLoopStopWarning).isTrue()
+
+        mainDispatcher.scheduler.advanceUntilIdle()
+
+        assertThat(sut.uiState.value.showLoopStopWarning).isFalse()
+    }
+
+    @Test
+    fun `the loop warning stays with a closed loop`() {
+        givenClosedLoop(true)
+
+        mainDispatcher.scheduler.advanceUntilIdle()
+
+        assertThat(sut.uiState.value.showLoopStopWarning).isTrue()
+    }
+
+    private fun givenClosedLoop(allowed: Boolean) = runBlocking<Unit> {
+        whenever(closedLoop.value()).thenReturn(allowed)
+        whenever(constraintChecker.isClosedLoopAllowed()).thenReturn(closedLoop)
     }
 }

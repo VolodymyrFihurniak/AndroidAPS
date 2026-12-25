@@ -2,9 +2,11 @@ package app.aaps.ui.compose.extendedBolusDialog
 
 import android.content.Context
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
 import org.junit.Before
@@ -16,6 +18,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import app.aaps.core.ui.R as CoreUiR
+import app.aaps.ui.R as UiR
 
 /** Robolectric composable test for [ExtendedBolusDialogContent]: renders the extended-bolus dialog and
  *  fires navigate-back via the Close icon — headless JVM, no emulator. */
@@ -54,4 +57,32 @@ class ExtendedBolusDialogContentTest {
         compose.onNodeWithContentDescription(closeLabel).performClick()
         assertThat(back).isTrue()
     }
+
+    // autoISF build: the warning is on the page and the dose can be set under it
+    @Test
+    fun theLoopWarningStandsOnThePage() {
+        compose.setContent { MaterialTheme { Page(warns = true) } }
+
+        compose.onNodeWithText(warning).assertIsDisplayed()
+        compose.onNodeWithContentDescription(closeLabel).assertIsDisplayed()
+    }
+
+    @Test
+    fun noWarningWithoutAClosedLoop() {
+        compose.setContent { MaterialTheme { Page(warns = false) } }
+
+        compose.onNodeWithText(warning).assertDoesNotExist()
+    }
+
+    private val warning get() = RuntimeEnvironment.getApplication().getString(UiR.string.extended_bolus_stops_loop)
+
+    @Composable
+    private fun Page(warns: Boolean) =
+        ExtendedBolusDialogContent(
+            uiState = ExtendedBolusDialogUiState(showLoopStopWarning = warns),
+            onInsulinChange = {},
+            onDurationChange = {},
+            onNavigateBack = {},
+            onConfirmClick = {}
+        )
 }

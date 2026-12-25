@@ -9,27 +9,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -39,7 +36,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.lifecycle.Lifecycle
@@ -49,23 +45,25 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import app.aaps.core.data.format.NumberFormat
+import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsFab
-import app.aaps.core.ui.compose.AapsFloatingToolbar
-import app.aaps.core.ui.compose.AapsFloatingToolbarDeleteButton
-import app.aaps.core.ui.compose.AapsFloatingToolbarRow
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.MasterOfflineBanner
+import app.aaps.core.ui.compose.PageActionBar
+import app.aaps.core.ui.compose.PageMainAction
+import app.aaps.core.ui.compose.PageSideAction
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.dialogs.DatePickerModal
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.dialogs.TimePickerModal
+import app.aaps.core.ui.compose.formatMinutesAsDuration
 import app.aaps.core.ui.compose.masterEditingEnabled
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
@@ -297,6 +295,12 @@ fun TempTargetManagementScreen(
                                         contentDescription = stringResource(CoreUiStrings.reorder)
                                     )
                                 }
+                                IconButton(onClick = { viewModel.addNewPreset() }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Add,
+                                        contentDescription = stringResource(CoreUiStrings.add)
+                                    )
+                                }
                             }
                         }
                     )
@@ -459,102 +463,54 @@ fun TempTargetManagementScreen(
                                         onNotesChange = viewModel::updateNotes,
                                         modifier = Modifier.fillMaxWidth()
                                     )
-                                    // Space for the floating toolbar, Cancel sits inside it
-                                    Spacer(modifier = Modifier.height(AapsSpacing.fabClearance))
+                                    Spacer(modifier = Modifier.height(AapsSpacing.large))
                                 }
-                            }
-                        }
-                    }
-
-                    // Floating Toolbar with FAB (M3 style) — both are absolutely positioned over the
-                    // cards, so they are hidden while sorting rather than left floating over the sort controls.
-                    if (!isReorderMode) AapsFloatingToolbarRow(modifier = Modifier.align(Alignment.BottomCenter)) {
-                        // Cancel the active TT. Same master-reachable rule as Activate: cancelling is a
-                        // master/NS action that couldn't be delivered.
-                        val showCancel = editingEnabled && uiState.activeTT != null
-
-                        // Floating Toolbar — the edit actions are hidden in PLAY mode, Cancel stays as long
-                        // as a target is running. M3 allows one FAB next to a toolbar, so Cancel is a toolbar
-                        // icon button, placed last so it sits right beside Activate (stop next to play). It
-                        // used to be a small × floating above this row, which landed beside the time field
-                        // and read as "clear this field".
-                        if (!isPlayMode || showCancel) {
-                            AapsFloatingToolbar {
-                                if (!isPlayMode) {
-                                    IconButton(onClick = { viewModel.addNewPreset() }) {
-                                        Icon(
-                                            imageVector = Icons.Filled.Add,
-                                            contentDescription = stringResource(CoreUiStrings.add)
-                                        )
-                                    }
-                                    // Revert button (only for fixed presets when editor values differ from defaults)
-                                    val showRevert = uiState.selectedPreset?.isDeletable == false &&
-                                        viewModel.isEditorDifferentFromDefaults()
-                                    if (showRevert) {
-                                        IconButton(onClick = { viewModel.revertToDefaults() }) {
-                                            Icon(
-                                                imageVector = Icons.Filled.Refresh,
-                                                contentDescription = stringResource(CoreUiStrings.revert_to_defaults)
-                                            )
-                                        }
-                                    }
-                                    AapsFloatingToolbarDeleteButton(
-                                        onClick = { showDeleteDialog = true },
-                                        enabled = uiState.selectedPreset?.isDeletable == true,
-                                        contentDescription = stringResource(UiStrings.remove_label)
-                                    )
-                                }
-                                if (showCancel) {
-                                    // Cancel acts on the running target, the icons before it on the preset.
-                                    // A divider keeps the two groups apart (reviewer request on #5274).
-                                    if (!isPlayMode) {
-                                        VerticalDivider(
-                                            modifier = Modifier
-                                                .height(AapsSpacing.xxLarge)
-                                                .padding(horizontal = AapsSpacing.small)
-                                        )
-                                    }
-                                    // Tonal error disc: the loudest a toolbar button gets without being
-                                    // a second FAB, so "stop" reads next to "play" at a glance.
-                                    FilledTonalIconButton(
-                                        onClick = { viewModel.cancelActive(onSuccess = onNavigateBack) },
-                                        // A filled square needs more air than a bare icon, whose 24 dp glyph
-                                        // sits 12 dp inside its button: 8 dp here gives 16 dp to the pill end
-                                        // (same as the leading icon) and centres the divider.
-                                        modifier = Modifier.padding(horizontal = AapsSpacing.medium),
-                                        // Rounded square like the play FAB, not a disc. At 40 dp the corner
-                                        // has to be smaller than the FAB's 16 dp or it still reads as round.
-                                        shape = RoundedCornerShape(AapsSpacing.medium),
-                                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                            containerColor = MaterialTheme.colorScheme.errorContainer,
-                                            contentColor = MaterialTheme.colorScheme.onErrorContainer
-                                        )
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Filled.Close,
-                                            contentDescription = stringResource(CoreUiStrings.clientcontrol_action_cancel_temp_target)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        // FAB for primary action (Activate). Hidden on a client whose master is unreachable —
-                        // activating a TT is a master/remote action that couldn't be delivered.
-                        if (editingEnabled) {
-                            AapsFab(
-                                onClick = { viewModel.activateWithEditorValues(onSuccess = onNavigateBack) }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.PlayArrow,
-                                    contentDescription = stringResource(UiStrings.activate_label)
-                                )
                             }
                         }
                     }
                 }
+                // Hidden while sorting. Starting and cancelling a target are actions of the master, so a client that
+                // cannot reach it does not offer them.
+                if (!isReorderMode && editingEnabled) TempTargetActions(
+                    uiState = uiState,
+                    canEdit = !isPlayMode,
+                    units = viewModel.units,
+                    showRevert = !isPlayMode && uiState.selectedPreset?.isDeletable == false && viewModel.isEditorDifferentFromDefaults(),
+                    onDelete = { showDeleteDialog = true },
+                    onRevert = viewModel::revertToDefaults,
+                    onCancel = { viewModel.cancelActive(onSuccess = onNavigateBack) },
+                    onActivate = { viewModel.activateWithEditorValues(onSuccess = onNavigateBack) }
+                )
             }
         }
+    }
+}
+
+/** autoISF build: what can be done with the chosen target. The main button says the target and the time it starts. */
+@Composable
+private fun TempTargetActions(
+    uiState: TempTargetManagementUiState,
+    canEdit: Boolean,
+    units: GlucoseUnit,
+    showRevert: Boolean,
+    onDelete: () -> Unit,
+    onRevert: () -> Unit,
+    onCancel: () -> Unit,
+    onActivate: () -> Unit
+) {
+    PageActionBar(inScaffold = false) {
+        if (canEdit)
+            PageSideAction(Icons.Filled.Delete, stringResource(UiStrings.remove_label), onDelete, enabled = uiState.selectedPreset?.isDeletable == true, removes = true)
+        if (showRevert) PageSideAction(Icons.Filled.Refresh, stringResource(CoreUiStrings.revert_to_defaults), onRevert)
+        if (uiState.activeTT != null)
+            PageSideAction(Icons.Filled.Close, stringResource(CoreUiStrings.clientcontrol_action_cancel_temp_target), onCancel, removes = true)
+        val target = (if (units == GlucoseUnit.MGDL) NumberFormat.INTEGER else NumberFormat.DECIMAL_1).format(uiState.editorTarget)
+        PageMainAction(
+            text = stringResource(UiStrings.tt_row_for, target, formatMinutesAsDuration((uiState.editorDuration / 60_000L).toInt())),
+            onClick = onActivate,
+            icon = Icons.Filled.PlayArrow,
+            iconDescription = stringResource(UiStrings.activate_label)
+        )
     }
 }
 

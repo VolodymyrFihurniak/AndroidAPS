@@ -633,8 +633,8 @@
     <string name="own_value">Значення</string>
     <string name="own_start_pick">Оберіть значення</string>
     <string name="own_start_fix">Виправте значення</string>
-    <string name="own_hint_percent">Впишіть значення, оберіть чип або скористайтесь порадою. Крок помпи: %1$d %%.</string>
-    <string name="own_hint_rate">Впишіть значення, оберіть чип або скористайтесь порадою. Крок помпи: %1$s.</string>
+    <string name="own_hint_percent">Впишіть значення, оберіть готове або скористайтесь порадою. Крок помпи: %1$d %%.</string>
+    <string name="own_hint_rate">Впишіть значення, оберіть готове або скористайтесь порадою. Крок помпи: %1$s.</string>
     <string name="own_snap_percent">Помпа працює кроком %1$d %%. Буде %2$d %%.</string>
     <string name="own_snap_rate">Помпа працює кроком %1$s. Буде %2$s.</string>
     <string name="own_effect_up">%1$s · на %2$s більше за профіль · за %4$s на %3$s більше</string>
@@ -671,7 +671,11 @@
     <string name="sheet_loop_mode">Режим</string>
     <string name="sheet_loop_short_closed">Закрита</string>
     <string name="sheet_loop_short_open">Відкрита</string>
-    <string name="sheet_loop_short_lgs">LGS</string>
+    <string name="sheet_loop_short_lgs">Лише захист від низької (LGS)</string>
+    <string name="sheet_loop_does_closed">сама змінює базал і дає SMB</string>
+    <string name="sheet_loop_does_open">лише радить, ви підтверджуєте</string>
+    <string name="sheet_loop_does_lgs">зменшує базал, але не додає</string>
+    <string name="sheet_loop_does_off">помпа подає базал за профілем</string>
     <string name="sheet_loop_short_off">Вимкнена</string>
     <string name="sheet_loop_temp">Тимчасово</string>
     <string name="sheet_loop_cancel_pause">Скасувати паузу</string>
@@ -748,9 +752,8 @@
     <string name="sheet_open">Відкрити</string>
     <string name="sheet_target_own_and_all">Своя ціль, шаблони й історія</string>
     <string name="sheet_basal_chart_and_changes">Графік і зміни</string>
-    <string name="own_step_duration">1 · Тривалість</string>
-    <string name="own_step_value">2 · Значення</string>
-    <string name="own_step_advice">3 · Порада петлі на цей час</string>
+    <string name="own_step_duration">Тривалість</string>
+    <string name="own_step_value">Значення</string>
     <string name="tile_about">≈%1$s</string>
     <string name="tile_loop_gives_smb">петля дасть сама (SMB)</string>
     <string name="tile_profile_temporary">тимчасово</string>
@@ -905,4 +908,8 @@
     <string name="configuration_pick_many">Можна кілька</string>
     <string name="configuration_nothing_on">нічого не ввімкнено</string>
     <string name="configuration_nothing_picked">нічого не вибрано</string>
+    <string name="extended_bolus_stops_loop">Закрита петля зупиниться</string>
+    <string name="extended_bolus_stops_loop_text">На весь час подовженого болюсу</string>
+    <string name="insulin_turn_on">Увімкнути %1$s</string>
+    <string name="insulin_save_first">Спершу збережіть зміни</string>
 </resources>

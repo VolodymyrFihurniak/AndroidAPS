@@ -1,7 +1,6 @@
 package app.aaps.plugins.automation.compose
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -29,14 +27,11 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import app.aaps.core.ui.compose.AapsFab
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.ListGroup
 import app.aaps.core.ui.compose.ListHeading
@@ -59,10 +54,11 @@ fun AutomationScreen(
     onEditEvent: (position: Int) -> Unit,
     onMove: (from: Int, to: Int) -> Unit,
     onMoveFinished: () -> Unit,
+    /** The button of the empty page. With rules, the plus is in the top bar. */
     onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
     // When false (client whose master is unreachable) the whole list is greyed out and
-    // non-interactive and the add FAB is hidden — edits couldn't sync to the master right now.
+    // non-interactive — edits couldn't sync to the master right now.
     editingEnabled: Boolean = true
 ) {
     var ordering by rememberSaveable { mutableStateOf(false) }
@@ -70,47 +66,32 @@ fun AutomationScreen(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Column(modifier = Modifier.fillMaxSize()) {
-                MasterOfflineBanner(editingEnabled = editingEnabled)
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .padding(top = AapsSpacing.medium, bottom = FAB_ROOM)
-                ) {
-                    when {
-                        state.events.isEmpty()       -> EmptyState(onAddClick.takeIf { editingEnabled })
-                        ordering && editingEnabled -> RulesInOrder(state.events, onMove) { ordering = false; onMoveFinished() }
-                        else                         -> {
-                            val (on, off) = state.events.partition { it.isEnabled }
-                            Rules(on, editingEnabled, onToggleEnabled, onEditEvent)
-                            if (off.isNotEmpty()) {
-                                ListHeading(stringResource(AutomationStrings.rules_off))
-                                Rules(off, editingEnabled, onToggleEnabled, onEditEvent)
-                            }
-                            if (editingEnabled && state.events.count { !it.readOnly } > 1)
-                                TextButton(onClick = { ordering = true }, modifier = Modifier.padding(horizontal = AapsSpacing.medium)) {
-                                    Text(stringResource(AutomationStrings.rules_order))
-                                }
+        Column(modifier = Modifier.fillMaxSize()) {
+            MasterOfflineBanner(editingEnabled = editingEnabled)
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(top = AapsSpacing.medium, bottom = AapsSpacing.large)
+            ) {
+                when {
+                    state.events.isEmpty()       -> EmptyState(onAddClick.takeIf { editingEnabled })
+                    ordering && editingEnabled -> RulesInOrder(state.events, onMove) { ordering = false; onMoveFinished() }
+                    else                         -> {
+                        val (on, off) = state.events.partition { it.isEnabled }
+                        Rules(on, editingEnabled, onToggleEnabled, onEditEvent)
+                        if (off.isNotEmpty()) {
+                            ListHeading(stringResource(AutomationStrings.rules_off))
+                            Rules(off, editingEnabled, onToggleEnabled, onEditEvent)
                         }
+                        if (editingEnabled && state.events.count { !it.readOnly } > 1)
+                            TextButton(onClick = { ordering = true }, modifier = Modifier.padding(horizontal = AapsSpacing.medium)) {
+                                Text(stringResource(AutomationStrings.rules_order))
+                            }
                     }
-                    if (state.events.isNotEmpty() && !ordering) RulesJournal(state.log)
                 }
-            }
-            if (editingEnabled && !ordering && state.events.isNotEmpty()) {
-                AapsFab(
-                    onClick = onAddClick,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(AapsSpacing.extraLarge)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = stringResource(AutomationStrings.add_automation)
-                    )
-                }
+                if (state.events.isNotEmpty() && !ordering) RulesJournal(state.log)
             }
         }
     }
@@ -224,7 +205,6 @@ private fun RulesJournal(log: AnnotatedString) {
 }
 
 /** Room under the list, so the last row can be scrolled clear of the + button */
-private val FAB_ROOM = 96.dp
 
 // ---------- Previews ----------
 

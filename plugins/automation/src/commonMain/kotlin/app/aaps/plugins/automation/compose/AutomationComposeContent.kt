@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Settings
@@ -129,7 +130,14 @@ class AutomationComposeContent(
         val backDesc = stringResource(CoreUiStrings.back)
         val settingsDesc = stringResource(CoreUiStrings.nav_plugin_preferences)
 
-        LaunchedEffect(Unit) {
+        // On a client whose master is unreachable, edits can't sync right now — grey out the
+        // whole list and hide the add button (mirrors the offline-gating of synced preference rows).
+        // Master short-circuits to true, so it is never gated. Automation rules are presets, so a client also needs
+        // the admin role to change them; any lower role sees the list read-only.
+        val editingEnabled = masterEditingEnabled(ClientRole.Admin)
+        val canAdd = editingEnabled && state.events.isNotEmpty()
+
+        LaunchedEffect(canAdd) {
             setToolbarConfig(
                 buildListToolbar(
                     title = title,
@@ -141,16 +149,11 @@ class AutomationComposeContent(
                     // the client too: its sole pref (location-provider mode) is now a Bidirectional synced
                     // setting the client can change, and the screen resolves on a client (see BuiltInSearchables).
                     onSettings = onSettings,
-                    showRun = plugin.executionEnabled
+                    showRun = plugin.executionEnabled,
+                    onAdd = { holder.openNew() }.takeIf { canAdd }
                 )
             )
         }
-
-        // On a client whose master is unreachable, edits can't sync right now — grey out the
-        // whole list and hide the add FAB (mirrors the offline-gating of synced preference rows).
-        // Master short-circuits to true, so it is never gated. Automation rules are presets, so a client also needs
-        // the admin role to change them; any lower role sees the list read-only.
-        val editingEnabled = masterEditingEnabled(ClientRole.Admin)
 
         AutomationScreen(
             state = state,
@@ -490,7 +493,9 @@ private fun buildListToolbar(
     onBack: () -> Unit,
     onRun: () -> Unit,
     onSettings: (() -> Unit)?,
-    showRun: Boolean
+    showRun: Boolean,
+    /** autoISF build: adds a rule. Null while the rules cannot be changed, or while there is none and the page has its own button. */
+    onAdd: (() -> Unit)?
 ): ToolbarConfig = ToolbarConfig(
     title = title,
     navigationIcon = {
@@ -508,6 +513,11 @@ private fun buildListToolbar(
         if (onSettings != null) {
             IconButton(onClick = onSettings) {
                 Icon(Icons.Default.Settings, contentDescription = settingsDesc)
+            }
+        }
+        if (onAdd != null) {
+            IconButton(onClick = onAdd) {
+                Icon(Icons.Default.Add, contentDescription = stringResource(AutomationStrings.add_automation))
             }
         }
     }

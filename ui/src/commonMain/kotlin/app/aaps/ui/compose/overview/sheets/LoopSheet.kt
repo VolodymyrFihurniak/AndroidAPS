@@ -6,16 +6,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
@@ -24,6 +24,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -62,7 +64,7 @@ import kotlin.math.abs
 
 /*
  * autoISF build: the Loop sheet (the design the user approved, version 3). From the top: what is in effect when it is a pause
- * or a pump that is off, with the one button that cancels it; the modes in one row (closed, open, LGS, off); a card "Temporary"
+ * or a pump that is off, with the one button that cancels it; the modes in words (closed, open, LGS, off); a card "Temporary"
  * with one line for a pause and one for a pump off; and the last run with the runs of the last hour. Every button asks for the
  * PIN and the confirmation as before (see TileSheetSource). "Off" is the running mode "Loop disabled", which has no end.
  */
@@ -71,17 +73,14 @@ private val PAUSE_MINUTES = listOf(60, 120, 180)
 
 private val ICON_ROW = 18.dp
 private val ICON_LINE = 20.dp
-private val ICON_TILE = 28.dp
 private val ICON_BUTTON = 20.dp
 private val ICON_PLAY = 16.dp
-private val TILE_MIN_HEIGHT = 72.dp
+private val MODE_MIN_HEIGHT = 48.dp
 private val CHIP_WIDTH = 56.dp
 private val CHIP_HEIGHT = 36.dp
 
-/** From this font scale on the mode tiles are two in a row, and the chips of a line go under its name. */
+/** From this font scale on the chips of a line go under its name. */
 private const val BIG_FONT_SCALE = 1.15f
-private const val TILES_NORMAL = 4
-private const val TILES_BIG_FONT = 2
 
 /** A control the user may not use (a client without the right) is drawn like a disabled one. */
 private const val NOT_ALLOWED_ALPHA = 0.38f
@@ -120,7 +119,7 @@ private fun RM.Mode.label(): String = stringResource(
     }
 )
 
-/** The short name of a mode in its tile. */
+/** The short name of a mode in its row. */
 @Composable
 internal fun RM.Mode.shortLabel(): String = stringResource(
     when (this) {
@@ -156,7 +155,7 @@ internal fun LoopSheetBody(
         if (state.loopModes.isNotEmpty() || state.canStop)
             SheetCard {
                 SheetTitle(stringResource(UiStrings.sheet_loop_mode))
-                ModeTiles(state, commandsAllowed, onMode)
+                ModeRows(state, commandsAllowed, onMode)
             }
         if (state.canSuspend || state.canDisconnect)
             SheetCard {
@@ -216,58 +215,49 @@ internal fun InEffectCard(mode: RM.Mode, inEffect: LoopInEffect, canResume: Bool
     }
 }
 
-/**
- * The modes in one row: closed, open, LGS and off. The one in effect is filled. A mode the loop does not allow now is dimmed.
- * With a big font the tiles are two in a row, so no name has to break.
- */
+/** The modes, one under another, each with a line on what it does. The one in effect is picked. A mode the loop does not allow now is dimmed. */
 @Composable
-private fun ModeTiles(state: LoopSheetState, commandsAllowed: Boolean, onMode: (RM.Mode, Int) -> Unit) {
-    val perRow = if (LocalDensity.current.fontScale > BIG_FONT_SCALE) TILES_BIG_FONT else TILES_NORMAL
-    Column(verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium - AapsSpacing.extraSmall)) {
-        TILE_MODES.chunked(perRow).forEach { line ->
-            Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium - AapsSpacing.extraSmall), modifier = Modifier.height(IntrinsicSize.Min)) {
-                line.forEach { mode ->
-                    val selected = mode == state.mode
-                    val allowed = if (mode == RM.Mode.DISABLED_LOOP) state.canStop else mode in state.loopModes
-                    ModeTile(mode, selected, commandsAllowed && (allowed || selected), Modifier.weight(1f)) { if (!selected) onMode(mode, 0) }
-                }
-                // The last row keeps the width of the tiles above it
-                repeat(perRow - line.size) { Spacer(Modifier.weight(1f)) }
-            }
+private fun ModeRows(state: LoopSheetState, commandsAllowed: Boolean, onMode: (RM.Mode, Int) -> Unit) {
+    Column(modifier = Modifier.selectableGroup()) {
+        ALL_MODES.forEachIndexed { index, mode ->
+            if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            val selected = mode == state.mode
+            val allowed = if (mode == RM.Mode.DISABLED_LOOP) state.canStop else mode in state.loopModes
+            ModeRow(mode, selected, commandsAllowed && (allowed || selected)) { if (!selected) onMode(mode, 0) }
         }
     }
 }
 
-private val TILE_MODES = listOf(RM.Mode.CLOSED_LOOP, RM.Mode.OPEN_LOOP, RM.Mode.CLOSED_LOOP_LGS, RM.Mode.DISABLED_LOOP)
+private val ALL_MODES = listOf(RM.Mode.CLOSED_LOOP, RM.Mode.OPEN_LOOP, RM.Mode.CLOSED_LOOP_LGS, RM.Mode.DISABLED_LOOP)
 
-/** One mode: its icon ("off" always in its colour) and its short name. The one in effect is drawn in ink, like every choice. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** One mode: its name, what it does, and the circle of a choice. The whole row can be pressed. */
 @Composable
-private fun ModeTile(mode: RM.Mode, selected: Boolean, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val content = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-    val iconTint = if (!selected && mode == RM.Mode.DISABLED_LOOP) mode.toColor() else content
-    Surface(
-        selected = selected,
-        onClick = onClick,
-        enabled = enabled,
-        shape = MaterialTheme.shapes.medium,
-        color = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
-        contentColor = content,
-        border = if (selected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = modifier
-            .fillMaxHeight()
-            .heightIn(min = TILE_MIN_HEIGHT)
+private fun ModeRow(mode: RM.Mode, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = MODE_MIN_HEIGHT)
+            .padding(vertical = AapsSpacing.medium)
             .alpha(if (enabled) 1f else NOT_ALLOWED_ALPHA)
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium - AapsSpacing.extraSmall),
-            modifier = Modifier.padding(horizontal = AapsSpacing.extraSmall, vertical = AapsSpacing.medium + AapsSpacing.extraSmall)
-        ) {
-            Icon(mode.toIcon(), contentDescription = null, tint = iconTint, modifier = Modifier.size(ICON_TILE))
-            Text(mode.shortLabel(), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(mode.shortLabel(), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(mode.does()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        // The click is on the row
+        RadioButton(selected = selected, onClick = null)
     }
+}
+
+/** What the loop does in this mode, in a few words. */
+private fun RM.Mode.does() = when (this) {
+    RM.Mode.CLOSED_LOOP     -> UiStrings.sheet_loop_does_closed
+    RM.Mode.OPEN_LOOP       -> UiStrings.sheet_loop_does_open
+    RM.Mode.CLOSED_LOOP_LGS -> UiStrings.sheet_loop_does_lgs
+    else                    -> UiStrings.sheet_loop_does_off
 }
 
 /**

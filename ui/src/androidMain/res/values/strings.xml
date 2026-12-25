@@ -707,10 +707,14 @@
     <string name="sheet_no_change">no change</string>
     <string name="sheet_loop_run" comment="%1$s=time ago. Example: run 2 min ago">run %1$s</string>
     <string name="sheet_loop_mode">Mode</string>
-    <string name="sheet_loop_short_closed" comment="Short name of the closed loop mode, in a tile of the loop sheet">Closed</string>
-    <string name="sheet_loop_short_open" comment="Short name of the open loop mode, in a tile of the loop sheet">Open</string>
-    <string name="sheet_loop_short_lgs" comment="Short name of the mode that only stops the basal when glucose is low (low glucose suspend), in a tile of the loop sheet">LGS</string>
-    <string name="sheet_loop_short_off" comment="Short name of the mode in which the loop is off with no end, in a tile of the loop sheet">Off</string>
+    <string name="sheet_loop_short_closed" comment="Short name of the closed loop mode, in the list of the loop sheet">Closed</string>
+    <string name="sheet_loop_short_open" comment="Short name of the open loop mode, in the list of the loop sheet">Open</string>
+    <string name="sheet_loop_short_lgs" comment="Name of the mode that only lowers the basal when glucose is low (low glucose suspend), in the list of the loop sheet">Only guards against lows (LGS)</string>
+    <string name="sheet_loop_does_closed" comment="What the closed loop does, under its name in the loop sheet">changes the basal and gives SMB by itself</string>
+    <string name="sheet_loop_does_open" comment="What the open loop does, under its name in the loop sheet">only advises, you confirm</string>
+    <string name="sheet_loop_does_lgs" comment="What the low glucose suspend mode does, under its name in the loop sheet">lowers the basal, adds nothing</string>
+    <string name="sheet_loop_does_off" comment="What happens while the loop is off, under its name in the loop sheet">the pump gives the basal of the profile</string>
+    <string name="sheet_loop_short_off" comment="Short name of the mode in which the loop is off with no end, in the list of the loop sheet">Off</string>
     <string name="sheet_loop_temp" comment="Title of the card with a pause of the loop and a disconnect of the pump, which both end by themselves">Temporary</string>
     <string name="sheet_loop_cancel_pause">Cancel pause</string>
     <string name="sheet_loop_cancel_disconnect" comment="Button that ends a disconnect of the pump before its time is over">Cancel disconnect</string>
@@ -786,9 +790,8 @@
     <string name="sheet_open">Open</string>
     <string name="sheet_target_own_and_all">Own target, presets and history</string>
     <string name="sheet_basal_chart_and_changes" comment="Opens the chart of the last hours and the last changes of the basal">Chart and changes</string>
-    <string name="own_step_duration" comment="First step of the own temp basal: how long it runs">1 · Time</string>
-    <string name="own_step_value">2 · Value</string>
-    <string name="own_step_advice">3 · Advice of the loop for this time</string>
+    <string name="own_step_duration" comment="Own temp basal: how long it runs">Time</string>
+    <string name="own_step_value">Value</string>
     <string name="tile_about" comment="%1$s=insulin with unit. Example: ≈1.20 U">≈%1$s</string>
     <string name="tile_loop_gives_smb" comment="Bolus tile: the loop gives this insulin itself as small boluses">loop gives it (SMB)</string>
     <string name="tile_profile_temporary" comment="The profile tile: a percentage or time shift runs">temporary</string>
@@ -942,4 +945,8 @@
     <string name="attention_permissions_text" comment="Under attention_permissions">Without them the sensor or the pump can lose the connection</string>
     <string name="attention_pump" comment="Card under the glucose board: the pump is not set up. The line under it has its name">Set up the pump</string>
     <string name="add_scenes_sub" comment="Card of the Add sheet: opens the scenes and the automations that are started by hand">Start a prepared scene</string>
+    <string name="extended_bolus_stops_loop" comment="Warning on the page of the extended bolus">The closed loop will stop</string>
+    <string name="extended_bolus_stops_loop_text">For the whole time of the extended bolus</string>
+    <string name="insulin_turn_on" comment="Button under the chosen insulin. %1$s=its name. Example: Turn on Fiasp">Turn on %1$s</string>
+    <string name="insulin_save_first" comment="Text of the same button while the changes are not saved">Save the changes first</string>
 </resources>

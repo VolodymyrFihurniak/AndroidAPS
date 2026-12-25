@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -40,14 +41,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.format.NumberFormat
 import app.aaps.core.data.ui.ConfirmationLine
+import app.aaps.core.data.ui.ConfirmationRole
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
+import app.aaps.core.ui.compose.NoticeCard
 import app.aaps.core.ui.compose.NumberInputRow
 import app.aaps.core.ui.compose.bottomBarSafeArea
 import app.aaps.core.ui.compose.dialogs.ElementConfirmationDialog
-import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
@@ -78,21 +81,12 @@ fun ExtendedBolusDialogScreen(
         }
     }
 
-    // Loop-stop warning dialog (shown before the main form)
-    if (uiState.showLoopStopWarning && !uiState.loopStopWarningAccepted) {
-        OkCancelDialog(
-            title = stringResource(CoreUiStrings.extended_bolus),
-            message = stringResource(CoreUiStrings.ebstopsloop),
-            onConfirm = { viewModel.acceptLoopStopWarning() },
-            onDismiss = { onNavigateBack() }
-        )
-    }
-
     // Confirmation dialog — renders the MASTER's prepared lines (set via ShowConfirmation after prepare()).
     confirmation?.let { (bolusId, lines) ->
         ElementConfirmationDialog(
             elementType = ElementType.EXTENDED_BOLUS,
-            lines = lines,
+            // autoISF build: the warning stands on the page, so it is said once more where the dose is confirmed
+            lines = if (uiState.showLoopStopWarning) lines + ConfirmationLine(ConfirmationRole.WARNING, stringResource(UiStrings.extended_bolus_stops_loop)) else lines,
             onConfirm = {
                 viewModel.commit(bolusId)
                 confirmation = null
@@ -192,12 +186,22 @@ internal fun ExtendedBolusDialogContent(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            // autoISF build: on the page, not a question over it. It stays in view while the dose is set.
+            if (uiState.showLoopStopWarning)
+                NoticeCard(
+                    icon = Icons.Filled.Warning,
+                    title = stringResource(UiStrings.extended_bolus_stops_loop),
+                    text = stringResource(UiStrings.extended_bolus_stops_loop_text),
+                    warning = true
+                )
             // Single card: insulin + duration
             Card(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = AapsSpacing.large),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

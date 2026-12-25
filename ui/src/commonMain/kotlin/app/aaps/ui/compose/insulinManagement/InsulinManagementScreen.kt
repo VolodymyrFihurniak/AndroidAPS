@@ -20,10 +20,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -33,7 +33,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -64,10 +63,6 @@ import app.aaps.core.interfaces.insulin.InsulinType
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsFab
-import app.aaps.core.ui.compose.AapsFloatingToolbar
-import app.aaps.core.ui.compose.AapsFloatingToolbarDeleteButton
-import app.aaps.core.ui.compose.AapsFloatingToolbarRow
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.ListGroup
@@ -75,6 +70,9 @@ import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.MasterOfflineBanner
 import app.aaps.core.ui.compose.NoticeCard
 import app.aaps.core.ui.compose.NumberInputRow
+import app.aaps.core.ui.compose.PageActionBar
+import app.aaps.core.ui.compose.PageMainAction
+import app.aaps.core.ui.compose.PageSideAction
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.dialogs.ElementConfirmationDialog
@@ -260,8 +258,32 @@ fun InsulinManagementScreen(
                                 contentDescription = stringResource(CoreUiStrings.save)
                             )
                         }
+                        IconButton(onClick = { viewModel.addNewInsulin() }) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = stringResource(UiStrings.a11y_add_new_insulin)
+                            )
+                        }
                     }
                 }
+            )
+        },
+        bottomBar = {
+            // Activate is a client→master command (prepareActivation relays via BatchExecutor), so it is hidden when the
+            // master is unreachable (editingEnabled is always true on a master). It is shown only when a running insulin is
+            // known (a null activeConcentration means "no active profile"), the chosen one is not the running one, and
+            // both have the same concentration: another concentration is a physical change, it cannot be set here.
+            val activeConcentration = uiState.activeConcentration
+            if (!uiState.isLoading && uiState.insulins.isNotEmpty()) InsulinActions(
+                name = stored?.insulinLabel ?: "",
+                canEdit = !isPlayMode,
+                isInUse = isCurrentActive,
+                canActivate = editingEnabled && !isCurrentActive && activeConcentration != null && (stored?.concentration ?: 0.0) == activeConcentration,
+                canDelete = canDelete,
+                hasUnsavedChanges = hasUnsavedChanges,
+                onCopy = { viewModel.addNewInsulin() },
+                onDelete = { showDeleteDialog = true },
+                onActivate = { viewModel.prepareActivation() }
             )
         }
     ) { paddingValues ->
@@ -344,10 +366,8 @@ fun InsulinManagementScreen(
                             icon = Icons.Default.Lock,
                             title = stringResource(UiStrings.insulin_active_locked),
                             text = stringResource(UiStrings.insulin_active_locked_text)
-                        ) {
-                            OutlinedButton(onClick = { viewModel.addNewInsulin() }) { Text(stringResource(UiStrings.insulin_make_copy)) }
-                        }
-                        Spacer(modifier = Modifier.height(AapsSpacing.fabClearance))
+                        )
+                        Spacer(modifier = Modifier.height(AapsSpacing.large))
                     }
 
                     // Editor section (only in EDIT mode)
@@ -442,59 +462,39 @@ fun InsulinManagementScreen(
                                     .height(250.dp)
                             )
 
-                            // Bottom spacing for floating toolbar
-                            Spacer(modifier = Modifier.height(AapsSpacing.fabClearance))
+                            Spacer(modifier = Modifier.height(AapsSpacing.large))
                         }
                     }
-                }
-            }
-
-            // Floating toolbar + FAB at bottom
-            if (cardCount > 0) {
-                AapsFloatingToolbarRow(modifier = Modifier.align(Alignment.BottomCenter)) {
-                    if (!isPlayMode) {
-                        // Toolbar pill (only in EDIT mode)
-                        AapsFloatingToolbar {
-                            // Add
-                            IconButton(onClick = { viewModel.addNewInsulin() }) {
-                                Icon(
-                                    imageVector = Icons.Default.Add,
-                                    contentDescription = stringResource(UiStrings.a11y_add_new_insulin)
-                                )
-                            }
-                            AapsFloatingToolbarDeleteButton(
-                                onClick = { showDeleteDialog = true },
-                                enabled = canDelete,
-                                contentDescription = stringResource(UiStrings.a11y_delete_current_insulin)
-                            )
-                        }
-                    }
-                    val currentIcfgConcentration = uiState.insulins.getOrNull(uiState.currentCardIndex)?.concentration ?: 0.0
-                    val activeConcentration = uiState.activeConcentration
-                    // Activate is a client→master command (prepareActivation relays via BatchExecutor) — hide it
-                    // when the master is unreachable, since it couldn't be delivered (editingEnabled == "can
-                    // reach the master"). On a master, editingEnabled is always true.
-                    // Show only when: a running insulin is known (activeConcentration != null — a null means
-                    // "unresolved/no active profile" and must never light the FAB), the selected insulin is not
-                    // already the active one (re-activating it is a no-op), and its concentration matches the
-                    // running concentration (changing concentration is a physical change, not settable here).
-                    if (editingEnabled && !isCurrentActive && activeConcentration != null && currentIcfgConcentration == activeConcentration)
-                    // Activate FAB
-                        AapsFab(
-                            onClick = {
-                                if (!hasUnsavedChanges) {
-                                    viewModel.prepareActivation()
-                                }
-                            }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.PlayArrow,
-                                contentDescription = stringResource(CoreUiStrings.activate_insulin)
-                            )
-                        }
                 }
             }
         }
+    }
+}
+
+/** autoISF build: what can be done with the chosen insulin. The one in use cannot be changed, so there it is a copy. */
+@Composable
+private fun InsulinActions(
+    name: String,
+    canEdit: Boolean,
+    isInUse: Boolean,
+    canActivate: Boolean,
+    canDelete: Boolean,
+    hasUnsavedChanges: Boolean,
+    onCopy: () -> Unit,
+    onDelete: () -> Unit,
+    onActivate: () -> Unit
+) {
+    // Nothing to offer: the insulin in use, seen by someone who may not change the list
+    if (!canEdit && !canActivate) return
+    PageActionBar {
+        if (canEdit && !isInUse)
+            PageSideAction(Icons.Default.Delete, stringResource(UiStrings.a11y_delete_current_insulin), onDelete, enabled = canDelete, removes = true)
+        if (canActivate) PageMainAction(
+            text = if (hasUnsavedChanges) stringResource(UiStrings.insulin_save_first) else stringResource(UiStrings.insulin_turn_on, name),
+            onClick = onActivate,
+            enabled = !hasUnsavedChanges
+        )
+        else PageMainAction(stringResource(UiStrings.insulin_make_copy), onCopy)
     }
 }
 

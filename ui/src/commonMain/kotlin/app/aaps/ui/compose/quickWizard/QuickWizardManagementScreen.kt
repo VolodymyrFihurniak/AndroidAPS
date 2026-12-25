@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Save
@@ -36,11 +37,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
@@ -48,16 +47,15 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsFab
-import app.aaps.core.ui.compose.AapsFloatingToolbar
-import app.aaps.core.ui.compose.AapsFloatingToolbarDeleteButton
-import app.aaps.core.ui.compose.AapsFloatingToolbarRow
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.ListGroup
 import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.MasterOfflineBanner
+import app.aaps.core.ui.compose.PageActionBar
+import app.aaps.core.ui.compose.PageMainAction
+import app.aaps.core.ui.compose.PageSideAction
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
@@ -464,57 +462,49 @@ fun QuickWizardManagementScreen(
                                         modifier = Modifier.fillMaxWidth()
                                     )
                                 }
-                                // Extra space for floating toolbar
-                                Spacer(modifier = Modifier.height(AapsSpacing.fabClearance))
-                            }
-                        }
-                    }
-
-                    // Floating Toolbar with FAB (M3 style) — both are absolutely positioned over the
-                    // cards, so they are hidden while sorting rather than left floating over the sort controls.
-                    if (showsEntry) AapsFloatingToolbarRow(modifier = Modifier.align(Alignment.BottomCenter)) {
-                        // Floating Toolbar — hidden in PLAY mode
-                        if (!isPlayMode) {
-                            AapsFloatingToolbar {
-                                // Clone button
-                                IconButton(
-                                    onClick = { viewModel.cloneCurrentEntry() },
-                                    enabled = uiState.entries.isNotEmpty()
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.ContentCopy,
-                                        contentDescription = stringResource(UiStrings.clone_label)
-                                    )
-                                }
-                                AapsFloatingToolbarDeleteButton(
-                                    onClick = { showDeleteDialog = true },
-                                    enabled = uiState.entries.isNotEmpty(),
-                                    contentDescription = stringResource(UiStrings.remove_label)
-                                )
-                            }
-                        }
-
-                        // FAB for Execute/Play. Hidden on a client whose master is unreachable — executing a
-                        // QuickWizard is a (remote) action that couldn't be delivered.
-                        if (editingEnabled && uiState.entries.isNotEmpty()) {
-                            // Name the entry this will run. The button acts on the row that is
-                            // chosen, which may be far from it on the screen, so "Execute" alone asked the user to deliver a
-                            // bolus without saying which one. Reads "Breakfast, Execute".
-                            val selectedName = uiState.entries.getOrNull(uiState.selectedIndex)?.buttonText() ?: ""
-                            AapsFab(
-                                onClick = { onExecuteClick(uiState.selectedGuid) },
-                                modifier = Modifier.semantics { contentDescription = selectedName }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.PlayArrow,
-                                    contentDescription = stringResource(UiStrings.execute_label)
-                                )
+                                Spacer(modifier = Modifier.height(AapsSpacing.large))
                             }
                         }
                     }
                 }
+                if (showsEntry && uiState.entries.isNotEmpty() && (editingEnabled || !isPlayMode)) QuickBolusActions(
+                    name = uiState.entries.getOrNull(uiState.selectedIndex)?.buttonText() ?: "",
+                    canEdit = !isPlayMode,
+                    // Running it is an action of the master, which a client that cannot reach it does not offer
+                    canRun = editingEnabled,
+                    hasUnsavedChanges = !isPlayMode && uiState.hasUnsavedChanges,
+                    onCopy = { viewModel.cloneCurrentEntry() },
+                    onDelete = { showDeleteDialog = true },
+                    onSave = {
+                        focusManager.clearFocus()
+                        viewModel.saveCurrentEntry()
+                    },
+                    onRun = { onExecuteClick(uiState.selectedGuid) }
+                )
             }
         }
+    }
+}
+
+/** autoISF build: what can be done with the opened quick bolus. It names the one it runs. Changes are saved before it can run. */
+@Composable
+private fun QuickBolusActions(
+    name: String,
+    canEdit: Boolean,
+    canRun: Boolean,
+    hasUnsavedChanges: Boolean,
+    onCopy: () -> Unit,
+    onDelete: () -> Unit,
+    onSave: () -> Unit,
+    onRun: () -> Unit
+) {
+    PageActionBar(inScaffold = false) {
+        if (canEdit) {
+            PageSideAction(Icons.Filled.Delete, stringResource(UiStrings.remove_label), onDelete, removes = true)
+            PageSideAction(Icons.Filled.ContentCopy, stringResource(UiStrings.clone_label), onCopy)
+        }
+        if (hasUnsavedChanges) PageMainAction(stringResource(CoreUiStrings.save), onSave)
+        else if (canRun) PageMainAction(name.ifEmpty { stringResource(UiStrings.execute_label) }, onRun, icon = Icons.Filled.PlayArrow, iconDescription = stringResource(UiStrings.execute_label))
     }
 }
 

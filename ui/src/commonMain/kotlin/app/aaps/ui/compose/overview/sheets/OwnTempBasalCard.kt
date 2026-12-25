@@ -73,8 +73,6 @@ private const val DEFAULT_MINUTES_INDEX = 1
 /** Longest text of the field */
 private const val MAX_TYPED_LENGTH = 7
 
-/** The fill behind the advice when it warns */
-
 /** The weaker lines of the advice */
 private const val SECONDARY_ALPHA = 0.8f
 
@@ -110,8 +108,9 @@ internal fun OwnTempBasalCard(state: BasalSheetState, commandsAllowed: Boolean, 
 
     SheetCard {
         SheetTitle(stringResource(UiStrings.sheet_basal_own), if (state.loopMayChange) stringResource(UiStrings.sheet_basal_own_sub) else "")
-        // autoISF build (Ф6 of the UI review): three steps in the order they depend on each other. The time comes
-        // first, because the advice is worked out for it, then the value, then the advice for that time.
+        // autoISF build: the advice is on top, where it is looked for. It names the time it is worked out for, so it changes
+        // with the time picked under it.
+        if (facts != null) AdviceBox(advice, facts, minutes, commandsAllowed) { put(textOf(advice.percent, asRate)) }
         SheetCaption(stringResource(UiStrings.own_step_duration))
         SheetChips(TBR_MINUTES.map { durationText(it) }, minutesIndex, commandsAllowed) { minutesIndex = it }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -146,10 +145,6 @@ internal fun OwnTempBasalCard(state: BasalSheetState, commandsAllowed: Boolean, 
             OutlinedButton(onClick = { put(textOf(tbrStep(currentPercent(), 1, profileRate, limits), asRate)) }, enabled = commandsAllowed) { Text("+") }
         }
         InputHelp(input, asRate, hours, minutes, profileRate, limits, facts, advice)
-        if (facts != null) {
-            SheetCaption(stringResource(UiStrings.own_step_advice))
-            AdviceBox(advice, facts, minutes, commandsAllowed) { put(textOf(advice.percent, asRate)) }
-        }
         Button(onClick = { ok?.let { onStart(it.percent, minutes) } }, enabled = commandsAllowed && ok != null, modifier = Modifier.fillMaxWidth()) {
             Text(
                 when {

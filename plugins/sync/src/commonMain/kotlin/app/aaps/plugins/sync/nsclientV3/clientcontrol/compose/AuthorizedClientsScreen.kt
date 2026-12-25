@@ -28,7 +28,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -60,6 +59,8 @@ import app.aaps.core.nssdk.localmodel.clientcontrol.ClientState
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
+import app.aaps.core.ui.compose.PageActionBar
+import app.aaps.core.ui.compose.PageMainAction
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.stringResource
@@ -159,12 +160,8 @@ fun AuthorizedClientsScreen(
                 actions = { ClientRolesInfoButton() }
             )
         },
-        floatingActionButton = {
-            if (featureEnabled) {
-                FloatingActionButton(onClick = viewModel::requestAdd) {
-                    Icon(Icons.Default.Add, contentDescription = stringResource(SyncStrings.authorized_clients_add))
-                }
-            }
+        bottomBar = {
+            if (featureEnabled) PageActionBar { PageMainAction(stringResource(SyncStrings.authorized_clients_add), viewModel::requestAdd, icon = Icons.Default.Add) }
         }
     ) { paddingValues ->
         Column(
@@ -185,7 +182,7 @@ fun AuthorizedClientsScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     state = listState,
-                    contentPadding = PaddingValues(start = AapsSpacing.medium, top = AapsSpacing.medium, end = AapsSpacing.medium, bottom = AapsSpacing.fabClearance),
+                    contentPadding = PaddingValues(start = AapsSpacing.medium, top = AapsSpacing.medium, end = AapsSpacing.medium, bottom = AapsSpacing.large),
                     verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
                 ) {
                     items(clients, key = { it.clientId }) { client ->

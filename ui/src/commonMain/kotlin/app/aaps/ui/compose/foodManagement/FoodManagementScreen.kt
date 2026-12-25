@@ -29,7 +29,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -110,13 +109,13 @@ fun FoodManagementScreen(
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(CoreUiStrings.back))
                     }
+                },
+                actions = {
+                    IconButton(onClick = { viewModel.openEditor() }) {
+                        Icon(Icons.Filled.Add, contentDescription = stringResource(CoreUiStrings.add))
+                    }
                 }
             )
-        },
-        floatingActionButton = {
-            FloatingActionButton(onClick = { viewModel.openEditor() }) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(CoreUiStrings.add))
-            }
         }
     ) { padding ->
         Column(
@@ -182,7 +181,7 @@ fun FoodManagementScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = AapsSpacing.fabClearance),
+                    contentPadding = PaddingValues(bottom = AapsSpacing.large),
                     verticalArrangement = Arrangement.spacedBy(AapsSpacing.small)
                 ) {
                     items(filteredFoods, key = { it.id }) { food ->
