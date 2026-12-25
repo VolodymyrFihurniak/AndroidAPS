@@ -110,6 +110,20 @@ data class LinearModel(val theta: List<Double>) {
         )
     }
 
+    /**
+     * [delta] with the insulin never weaker than the profile says: the personal multiplier is floored at 1.0, the rest
+     * of the curve stays as it is. The dose advice needs it, because a learned ISF below the profile makes the curve
+     * end too high and would ask for more insulin than the profile would.
+     */
+    fun deltaAtLeastProfileIsf(grid: HistoryGrid, effects: Effects, i: Int, h: Int): Double {
+        val parts = parts(grid, effects, i, h)
+        // parts.insulin is x[INSULIN] (minus profile ISF times the insulin that acts) times the multiplier, which is
+        // at least MIN_ISF_MULTIPLIER, so dividing by it gives the same part at the profile ISF
+        val multiplier = isfMultiplier(grid.dayAngle[i])
+        val atProfile = if (multiplier < 1.0) parts.insulin / multiplier else parts.insulin
+        return parts.sum - parts.insulin + atProfile
+    }
+
     /** The personal ISF is the profile ISF times this, at the time of day [angle]. Kept in 0.5..2.0. */
     fun isfMultiplier(angle: Double): Double = rawIsfMultiplier(angle).coerceIn(MIN_ISF_MULTIPLIER, MAX_ISF_MULTIPLIER)
 

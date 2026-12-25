@@ -20,7 +20,8 @@ class ModelAdviceTest {
         isf: Double = 50.0,
         profileIsf: Double = 50.0,
         delta: Double? = 0.0,
-        expected: List<Double> = emptyList()
+        expected: List<Double> = emptyList(),
+        eventualAtProfileIsf: Double = eventual
     ) = LearnedForecast(
         timestamp = timestamp, bgMgdl = 120.0,
         points = points.mapIndexed { k, v -> LearnedPoint(timestamp + (k + 1) * 5 * minute, v) },
@@ -28,7 +29,8 @@ class ModelAdviceTest {
         eventualMgdl = eventual, isfMgdl = isf, ic = 12.0, targetMgdl = 100.0, ready = ready, modelTrainedAt = now,
         profileIsfMgdl = profileIsf, deltaMgdl = delta,
         expectedPoints = expected.mapIndexed { k, v -> LearnedPoint(timestamp + (k + 1) * 5 * minute, v) },
-        expectedTypicalErrorMgdl = expected.map { 8.0 }, expectedReady = expected.isNotEmpty()
+        expectedTypicalErrorMgdl = expected.map { 8.0 }, expectedReady = expected.isNotEmpty(),
+        eventualAtProfileIsfMgdl = eventualAtProfileIsf
     )
 
     private fun advice(forecast: LearnedForecast?, bg: Double? = 120.0, closedLoopSmb: Boolean = false) =
@@ -104,6 +106,24 @@ class ModelAdviceTest {
         val advice = advice(forecast(eventual = 200.0, isf = 20.0, profileIsf = 50.0))
         assertEquals(ModelAdviceKind.MISSING, advice.kind)
         assertEquals(2.0, advice.units, 1e-9)
+    }
+
+    /**
+     * A learned ISF below the profile also makes the curve end too high, which the floor on the ISF alone does not
+     * cover: on a phone that enters no carbs the advice came out several units too big that way.
+     */
+    @Test
+    fun `an eventual BG that the weak learned ISF made too high is not used`() {
+        val advice = advice(forecast(eventual = 300.0, isf = 25.0, profileIsf = 50.0, eventualAtProfileIsf = 150.0))
+        assertEquals(ModelAdviceKind.MISSING, advice.kind)
+        assertEquals(1.0, advice.units, 1e-9)
+    }
+
+    @Test
+    fun `the eventual BG at the profile ISF never makes the dose bigger`() {
+        val advice = advice(forecast(eventual = 150.0, isf = 100.0, profileIsf = 50.0, eventualAtProfileIsf = 300.0))
+        assertEquals(ModelAdviceKind.MISSING, advice.kind)
+        assertEquals(0.5, advice.units, 1e-9)
     }
 
     @Test

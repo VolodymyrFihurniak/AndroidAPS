@@ -12,12 +12,16 @@ a bigger change.
   the loop never waits for it. Keep it that way; a change that would cross this line needs the
   owner's explicit OK.
 - A dose advice never asks for more than the profile would: the ISF used is never below the
-  profile ISF, the amount is rounded towards 0 to the pump step, and the guards (BG low now, no
-  fresh forecast, not ready, a low on either curve in 2 h, BG falling) come first.
+  profile ISF, the eventual BG is the lower of the curve's own end point and the one with the
+  insulin counted at the profile ISF (`LinearModel.deltaAtLeastProfileIsf`; the ISF floor alone
+  leaves the end point too high), the amount is rounded towards 0 to the pump step, and the guards
+  (BG low now, no fresh forecast, not ready, a low on either curve in 2 h, BG falling) come first.
 - The expected (GRU) curve gives no dose. Only the "no more insulin" curve does.
 - A curve is *ready* only after a fair comparison with AutoISF on the same moments of the kept-back
   test days, and it must not see fewer lows coming than AutoISF there (from 20 lows on). A dose
-  needs the live check too. Do not loosen these to make a curve look ready.
+  needs the live check too: `LearnedPredictionPlugin` gives the forecast `ready` only when the
+  model's own flag **and** the live check agree, so neither check may be dropped. Do not loosen
+  these to make a curve look ready.
 - The test days only measure. Early stopping uses the validation days before them; 2 hours at each
   edge are left out; the measured GRU never starts from a model that saw the validation or test
   days. A change that lets the test days choose anything (an epoch, a setting) makes the ready flag

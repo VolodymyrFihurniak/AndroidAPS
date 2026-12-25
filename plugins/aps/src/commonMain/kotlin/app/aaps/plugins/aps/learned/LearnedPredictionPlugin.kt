@@ -237,14 +237,16 @@ class LearnedPredictionPlugin(
             if (now - newest > Forecaster.MAX_BG_AGE_MS) return null
             val grid = Forecaster.liveGrid(input, newest, TimeZone.currentSystemDefault())
             val index = Forecaster.liveIndex(grid, newest, now) ?: return null
-            // A curve may give a dose only once the live check found it better than AutoISF
+            // A curve may give a dose only when both checks passed: the kept-back test days of the model (it beat
+            // AutoISF there, on enough moments, and saw as many lows coming) and the live check of the plugin's own
+            // forecasts. The model keeps the first in its own ready flags.
             val live = _liveScore.value
             Effects(grid).atLive(index).let { effects ->
                 liveIob = effects.iob(index)
                 liveInsulinNext30 = effects.insulinActing(index, 6)
             }
             Forecaster.forecast(current, grid, index)
-                ?.let { it.copy(ready = live?.linearReady == true, expectedReady = it.expectedPoints.isNotEmpty() && live?.gruReady == true) }
+                ?.let { it.copy(ready = it.ready && live?.linearReady == true, expectedReady = it.expectedReady && live?.gruReady == true) }
                 ?.also { logPrediction(it) }
         } catch (e: CancellationException) {
             throw e
@@ -359,10 +361,11 @@ class LearnedPredictionPlugin(
     private fun updateStatus(training: Boolean = trainingJob?.isActive == true) {
         val current = model
         _status.value = when {
-            training                            -> LearnedStatus(LearnedState.TRAINING, _status.value.progress, current)
-            current == null                     -> LearnedStatus(LearnedState.NO_MODEL)
-            _liveScore.value?.linearReady == true -> LearnedStatus(LearnedState.READY, model = current)
-            else                                -> LearnedStatus(LearnedState.NOT_READY, model = current)
+            training        -> LearnedStatus(LearnedState.TRAINING, _status.value.progress, current)
+            current == null -> LearnedStatus(LearnedState.NO_MODEL)
+            // Ready means "may give a dose": the test days of the model and the live check, as in the forecast
+            current.ready && _liveScore.value?.linearReady == true -> LearnedStatus(LearnedState.READY, model = current)
+            else            -> LearnedStatus(LearnedState.NOT_READY, model = current)
         }
     }
 

@@ -125,6 +125,27 @@ class ForecasterTest {
         assertEquals((ErrorBands.of(grid, i) + 1).toDouble(), forecast.typicalErrorMgdl.first())
     }
 
+    /**
+     * Safety: the dose advice takes the lower of the two eventual BGs. With a learned ISF below the profile the curve
+     * and the insulin still on board both look weak, so that second value must be lower, not equal.
+     */
+    @Test
+    fun `a learned ISF below the profile gives a lower eventual BG at the profile ISF`() {
+        // Half an hour after the midday meal bolus, so there is insulin on board
+        val now = history.start + 37 * hour + 6 * STEP_MS
+        val grid = liveGrid(now)
+        val i = grid.indexOf(now)
+        val weak = LinearFeatures.PRIOR.copyOf().also { it[LinearFeatures.INSULIN] = 0.5 }
+        val forecast = assertNotNull(Forecaster.forecast(model(weak), grid, i))
+        assertTrue(
+            forecast.eventualAtProfileIsfMgdl < forecast.eventualMgdl - 1.0,
+            "${forecast.eventualAtProfileIsfMgdl} is not below ${forecast.eventualMgdl}"
+        )
+        // With the profile ISF itself the two are the same
+        val same = assertNotNull(Forecaster.forecast(model(), grid, i))
+        assertEquals(same.eventualMgdl, same.eventualAtProfileIsfMgdl, 1e-6)
+    }
+
     @Test
     fun `the parts at 60 minutes add up to the curve`() {
         val now = history.start + 30 * hour

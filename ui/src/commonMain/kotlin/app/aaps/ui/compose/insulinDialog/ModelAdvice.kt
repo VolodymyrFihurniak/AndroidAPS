@@ -70,7 +70,10 @@ fun modelAdviceOf(forecast: LearnedForecast?, bgMgdl: Double?, lowMgdl: Double, 
     // would ask for much more insulin. A dose is never bigger than with the profile ISF: the larger ISF wins.
     val isf = maxOf(forecast.isfMgdl, forecast.profileIsfMgdl)
     if (isf <= 0.0) return ModelAdvice(ModelAdviceKind.NO_DATA)
-    val need = towardsZero((forecast.eventualMgdl - forecast.targetMgdl) / isf, bolusStep)
+    // The learned ISF also shapes where the curve ends, so the floor on the ISF alone does not cap the dose: with a
+    // learned ISF below the profile the curve ends too high. The lower of the two eventual BGs wins.
+    val eventual = minOf(forecast.eventualMgdl, forecast.eventualAtProfileIsfMgdl)
+    val need = towardsZero((eventual - forecast.targetMgdl) / isf, bolusStep)
     val falling = (forecast.deltaMgdl ?: 0.0) < MODEL_FALLING_DELTA_MGDL
     return when {
         need >= bolusStep && falling -> ModelAdvice(ModelAdviceKind.FALLING, forecast = forecast)

@@ -315,9 +315,10 @@ delivery**: the loop, SMB, temp basals and all limits work as before, and the lo
   the plugin keeps its own copy of the AutoISF predictions of the last 15 days (at 30, 60 and 120
   minutes, one every 5 minutes); the log shows for each test day which part of it had a run.
 * **Live check.** The plugin also keeps its own forecasts of the last 8 days and checks them every
-  hour against the real BG, next to AutoISF and "BG stays the same" on the same moments. A model may
+  hour against the real BG, next to AutoISF and "BG stays the same" on the same moments. A curve may
   give a dose only when it is better than AutoISF at 60 minutes in this live check, on at least 3
-  days of moments with an AutoISF prediction. The screen shows the table of the last 7 days.
+  days of moments with an AutoISF prediction, **and** it is *ready* on the kept-back test days as
+  well: both checks, never one of them. The screen shows the table of the last 7 days.
 * **When it learns.** When it is switched on without a model, then once a day while the phone is
   charging (after two days also without a charger), or on *Train now*. The final GRU starts from
   the one of the last model when it has the same size, so one more day of data needs few epochs.
@@ -344,7 +345,9 @@ delivery**: the loop, SMB, temp basals and all limits work as before, and the lo
   the same guards first (BG low now, no fresh forecast, not ready, a low in the next 2 hours on either
   curve, BG falling), then the units missing or too much (with the grams that would cover them), from
   the eventual BG of the "no more insulin" curve, the target and the ISF (never below the profile
-  ISF), rounded towards 0 to the pump step; in closed loop with SMB it notes that the loop may give
+  ISF), rounded towards 0 to the pump step. A learned ISF below the profile also lifts the eventual
+  BG itself, so the advice takes the lower of two end points: the one of the curve, and the one with
+  the insulin counted at the profile ISF. In closed loop with SMB it notes that the loop may give
   part of it. The expected curve gives no dose: it already holds what the loop gives next. Under it
   BG in 30, 60 and 120 minutes on both curves, the eventual BG, the personal ISF, the typical error
   and when the model learned. There is no button: a dose is typed by hand.
