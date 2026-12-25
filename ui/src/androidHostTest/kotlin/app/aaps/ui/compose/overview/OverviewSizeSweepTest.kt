@@ -18,9 +18,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -34,6 +32,7 @@ import app.aaps.core.interfaces.utils.TimeDiff
 import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.StringNonKey
 import app.aaps.core.keys.UnitDoubleKey
+import app.aaps.core.ui.R as CoreUiR
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
@@ -63,7 +62,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import app.aaps.core.ui.R as CoreUiR
 
 /**
  * The overview at every window size from a small phone to a big tablet, in every shape from very wide
@@ -77,7 +75,7 @@ import app.aaps.core.ui.R as CoreUiR
  *  - no text is taller than the place it has (the second line of a chip cut in half),
  *  - no line is wider than its place (a one line text cut at the side).
  *
- * The status rows have the widest age on purpose, "8d23h", and a cannula usage beside it.
+ * The devices have the widest age on purpose, "8d23h".
  *
  * The window is a fake: [LocalConfiguration] says the size and the orientation, which is what the
  * layout and the text scale read on Android, and the content is given exactly that size. The real
@@ -110,19 +108,12 @@ class OverviewSizeSweepTest {
 
     @Test
     fun `nothing is cut or broken at any window size`() {
-        assertNoProblems(sweep(expandStatus = false))
+        assertNoProblems(sweep())
     }
 
+    /** A long model name was cut in the title. The title is one word, the sheet of the pump names the model. */
     @Test
-    fun `the expanded status rows fit at any window size`() {
-        // The stacked layout starts with the status card collapsed, the wide ones expanded. This opens
-        // it everywhere, so the rows are checked at phone widths too.
-        assertNoProblems(sweep(expandStatus = true))
-    }
-
-    /** A long model name was cut in the title of the tile. The title is one word, the sheet of the tile names the model. */
-    @Test
-    fun `the pump tile is titled Pump`() {
+    fun `the pump in the row of devices is called pump`() {
         val status = viewModels.awaitStatusItems()
         compose.setContent {
             AtWindowSize(Window(widthDp = 400, heightDp = 800, fontScale = 1f)) {
@@ -132,14 +123,14 @@ class OverviewSizeSweepTest {
         compose.waitForIdle()
 
         val context = RuntimeEnvironment.getApplication()
-        compose.onNodeWithText(context.getString(CoreUiR.string.pump), useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(context.getString(app.aaps.ui.R.string.device_pump), useUnmergedTree = true).assertExists()
     }
 
     private fun assertNoProblems(problems: List<String>) {
         if (problems.isNotEmpty()) throw AssertionError("${problems.size} problems:\n" + problems.joinToString("\n"))
     }
 
-    private fun sweep(expandStatus: Boolean): List<String> {
+    private fun sweep(): List<String> {
         val status = viewModels.awaitStatusItems()
         runBlocking { withTimeout(5_000) { status.uiState.first { it.cannulaStatus?.level != null } } }
         var window by mutableStateOf(Window(widthDp = 400, heightDp = 800, fontScale = 1f))
@@ -148,7 +139,6 @@ class OverviewSizeSweepTest {
                 screen.Content { Overview(status = status) }
             }
         }
-        val expandLabel = RuntimeEnvironment.getApplication().getString(CoreUiR.string.expand)
         val problems = mutableListOf<String>()
         for (fontScale in FONT_SCALES) {
             for (width in WIDTHS) {
@@ -156,12 +146,6 @@ class OverviewSizeSweepTest {
                     val height = (width * shape).roundToInt().coerceIn(MIN_SIDE, MAX_SIDE)
                     window = Window(width, height, fontScale)
                     compose.waitForIdle()
-                    if (expandStatus) {
-                        compose.onAllNodesWithContentDescription(expandLabel).fetchSemanticsNodes().forEach { _ ->
-                            compose.onAllNodesWithContentDescription(expandLabel)[0].performClick()
-                            compose.waitForIdle()
-                        }
-                    }
                     problems += textProblems("$width x $height dp, font $fontScale")
                 }
             }
