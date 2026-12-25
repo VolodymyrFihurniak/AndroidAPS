@@ -1,71 +1,62 @@
 package app.aaps.plugins.automation.compose
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsFab
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.ListGroup
+import app.aaps.core.ui.compose.ListHeading
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.core.ui.compose.MasterOfflineBanner
-import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.icons.IcAutomation
 import app.aaps.core.ui.compose.navigation.color
-import app.aaps.core.ui.compose.reorderActions
 import app.aaps.core.ui.compose.rowAction
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.plugins.automation.AutomationStrings
-import sh.calvin.reorderable.ReorderableItem
-import sh.calvin.reorderable.rememberReorderableLazyListState
 
-// Standard Material disabled opacity, applied to the whole row when editing is disabled.
-private const val DISABLED_ROW_ALPHA = 0.38f
-
+/**
+ * autoISF build: the rules, each read out as a sentence, "If ..., then ...". What is on stands first, what is off under
+ * its own heading. A press opens the rule, the switch turns it on or off, and the order is changed in a mode of its own.
+ */
 @Composable
 fun AutomationScreen(
     state: AutomationUiState,
     onToggleEnabled: (position: Int, checked: Boolean) -> Unit,
     onEditEvent: (position: Int) -> Unit,
-    onDeleteEvent: (position: Int) -> Unit,
     onMove: (from: Int, to: Int) -> Unit,
     onMoveFinished: () -> Unit,
     onAddClick: () -> Unit,
@@ -74,6 +65,7 @@ fun AutomationScreen(
     // non-interactive and the add FAB is hidden — edits couldn't sync to the master right now.
     editingEnabled: Boolean = true
 ) {
+    var ordering by rememberSaveable { mutableStateOf(false) }
     Surface(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
@@ -81,26 +73,33 @@ fun AutomationScreen(
         Box(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
                 MasterOfflineBanner(editingEnabled = editingEnabled)
-                if (state.events.isEmpty()) {
-                    EmptyState(modifier = Modifier.weight(1f))
-                } else {
-                    EventsList(
-                        state = state,
-                        onToggleEnabled = onToggleEnabled,
-                        onEditEvent = onEditEvent,
-                        onDeleteEvent = onDeleteEvent,
-                        onMove = onMove,
-                        onMoveFinished = onMoveFinished,
-                        editingEnabled = editingEnabled,
-                        modifier = Modifier.weight(1f)
-                    )
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(top = AapsSpacing.medium, bottom = FAB_ROOM)
+                ) {
+                    when {
+                        state.events.isEmpty()       -> EmptyState(onAddClick.takeIf { editingEnabled })
+                        ordering && editingEnabled -> RulesInOrder(state.events, onMove) { ordering = false; onMoveFinished() }
+                        else                         -> {
+                            val (on, off) = state.events.partition { it.isEnabled }
+                            Rules(on, editingEnabled, onToggleEnabled, onEditEvent)
+                            if (off.isNotEmpty()) {
+                                ListHeading(stringResource(AutomationStrings.rules_off))
+                                Rules(off, editingEnabled, onToggleEnabled, onEditEvent)
+                            }
+                            if (editingEnabled && state.events.count { !it.readOnly } > 1)
+                                TextButton(onClick = { ordering = true }, modifier = Modifier.padding(horizontal = AapsSpacing.medium)) {
+                                    Text(stringResource(AutomationStrings.rules_order))
+                                }
+                        }
+                    }
+                    if (state.events.isNotEmpty() && !ordering) RulesJournal(state.log)
                 }
-                LogPanel(
-                    log = state.log,
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
-            if (editingEnabled) {
+            if (editingEnabled && !ordering && state.events.isNotEmpty()) {
                 AapsFab(
                     onClick = onAddClick,
                     modifier = Modifier
@@ -118,229 +117,114 @@ fun AutomationScreen(
 }
 
 @Composable
-private fun EmptyState(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(AapsSpacing.xxLarge),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = stringResource(AutomationStrings.automation),
-            style = MaterialTheme.typography.headlineSmall,
-            textAlign = TextAlign.Center
-        )
-        // `horizontalAlignment` above centres each Text as a block, which is not the same as centring
-        // the text inside it. This one wraps on a phone, and every line after the first then sat
-        // against the left edge of the block, under a centred heading.
+private fun EmptyState(onAdd: (() -> Unit)?) {
+    Column(modifier = Modifier.padding(horizontal = AapsSpacing.large), verticalArrangement = Arrangement.spacedBy(AapsSpacing.large)) {
         Text(
             text = stringResource(AutomationStrings.automation_empty_desc),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = AapsSpacing.medium)
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (onAdd != null) Button(onClick = onAdd, modifier = Modifier.fillMaxWidth()) { Text(stringResource(AutomationStrings.rule_first)) }
     }
 }
 
 @Composable
-private fun EventsList(
-    state: AutomationUiState,
+private fun Rules(
+    events: List<AutomationEventUi>,
+    editingEnabled: Boolean,
     onToggleEnabled: (Int, Boolean) -> Unit,
-    onEditEvent: (Int) -> Unit,
-    onDeleteEvent: (Int) -> Unit,
-    onMove: (Int, Int) -> Unit,
-    onMoveFinished: () -> Unit,
-    editingEnabled: Boolean,
-    modifier: Modifier = Modifier
+    onEditEvent: (Int) -> Unit
 ) {
-    val lazyListState = rememberLazyListState()
-    val reorderState = rememberReorderableLazyListState(lazyListState) { from, to ->
-        onMove(from.index, to.index)
-    }
-
-    LazyColumn(
-        state = lazyListState,
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(AapsSpacing.medium),
-        verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
-    ) {
-        itemsIndexed(
-            items = state.events,
-            key = { _, e -> e.key }
-        ) { index, event ->
-            // Dragging is the only way to reorder; a screen reader gets Move up / Move down, which
-            // move like a drag and then save like the end of one.
-            val moveActions = reorderActions(index, state.events.lastIndex) { from, to ->
-                onMove(from, to)
-                onMoveFinished()
-            }
-            ReorderableItem(
-                state = reorderState,
-                key = event.key
-            ) { isDragging ->
-                val elevation = if (isDragging) AapsSpacing.medium else AapsSpacing.extraSmall
-                AutomationEventCard(
-                    event = event,
-                    elevation = elevation,
-                    editingEnabled = editingEnabled,
-                    dragModifier = if (editingEnabled && !event.readOnly)
-                        Modifier
-                            .draggableHandle(onDragStopped = { onMoveFinished() })
-                            .semantics { customActions = moveActions }
-                    else Modifier,
-                    onToggleEnabled = { checked -> onToggleEnabled(event.position, checked) },
-                    onEdit = { onEditEvent(event.position) },
-                    onDelete = { onDeleteEvent(event.position) }
-                )
-            }
+    ListGroup {
+        for (event in events) key(event.key) {
+            ListRow(
+                title = event.title,
+                text = event.words,
+                enabled = editingEnabled,
+                trailing = {
+                    // A rule of the system is not the user's to change
+                    if (event.readOnly) Icon(
+                        imageVector = Icons.Default.Lock,
+                        contentDescription = stringResource(AutomationStrings.system_automation),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    // The title is a separate Text, so a screen reader heard only "switch, on"
+                    else Switch(
+                        checked = event.isEnabled,
+                        onCheckedChange = { onToggleEnabled(event.position, it) },
+                        enabled = editingEnabled,
+                        modifier = Modifier.semantics { contentDescription = event.title }
+                    )
+                },
+                below = if (event.actionsValid) null else {
+                    {
+                        Text(
+                            text = stringResource(AutomationStrings.rule_action_gone),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                },
+                onClick = { onEditEvent(event.position) }
+            )
         }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+/** All rules in the order in which they are checked, each with a button up and a button down. */
 @Composable
-private fun AutomationEventCard(
-    event: AutomationEventUi,
-    elevation: Dp,
-    editingEnabled: Boolean,
-    dragModifier: Modifier,
-    onToggleEnabled: (Boolean) -> Unit,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit
-) {
-    // Invalid actions are signalled by error-tinting the title — matching the Scenes screen's
-    // isInvalid treatment instead of a card border.
-    val nameColor = if (!event.actionsValid) MaterialTheme.colorScheme.error
-    else MaterialTheme.colorScheme.onSurface
-
-    ElevatedCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(if (editingEnabled) Modifier else Modifier.alpha(DISABLED_ROW_ALPHA)),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = elevation)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(AapsSpacing.large),
-            horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // editingEnabled is folded into every control's `enabled` so the greyed row is both
-            // non-interactive AND accessibility-correct: a disabled control is skipped by TalkBack's
-            // activation but still readable. (A pointer-consuming overlay blocked touch only and leaked
-            // activation via accessibility services.) The drag handle is also disabled via dragModifier.
-            Checkbox(
-                checked = event.isEnabled,
-                onCheckedChange = onToggleEnabled,
-                enabled = !event.readOnly && editingEnabled,
-                // The title is a separate Text, so a screen reader heard only "checkbox, checked".
-                modifier = Modifier.semantics { contentDescription = event.title }
-            )
-            Column(modifier = Modifier.weight(1f)) {
-                WordsText(
-                    text = event.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = nameColor
-                )
-                IconRow(event = event)
-            }
-            IconButton(onClick = onEdit, enabled = editingEnabled) {
-                // Repeated on every rule, so each names its rule.
-                Icon(Icons.Default.Edit, contentDescription = rowAction(AutomationStrings.automation_edit_rule, event.title))
-            }
-            if (event.readOnly) {
-                Icon(
-                    imageVector = Icons.Default.Lock,
-                    contentDescription = stringResource(AutomationStrings.system_automation),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            } else {
-                IconButton(onClick = onDelete, enabled = editingEnabled) {
-                    Icon(Icons.Default.Delete, contentDescription = rowAction(CoreUiStrings.delete, event.title))
-                }
-            }
-            IconButton(
-                onClick = {},
-                modifier = dragModifier,
-                enabled = !event.readOnly && editingEnabled
-            ) {
-                Icon(
-                    Icons.Default.DragHandle,
-                    contentDescription = stringResource(CoreUiStrings.reorder)
+private fun RulesInOrder(events: List<AutomationEventUi>, onMove: (Int, Int) -> Unit, onDone: () -> Unit) {
+    ListHeading(stringResource(AutomationStrings.rules_order_hint))
+    ListGroup {
+        events.forEachIndexed { index, event ->
+            key(event.key) {
+                ListRow(
+                    title = event.title,
+                    trailing = {
+                        Row {
+                            IconButton(onClick = { onMove(index, index - 1) }, enabled = !event.readOnly && index > 0) {
+                                Icon(Icons.Default.KeyboardArrowUp, contentDescription = rowAction(AutomationStrings.rule_up, event.title))
+                            }
+                            IconButton(onClick = { onMove(index, index + 1) }, enabled = !event.readOnly && index < events.lastIndex) {
+                                Icon(Icons.Default.KeyboardArrowDown, contentDescription = rowAction(AutomationStrings.rule_down, event.title))
+                            }
+                        }
+                    }
                 )
             }
         }
     }
+    Button(onClick = onDone, modifier = Modifier.fillMaxWidth().padding(horizontal = AapsSpacing.large)) {
+        Text(stringResource(AutomationStrings.rules_order_done))
+    }
 }
 
+/** The newest entry of the journal in one row. A press shows all of them. */
 @Composable
-private fun IconRow(event: AutomationEventUi) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = AapsSpacing.extraSmall)
-    ) {
-        event.triggerIcons.forEach { ai ->
-            val tint = ai.elementType.color()
-            Icon(
-                imageVector = ai.icon,
-                contentDescription = null,
-                modifier = Modifier
-                    .size(22.dp)
-                    .padding(end = AapsSpacing.small),
-                tint = tint
-            )
-        }
-        Icon(
-            Icons.AutoMirrored.Filled.ArrowForward,
-            contentDescription = null,
-            modifier = Modifier
-                .size(22.dp)
-                .padding(horizontal = AapsSpacing.small),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+private fun RulesJournal(log: AnnotatedString) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val entries = log.text.trim()
+    ListGroup {
+        ListRow(
+            title = stringResource(AutomationStrings.rules_last_run),
+            text = if (entries.isEmpty()) stringResource(AutomationStrings.rules_no_run) else entries.lineSequence().first().takeIf { !open },
+            icon = Icons.Default.History,
+            trailing = if (entries.isEmpty()) null else {
+                { Icon(if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+            },
+            below = if (!open) null else {
+                { Text(text = log, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            },
+            onClick = if (entries.isEmpty()) null else {
+                { open = !open }
+            }
         )
-        event.actionIcons.forEach { ai ->
-            val tint = ai.elementType.color()
-            Icon(
-                imageVector = ai.icon,
-                contentDescription = null,
-                modifier = Modifier
-                    .size(22.dp)
-                    .padding(end = AapsSpacing.small),
-                tint = tint
-            )
-        }
     }
 }
 
-@Composable
-private fun LogPanel(log: AnnotatedString, modifier: Modifier = Modifier) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = modifier
-    ) {
-        Column {
-            HorizontalDivider()
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 100.dp, max = 140.dp)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
-            ) {
-                Text(
-                    text = log,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
+/** Room under the list, so the last row can be scrolled clear of the + button */
+private val FAB_ROOM = 96.dp
 
 // ---------- Previews ----------
 
@@ -351,6 +235,7 @@ private fun sampleState() =
                 key = 0,
                 position = 0,
                 title = "Morning wakeup TT",
+                words = "If time is between 06:00 and 08:00, then start temp target: 5.0 mmol/L",
                 isEnabled = true,
                 readOnly = false,
                 userAction = false,
@@ -395,7 +280,6 @@ private fun PreviewAutomationScreen() {
             state = sampleState(),
             onToggleEnabled = { _, _ -> },
             onEditEvent = {},
-            onDeleteEvent = {},
             onMove = { _, _ -> },
             onMoveFinished = {},
             onAddClick = {}
@@ -411,7 +295,6 @@ private fun PreviewAutomationScreenEmpty() {
             state = AutomationUiState(),
             onToggleEnabled = { _, _ -> },
             onEditEvent = {},
-            onDeleteEvent = {},
             onMove = { _, _ -> },
             onMoveFinished = {},
             onAddClick = {}

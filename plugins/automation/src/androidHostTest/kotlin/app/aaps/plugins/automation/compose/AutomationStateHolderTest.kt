@@ -44,7 +44,7 @@ class AutomationStateHolderTest : TestBase() {
     /** An action editor changes a field in place. The action's card used to keep its old title and icon. */
     @Test
     fun changingAnActionInItsEditorUpdatesItsCard() {
-        val holder = AutomationStateHolder(plugin = mock(), rxBus = mock(), aapsLogger = aapsLogger, automationEventFactory = eventFactory)
+        val holder = AutomationStateHolder(plugin = mock(), rxBus = mock(), aapsLogger = aapsLogger, automationEventFactory = eventFactory, rh = triggerDeps.rh)
         holder.openNew()
         val careportal = ActionCarePortalEvent(aapsLogger, rh, pumpEnactResultProvider, mock(), profileFunction, dateUtil, mock())
         holder.addAction(careportal)

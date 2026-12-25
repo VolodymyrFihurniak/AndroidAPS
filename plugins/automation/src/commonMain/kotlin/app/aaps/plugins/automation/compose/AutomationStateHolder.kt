@@ -4,6 +4,7 @@ import androidx.compose.ui.text.AnnotatedString
 import app.aaps.core.interfaces.logging.AAPSLogger
 import app.aaps.core.interfaces.logging.LTag
 import app.aaps.core.interfaces.navigation.ElementType
+import app.aaps.core.interfaces.resources.TextResolver
 import app.aaps.core.interfaces.rx.bus.RxBus
 import app.aaps.core.interfaces.rx.collectResilient
 import app.aaps.core.ui.compose.icons.IcUserOptions
@@ -30,7 +31,8 @@ class AutomationStateHolder(
     private val plugin: AutomationRuntime,
     private val rxBus: RxBus,
     private val aapsLogger: AAPSLogger,
-    private val automationEventFactory: AutomationEventFactory
+    private val automationEventFactory: AutomationEventFactory,
+    private val rh: TextResolver
 ) {
 
     private val _state = MutableStateFlow(AutomationUiState())
@@ -255,9 +257,9 @@ class AutomationStateHolder(
             userAction = e.userAction,
             enabled = e.isEnabled,
             readOnly = e.readOnly,
-            triggerDescription = e.trigger.friendlyDescription(),
+            triggerDescription = e.trigger.inWords(rh),
             hasTrigger = e.trigger.size() > 0,
-            preconditionsDescription = if (preconditions.size() > 0) preconditions.friendlyDescription() else "",
+            preconditionsDescription = if (preconditions.size() > 0) preconditions.inWords(rh) else "",
             actions = e.actions.mapIndexed { i, a ->
                 AutomationActionUi(
                     index = i,
@@ -291,7 +293,8 @@ class AutomationStateHolder(
                 systemAction = a.systemAction,
                 actionsValid = a.areActionsValid(),
                 triggerIcons = triggerIcons.distinct(),
-                actionIcons = actionIcons.distinct()
+                actionIcons = actionIcons.distinct(),
+                words = a.inWords(rh)
             )
         }
         val sb = AnnotatedString.Builder()

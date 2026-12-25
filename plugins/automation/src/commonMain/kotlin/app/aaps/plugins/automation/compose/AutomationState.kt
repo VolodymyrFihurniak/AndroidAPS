@@ -52,7 +52,9 @@ data class AutomationEventUi(
     val systemAction: Boolean,
     val actionsValid: Boolean,
     val triggerIcons: List<AutomationIcon>,
-    val actionIcons: List<AutomationIcon>
+    val actionIcons: List<AutomationIcon>,
+    /** autoISF build: the whole rule as one sentence */
+    val words: String = ""
 )
 
 data class AutomationUiState(

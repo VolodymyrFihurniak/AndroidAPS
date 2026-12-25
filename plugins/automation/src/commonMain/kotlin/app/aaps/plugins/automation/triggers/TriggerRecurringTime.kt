@@ -13,10 +13,10 @@ import app.aaps.core.utils.lenientInt
 import app.aaps.plugins.automation.AutomationStrings
 import app.aaps.plugins.automation.elements.InputTime
 import app.aaps.plugins.automation.elements.InputWeekDay
+import kotlin.time.Instant
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import kotlin.time.Instant
 
 class TriggerRecurringTime(deps: TriggerDeps) : Trigger(deps) {
 
@@ -72,17 +72,13 @@ class TriggerRecurringTime(deps: TriggerDeps) : Trigger(deps) {
     override fun friendlyName(): TextRef = AutomationStrings.recurringTime
 
     override fun friendlyDescription(): String {
-        val sb = StringBuilder()
-        sb.append(rh.gs(AutomationStrings.every))
-        sb.append(" ")
-        var counter = 0
-        for (i in days.getSelectedDays()) {
-            if (counter++ > 0) sb.append(",")
-            sb.append(rh.gs(WeekDay.DayOfWeek.fromCalendarInt(i).shortName))
+        val selected = days.getSelectedDays()
+        val at = dateUtil.timeString(toMills(time.value))
+        return when (selected.size) {
+            0                 -> rh.gs(AutomationStrings.never)
+            days.weekdays.size -> rh.gs(AutomationStrings.rule_every_day, at)
+            else              -> rh.gs(AutomationStrings.rule_on_days, selected.joinToString(", ") { rh.gs(WeekDay.DayOfWeek.fromCalendarInt(it).shortName) }, at)
         }
-        sb.append(" ")
-        sb.append(dateUtil.timeString(toMills(time.value)))
-        return if (counter == 0) rh.gs(AutomationStrings.never) else sb.toString()
     }
 
     override fun composeIcon() = Icons.Filled.Repeat

@@ -12,10 +12,10 @@ import app.aaps.core.utils.lenientStringOrNull
 import app.aaps.plugins.automation.AutomationStrings
 import app.aaps.plugins.automation.elements.Comparator
 import app.aaps.plugins.automation.elements.InputBg
+import kotlin.math.roundToInt
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import kotlin.math.roundToInt
 
 class TriggerTempTargetValue(deps: TriggerDeps) : Trigger(deps) {
 
@@ -82,7 +82,7 @@ class TriggerTempTargetValue(deps: TriggerDeps) : Trigger(deps) {
         return if (comparator.value == Comparator.Compare.IS_NOT_AVAILABLE)
             rh.gs(AutomationStrings.notemptarget)
         else
-            rh.gs(if (ttValue.units == GlucoseUnit.MGDL) AutomationStrings.temptargetcomparedmgdl else AutomationStrings.temptargetcomparedmmol, rh.gs(comparator.value.stringRes), ttValue.value, ttValue.units)
+            rh.gs(if (ttValue.units == GlucoseUnit.MGDL) AutomationStrings.temptargetcomparedmgdl else AutomationStrings.temptargetcomparedmmol, rh.gs(comparator.value.stringRes), ttValue.value, rh.gs(if (ttValue.units == GlucoseUnit.MGDL) CoreUiStrings.mgdl else CoreUiStrings.mmol))
     }
 
     override fun composeIcon() = IcTtManual

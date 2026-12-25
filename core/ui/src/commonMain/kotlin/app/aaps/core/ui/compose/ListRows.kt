@@ -162,6 +162,7 @@ fun NoticeCard(
     }
 }
 
-private val GROUP_SHAPE = RoundedCornerShape(18.dp)
+/** The corners of every group of rows and of a card that stands among them */
+val GROUP_SHAPE = RoundedCornerShape(18.dp)
 private const val VALUE_BELOW_FROM = 1.5f
 private const val DISABLED_ALPHA = 0.38f

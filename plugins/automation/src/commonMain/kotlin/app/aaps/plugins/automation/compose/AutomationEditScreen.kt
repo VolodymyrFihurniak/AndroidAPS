@@ -18,7 +18,8 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -29,14 +30,17 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.Scene
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsCard
+import app.aaps.core.ui.compose.GROUP_SHAPE
 import app.aaps.core.ui.compose.navigation.color
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.plugins.automation.AutomationStrings
@@ -63,7 +67,11 @@ fun AutomationEditScreen(
     onAddAction: () -> Unit,
     onRemoveAction: (index: Int) -> Unit,
     onActionChanged: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Null while there is nothing to save, or something is missing */
+    onSave: (() -> Unit)? = null,
+    /** Null for a new rule and for a rule of the system */
+    onDelete: (() -> Unit)? = null
 ) {
     @Suppress("UNUSED_EXPRESSION") tick
     Surface(
@@ -91,6 +99,12 @@ fun AutomationEditScreen(
                 onAddAction = onAddAction,
                 onActionChanged = onActionChanged
             )
+            if (!state.readOnly) Button(onClick = { onSave?.invoke() }, enabled = onSave != null, modifier = Modifier.fillMaxWidth()) { Text(stringResource(CoreUiStrings.save)) }
+            if (onDelete != null) TextButton(
+                onClick = onDelete,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier.fillMaxWidth()
+            ) { Text(stringResource(AutomationStrings.rule_delete)) }
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -131,7 +145,7 @@ private fun BasicsSection(
             } else null,
             modifier = Modifier.fillMaxWidth()
         )
-        AapsCard(modifier = Modifier.fillMaxWidth()) {
+        Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = GROUP_SHAPE, modifier = Modifier.fillMaxWidth()) { Column {
             ListItem(
                 headlineContent = { Text(stringResource(AutomationStrings.user_action)) },
                 trailingContent = {
@@ -154,7 +168,7 @@ private fun BasicsSection(
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent)
             )
-        }
+        } }
     }
 }
 
@@ -164,8 +178,10 @@ private fun SectionHeader(text: String) {
         text = text,
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 4.dp)
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier
+            .padding(start = 4.dp)
+            .semantics { heading() }
     )
 }
 
@@ -175,13 +191,13 @@ private fun ConditionSection(
     onEditTrigger: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionHeader(stringResource(AutomationStrings.condition).trimEnd(':'))
-        AapsCard(modifier = Modifier.fillMaxWidth()) {
+        SectionHeader(stringResource(AutomationStrings.rule_if))
+        Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = GROUP_SHAPE, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (state.hasTrigger) {
                     Text(
                         text = state.triggerDescription,
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyLarge
                     )
                 } else {
                     Text(
@@ -191,19 +207,18 @@ private fun ConditionSection(
                     )
                 }
                 if (!state.readOnly) {
-                    OutlinedButton(onClick = onEditTrigger) {
-                        Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
+                    OutlinedButton(onClick = onEditTrigger, modifier = Modifier.fillMaxWidth()) {
+                        Icon(if (state.hasTrigger) Icons.Default.Edit else Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.size(8.dp))
-                        Text(stringResource(AutomationStrings.edit_short))
+                        Text(stringResource(if (state.hasTrigger) AutomationStrings.rule_change_if else AutomationStrings.rule_add_if))
                     }
                 }
             }
         }
         if (state.preconditionsDescription.isNotEmpty()) {
             Surface(
-                tonalElevation = 2.dp,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                shape = CardDefaults.elevatedShape,
+                shape = GROUP_SHAPE,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -236,7 +251,7 @@ private fun ActionsSection(
     onActionChanged: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionHeader(stringResource(AutomationStrings.action).trimEnd(':'))
+        SectionHeader(stringResource(AutomationStrings.rule_then))
         if (state.actions.isEmpty()) {
             Text(
                 text = stringResource(AutomationStrings.automation_missing_action),
@@ -268,7 +283,7 @@ private fun ActionsSection(
             ) {
                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.size(8.dp))
-                Text(stringResource(AutomationStrings.add_short))
+                Text(stringResource(AutomationStrings.rule_add_then))
             }
         }
     }
@@ -290,7 +305,7 @@ private fun InlineActionCard(
         else MaterialTheme.colorScheme.errorContainer
     Surface(
         color = containerColor,
-        shape = CardDefaults.elevatedShape,
+        shape = GROUP_SHAPE,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) {

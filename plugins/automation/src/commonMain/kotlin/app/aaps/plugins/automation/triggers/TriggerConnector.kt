@@ -16,7 +16,8 @@ import kotlinx.serialization.json.put
 class TriggerConnector(deps: TriggerDeps) : Trigger(deps) {
 
     var list: MutableList<Trigger> = ArrayList()
-    private var connectorType: Type = Type.AND
+    var connectorType: Type = Type.AND
+        private set
 
     enum class Type {
         AND, OR, XOR;
