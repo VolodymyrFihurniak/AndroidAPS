@@ -39,6 +39,7 @@
     <string name="closedmodeenabled">Закритий режим увімкнено</string>
     <string name="description_objectives">Навчальна програма</string>
     <string name="doyouwantresetstart">Бажаєте скинути початок завдання? Ви можете втратити свій прогрес.</string>
+    <string name="objectives_enable_fake">Увімкнути фіктивні час і прогрес</string>
     <string name="objectives_button_unfinish">Скинути стан «завершено»</string>
     <string name="objectives_button_unstart">Скинути стан «розпочато»</string>
     <string name="bg_doubled_lgs">Режим LGS через подвоєні значення в джерелі ГК</string>

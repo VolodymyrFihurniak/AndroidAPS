@@ -51,6 +51,7 @@
     <string name="closedmodeenabled">Closed mode enabled</string>
     <string name="description_objectives">Learning program</string>
     <string name="doyouwantresetstart">Do you want to reset objective start? You may lose your progress.</string>
+    <string name="objectives_enable_fake" comment="Switch of the debug controls: the objectives count the time and the tasks as done">Enable fake time and progress</string>
     <string name="objectives_button_unfinish">Reset finished state</string>
     <string name="objectives_button_unstart">Reset started state</string>
     <string name="bg_doubled_lgs">LGS mode due to doubled values in BG source</string>
