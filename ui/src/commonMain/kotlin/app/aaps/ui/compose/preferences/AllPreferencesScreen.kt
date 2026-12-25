@@ -51,6 +51,7 @@ import app.aaps.core.ui.compose.masterEditingEnabled
 import app.aaps.core.ui.compose.preference.PreferencePages
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.core.ui.compose.preference.ProvidePreferenceTheme
+import app.aaps.core.ui.compose.preference.hasShownItems
 import app.aaps.core.ui.compose.preference.namesOfItems
 import app.aaps.core.ui.compose.preference.preferenceValueText
 import app.aaps.core.ui.compose.preference.rememberPreferenceBooleanState
@@ -227,7 +228,7 @@ fun AllPreferencesScreen(
                         item { ListHeading(stringResource(title)) }
                         item {
                             ListGroup {
-                                for (section in sections) ListRow(
+                                for (section in sections) if (section.content.hasShownItems()) ListRow(
                                     title = stringResource(section.content.title),
                                     icon = section.content.icon,
                                     text = section.value?.invoke() ?: section.content.namesOfItems(),
