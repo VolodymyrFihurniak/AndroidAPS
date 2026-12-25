@@ -124,15 +124,15 @@ private fun TimeInRangeCard(state: StatsUiState, onOpen: (StatsDetail) -> Unit, 
                     modifier = Modifier.alignByBaseline()
                 )
             }
-            // From very high at the top to very low at the bottom, as on a glucose graph
+            // From very low to very high, the lines in the order of the bar
             val bands = listOf(
-                Band(stringResource(UiStrings.stats_band_very_high), data.tir.veryHigh, colors.bgVeryHigh),
-                Band(stringResource(UiStrings.stats_band_high), data.tir.high, colors.bgHigh),
+                Band(stringResource(UiStrings.stats_band_very_low), data.tir.veryLow, colors.bgVeryLow),
+                Band(stringResource(UiStrings.stats_band_low), data.tir.low, colors.bandLow),
                 Band(stringResource(UiStrings.stats_band_in_range), data.tir.inRange, colors.bgInRange),
-                Band(stringResource(UiStrings.stats_band_low), data.tir.low, colors.bgLow),
-                Band(stringResource(UiStrings.stats_band_very_low), data.tir.veryLow, colors.bgVeryLow)
+                Band(stringResource(UiStrings.stats_band_high), data.tir.high, colors.bandHigh),
+                Band(stringResource(UiStrings.stats_band_very_high), data.tir.veryHigh, colors.bgVeryHigh)
             )
-            BandBar(bands.asReversed())
+            BandBar(bands)
             bands.forEach { BandLine(it) }
         } else {
             CardTitle(title = stringResource(CoreUiStrings.tir), detail = stringResource(UiStrings.stats_for_days, state.periodDays))

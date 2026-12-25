@@ -150,7 +150,11 @@ fun NoticeCard(
             warning -> warningContainerColor()
             else    -> MaterialTheme.colorScheme.surfaceContainer
         },
-        contentColor = if (strong) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurface,
+        contentColor = when {
+            strong  -> MaterialTheme.colorScheme.onErrorContainer
+            warning -> onWarningContainerColor()
+            else    -> MaterialTheme.colorScheme.onSurface
+        },
         shape = GROUP_SHAPE,
         modifier = modifier
             .goneWhenEmpty(AapsSpacing.medium)

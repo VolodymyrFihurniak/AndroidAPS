@@ -136,7 +136,7 @@ jobs:
           { echo "gradle exit: $RC"; grep -E "BUILD (SUCCESSFUL|FAILED)" build.log | tail -1; grep -E "^e: |^> Task .* FAILED" build.log | head -100;
             python3 -I .github/mock-devices/summary.py; } > out/summary.txt
           tail -150 build.log > out/build-tail.log
-          cp ui/build/screenshots/*.png out/screenshots/ 2>/dev/null
+          cp ui/build/screenshots/*.png plugins/source/nativecgm/build/screenshots/*.png out/screenshots/ 2>/dev/null
           cat out/summary.txt | head -150
           bash .github/release-check/push.sh ${{ matrix.name }}
           exit $RC

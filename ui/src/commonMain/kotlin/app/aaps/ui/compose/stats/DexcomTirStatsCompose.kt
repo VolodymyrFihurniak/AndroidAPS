@@ -156,9 +156,9 @@ private fun DexcomTirBarCompose(
                 .clip(RoundedCornerShape(4.dp))
         ) {
             BarSegment(pct = veryLowPct, color = colors.bgVeryLow)
-            BarSegment(pct = lowPct, color = colors.bgLow)
+            BarSegment(pct = lowPct, color = colors.bandLow)
             BarSegment(pct = inRangePct, color = colors.bgInRange)
-            BarSegment(pct = highPct, color = colors.bgHigh)
+            BarSegment(pct = highPct, color = colors.bandHigh)
             BarSegment(pct = veryHighPct, color = colors.bgVeryHigh)
         }
     }

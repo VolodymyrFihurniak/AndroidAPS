@@ -265,9 +265,9 @@ private fun AgpGlycemicOverview(data: AgpStatsData) {
     val colors = AapsTheme.generalColors
     val bands = listOf(
         data.tir.veryLow to colors.bgVeryLow,
-        data.tir.low to colors.bgLow,
+        data.tir.low to colors.bandLow,
         data.tir.inRange to colors.bgInRange,
-        data.tir.high to colors.bgHigh,
+        data.tir.high to colors.bandHigh,
         data.tir.veryHigh to colors.bgVeryHigh
     )
     Text(stringResource(UiStrings.agp_glycemic_overview), style = MaterialTheme.typography.titleSmall)

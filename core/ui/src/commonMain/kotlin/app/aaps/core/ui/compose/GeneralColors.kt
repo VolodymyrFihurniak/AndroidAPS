@@ -43,6 +43,8 @@ import androidx.compose.ui.graphics.Color
  * @property bgHigh Color for BG readings above high mark (matches highColor attr)
  * @property bgInRange Color for BG readings within target range (matches bgInRange attr)
  * @property bgLow Color for BG readings below low mark (matches lowColor attr)
+ * @property bandHigh autoISF build: the share of high readings in a bar of the statistics. Beside [bgVeryHigh], [bgHigh] was the same brown
+ * @property bandLow autoISF build: the share of low readings, lighter than [bgVeryLow] beside it
  * @property originalBgValue Color for regular CGM BG readings (white/outlined dots)
  * @property iobPrediction Color for IOB-based BG predictions (blue)
  * @property cobPrediction Color for COB-based BG predictions (orange)
@@ -79,6 +81,8 @@ data class GeneralColors(
     val bgLow: Color,
     val bgVeryLow: Color,
     val bgVeryHigh: Color,
+    val bandHigh: Color,
+    val bandLow: Color,
     val originalBgValue: Color,
     val iobPrediction: Color,
     val cobPrediction: Color,
@@ -152,6 +156,8 @@ val LightGeneralColors = GeneralColors(
     bgLow = Color(0xFF8A0A30),               // pure red for low BG (matches @color/low)
     bgVeryLow = Color(0xFF8A0A30),           // dark red for very low BG (Dexcom TIR 5-range)
     bgVeryHigh = Color(0xFFA34700),          // deep orange-red for very high BG (Dexcom TIR 5-range)
+    bandHigh = Color(0xFFFFC22E),            // the yellow of the glucose board
+    bandLow = Color(0xFFC92A57),
     originalBgValue = Color(0xFFFFFFFF),     // white for regular CGM readings (matches originalBgValueColor attr)
     iobPrediction = Color(0xFF1F62C9),       // blue for IOB predictions (matches iobColor attr)
     cobPrediction = Color(0xFFA84B00),       // orange for COB predictions (matches cobColor attr)
@@ -218,8 +224,10 @@ val DarkGeneralColors = GeneralColors(
     bgHigh = Color(0xFFFFC94D),              // yellow for high BG (dark mode, matches @color/high in values-night)
     bgInRange = Color(0xFF5CCFC0),           // pure green for in-range BG (matches @color/inRange - same in both modes)
     bgLow = Color(0xFFFF8FA8),               // pure red for low BG (matches @color/low - same in both modes)
-    bgVeryLow = Color(0xFFFF9DB2),           // dark red for very low BG (dark mode, Dexcom TIR 5-range)
+    bgVeryLow = Color(0xFFE0406B),           // red for very low BG (dark mode, darker than bgLow beside it)
     bgVeryHigh = Color(0xFFC05A10),          // orange for very high BG (dark mode, differentiates from yellow bgHigh)
+    bandHigh = Color(0xFFFFC94D),
+    bandLow = Color(0xFFFF8FA8),
     originalBgValue = Color(0xFFFFFFFF),     // white for regular CGM readings (same in both modes)
     iobPrediction = Color(0xFF7EB0FF),       // lighter blue for IOB predictions (dark mode)
     cobPrediction = Color(0xFFFFA24D),       // lighter orange for COB predictions (dark mode)
