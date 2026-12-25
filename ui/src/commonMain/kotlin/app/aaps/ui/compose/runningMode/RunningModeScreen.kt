@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,6 +41,7 @@ import app.aaps.core.data.ue.Action
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsCard
 import app.aaps.core.ui.compose.AapsTopAppBar
+import app.aaps.core.ui.compose.FlatCard
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.overview.chips.toColor
@@ -105,9 +105,8 @@ fun RunningModeScreen(
             // flag, not on an empty allowedNextModes (which is also empty when the pump force-suspends — that case
             // is already explained by the reasons card above and must not show "no profile set").
             if (!state.isLoading && !state.profileSet) {
-                ElevatedCard(
+                FlatCard(
                     modifier = Modifier.fillMaxWidth(),
-                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 1.dp),
                     colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
                 ) {
                     Text(

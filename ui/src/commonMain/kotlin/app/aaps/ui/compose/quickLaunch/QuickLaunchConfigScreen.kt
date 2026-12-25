@@ -343,7 +343,7 @@ private fun SelectedActionItem(
     val color = resolveActionColor(item)
     ListItem(
         headlineContent = {
-            Text(text = item.label, color = color)
+            Text(text = item.label)
         },
         supportingContent = item.description?.let { desc ->
             { Text(text = desc, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -408,7 +408,7 @@ private fun AvailableActionItem(
     ListItem(
         modifier = modifier,
         headlineContent = {
-            Text(text = item.label, color = color)
+            Text(text = item.label)
         },
         supportingContent = item.description?.let { desc ->
             { Text(text = desc, color = MaterialTheme.colorScheme.onSurfaceVariant) }

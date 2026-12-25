@@ -24,12 +24,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.aaps.core.keys.interfaces.TextRef
+import app.aaps.core.ui.compose.FlatCard
 
 /**
  * Composable for a collapsible card section.
@@ -51,11 +51,10 @@ fun CollapsibleCardSectionContent(
     content: @Composable () -> Unit
 ) {
     val theme = LocalPreferenceTheme.current
-    ElevatedCard(
+    FlatCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(theme.cardPadding),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = theme.cardElevation),
         colors = CardDefaults.elevatedCardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
         )

@@ -400,7 +400,7 @@
     <string name="a11y_quick_launch_remove" comment="Screen-reader label of the button that removes an action from the QuickLaunch bar. %1$s=the action name. Example: Remove Bolus wizard">Remove %1$s</string>
     <string name="quick_launch_no_dynamic_items">No items available</string>
     <string name="quick_launch_category_treatment">Treatment</string>
-    <string name="quick_launch_category_care">Care Portal</string>
+    <string name="quick_launch_category_care">Care and records</string>
     <string name="quick_launch_category_profile">Profile</string>
     <string name="quick_launch_category_temp_target">Temp Target Presets</string>
     <string name="quick_launch_category_quick_wizard">Quick Wizard</string>
@@ -743,6 +743,7 @@
     <string name="sheet_loop_details">Algorithm details</string>
     <string name="sheet_loop_modes">All running modes</string>
     <string name="sheet_supplies">Sensor and supplies</string>
+    <string name="sheet_supply_unknown" comment="Sheet with the sensor and supplies: AAPS does not know when it was changed">no change recorded</string>
     <string name="sheet_time_to_change" comment="%1$s=age. Example: 2d20h · time to change">%1$s · time to change</string>
     <string name="sheet_change">Change</string>
     <string name="sheet_profile_switch_to">Switch to</string>
@@ -900,6 +901,9 @@
     <string name="board_low" comment="Word on the glucose board: the glucose is below the range">Low</string>
     <string name="board_old_value" comment="Word on the glucose board: the last value is 9 to 15 minutes old">Old value</string>
     <string name="board_no_data" comment="Title of the glucose board while there was no reading yet">No glucose yet</string>
+    <string name="board_now" comment="The age of a glucose reading of this minute">just now</string>
+    <string name="button_enter_value" comment="Button of an entry dialog that cannot be pressed yet: a number is missing">Enter a value</string>
+    <string name="button_nothing_to_give" comment="Button of the bolus calculator that cannot be pressed: no dose and no carbs come out">Nothing to give or record</string>
     <string name="board_lost" comment="Title of the glucose board when no reading came for 15 minutes or more. %1$s = time, e.g. 15 min">No signal for %1$s</string>
     <string name="board_last_value" comment="The last reading before the signal was lost. %1$s = glucose, %2$s = clock time. Example: Last 3.2 at 12:55">Last %1$s at %2$s</string>
     <string name="board_check_finger" comment="Advice on the glucose board when the glucose now is not known">Check the glucose with a finger prick.</string>

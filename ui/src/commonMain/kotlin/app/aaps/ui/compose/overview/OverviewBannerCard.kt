@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.FlatCard
 
 /**
  * The full-width card at the top of the overview, for something running now: the active scene and the
@@ -39,7 +39,7 @@ fun OverviewBannerCard(
     trailing: @Composable () -> Unit = {},
     actions: (@Composable RowScope.() -> Unit)? = null
 ) {
-    ElevatedCard(
+    FlatCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = AapsSpacing.medium, vertical = AapsSpacing.small)

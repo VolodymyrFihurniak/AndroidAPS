@@ -16,10 +16,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.Button
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -61,6 +59,7 @@ import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.objects.profile.ProfileSealed
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsTopAppBar
+import app.aaps.core.ui.compose.FlatCard
 import app.aaps.core.ui.compose.NumberInputRow
 import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.bottomBarSafeArea
@@ -189,11 +188,10 @@ fun ProfileHelperScreen(
                     profileName2 = name1
                 )
             } else {
-                ElevatedCard(
+                FlatCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
                 ) {
                     Text(
                         text = stringResource(CoreUiStrings.no_profile_set),
@@ -204,11 +202,10 @@ fun ProfileHelperScreen(
             }
         },
         profileTabContent = { tabIndex ->
-            ElevatedCard(
+            FlatCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
             ) {
                 when (profileTypes[tabIndex]) {
                     ProfileType.MOTOL_DEFAULT, ProfileType.DPV_DEFAULT -> {
@@ -269,11 +266,10 @@ fun ProfileHelperScreen(
             if (profileTypes[tabIndex] == ProfileType.MOTOL_DEFAULT || profileTypes[tabIndex] == ProfileType.DPV_DEFAULT) {
                 Spacer(modifier = Modifier.height(16.dp))
 
-                ElevatedCard(
+                FlatCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         when {
@@ -401,11 +397,10 @@ internal fun ProfileHelperContent(
                 comparisonContent()
             } else {
                 // Profile type dropdown
-                ElevatedCard(
+                FlatCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
                 ) {
                     ProfileTypeDropdown(
                         selectedType = profileTypes[selectedTab],

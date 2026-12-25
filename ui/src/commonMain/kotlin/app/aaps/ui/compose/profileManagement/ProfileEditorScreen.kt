@@ -21,8 +21,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -58,8 +56,9 @@ import app.aaps.core.interfaces.profile.ProfileErrorType
 import app.aaps.core.objects.profile.ProfileSealed
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.ui.compose.dialogs.OkCancelDialog
+import app.aaps.core.ui.compose.FlatCard
 import app.aaps.core.ui.compose.clearFocusOnTap
+import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.profileManagement.viewmodels.ProfileEditorViewModel
@@ -437,9 +436,8 @@ private fun IcContent(
             )
         }
 
-        ElevatedCard(
+        FlatCard(
             modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
         ) {
             TimeValueList(
                 title = stringResource(CoreUiStrings.ic_long_label),
@@ -459,9 +457,8 @@ private fun IcContent(
 
         // Graph
         state.editedProfile?.let { pureProfile ->
-            ElevatedCard(
+            FlatCard(
                 modifier = Modifier.fillMaxWidth(),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
             ) {
                 IcProfileGraphCompose(
                     profile1 = ProfileSealed.Pure(pureProfile, null),
@@ -493,9 +490,8 @@ private fun IsfContent(
             )
         }
 
-        ElevatedCard(
+        FlatCard(
             modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
         ) {
             TimeValueList(
                 title = stringResource(CoreUiStrings.isf_long_label),
@@ -515,9 +511,8 @@ private fun IsfContent(
 
         // Graph
         state.editedProfile?.let { pureProfile ->
-            ElevatedCard(
+            FlatCard(
                 modifier = Modifier.fillMaxWidth(),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
             ) {
                 IsfProfileGraphCompose(
                     profile1 = ProfileSealed.Pure(pureProfile, null),
@@ -539,9 +534,8 @@ private fun BasalContent(
     state: ProfileUiState
 ) {
     Column {
-        ElevatedCard(
+        FlatCard(
             modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
@@ -582,9 +576,8 @@ private fun BasalContent(
 
         // Graph
         state.editedProfile?.let { pureProfile ->
-            ElevatedCard(
+            FlatCard(
                 modifier = Modifier.fillMaxWidth(),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
             ) {
                 BasalProfileGraphCompose(
                     profile1 = ProfileSealed.Pure(pureProfile, null),
@@ -606,9 +599,8 @@ private fun TargetContent(
     state: ProfileUiState
 ) {
     Column {
-        ElevatedCard(
+        FlatCard(
             modifier = Modifier.fillMaxWidth(),
-            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
         ) {
             TargetValueList(
                 title = stringResource(CoreUiStrings.target_long_label),
@@ -632,9 +624,8 @@ private fun TargetContent(
 
         // Graph
         state.editedProfile?.let { pureProfile ->
-            ElevatedCard(
+            FlatCard(
                 modifier = Modifier.fillMaxWidth(),
-                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
             ) {
                 TargetBgProfileGraphCompose(
                     profile1 = ProfileSealed.Pure(pureProfile, null),

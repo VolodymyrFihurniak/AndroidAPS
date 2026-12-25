@@ -206,7 +206,7 @@ internal fun TreatmentDialogContent(
                 val amount = if (insulin != null && carbs != null) stringResource(UiStrings.values_with_plus, insulin, carbs) else insulin ?: carbs
                 Text(
                     when {
-                        amount == null                                -> stringResource(CoreUiStrings.ok)
+                        amount == null                                -> stringResource(UiStrings.button_enter_value)
                         insulin == null || uiState.forcedRecordOnly -> stringResource(CoreUiStrings.confirm_record, amount)
                         else                                          -> stringResource(CoreUiStrings.confirm_give, amount)
                     }

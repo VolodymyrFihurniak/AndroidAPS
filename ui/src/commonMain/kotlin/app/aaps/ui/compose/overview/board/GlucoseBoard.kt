@@ -250,7 +250,7 @@ private fun ValueRow(state: GlucoseBoardUiState) {
     val board = state.board
     val bg = board.bg ?: return
     val live = board.kind.isLive
-    val age = stringResource(InterfacesStrings.minago, board.ageMinutes)
+    val age = if (board.ageMinutes < 1) stringResource(UiStrings.board_now) else stringResource(InterfacesStrings.minago, board.ageMinutes)
     val word = stringResource(
         when (board.kind) {
             BoardKind.HIGH  -> UiStrings.board_high

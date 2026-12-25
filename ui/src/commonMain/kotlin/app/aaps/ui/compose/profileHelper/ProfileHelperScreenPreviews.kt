@@ -3,8 +3,6 @@ package app.aaps.ui.compose.profileHelper
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,6 +11,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.aaps.core.ui.compose.FlatCard
 
 @Preview(showBackground = true)
 @Composable
@@ -31,11 +30,10 @@ internal fun ProfileHelperMotolPreview() {
             focusManager = focusManager,
             comparisonContent = {},
             profileTabContent = {
-                ElevatedCard(
+                FlatCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
                 ) {
                     DefaultProfileContent(
                         age = 15,
@@ -74,11 +72,10 @@ internal fun ProfileHelperCurrentPreview() {
             focusManager = focusManager,
             comparisonContent = {},
             profileTabContent = {
-                ElevatedCard(
+                FlatCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text("Active Profile", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 8.dp))
