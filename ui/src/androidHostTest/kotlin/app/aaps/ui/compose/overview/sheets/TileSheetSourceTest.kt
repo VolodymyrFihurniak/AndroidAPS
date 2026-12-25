@@ -94,6 +94,17 @@ class TileSheetSourceTest {
         assertEquals(above, number(s.todayDifferenceText), 0.03)
     }
 
+    /** autoISF build: a phone where no profile was activated yet. The sheet must not offer a made up name. */
+    @Test
+    fun withoutAnActiveProfileNothingIsPicked() {
+        val profiles: ProfileRepository = mock()
+        whenever(profiles.profiles).thenReturn(MutableStateFlow(emptyList()))
+        val s = runBlocking { fixture.source(profiles).profileSheet() }
+        assertFalse(s.isActive)
+        assertEquals("", s.activeName)
+        assertEquals("", s.activeText)
+    }
+
     @Test
     fun noTempBasalRunsTheProfile() {
         fixture.noTbrNow()
@@ -131,7 +142,7 @@ class TileSheetSourceTest {
 
     @Test
     fun aPumpThatNeverAnsweredIsSaid() {
-        whenever(fixture.overview.activePump.lastDataTime).thenReturn(kotlinx.coroutines.flow.MutableStateFlow(0L))
+        whenever(fixture.overview.activePump.lastDataTime).thenReturn(MutableStateFlow(0L))
         assertTrue(basal().warningText.isNotEmpty())
     }
 

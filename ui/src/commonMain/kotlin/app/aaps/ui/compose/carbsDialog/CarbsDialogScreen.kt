@@ -1,8 +1,8 @@
 package app.aaps.ui.compose.carbsDialog
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,17 +10,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -38,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -51,7 +47,6 @@ import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.DateTimeSection
-import app.aaps.core.ui.compose.ExpandableNumberInputRow
 import app.aaps.core.ui.compose.LabeledSwitch
 import app.aaps.core.ui.compose.NumberInputRow
 import app.aaps.core.ui.compose.QuickAddButtons
@@ -64,12 +59,15 @@ import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.preference.PreferenceSheetContent
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
-import app.aaps.core.ui.compose.rememberBringIntoViewOnExpand
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.EventDatePicker
 import app.aaps.ui.compose.EventTimePicker
+import app.aaps.ui.compose.components.BigNumberRow
+import app.aaps.ui.compose.components.Choice
+import app.aaps.ui.compose.components.ChoiceChips
+import app.aaps.ui.compose.components.DialogBlock
 import app.aaps.ui.compose.components.DialogStatusBar
 import app.aaps.ui.compose.overview.chips.CobUiState
 import app.aaps.ui.compose.overview.chips.IobUiState
@@ -228,6 +226,7 @@ fun CarbsDialogScreen(
         },
         onNavigateBack = onNavigateBack,
         onConfirmClick = { viewModel.prepareAndConfirm() },
+        onClearMeal = viewModel::clearMeal,
         mealContent = { modifier ->
             MealCard(
                 uiState = uiState,
@@ -269,7 +268,8 @@ internal fun CarbsDialogContent(
     onNavigateBack: () -> Unit,
     onConfirmClick: () -> Unit,
     /** autoISF build: the meal calculator, above the carbs */
-    mealContent: @Composable (Modifier) -> Unit = {}
+    mealContent: @Composable (Modifier) -> Unit = {},
+    onClearMeal: () -> Unit = {}
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -300,12 +300,10 @@ internal fun CarbsDialogContent(
         },
         bottomBar = {
             val hasAction = uiState.carbs != 0 || uiState.fpu != null || uiState.hypoTtChecked || uiState.eatingSoonTtChecked || uiState.activityTtChecked
-            // The button shows only a value, so a screen reader would say just "20 g" and never what
-            // pressing it does. Name it, but with the verb ONLY - a contentDescription on a merging
-            // node is added beside the children rather than replacing them, so repeating the amount
-            // here would have it announced twice. The Text below still supplies it: "Confirm, 20 g".
+            // autoISF build: "Record 20 g" says what pressing it does. "OK" does not, so a screen reader also gets
+            // the verb then.
             val confirmText =
-                if (uiState.carbs > 0) stringResource(InterfacesStrings.format_carbs, uiState.carbs)
+                if (uiState.carbs > 0) stringResource(UiStrings.button_record, stringResource(InterfacesStrings.format_carbs, uiState.carbs))
                 else stringResource(CoreUiStrings.ok)
             val confirmDescription = stringResource(CoreUiStrings.confirm)
             Button(
@@ -318,7 +316,7 @@ internal fun CarbsDialogContent(
                     .fillMaxWidth()
                     .bottomBarSafeArea()
                     .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { contentDescription = confirmDescription }
+                    .semantics { if (uiState.carbs <= 0) contentDescription = confirmDescription }
             ) {
                 Icon(
                     imageVector = Icons.Filled.Check,
@@ -330,12 +328,6 @@ internal fun CarbsDialogContent(
             }
         }
     ) { paddingValues ->
-        val itemModifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(4.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -349,124 +341,78 @@ internal fun CarbsDialogContent(
             // --- Status Bar ---
             DialogStatusBar(bgInfo = bgInfo, iob = iob, cob = cob)
 
-            // --- Card 1: TT switches (left out for a role that may enter carbs but not set a target) ---
-            if (uiState.canSetTempTarget) Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-            ) {
-                TempTargetCheckboxes(
-                    hypoChecked = uiState.hypoTtChecked,
-                    eatingSoonChecked = uiState.eatingSoonTtChecked,
-                    activityChecked = uiState.activityTtChecked,
-                    onHypoChange = onHypoChange,
-                    onEatingSoonChange = onEatingSoonChange,
-                    onActivityChange = onActivityChange,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            // autoISF build: a target the dialog ticked itself must be seen without scrolling
+            val tempTarget: @Composable () -> Unit = {
+                // Left out for a role that may enter carbs but not set a target
+                if (uiState.canSetTempTarget) TempTargetBlock(uiState, onHypoChange, onEatingSoonChange, onActivityChange)
+            }
+            if (uiState.autoHypo) tempTarget()
+
+            // --- autoISF build: the carbs, as the main number ---
+            DialogBlock {
+                BigNumberRow(
+                    labelRef = InterfacesStrings.carbs,
+                    value = uiState.carbs.toDouble(),
+                    onValueChange = onCarbsChange,
+                    // Lower bound = -COB (can't remove more than is on board); at COB 0 the minimum is 0.
+                    valueRange = (-uiState.cobLimit).toDouble()..uiState.maxCarbs.toDouble(),
+                    step = 1.0,
+                    valueFormat = NumberFormat.INTEGER,
+                    unitLabel = CoreUiStrings.shortgramm,
+                    showName = false
+                )
+                // Removing carbs (negative): show the COB-bounded limit so the user understands why it can't go lower.
+                if (uiState.carbs < 0) {
+                    Text(
+                        text = stringResource(CoreUiStrings.carbs_removal_cob_limit, uiState.cobLimit),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (uiState.mealParts.isNotEmpty()) {
+                    Text(
+                        text = stringResource(UiStrings.carbs_meal_sum_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TextButton(onClick = onClearMeal) { Text(stringResource(UiStrings.carbs_meal_clear)) }
+                }
+                QuickAddButtons(
+                    increment1 = uiState.carbsButtonIncrement1,
+                    increment2 = uiState.carbsButtonIncrement2,
+                    increment3 = uiState.carbsButtonIncrement3,
+                    onAddCarbs = onAddCarbs
                 )
             }
 
             // --- autoISF build: meal calculator ---
-            if (uiState.carbs >= 0) Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                mealContent(itemModifier)
+            if (uiState.carbs >= 0) DialogBlock { mealContent(Modifier.fillMaxWidth()) }
+
+            // --- When the carbs are eaten and how long they take ---
+            DialogBlock {
+                CarbTimeChoice(uiState, dateString, timeString, onTimeOffsetChange, onAlarmChange, onDateClick, onTimeClick)
+                DurationChoice(uiState, onDurationChange)
             }
 
-            // --- Card 2: Carbs + Duration + Bolus Reminder + Carb Time ---
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    // Carbs + Quick add
-                    Column(modifier = itemModifier) {
-                        NumberInputRow(
-                            labelRef = InterfacesStrings.carbs,
-                            value = uiState.carbs.toDouble(),
-                            onValueChange = onCarbsChange,
-                            // Lower bound = -COB (can't remove more than is on board); at COB 0 the minimum is 0.
-                            valueRange = (-uiState.cobLimit).toDouble()..uiState.maxCarbs.toDouble(),
-                            step = 1.0,
-                            valueFormat = NumberFormat.INTEGER,
-                            unitLabel = CoreUiStrings.shortgramm
-                        )
-                        // Removing carbs (negative): show the COB-bounded limit so the user understands why it can't go lower.
-                        if (uiState.carbs < 0) {
-                            Text(
-                                text = stringResource(CoreUiStrings.carbs_removal_cob_limit, uiState.cobLimit),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        QuickAddButtons(
-                            increment1 = uiState.carbsButtonIncrement1,
-                            increment2 = uiState.carbsButtonIncrement2,
-                            increment3 = uiState.carbsButtonIncrement3,
-                            onAddCarbs = onAddCarbs
-                        )
-                    }
+            if (!uiState.autoHypo) tempTarget()
 
-                    // Duration. Folded: only extended carbs use it, and an open field right under
-                    // the carbs invites the grams into it.
-                    var durationExpanded by rememberSaveable { mutableStateOf(false) }
-                    val durationExpandRequester = rememberBringIntoViewOnExpand(durationExpanded)
-                    ExpandableNumberInputRow(
-                        labelRef = CoreUiStrings.duration_label,
-                        value = uiState.durationHours.toDouble(),
-                        onValueChange = onDurationChange,
-                        valueRange = 0.0..uiState.maxCarbsDurationHours.toDouble(),
-                        step = 1.0,
-                        valueFormat = NumberFormat.INTEGER,
-                        unitLabel = InterfacesStrings.shorthour,
-                        expanded = durationExpanded,
-                        onExpandedChange = { durationExpanded = it },
-                        modifier = itemModifier.bringIntoViewRequester(durationExpandRequester)
+            if (uiState.showBolusReminder || uiState.showNotesFromPreferences) DialogBlock {
+                if (uiState.showBolusReminder) {
+                    LabeledSwitch(
+                        label = stringResource(CoreUiStrings.bolus_reminder),
+                        checked = uiState.bolusReminderChecked,
+                        onCheckedChange = onBolusReminderChange
                     )
-
-                    // Bolus Reminder (conditional)
-                    if (uiState.showBolusReminder) {
-                        LabeledSwitch(
-                            label = stringResource(CoreUiStrings.bolus_reminder),
-                            checked = uiState.bolusReminderChecked,
-                            onCheckedChange = onBolusReminderChange,
-                            modifier = itemModifier
-                        )
-                    }
-
-                    // Carb time (at bottom)
-                    TimeOffsetRow(
-                        labelRef = CoreUiStrings.wizard_carb_time,
-                        offsetMinutes = uiState.timeOffsetMinutes,
-                        onOffsetChange = { onTimeOffsetChange(it.toDouble()) },
-                        alarmChecked = uiState.alarmChecked,
-                        onAlarmChange = onAlarmChange,
-                        resolvedTimeText = if (uiState.timeOffsetMinutes != 0) timeString else null,
-                        // Negative carbs (COB removal) can't be future-dated — cap the forward range at 0 (now).
-                        offsetRange = -7 * 24 * 60..(if (uiState.carbs < 0) 0 else 12 * 60),
-                        dateTimeContent = {
-                            DateTimeSection(
-                                dateString = dateString,
-                                timeString = timeString,
-                                eventTimeChanged = uiState.eventTimeChanged,
-                                onDateClick = onDateClick,
-                                onTimeClick = onTimeClick
-                            )
-                        },
-                        modifier = itemModifier
+                }
+                if (uiState.showNotesFromPreferences) {
+                    TextField(
+                        value = uiState.notes,
+                        onValueChange = onNotesChange,
+                        label = { Text(stringResource(CoreUiStrings.notes_label)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = false,
+                        maxLines = 3
                     )
-
-                    // Notes
-                    if (uiState.showNotesFromPreferences) {
-                        TextField(
-                            value = uiState.notes,
-                            onValueChange = onNotesChange,
-                            label = { Text(stringResource(CoreUiStrings.notes_label)) },
-                            modifier = itemModifier,
-                            singleLine = false,
-                            maxLines = 3
-                        )
-                    }
                 }
             }
 
@@ -475,22 +421,156 @@ internal fun CarbsDialogContent(
     }
 }
 
+/** autoISF build: the temporary target that goes with the carbs, one choice */
 @Composable
-private fun TempTargetCheckboxes(
-    hypoChecked: Boolean,
-    eatingSoonChecked: Boolean,
-    activityChecked: Boolean,
+private fun TempTargetBlock(
+    uiState: CarbsDialogUiState,
     onHypoChange: (Boolean) -> Unit,
     onEatingSoonChange: (Boolean) -> Unit,
-    onActivityChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    onActivityChange: (Boolean) -> Unit
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        LabeledSwitch(label = stringResource(UiStrings.start_hypo_tt), checked = hypoChecked, onCheckedChange = onHypoChange)
-        LabeledSwitch(label = stringResource(UiStrings.start_eating_soon_tt), checked = eatingSoonChecked, onCheckedChange = onEatingSoonChange)
-        LabeledSwitch(label = stringResource(UiStrings.start_activity_tt), checked = activityChecked, onCheckedChange = onActivityChange)
+    DialogBlock {
+        Text(stringResource(UiStrings.add_temp_target), style = MaterialTheme.typography.titleSmall)
+        ChoiceChips(
+            listOf(
+                Choice(
+                    text = stringResource(UiStrings.carbs_tt_none),
+                    selected = !uiState.hypoTtChecked && !uiState.eatingSoonTtChecked && !uiState.activityTtChecked,
+                    onClick = {
+                        if (uiState.hypoTtChecked) onHypoChange(false)
+                        if (uiState.eatingSoonTtChecked) onEatingSoonChange(false)
+                        if (uiState.activityTtChecked) onActivityChange(false)
+                    }
+                ),
+                Choice(
+                    text = stringResource(CoreUiStrings.hypo),
+                    selected = uiState.hypoTtChecked,
+                    description = stringResource(UiStrings.start_hypo_tt),
+                    onClick = { onHypoChange(true) }
+                ),
+                Choice(
+                    text = stringResource(CoreUiStrings.eatingsoon),
+                    selected = uiState.eatingSoonTtChecked,
+                    description = stringResource(UiStrings.start_eating_soon_tt),
+                    onClick = { onEatingSoonChange(true) }
+                ),
+                Choice(
+                    text = stringResource(CoreUiStrings.activity),
+                    selected = uiState.activityTtChecked,
+                    description = stringResource(UiStrings.start_activity_tt),
+                    onClick = { onActivityChange(true) }
+                )
+            )
+        )
     }
 }
+
+/** autoISF build: the usual carb times as chips. Any other time, the date and the alarm are behind "Other time". */
+@Composable
+private fun CarbTimeChoice(
+    uiState: CarbsDialogUiState,
+    dateString: String,
+    timeString: String,
+    onTimeOffsetChange: (Double) -> Unit,
+    onAlarmChange: (Boolean) -> Unit,
+    onDateClick: () -> Unit,
+    onTimeClick: () -> Unit
+) {
+    var otherPicked by rememberSaveable { mutableStateOf(false) }
+    val offset = uiState.timeOffsetMinutes
+    val isPreset = if (offset == 0) !uiState.eventTimeChanged else offset in CARB_TIME_PRESETS
+    val other = otherPicked || !isPreset
+
+    Text(stringResource(UiStrings.carbs_when), style = MaterialTheme.typography.titleSmall)
+    val presets = listOf(0) + CARB_TIME_PRESETS
+    ChoiceChips(
+        presets.map { minutes ->
+            Choice(
+                text = if (minutes == 0) stringResource(CoreUiStrings.carb_time_now)
+                else stringResource(CoreUiStrings.value_with_plus_sign, stringResource(CoreUiStrings.format_mins, minutes)),
+                selected = !other && offset == minutes,
+                // Carbs that are removed cannot be later than now
+                enabled = minutes == 0 || uiState.carbs >= 0,
+                onClick = {
+                    otherPicked = false
+                    onTimeOffsetChange(minutes.toDouble())
+                }
+            )
+        } + Choice(text = stringResource(UiStrings.carbs_time_other), selected = other, onClick = { otherPicked = true })
+    )
+    if (other) {
+        TimeOffsetRow(
+            labelRef = CoreUiStrings.wizard_carb_time,
+            offsetMinutes = offset,
+            onOffsetChange = { onTimeOffsetChange(it.toDouble()) },
+            alarmChecked = uiState.alarmChecked,
+            onAlarmChange = onAlarmChange,
+            resolvedTimeText = if (offset != 0) timeString else null,
+            // Negative carbs (COB removal) can't be future-dated — cap the forward range at 0 (now).
+            offsetRange = -7 * 24 * 60..(if (uiState.carbs < 0) 0 else 12 * 60),
+            dateTimeContent = {
+                DateTimeSection(
+                    dateString = dateString,
+                    timeString = timeString,
+                    eventTimeChanged = uiState.eventTimeChanged,
+                    onDateClick = onDateClick,
+                    onTimeClick = onTimeClick
+                )
+            }
+        )
+    } else if (offset > 0) {
+        // A later time turns the alarm on, so it must be in sight
+        LabeledSwitch(
+            label = stringResource(CoreUiStrings.wizard_set_alarm),
+            checked = uiState.alarmChecked,
+            onCheckedChange = onAlarmChange
+        )
+    }
+}
+
+/** autoISF build: how long the carbs take, in hours. Longer than the chips offer is behind "More". */
+@Composable
+private fun DurationChoice(uiState: CarbsDialogUiState, onDurationChange: (Double) -> Unit) {
+    var morePicked by rememberSaveable { mutableStateOf(false) }
+    val duration = uiState.durationHours
+    val more = morePicked || duration > DURATION_CHIPS
+    val hourUnit = stringResource(InterfacesStrings.shorthour)
+
+    FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(stringResource(CoreUiStrings.duration_label), style = MaterialTheme.typography.titleSmall)
+        Text(
+            stringResource(CoreUiStrings.value_with_unit, duration.toString(), hourUnit),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+    ChoiceChips(
+        (0..DURATION_CHIPS).map { hours ->
+            Choice(
+                text = if (hours == 0) "0" else stringResource(CoreUiStrings.value_with_unit, hours.toString(), hourUnit),
+                selected = !more && duration == hours,
+                onClick = {
+                    morePicked = false
+                    onDurationChange(hours.toDouble())
+                }
+            )
+        } + Choice(text = stringResource(UiStrings.carbs_duration_more), selected = more, onClick = { morePicked = true })
+    )
+    if (more) {
+        NumberInputRow(
+            labelRef = CoreUiStrings.duration_label,
+            value = duration.toDouble(),
+            onValueChange = onDurationChange,
+            valueRange = 0.0..uiState.maxCarbsDurationHours.toDouble(),
+            step = 1.0,
+            valueFormat = NumberFormat.INTEGER,
+            unitLabel = InterfacesStrings.shorthour
+        )
+    }
+}
+
+private val CARB_TIME_PRESETS = listOf(15, 30)
+private const val DURATION_CHIPS = 3
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -134,7 +134,7 @@ class DanaRSPairWizardUiTest {
         val scenario = ActivityScenario.launch(ComposeMainActivity::class.java)
         try {
             waitForOverview()
-            openVia("Manage", expect = PUMP_MANAGEMENT)
+            openVia("Manage", expect = "Site Rotation") // autoISF build: the home screen has a "Pump" tile of its own
             openVia(PUMP_MANAGEMENT, expect = "Pairing")   // unpaired → the overview offers Pairing
 
             openVia("Pairing", expect = DEVICE_NAME)       // wizard opens, auto-scans, lists the pump
@@ -259,7 +259,7 @@ class DanaRSPairWizardUiTest {
             // Back, not a scrim tap: the tap goes to the scrim node centre, which is ON the sheet once it is
             // tall enough (see AbstractDanaEmulatorUiTest). The find guards it, so Back needs a sheet to be up.
             runCatching { if (device.findObject(byDesc("Close sheet")) != null) device.pressBack() }
-            if (device.findObject(byDesc("Open navigation")) != null) return
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return // autoISF build
             device.waitForIdle(IDLE_MS)
         }
         error("Overview never appeared within ${INIT_TIMEOUT}ms")

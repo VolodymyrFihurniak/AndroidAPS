@@ -20,6 +20,8 @@ data class CarbsDialogUiState(
      * hypo target is not ticked by itself, or the master would refuse the carbs together with the target.
      */
     val canSetTempTarget: Boolean = true,
+    /** autoISF build: the dialog ticked the hypo target itself, so the screen shows the targets first */
+    val autoHypo: Boolean = false,
     val alarmChecked: Boolean = false,
     /** The user has set the alarm switch, so the time no longer changes it. */
     val alarmSetByUser: Boolean = false,

@@ -296,6 +296,29 @@ internal class CarbsDialogViewModelTest {
         assertThat(dialog.uiState.value.carbs).isEqualTo(15)
     }
 
+    // autoISF build: "Clear meal" empties what came from the meal, so nothing of it is recorded by mistake
+    @Test
+    fun `clearing the meal empties the carbs, fat and protein`() {
+        fpuOn()
+        val dialog = openWhileLow(ClientRole.MealAssistant)
+        dialog.addMealPart(bread, 60.0)
+
+        dialog.clearMeal()
+
+        val state = dialog.uiState.value
+        assertThat(state.mealParts).isEmpty()
+        assertThat(state.carbs).isEqualTo(0)
+        assertThat(state.fatGrams).isEqualTo(0.0)
+        assertThat(state.proteinGrams).isEqualTo(0.0)
+        assertThat(state.fpu).isNull()
+    }
+
+    @Test
+    fun `a hypo target ticked by the dialog is marked, so the screen can show it first`() {
+        assertThat(openedWhileLow(ClientRole.MealAssistant).autoHypo).isFalse()
+        assertThat(openedWhileLow(ClientRole.Admin).autoHypo).isTrue()
+    }
+
     @Test
     fun `typed carbs drop the meal parts`() {
         val dialog = openWhileLow(ClientRole.MealAssistant)

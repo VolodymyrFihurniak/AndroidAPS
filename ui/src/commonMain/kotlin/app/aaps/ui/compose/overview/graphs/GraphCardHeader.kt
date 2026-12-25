@@ -2,38 +2,44 @@ package app.aaps.ui.compose.overview.graphs
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.ShowChart
-import androidx.compose.material3.FilterChip
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.aaps.core.interfaces.overview.graph.SeriesType
@@ -53,89 +59,89 @@ internal val GRAPH_CARD_LAYERS = listOf(
 )
 
 /**
- * autoISF build: the top of the graph card on a phone, from the user's concept: the title with a button to the history
- * browser, the buttons for the time range, and one row of switches for the layers. Each switch is the legend of its
- * layer too: it has the colour and the line of the layer, and a tap shows or hides it. The legend used to be two rows
- * of labels that could not be changed, and one curve (activity) was not in it at all.
- *
- * [compact] puts the range buttons and the history button in one row without the title, for a turned phone and a
- * tablet, where the graph needs the height.
+ * autoISF build: the top of the graph card on a phone: the buttons for the time range and one button "Layers". Its menu
+ * has a switch for every layer. A switch is the legend of its layer too: it has the colour and the line of the layer.
+ * The menu stays open, so several layers can be switched one after another. The history browser is in the bottom bar.
  */
 @Composable
 internal fun GraphCardHeader(
     rangeMinutes: Double,
     onRangeSelected: (Double) -> Unit,
     bgOverlays: List<SeriesType>,
-    onOpenHistory: (() -> Unit)?,
     modifier: Modifier = Modifier,
     /** autoISF build: true while the personal prediction plugin is on; only then its two layers have switches */
     learnedAvailable: Boolean = false,
     /** autoISF build: shows or hides a layer. Null in simple mode: the switches then only show what is drawn. */
-    onToggleLayer: ((SeriesType) -> Unit)? = null,
-    compact: Boolean = false
+    onToggleLayer: ((SeriesType) -> Unit)? = null
 ) {
-    val historyButton: @Composable () -> Unit = {
-        if (onOpenHistory != null) {
-            IconButton(onClick = onOpenHistory) {
-                Icon(
-                    imageVector = Icons.Filled.CalendarMonth,
-                    contentDescription = stringResource(UiStrings.graph_card_history),
-                    // Set here: the card is not a Surface, so the content colour would be the default black in dark mode
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        // With a big font on a narrow screen the word would take the room of the ranges
+        val showLabel = maxWidth >= LAYERS_LABEL_MIN_CARD_WIDTH * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            for (minutes in GRAPH_CARD_RANGES_MINUTES) {
+                RangeButton(
+                    label = stringResource(UiStrings.graph_range_hours, (minutes / 60).toInt()),
+                    selected = minutes == rangeMinutes,
+                    onClick = { onRangeSelected(minutes) },
+                    modifier = Modifier.weight(1f)
                 )
             }
+            LayersButton(showLabel, bgOverlays, learnedAvailable, onToggleLayer)
         }
     }
-    if (!compact) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth()) {
-            Icon(
-                imageVector = Icons.Filled.ShowChart,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(AapsSpacing.chipIconSize)
-            )
-            Text(
-                text = stringResource(UiStrings.graph_card_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .padding(start = AapsSpacing.medium)
-                    .weight(1f)
-            )
-            historyButton()
+}
+
+/** The narrowest card, at the normal font size, where the Layers button still has its word. */
+private val LAYERS_LABEL_MIN_CARD_WIDTH = 260.dp
+
+@Composable
+private fun LayersButton(
+    showLabel: Boolean,
+    bgOverlays: List<SeriesType>,
+    learnedAvailable: Boolean,
+    onToggleLayer: ((SeriesType) -> Unit)?
+) {
+    var open by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    val label = stringResource(UiStrings.graph_layers)
+    Box {
+        Surface(
+            onClick = { open = true },
+            shape = FilterChipDefaults.shape,
+            color = Color.Transparent,
+            border = BorderStroke(1.dp, colors.outlineVariant),
+            modifier = Modifier
+                .heightIn(min = FilterChipDefaults.Height)
+                .semantics { role = Role.DropdownList }
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small),
+                modifier = Modifier.padding(horizontal = AapsSpacing.medium, vertical = AapsSpacing.small)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Layers,
+                    contentDescription = if (showLabel) null else label,
+                    tint = colors.onSurfaceVariant,
+                    modifier = Modifier.size(AapsSpacing.chipIconSize)
+                )
+                if (showLabel) Text(text = label, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant, maxLines = 1)
+            }
         }
-    }
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = (if (compact) modifier else Modifier).fillMaxWidth()
-    ) {
-        for (minutes in GRAPH_CARD_RANGES_MINUTES) {
-            RangeButton(
-                label = stringResource(UiStrings.graph_range_hours, (minutes / 60).toInt()),
-                selected = minutes == rangeMinutes,
-                onClick = { onRangeSelected(minutes) },
-                modifier = Modifier.weight(1f)
-            )
-        }
-        if (compact) historyButton()
-    }
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small),
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-    ) {
-        for (layer in GRAPH_CARD_LAYERS) {
-            if (layer in LEARNED_LAYERS && !learnedAvailable) continue
-            LayerSwitch(
-                style = layerStyle(layer),
-                label = layerLabel(layer),
-                selected = layer in bgOverlays,
-                onClick = onToggleLayer?.let { toggle -> { toggle(layer) } }
-            )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (layer in GRAPH_CARD_LAYERS) {
+                if (layer in LEARNED_LAYERS && !learnedAvailable) continue
+                LayerSwitch(
+                    style = layerStyle(layer),
+                    label = layerLabel(layer),
+                    selected = layer in bgOverlays,
+                    onClick = onToggleLayer?.let { toggle -> { toggle(layer) } }
+                )
+            }
         }
     }
 }
@@ -170,17 +176,27 @@ private fun layerLabel(layer: SeriesType): String = when (layer) {
     else                          -> layer.name
 }
 
-/** autoISF build: one switch of a layer. Off, its mark is faded, so the row still reads as the legend of what is drawn. */
+/** autoISF build: one switch of a layer. Off, its mark is faded, so the menu still reads as the legend of what is drawn. */
 @Composable
 private fun LayerSwitch(style: LayerStyle, label: String, selected: Boolean, onClick: (() -> Unit)?) {
-    FilterChip(
-        selected = selected,
+    DropdownMenuItem(
+        text = { Text(label) },
+        leadingIcon = { LegendMarkIcon(if (selected) style.color else style.color.copy(alpha = FADED_MARK_ALPHA), style.mark) },
+        trailingIcon = {
+            if (selected) Icon(imageVector = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(AapsSpacing.chipIconSize))
+            else Spacer(Modifier.size(AapsSpacing.chipIconSize))
+        },
         onClick = { onClick?.invoke() },
-        enabled = onClick != null || selected,
-        label = { Text(label, style = MaterialTheme.typography.labelMedium) },
-        leadingIcon = { LegendMarkIcon(if (selected) style.color else style.color.copy(alpha = 0.35f), style.mark) }
+        enabled = onClick != null,
+        modifier = Modifier.semantics {
+            role = Role.Checkbox
+            toggleableState = if (selected) ToggleableState.On else ToggleableState.Off
+        }
     )
 }
+
+/** How strong the mark of a layer that is off stays. */
+private const val FADED_MARK_ALPHA = 0.35f
 
 /**
  * autoISF build: one range button ("3 h"). Not a FilterChip: a chip keeps about 32 dp of padding around its label,

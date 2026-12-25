@@ -502,7 +502,7 @@ snooze_dst_in24h|DstHelperLongKey|true
 snooze_loop_disabled|DstHelperLongKey|true
 snoozedTo%s|LongComposedKey|true
 startupwizard_processed|BooleanNonKey|true
-stats_tab|StringNonKey|false
+stats_period_days|IntNonKey|true
 statuslights_bage_critical|IntKey|true
 statuslights_bage_warning|IntKey|true
 statuslights_bat_critical|IntKey|true

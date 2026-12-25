@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -19,17 +18,16 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.NavigateBefore
 import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -48,6 +46,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.dialogs.DatePickerModal
 import app.aaps.core.ui.compose.metroViewModel
@@ -79,6 +78,7 @@ fun HistoryScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val progress by viewModel.progress.collectAsStateWithLifecycle()
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    val summary by viewModel.summary.collectAsStateWithLifecycle()
 
     // Stop any in-flight calculation when the screen pauses (backgrounding, etc.).
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -101,6 +101,11 @@ fun HistoryScreen(
                             contentDescription = stringResource(CoreUiStrings.back)
                         )
                     }
+                },
+                actions = {
+                    TextButton(onClick = viewModel::jumpToNow, enabled = !uiState.isAtNow) {
+                        Text(stringResource(UiStrings.history_now))
+                    }
                 }
             )
         },
@@ -112,13 +117,17 @@ fun HistoryScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
-            HistoryToolbar(
+            DateBar(
                 uiState = uiState,
                 onPreviousWindow = viewModel::previousWindow,
                 onNextWindow = viewModel::nextWindow,
-                onJumpToNow = viewModel::jumpToNow,
                 onPickDate = { showDatePicker = true },
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                modifier = Modifier.padding(horizontal = AapsSpacing.medium, vertical = AapsSpacing.medium)
+            )
+
+            HistoryDayTiles(
+                summary = summary,
+                modifier = Modifier.padding(start = AapsSpacing.medium, end = AapsSpacing.medium, bottom = AapsSpacing.medium)
             )
 
             AnimatedVisibility(
@@ -155,25 +164,31 @@ fun HistoryScreen(
     }
 }
 
+/** The shown day between the arrows to the day before and after it. A tap on the day opens the calendar. */
 @Composable
-private fun HistoryToolbar(
+private fun DateBar(
     uiState: HistoryUiState,
     onPreviousWindow: () -> Unit,
     onNextWindow: () -> Unit,
-    onJumpToNow: () -> Unit,
     onPickDate: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Row(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)
     ) {
-        // Date — tappable card
-        OutlinedCard(onClick = onPickDate, modifier = Modifier.fillMaxWidth()) {
+        FilledIconButton(onClick = onPreviousWindow) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.NavigateBefore,
+                contentDescription = stringResource(UiStrings.a11y_history_previous_window)
+            )
+        }
+        OutlinedCard(onClick = onPickDate, modifier = Modifier.weight(1f)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(horizontal = AapsSpacing.medium, vertical = AapsSpacing.large),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
@@ -182,47 +197,18 @@ private fun HistoryToolbar(
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
                 )
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(AapsSpacing.medium))
                 Text(
                     text = uiState.dateText,
                     style = MaterialTheme.typography.titleMedium
                 )
             }
         }
-
-        // Navigation row: prev / jump-to-now / next
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            FilledIconButton(onClick = onPreviousWindow) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.NavigateBefore,
-                    contentDescription = stringResource(UiStrings.a11y_history_previous_window)
-                )
-            }
-            OutlinedButton(
-                onClick = onJumpToNow,
-                enabled = !uiState.isAtNow,
-                modifier = Modifier.weight(1f)
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Schedule,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .height(18.dp)
-                        .width(18.dp)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(UiStrings.history_now))
-            }
-            FilledIconButton(onClick = onNextWindow, enabled = !uiState.isAtNow) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.NavigateNext,
-                    contentDescription = stringResource(UiStrings.a11y_history_next_window)
-                )
-            }
+        FilledIconButton(onClick = onNextWindow, enabled = !uiState.isAtNow) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.NavigateNext,
+                contentDescription = stringResource(UiStrings.a11y_history_next_window)
+            )
         }
     }
 }

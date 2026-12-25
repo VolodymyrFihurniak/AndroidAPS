@@ -1,63 +1,48 @@
 package app.aaps.ui.compose.treatments
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.DirectionsRun
-import androidx.compose.material.icons.automirrored.filled.Note
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.toMutableStateList
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.dp
-import app.aaps.core.keys.interfaces.TextRef
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.ToolbarConfig
-import app.aaps.core.ui.compose.icons.IcCarbs
-import app.aaps.core.ui.compose.icons.IcExtendedBolus
-import app.aaps.core.ui.compose.icons.IcNote
-import app.aaps.core.ui.compose.icons.IcProfile
-import app.aaps.core.ui.compose.icons.IcTbrHigh
-import app.aaps.core.ui.compose.icons.IcTtHigh
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.ContentContainer
 import app.aaps.ui.compose.treatments.viewmodels.TreatmentsViewModel
-import kotlinx.coroutines.launch
 
 /**
- * Composable screen displaying treatments with tab navigation.
- * Uses Jetpack Compose for all content including each treatment type.
+ * The journal: one list of every record, and filter chips for the list of each kind, where records are removed and
+ * removed records can be shown.
  *
  * @param viewModel ViewModel containing all dependencies and child ViewModels
  * @param onNavigateBack Callback when back navigation is requested
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TreatmentsScreen(
     viewModel: TreatmentsViewModel,
     onNavigateBack: () -> Unit
 ) {
-    val showExtendedBolusTab = viewModel.showExtendedBolusTab()
-    val iconColors = AapsTheme.elementColors
+    val showExtendedBolus = viewModel.showExtendedBolusTab()
+    val filters = remember(showExtendedBolus) { JournalFilter.entries.filter { it != JournalFilter.EXTENDED || showExtendedBolus } }
+    var selectedName by rememberSaveable { mutableStateOf(JournalFilter.ALL.name) }
+    val selected = JournalFilter.valueOf(selectedName)
+
     val defaultToolbarConfig = remember {
         ToolbarConfig(
             title = "",
@@ -72,97 +57,23 @@ fun TreatmentsScreen(
             actions = { }
         )
     }
+    // The list of a kind sets its own toolbar (selection, show removed); the list of every record has none
+    var listToolbar by remember(selected) { mutableStateOf<ToolbarConfig?>(null) }
+    val activeToolbar = listToolbar ?: defaultToolbarConfig
+    val setToolbarConfig: (ToolbarConfig) -> Unit = { listToolbar = it }
 
-    // Define tabs with their icons and content
-    val tabs = remember(showExtendedBolusTab) {
-        var currentIndex = 0
-        buildList {
-            add(
-                TreatmentTab(
-                    pageIndex = currentIndex++,
-                    icon = IcCarbs,
-                    titleRes = UiStrings.carbs_and_bolus,
-                    colorGetter = { iconColors.carbs },
-                )
-            )
-            if (showExtendedBolusTab) {
-                add(
-                    TreatmentTab(
-                        pageIndex = currentIndex++,
-                        icon = IcExtendedBolus,
-                        titleRes = CoreUiStrings.extended_bolus,
-                        colorGetter = { iconColors.extendedBolus },
-                    )
-                )
-            }
-            add(
-                TreatmentTab(
-                    pageIndex = currentIndex++,
-                    icon = IcTbrHigh,
-                    titleRes = CoreUiStrings.tempbasal_label,
-                    colorGetter = { iconColors.tempBasal },
-                )
-            )
-            add(
-                TreatmentTab(
-                    pageIndex = currentIndex++,
-                    icon = IcTtHigh,
-                    titleRes = CoreUiStrings.temporary_target,
-                    colorGetter = { iconColors.tempTarget },
-                )
-            )
-            add(
-                TreatmentTab(
-                    pageIndex = currentIndex++,
-                    icon = IcProfile,
-                    titleRes = CoreUiStrings.careportal_profileswitch,
-                    colorGetter = { iconColors.profileSwitch },
-                )
-            )
-            add(
-                TreatmentTab(
-                    pageIndex = currentIndex++,
-                    icon = IcNote,
-                    titleRes = CoreUiStrings.careportal,
-                    colorGetter = { iconColors.careportal },
-                )
-            )
-            add(
-                TreatmentTab(
-                    pageIndex = currentIndex++,
-                    icon = Icons.AutoMirrored.Filled.DirectionsRun,
-                    titleRes = CoreUiStrings.running_mode,
-                    colorGetter = { iconColors.runningMode },
-                )
-            )
-            add(
-                TreatmentTab(
-                    pageIndex = currentIndex++,
-                    icon = Icons.AutoMirrored.Filled.Note,
-                    titleRes = UiStrings.user_entry,
-                    colorGetter = { iconColors.userEntry },
-                )
-            )
+    fun select(filter: JournalFilter) {
+        // The bolus and the carbs chips show one list: what was selected on one must not be removed from the other
+        if (filter != selected && (selected == JournalFilter.BOLUS || selected == JournalFilter.CARBS)) {
+            viewModel.bolusCarbsViewModel.exitSelectionMode()
         }
-    }
-
-    // Per-tab toolbar config cache — each child writes to its own slot
-    val toolbarConfigs = remember(tabs.size) {
-        List<ToolbarConfig?>(tabs.size) { null }.toMutableStateList()
-    }
-
-    val pagerState = rememberPagerState(pageCount = { tabs.size })
-    val coroutineScope = rememberCoroutineScope()
-
-    // Derive active toolbar from current page's cached config
-    val activeToolbar by remember {
-        derivedStateOf { toolbarConfigs.getOrNull(pagerState.currentPage) ?: defaultToolbarConfig }
+        selectedName = filter.name
     }
 
     Scaffold(
         topBar = {
             AapsTopAppBar(
-                title = { Text(activeToolbar.title.ifEmpty { stringResource(CoreUiStrings.treatments_history) }) },
+                title = { Text(activeToolbar.title.ifEmpty { stringResource(UiStrings.nav_treatments_log) }) },
                 navigationIcon = { activeToolbar.navigationIcon() },
                 actions = { activeToolbar.actions(this) }
             )
@@ -173,130 +84,89 @@ fun TreatmentsScreen(
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            // Tab row
-            PrimaryScrollableTabRow(selectedTabIndex = pagerState.currentPage) {
-                tabs.forEachIndexed { index, tab ->
-                    Tab(
-                        selected = pagerState.currentPage == index,
-                        onClick = {
-                            coroutineScope.launch {
-                                pagerState.animateScrollToPage(index)
-                            }
-                        },
-                        icon = {
-                            Icon(
-                                imageVector = tab.icon,
-                                contentDescription = stringResource(tab.titleRes),
-                                tint = tab.colorGetter(),
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        text = {
-                            Text(stringResource(tab.titleRes))
-                        }
-                    )
-                }
-            }
+            JournalFilterRow(filters, selected, ::select)
 
-            // Pager with treatment screens
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize(),
-                beyondViewportPageCount = 0
-            ) { page ->
-                val tab = tabs[page]
-                val setConfig: (ToolbarConfig) -> Unit = remember(tab.pageIndex) {
-                    { config -> toolbarConfigs[tab.pageIndex] = config }
-                }
-                when (tab.titleRes) {
-                    UiStrings.carbs_and_bolus                           ->
+            key(selected) {
+                when (selected) {
+                    JournalFilter.ALL      -> {
+                        val state by viewModel.journalViewModel.uiState.collectAsStateWithLifecycle()
+                        ContentContainer(isLoading = state.isLoading, isEmpty = state.entries.isEmpty()) {
+                            JournalList(state.entries, viewModel.rh, viewModel.translator, onOpen = ::select)
+                        }
+                    }
+
+                    JournalFilter.BOLUS,
+                    JournalFilter.CARBS    ->
                         BolusCarbsScreen(
                             viewModel = viewModel.bolusCarbsViewModel,
-                            setToolbarConfig = setConfig,
+                            carbsOnly = selected == JournalFilter.CARBS,
+                            setToolbarConfig = setToolbarConfig,
                             onNavigateBack = onNavigateBack
                         )
 
-                    CoreUiStrings.extended_bolus           ->
-                        ExtendedBolusScreen(
-                            viewModel = viewModel.extendedBolusViewModel,
-                            profileFunction = viewModel.profileFunction,
-                            setToolbarConfig = setConfig,
-                            onNavigateBack = onNavigateBack
-                        )
-
-                    CoreUiStrings.tempbasal_label          ->
+                    JournalFilter.BASAL    ->
                         TempBasalScreen(
                             viewModel = viewModel.tempBasalViewModel,
                             profileFunction = viewModel.profileFunction,
                             activePlugin = viewModel.activePlugin,
-                            setToolbarConfig = setConfig,
+                            setToolbarConfig = setToolbarConfig,
                             onNavigateBack = onNavigateBack
                         )
 
-                    CoreUiStrings.temporary_target         ->
+                    JournalFilter.EXTENDED ->
+                        ExtendedBolusScreen(
+                            viewModel = viewModel.extendedBolusViewModel,
+                            profileFunction = viewModel.profileFunction,
+                            setToolbarConfig = setToolbarConfig,
+                            onNavigateBack = onNavigateBack
+                        )
+
+                    JournalFilter.TARGET   ->
                         TempTargetScreen(
                             viewModel = viewModel.tempTargetViewModel,
                             translator = viewModel.translator,
                             decimalFormatter = viewModel.decimalFormatter,
-                            setToolbarConfig = setConfig,
+                            setToolbarConfig = setToolbarConfig,
                             onNavigateBack = onNavigateBack
                         )
 
-                    CoreUiStrings.careportal_profileswitch ->
+                    JournalFilter.PROFILE  ->
                         ProfileSwitchScreen(
                             viewModel = viewModel.profileSwitchViewModel,
                             decimalFormatter = viewModel.decimalFormatter,
                             uel = viewModel.uel,
-                            setToolbarConfig = setConfig,
+                            setToolbarConfig = setToolbarConfig,
                             onNavigateBack = onNavigateBack
                         )
 
-                    CoreUiStrings.careportal               ->
+                    JournalFilter.EVENTS   ->
                         CareportalScreen(
                             viewModel = viewModel.careportalViewModel,
                             translator = viewModel.translator,
-                            setToolbarConfig = setConfig,
+                            setToolbarConfig = setToolbarConfig,
                             onNavigateBack = onNavigateBack
                         )
 
-                    CoreUiStrings.running_mode             ->
+                    JournalFilter.MODE     ->
                         RunningModeScreen(
                             viewModel = viewModel.runningModeViewModel,
                             translator = viewModel.translator,
-                            setToolbarConfig = setConfig,
+                            setToolbarConfig = setToolbarConfig,
                             onNavigateBack = onNavigateBack
                         )
 
-                    UiStrings.user_entry                                ->
+                    JournalFilter.ACTIONS  ->
                         UserEntryScreen(
                             viewModel = viewModel.userEntryViewModel,
                             userEntryPresentationHelper = viewModel.userEntryPresentationHelper,
                             translator = viewModel.translator,
                             importExportPrefs = viewModel.importExportPrefs,
                             uel = viewModel.uel,
-                            setToolbarConfig = setConfig,
+                            setToolbarConfig = setToolbarConfig,
                             onNavigateBack = onNavigateBack
                         )
-
-                    // The tabs are built right above from this same set of titles, so nothing else can
-                    // reach here. A TextRef is an interface rather than an Int, so the compiler wants
-                    // the branch spelled out.
-                    else                                   -> Unit
                 }
             }
         }
     }
 }
-
-/**
- * Represents a treatment tab's metadata (icon, title, color).
- * Content is rendered in the pager via a `when` dispatch on [titleRes].
- *
- * Not a data class — [colorGetter] lambda makes structural equality meaningless.
- */
-private class TreatmentTab(
-    val pageIndex: Int,
-    val icon: ImageVector,
-    val titleRes: TextRef,
-    val colorGetter: () -> Color,
-)

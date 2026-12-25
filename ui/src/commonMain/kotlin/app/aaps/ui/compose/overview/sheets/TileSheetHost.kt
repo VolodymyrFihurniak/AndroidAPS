@@ -40,7 +40,9 @@ internal fun TileSheetHost(
     onStatusLights: () -> Unit,
     onDismiss: () -> Unit,
     /** autoISF build: opens another sheet in place of this one */
-    onOpenSheet: (TileSheetKind) -> Unit = {}
+    onOpenSheet: (TileSheetKind) -> Unit = {},
+    /** autoISF build: opens the explanation of the sensitivity from the Loop sheet; null when there is none */
+    onSensitivity: (() -> Unit)? = null
 ) {
     // Close first, then act
     fun then(action: () -> Unit): () -> Unit = { onDismiss(); action() }
@@ -105,7 +107,8 @@ internal fun TileSheetHost(
                 onMode = { mode, minutes -> onDismiss(); tileSheets.setRunningMode(mode, minutes) },
                 onRunNow = then { tileSheets.runLoopNow() },
                 onDetails = state.apsClassName?.let { name -> then { onNavigate(NavigationRequest.Plugin(name)) } } ?: go(ElementType.RUNNING_MODE),
-                untilText = tileSheets::timeAfterMinutes
+                untilText = tileSheets::timeAfterMinutes,
+                onAutosens = onSensitivity
             )
         }
 

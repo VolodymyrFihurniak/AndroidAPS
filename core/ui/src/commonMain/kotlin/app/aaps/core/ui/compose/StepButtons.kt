@@ -38,23 +38,20 @@ fun StepButtons(
     canIncrease: Boolean,
     onStep: (direction: Int) -> Unit
 ) {
+    StepButton(-1, decreaseDescription, canDecrease, onStep)
+    StepButton(1, increaseDescription, canIncrease, onStep)
+}
+
+/** autoISF build: one button of the pair, for a row with the number between them. [direction] is -1 or 1. */
+@Composable
+internal fun StepButton(direction: Int, description: String, enabled: Boolean, onStep: (direction: Int) -> Unit) {
     RepeatingIconButton(
-        onClick = { onStep(-1) },
-        enabled = canDecrease
+        onClick = { onStep(direction) },
+        enabled = enabled
     ) {
         Icon(
-            imageVector = Icons.Filled.Remove,
-            contentDescription = decreaseDescription,
-            modifier = Modifier.size(20.dp)
-        )
-    }
-    RepeatingIconButton(
-        onClick = { onStep(1) },
-        enabled = canIncrease
-    ) {
-        Icon(
-            imageVector = Icons.Filled.Add,
-            contentDescription = increaseDescription,
+            imageVector = if (direction < 0) Icons.Filled.Remove else Icons.Filled.Add,
+            contentDescription = description,
             modifier = Modifier.size(20.dp)
         )
     }

@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -30,10 +31,13 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.format.NumberFormat
 import app.aaps.core.interfaces.InterfacesStrings
@@ -90,6 +94,11 @@ fun NumberInputRow(
     enabled: Boolean = true,
     compact: Boolean = false,
     displayValue: String? = null,
+    /**
+     * autoISF build: a large centred number between the two buttons, for the main value of a screen. The name is
+     * not drawn in the field, where a long word would be broken. The caller draws it above.
+     */
+    big: Boolean = false,
 ) {
     val effectiveValueFormat = valueFormat ?: remember(decimalPlaces) {
         NumberFormat.withDecimals(decimalPlaces)
@@ -205,6 +214,8 @@ fun NumberInputRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier.fillMaxWidth()
     ) {
+        // autoISF build: a big number has one button on each side
+        if (big) StepButton(-1, decreaseDescription, enabled && value > valueRange.start) { stepValue(it) }
         // TextField + range text below it
         Column(modifier = Modifier.weight(1f)) {
             TextField(
@@ -249,8 +260,9 @@ fun NumberInputRow(
                         }
                     }
                 },
-                label = if (label.isNotEmpty()) ({ Text(label) }) else null,
+                label = if (label.isNotEmpty() && !big) ({ Text(label) }) else null,
                 singleLine = true,
+                textStyle = if (big) MaterialTheme.typography.displaySmall.copy(textAlign = TextAlign.Center) else LocalTextStyle.current,
                 enabled = enabled,
                 isError = isError,
                 // Use trailingIcon (not suffix) so the unit remains visible even when the field is
@@ -271,6 +283,8 @@ fun NumberInputRow(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
+                    // autoISF build: without a drawn label the field still says the name to a screen reader
+                    .then(if (big && label.isNotEmpty()) Modifier.semantics { text = AnnotatedString(label) } else Modifier)
                     .onFocusChanged { focusState ->
                         if (isFocused && !focusState.isFocused) {
                             validateAndCommit(textFieldValue.text)
@@ -285,7 +299,7 @@ fun NumberInputRow(
             )
             // Range and formatted display — hidden in compact mode (e.g., when nested in a row).
             // Errors still surface so the user isn't stuck.
-            if (!compact || isError) {
+            if ((!compact && !big) || isError) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -297,7 +311,7 @@ fun NumberInputRow(
                         // with the error text. When one error replaces another the title change is
                         // announced too.
                         .then(
-                            if (compact) Modifier.semantics { paneTitle = errorMessage }
+                            if (compact || big) Modifier.semantics { paneTitle = errorMessage }
                             else Modifier
                         ),
                     horizontalArrangement = Arrangement.SpaceBetween
@@ -315,7 +329,7 @@ fun NumberInputRow(
                         // Assertive on purpose: the user is in the middle of entering a number and
                         // has to be interrupted. It cannot flood, because this line changes only
                         // when the value crosses in or out of the allowed range, not per keystroke.
-                        modifier = if (compact) Modifier
+                        modifier = if (compact || big) Modifier
                         else Modifier.semantics { liveRegion = LiveRegionMode.Assertive }
                     )
                     val rightText = displayValue ?: formattedDisplay.takeIf { showFormattedDisplay }
@@ -332,7 +346,8 @@ fun NumberInputRow(
 
         // +/- filled buttons with long-press repeat. Stepping stays here rather than in
         // [StepButtons]: it reads the field's own text, which a row without a field cannot do.
-        StepButtons(
+        if (big) StepButton(1, increaseDescription, enabled && value < valueRange.endInclusive) { stepValue(it) }
+        else StepButtons(
             decreaseDescription = decreaseDescription,
             increaseDescription = increaseDescription,
             canDecrease = enabled && value > valueRange.start,

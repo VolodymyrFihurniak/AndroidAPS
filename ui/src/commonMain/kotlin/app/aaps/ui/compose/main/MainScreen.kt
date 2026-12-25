@@ -18,18 +18,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.windowInsetsTopHeight
-import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.rememberDrawerState
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,12 +36,16 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.notifications.AapsNotification
 import app.aaps.core.interfaces.plugin.PluginBase
@@ -62,7 +64,7 @@ import app.aaps.ui.compose.aboutDialog.AboutDialogData
 import app.aaps.ui.compose.maintenance.ImportSource
 import app.aaps.ui.compose.maintenance.MaintenanceDialogs
 import app.aaps.ui.compose.maintenance.MaintenanceViewModel
-import app.aaps.ui.compose.manageSheet.ManageSheetState
+import app.aaps.ui.compose.manageSheet.ManageContent
 import app.aaps.ui.compose.manageSheet.ManageViewModel
 import app.aaps.ui.compose.overview.EatReminderBanner
 import app.aaps.ui.compose.overview.OverviewScreen
@@ -70,7 +72,6 @@ import app.aaps.ui.compose.overview.chips.ChipsViewModel
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
 import app.aaps.ui.compose.overview.statusLights.StatusViewModel
 import app.aaps.ui.compose.quickLaunch.QuickLaunchAction
-import app.aaps.ui.compose.quickLaunch.QuickLaunchToolbar
 import app.aaps.ui.compose.quickLaunch.ResolvedQuickLaunchItem
 import app.aaps.ui.compose.scenesSheet.ScenesBottomSheet
 import app.aaps.ui.compose.scenesSheet.ScenesViewModel
@@ -80,14 +81,14 @@ import app.aaps.ui.search.SearchIndexEntry
 import app.aaps.ui.search.SearchResults
 import app.aaps.ui.search.SearchUiState
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @Composable
 fun MainScreen(
+    /** autoISF build: the name of the app, the title of the header */
+    appName: String,
     mainViewModel: MainViewModel,
     uiState: MainUiState,
     aboutDialogData: AboutDialogData?,
-    manageSheetState: ManageSheetState,
     manageViewModel: ManageViewModel,
     maintenanceViewModel: MaintenanceViewModel,
     statusViewModel: StatusViewModel,
@@ -107,10 +108,8 @@ fun MainScreen(
     onDismissSearchPluginSwitch: () -> Unit,
     onConfirmSearchHardwarePump: () -> Unit,
     onDismissSearchHardwarePump: () -> Unit,
-    // Menu/navigation
-    onMenuClick: () -> Unit,
+    // Navigation
     onNavigate: (NavigationRequest) -> Unit,
-    onDrawerClosed: () -> Unit,
     onAboutDialogDismiss: () -> Unit,
     /** Null hides the button - only Android has the problem it links to. */
     onOpenBatteryHelp: (() -> Unit)?,
@@ -140,7 +139,9 @@ fun MainScreen(
     // Permissions
     permissionsMissing: Boolean = false,
     onPermissionsClick: () -> Unit = {},
-    // Toolbar
+    // autoISF build: the glucose source, when it has a screen of its own; "Manage" opens it
+    bgSourcePlugin: PluginBase? = null,
+    // Shortcuts of the user, in the "Add" sheet
     quickLaunchItems: List<ResolvedQuickLaunchItem> = emptyList(),
     onQuickLaunchActionClick: (QuickLaunchAction) -> Unit = {},
     calcProgress: Int,
@@ -157,110 +158,79 @@ fun MainScreen(
     modifier: Modifier = Modifier
 ) {
     LocalDateUtil.current
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
     var showTreatmentSheet by remember { mutableStateOf(false) }
+    // autoISF build: the Manage page is open over the home screen. Saved, so Back from a screen it opened returns to it.
+    var manageOpen by rememberSaveable { mutableStateOf(false) }
     var showAutomationSheet by remember { mutableStateOf(false) }
     var showLoopActionSheet by remember { mutableStateOf(false) }
+    // autoISF build: set by the bell of the header
+    var openNotifications by remember { mutableStateOf(false) }
     val automationState by scenesViewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = LocalSnackbarHostState.current
 
-    // Sync drawer state with ui state
-    LaunchedEffect(uiState.isDrawerOpen) {
-        if (uiState.isDrawerOpen) {
-            drawerState.open()
-        } else {
-            drawerState.close()
-        }
-    }
+    // autoISF build: Back leaves the Manage page, after it has closed an open search
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = manageOpen,
+        onBackCompleted = { if (searchUiState.isSearchActive) onSearchActiveChange(false) else manageOpen = false }
+    )
 
-    LaunchedEffect(drawerState.isClosed) {
-        if (drawerState.isClosed && uiState.isDrawerOpen) {
-            onDrawerClosed()
-        }
-    }
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val density = LocalDensity.current
+        val previewMode = maxHeight < PREVIEW_MODE_MIN_HEIGHT
+        var chromeVisible by remember { mutableStateOf(false) }
+        val showChrome = !previewMode || chromeVisible || manageOpen
+        val interactionSource = remember { MutableInteractionSource() }
+        val accessibilityManager = LocalAccessibilityManager.current
 
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            MainDrawer(
-                drawerState = drawerState,
-                versionName = mainViewModel.versionName,
-                onNavigate = { request ->
-                    // Close the drawer first, then open the screen. Opened while the drawer was still
-                    // sliding in (a fast tap, as the e2e test makes), one Back from that screen left
-                    // the app instead of coming back to the overview.
-                    scope.launch {
-                        drawerState.close()
-                        onDrawerClosed()
-                        onNavigate(request)
-                    }
-                },
-                isTreatmentsEnabled = uiState.isProfileLoaded,
-                showExit = mainViewModel.showExit
-            )
-        },
-        gesturesEnabled = true,
-        modifier = modifier
-    ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val density = LocalDensity.current
-            val previewMode = maxHeight < PREVIEW_MODE_MIN_HEIGHT
-            var chromeVisible by remember { mutableStateOf(false) }
-            val showChrome = !previewMode || chromeVisible
-            val interactionSource = remember { MutableInteractionSource() }
-            val accessibilityManager = LocalAccessibilityManager.current
+        // Measure actual bar heights for content padding in non-preview mode
+        var topBarHeightPx by remember { mutableIntStateOf(0) }
+        var bottomBarHeightPx by remember { mutableIntStateOf(0) }
 
-            // Measure actual bar heights for content padding in non-preview mode
-            var topBarHeightPx by remember { mutableIntStateOf(0) }
-            var bottomBarHeightPx by remember { mutableIntStateOf(0) }
-
-            // Auto-hide chrome after timeout, reset when leaving preview mode
-            LaunchedEffect(chromeVisible, previewMode) {
-                if (!previewMode) {
-                    chromeVisible = false
-                    return@LaunchedEffect
-                }
-                if (chromeVisible) {
-                    // Honours the system "Time to take action" setting: a screen reader user moving
-                    // through the bars needs longer than 3 s before they hide again.
-                    delay(accessibilityManager?.calculateRecommendedTimeoutMillis(AUTO_HIDE_DELAY_MS, containsIcons = true, containsControls = true) ?: AUTO_HIDE_DELAY_MS)
-                    chromeVisible = false
-                }
+        // Auto-hide chrome after timeout, reset when leaving preview mode
+        LaunchedEffect(chromeVisible, previewMode) {
+            if (!previewMode) {
+                chromeVisible = false
+                return@LaunchedEffect
             }
+            if (chromeVisible) {
+                // Honours the system "Time to take action" setting: a screen reader user moving
+                // through the bars needs longer than 3 s before they hide again.
+                delay(accessibilityManager?.calculateRecommendedTimeoutMillis(AUTO_HIDE_DELAY_MS, containsIcons = true, containsControls = true) ?: AUTO_HIDE_DELAY_MS)
+                chromeVisible = false
+            }
+        }
 
-            // topBar/bottomBar are intentionally absent — chrome is rendered as
-            // overlays inside the content (see AnimatedVisibility blocks below) so
-            // it can hide in preview mode without reflowing layout. The status-bar
-            // and navigation-bar protection scrims rely on this: they read raw
-            // WindowInsets.statusBars / navigationBars, which would be consumed
-            // (returning zero height) if those Scaffold slots were populated.
-            Scaffold { scaffoldPadding ->
-                val hasToolbar = quickLaunchItems.isNotEmpty()
+        // topBar/bottomBar are intentionally absent — chrome is rendered as
+        // overlays inside the content (see AnimatedVisibility blocks below) so
+        // it can hide in preview mode without reflowing layout. The status-bar
+        // and navigation-bar protection scrims rely on this: they read raw
+        // WindowInsets.statusBars / navigationBars, which would be consumed
+        // (returning zero height) if those Scaffold slots were populated.
+        Scaffold { scaffoldPadding ->
+            // Content padding: in preview mode use only system bars;
+            // in normal mode add measured bar heights
+            val barsPadding = with(density) {
+                PaddingValues(
+                    top = scaffoldPadding.calculateTopPadding() + topBarHeightPx.toDp(),
+                    bottom = scaffoldPadding.calculateBottomPadding() + bottomBarHeightPx.toDp()
+                )
+            }
+            val contentPadding = if (previewMode) scaffoldPadding else barsPadding
 
-                // Content padding: in preview mode use only system bars;
-                // in normal mode add measured bar heights
-                val contentPadding = if (previewMode) scaffoldPadding
-                else {
-                    val topBarHeight = with(density) { topBarHeightPx.toDp() }
-                    val bottomBarHeight = with(density) { bottomBarHeightPx.toDp() }
-                    PaddingValues(
-                        top = scaffoldPadding.calculateTopPadding() + topBarHeight,
-                        bottom = scaffoldPadding.calculateBottomPadding() + bottomBarHeight
-                    )
-                }
-
-                val activeSceneState by mainViewModel.activeSceneState.collectAsStateWithLifecycle()
-                val sceneExpired by mainViewModel.sceneExpired.collectAsStateWithLifecycle()
-                val activeSceneChainTargetName by mainViewModel.activeSceneChainTargetName.collectAsStateWithLifecycle()
-                val eatReminderState by mainViewModel.eatReminderState.collectAsStateWithLifecycle()
-                val masterReachable by mainViewModel.masterReachable.collectAsStateWithLifecycle()
-                // Stable pairing signal — hides the mutating nav buttons on an unpaired client.
-                val masterOrPairedClient by mainViewModel.masterOrPairedClient.collectAsStateWithLifecycle()
-                // (Probe-while-offline is now global — see ComposeMainActivity. This screen still reads
-                // masterReachable for its own gating.)
-                Box(modifier = Modifier.fillMaxSize()) {
-                    // Main content
+            val activeSceneState by mainViewModel.activeSceneState.collectAsStateWithLifecycle()
+            val sceneExpired by mainViewModel.sceneExpired.collectAsStateWithLifecycle()
+            val activeSceneChainTargetName by mainViewModel.activeSceneChainTargetName.collectAsStateWithLifecycle()
+            val eatReminderState by mainViewModel.eatReminderState.collectAsStateWithLifecycle()
+            val masterReachable by mainViewModel.masterReachable.collectAsStateWithLifecycle()
+            // Stable pairing signal — hides the mutating nav buttons on an unpaired client.
+            val masterOrPairedClient by mainViewModel.masterOrPairedClient.collectAsStateWithLifecycle()
+            // (Probe-while-offline is now global — see ComposeMainActivity. This screen still reads
+            // masterReachable for its own gating.)
+            Box(modifier = Modifier.fillMaxSize()) {
+                // Main content. Under the Manage page it stays composed, so it keeps its place, but a screen reader
+                // does not read it.
+                Box(modifier = if (manageOpen) Modifier.clearAndSetSemantics {} else Modifier) {
                     OverviewScreen(
                         profileName = uiState.profileName,
                         profilePsId = uiState.profilePsId,
@@ -286,8 +256,11 @@ fun MainScreen(
                         notifications = notifications,
                         onDismissNotification = onDismissNotification,
                         onNotificationActionClick = onNotificationActionClick,
-                        autoShowNotificationSheet = autoShowNotificationSheet,
-                        onAutoShowConsumed = onAutoShowConsumed,
+                        autoShowNotificationSheet = autoShowNotificationSheet || openNotifications,
+                        onAutoShowConsumed = {
+                            openNotifications = false
+                            onAutoShowConsumed()
+                        },
                         activeSceneState = activeSceneState,
                         sceneExpired = sceneExpired,
                         activeSceneChainTargetName = activeSceneChainTargetName,
@@ -306,7 +279,6 @@ fun MainScreen(
                             )
                         },
                         paddingValues = contentPadding,
-                        fabBottomOffset = if (hasToolbar && showChrome) 56.dp else 0.dp,
                         // In preview mode the bottom bar lies over the content instead of above it, so the end of each
                         // column needs its height too. The height is kept once measured, so the columns do not move each
                         // time the bars show and hide.
@@ -317,192 +289,195 @@ fun MainScreen(
                         isPumpCommunicating = isPumpCommunicating,
                         onStopBolus = onStopBolus
                     )
+                }
 
-                    // Search results overlay
-                    if (searchUiState.isSearchActive) {
-                        SearchResults(
-                            results = searchUiState.results,
-                            wikiResults = searchUiState.wikiResults,
-                            isSearching = searchUiState.isSearching,
-                            isSearchingWiki = searchUiState.isSearchingWiki,
-                            wikiOffline = searchUiState.wikiOffline,
-                            revision = searchUiState.revision,
-                            onResultClick = onSearchResultClick,
-                            onPluginToggle = onSearchPluginToggle,
-                            query = searchUiState.query,
-                            history = searchUiState.history,
-                            onHistoryClick = onSearchHistoryClick,
-                            onHistoryRemove = onSearchHistoryRemove,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(contentPadding)
-                        )
-                    }
-
-                    // Plugin enable/disable confirmations raised from search results (same dialogs as Config Builder)
-                    searchUiState.pluginSwitchConfirmation?.let { confirmation ->
-                        OkCancelDialog(
-                            title = stringResource(CoreUiStrings.configbuilder_switch_confirmation_title),
-                            message = stringResource(
-                                CoreUiStrings.configbuilder_switch_confirmation,
-                                confirmation.fromName,
-                                confirmation.toName
-                            ),
-                            onConfirm = onConfirmSearchPluginSwitch,
-                            onDismiss = onDismissSearchPluginSwitch
-                        )
-                    }
-                    searchUiState.hardwarePumpConfirmation?.let { confirmation ->
-                        OkCancelDialog(
-                            title = stringResource(CoreUiStrings.confirmation),
-                            message = confirmation.message,
-                            onConfirm = onConfirmSearchHardwarePump,
-                            onDismiss = onDismissSearchHardwarePump
-                        )
-                    }
-
-                    // Version overlay. Fixed to the screen, not to the scrolling content. With the top
-                    // bar shown it is lifted into the bar's empty band under the search bar, so it sits
-                    // above the profile chip instead of level with the chip's text. In preview mode the
-                    // content starts right under the status bar, so there it stays at the content's edge.
-                    VersionOverlay(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(contentPadding)
-                            .offset(y = if (showChrome) -VERSION_LABEL_LIFT else 0.dp)
-                    )
-
-                    // Status bar protection scrim — keeps system icons legible
-                    // against the floating search bar / graph content
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .fillMaxWidth()
-                            .windowInsetsTopHeight(WindowInsets.statusBars)
-                            .background(MaterialTheme.colorScheme.surface)
-                    )
-
-                    // Navigation bar protection scrim
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .windowInsetsBottomHeight(WindowInsets.navigationBars)
-                            .background(MaterialTheme.colorScheme.surface)
-                    )
-
-                    // Top bar overlay
-                    AnimatedVisibility(
-                        visible = showChrome,
-                        enter = slideInVertically { -it },
-                        exit = slideOutVertically { -it },
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .padding(top = scaffoldPadding.calculateTopPadding())
-                    ) {
-                        MainTopBar(
-                            searchUiState = searchUiState,
-                            onMenuClick = {
-                                scope.launch {
-                                    drawerState.open()
-                                    onMenuClick()
-                                }
-                            },
-                            onPreferencesClick = { onNavigate(NavigationRequest.Element(ElementType.SETTINGS)) },
-                            onSearchQueryChange = onSearchQueryChange,
-                            onSearchClear = onSearchClear,
-                            onSearchActiveChange = onSearchActiveChange,
-                            isSimpleMode = uiState.isSimpleMode,
-                            // Guard against transient 0 heights during AnimatedVisibility exit:
-                            // the resulting contentPadding invalidation can schedule a remeasure
-                            // on a node that's losing its owner — crashes in dispatchDraw.
-                            modifier = Modifier.onSizeChanged {
-                                if (it.height > 0 && it.height != topBarHeightPx) topBarHeightPx = it.height
-                            }
-                        )
-                    }
-
-                    // Bottom bar overlay
-                    AnimatedVisibility(
-                        visible = showChrome,
-                        enter = slideInVertically { it },
-                        exit = slideOutVertically { it },
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(bottom = scaffoldPadding.calculateBottomPadding())
-                    ) {
-                        val loopActionState = loopActionViewModel.uiState.collectAsStateWithLifecycle().value
-                        MainNavigationBar(
-                            onManageClick = { manageSheetState.show() },
-                            masterOrPairedClient = masterOrPairedClient,
-                            treatmentsHistoryEnabled = uiState.isProfileLoaded,
-                            // autoISF build: the "+" in the middle of the bar opens the treatments sheet
-                            onTreatmentClick = {
-                                treatmentViewModel.refreshState()
-                                showTreatmentSheet = true
-                            },
-                            onAutomationClick = {
-                                scenesViewModel.refreshState()
-                                showAutomationSheet = true
-                            },
-                            // Total drives nav-button visibility (button stays visible whenever
-                            // scenes/automation exist, even if currently un-activatable).
-                            // Count drives the badge — only items the user can act on right now.
-                            automationTotal = automationState.items.size + automationState.sceneItems.size,
-                            automationCount = automationState.items.count { it.activationReason == null } +
-                                automationState.sceneItems.count { it.activationReason == null },
-                            pumpSetupPlugin = pumpSetupPlugin,
-                            bgSetupPlugin = bgSetupPlugin,
-                            bgQualityBadgeIcon = bgQualityBadgeIcon,
-                            bgQualityBadgeTint = bgQualityBadgeTint,
-                            bgQualityBadgeDescription = bgQualityBadgeDescription,
-                            objectivesSetupPlugin = objectivesSetupPlugin,
-                            objectivesProgressText = objectivesProgressText,
-                            objectivesProgressDescription = objectivesProgressDescription,
+                // autoISF build: the Manage page, over the home screen
+                if (manageOpen) {
+                    val manageState by manageViewModel.uiState.collectAsStateWithLifecycle()
+                    Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                        ManageContent(
+                            state = manageState,
+                            profileName = uiState.profileName,
+                            versionName = mainViewModel.versionName,
+                            showExit = mainViewModel.showExit,
+                            bgSourcePlugin = bgSourcePlugin,
                             onNavigate = onNavigate,
-                            permissionsMissing = permissionsMissing,
-                            onPermissionsClick = onPermissionsClick,
-                            loopActionAvailable = loopActionState.actionAvailable,
-                            onLoopActionClick = { showLoopActionSheet = true },
-                            modifier = Modifier.onSizeChanged {
-                                if (it.height > 0 && it.height != bottomBarHeightPx) bottomBarHeightPx = it.height
-                            }
+                            contentPadding = barsPadding
                         )
                     }
+                }
 
-                    // Quick launch toolbar overlay
-                    AnimatedVisibility(
-                        visible = hasToolbar && showChrome,
-                        enter = slideInVertically { it },
-                        exit = slideOutVertically { it },
+                // Search results overlay
+                if (searchUiState.isSearchActive) {
+                    SearchResults(
+                        results = searchUiState.results,
+                        wikiResults = searchUiState.wikiResults,
+                        isSearching = searchUiState.isSearching,
+                        isSearchingWiki = searchUiState.isSearchingWiki,
+                        wikiOffline = searchUiState.wikiOffline,
+                        revision = searchUiState.revision,
+                        onResultClick = onSearchResultClick,
+                        onPluginToggle = onSearchPluginToggle,
+                        query = searchUiState.query,
+                        history = searchUiState.history,
+                        onHistoryClick = onSearchHistoryClick,
+                        onHistoryRemove = onSearchHistoryRemove,
                         modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(
-                                bottom = scaffoldPadding.calculateBottomPadding() +
-                                    with(density) { bottomBarHeightPx.toDp() } + 8.dp
-                            )
-                    ) {
-                        QuickLaunchToolbar(
-                            items = quickLaunchItems,
-                            onActionClick = onQuickLaunchActionClick,
-                        )
-                    }
+                            .fillMaxSize()
+                            .padding(contentPadding)
+                    )
+                }
 
-                    // Tap overlay to restore chrome in preview mode (only when hidden)
-                    if (previewMode && !chromeVisible) {
-                        // Named: the top bar, menu and toolbar come back only through this, and a
-                        // screen reader announced it as a nameless control.
-                        val showControls = stringResource(UiStrings.a11y_show_controls)
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .clickable(
-                                    interactionSource = interactionSource,
-                                    indication = null
-                                ) { chromeVisible = true }
-                                .semantics { contentDescription = showControls }
-                        )
-                    }
+                // Plugin enable/disable confirmations raised from search results (same dialogs as Config Builder)
+                searchUiState.pluginSwitchConfirmation?.let { confirmation ->
+                    OkCancelDialog(
+                        title = stringResource(CoreUiStrings.configbuilder_switch_confirmation_title),
+                        message = stringResource(
+                            CoreUiStrings.configbuilder_switch_confirmation,
+                            confirmation.fromName,
+                            confirmation.toName
+                        ),
+                        onConfirm = onConfirmSearchPluginSwitch,
+                        onDismiss = onDismissSearchPluginSwitch
+                    )
+                }
+                searchUiState.hardwarePumpConfirmation?.let { confirmation ->
+                    OkCancelDialog(
+                        title = stringResource(CoreUiStrings.confirmation),
+                        message = confirmation.message,
+                        onConfirm = onConfirmSearchHardwarePump,
+                        onDismiss = onDismissSearchHardwarePump
+                    )
+                }
+
+                // Version overlay. Fixed to the screen, not to the scrolling content. With the top
+                // bar shown it is lifted into the bar's empty band under the search bar, so it sits
+                // above the profile chip instead of level with the chip's text. In preview mode the
+                // content starts right under the status bar, so there it stays at the content's edge.
+                VersionOverlay(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(contentPadding)
+                        .offset(y = if (showChrome) -VERSION_LABEL_LIFT else 0.dp)
+                )
+
+                // Status bar protection scrim — keeps system icons legible
+                // against the floating search bar / graph content
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .fillMaxWidth()
+                        .windowInsetsTopHeight(WindowInsets.statusBars)
+                        .background(MaterialTheme.colorScheme.surface)
+                )
+
+                // Navigation bar protection scrim
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .windowInsetsBottomHeight(WindowInsets.navigationBars)
+                        .background(MaterialTheme.colorScheme.surface)
+                )
+
+                // Top bar overlay
+                AnimatedVisibility(
+                    visible = showChrome,
+                    enter = slideInVertically { -it },
+                    exit = slideOutVertically { -it },
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .padding(top = scaffoldPadding.calculateTopPadding())
+                ) {
+                    MainTopBar(
+                        title = if (manageOpen) stringResource(CoreUiStrings.manage) else appName,
+                        onBack = if (manageOpen) ({ manageOpen = false }) else null,
+                        searchUiState = searchUiState,
+                        // autoISF build: the bell; the sheet with the notifications is drawn by the overview
+                        notificationCount = notifications.size,
+                        highestLevel = notifications.minByOrNull { it.level.ordinal }?.level,
+                        onNotificationsClick = { openNotifications = true },
+                        onSearchQueryChange = onSearchQueryChange,
+                        onSearchClear = onSearchClear,
+                        onSearchActiveChange = onSearchActiveChange,
+                        isSimpleMode = uiState.isSimpleMode,
+                        // Guard against transient 0 heights during AnimatedVisibility exit:
+                        // the resulting contentPadding invalidation can schedule a remeasure
+                        // on a node that's losing its owner — crashes in dispatchDraw.
+                        modifier = Modifier.onSizeChanged {
+                            if (it.height > 0 && it.height != topBarHeightPx) topBarHeightPx = it.height
+                        }
+                    )
+                }
+
+                // Bottom bar overlay
+                AnimatedVisibility(
+                    visible = showChrome,
+                    enter = slideInVertically { it },
+                    exit = slideOutVertically { it },
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = scaffoldPadding.calculateBottomPadding())
+                ) {
+                    val loopActionState = loopActionViewModel.uiState.collectAsStateWithLifecycle().value
+                    MainNavigationBar(
+                        onManageClick = {
+                            if (!manageOpen) manageViewModel.refreshState()
+                            manageOpen = !manageOpen
+                        },
+                        manageSelected = manageOpen,
+                        hasShortcuts = quickLaunchItems.isNotEmpty(),
+                        masterOrPairedClient = masterOrPairedClient,
+                        treatmentsHistoryEnabled = uiState.isProfileLoaded,
+                        // autoISF build: the "+" in the middle of the bar opens the treatments sheet
+                        onTreatmentClick = {
+                            treatmentViewModel.refreshState()
+                            manageViewModel.refreshState()
+                            showTreatmentSheet = true
+                        },
+                        onAutomationClick = {
+                            scenesViewModel.refreshState()
+                            showAutomationSheet = true
+                        },
+                        // Total drives nav-button visibility (button stays visible whenever
+                        // scenes/automation exist, even if currently un-activatable).
+                        // Count drives the badge — only items the user can act on right now.
+                        automationTotal = automationState.items.size + automationState.sceneItems.size,
+                        automationCount = automationState.items.count { it.activationReason == null } +
+                            automationState.sceneItems.count { it.activationReason == null },
+                        pumpSetupPlugin = pumpSetupPlugin,
+                        bgSetupPlugin = bgSetupPlugin,
+                        bgQualityBadgeIcon = bgQualityBadgeIcon,
+                        bgQualityBadgeTint = bgQualityBadgeTint,
+                        bgQualityBadgeDescription = bgQualityBadgeDescription,
+                        objectivesSetupPlugin = objectivesSetupPlugin,
+                        objectivesProgressText = objectivesProgressText,
+                        objectivesProgressDescription = objectivesProgressDescription,
+                        onNavigate = onNavigate,
+                        permissionsMissing = permissionsMissing,
+                        onPermissionsClick = onPermissionsClick,
+                        loopActionAvailable = loopActionState.actionAvailable,
+                        onLoopActionClick = { showLoopActionSheet = true },
+                        modifier = Modifier.onSizeChanged {
+                            if (it.height > 0 && it.height != bottomBarHeightPx) bottomBarHeightPx = it.height
+                        }
+                    )
+                }
+
+                // Tap overlay to restore chrome in preview mode (only when hidden)
+                if (previewMode && !showChrome) {
+                    // Named: the top bar and the bottom bar come back only through this, and a
+                    // screen reader announced it as a nameless control.
+                    val showControls = stringResource(UiStrings.a11y_show_controls)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clickable(
+                                interactionSource = interactionSource,
+                                indication = null
+                            ) { chromeVisible = true }
+                            .semantics { contentDescription = showControls }
+                    )
                 }
             }
         }
@@ -511,6 +486,7 @@ fun MainScreen(
     // Treatment bottom sheet
     if (showTreatmentSheet) {
         val treatmentState by treatmentViewModel.uiState.collectAsStateWithLifecycle()
+        val manageState by manageViewModel.uiState.collectAsStateWithLifecycle()
         TreatmentBottomSheet(
             onDismiss = { showTreatmentSheet = false },
             showCgm = treatmentState.showCgm,
@@ -524,6 +500,13 @@ fun MainScreen(
             quickWizardItems = treatmentState.quickWizardItems,
             onNavigate = onNavigate,
             treatmentButtonsDef = treatmentButtonsDef,
+            manage = manageState,
+            isSimpleMode = uiState.isSimpleMode,
+            shortcuts = quickLaunchItems,
+            onShortcutClick = onQuickLaunchActionClick,
+            onCancelTempBasalClick = { manageViewModel.cancelTempBasal() },
+            onCancelExtendedBolusClick = { manageViewModel.cancelExtendedBolus() },
+            onCustomActionClick = { manageViewModel.executeCustomAction(it.customActionType) }
         )
     }
 
@@ -549,7 +532,7 @@ fun MainScreen(
         )
     }
 
-    // Shared confirmation dialog (automation actions, TT presets, scene end — from toolbar or
+    // Shared confirmation dialog (automation actions, TT presets, scene end — from shortcuts or
     // bottom sheets). When the confirmation carries a secondary action (e.g., scene chain skip),
     // render a 3-button dialog; otherwise the standard 2-button OK/Cancel.
     val actionConfirmation by mainViewModel.actionConfirmation.collectAsStateWithLifecycle()

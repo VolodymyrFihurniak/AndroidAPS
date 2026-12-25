@@ -151,8 +151,8 @@ abstract class AbstractDanaEmulatorUiTest {
     private fun seedConfiguredApp() {
         preferences.put(BooleanNonKey.GeneralSetupWizardProcessed, true)
         preferences.put(StringKey.GeneralUnits, "mg/dl")
-        // Simple mode (the default) hides the Temp basal / Extended bolus actions in the Manage
-        // sheet (ManageBottomSheet gates them on !isSimpleMode). Turn it off so those are reachable.
+        // Simple mode (the default) hides the Temp basal / Extended bolus actions in the "Add"
+        // sheet. Turn it off so those are reachable.
         preferences.put(BooleanKey.GeneralSimpleMode, false)
     }
 
@@ -297,7 +297,7 @@ abstract class AbstractDanaEmulatorUiTest {
         val end = SystemClock.uptimeMillis() + INIT_TIMEOUT
         while (SystemClock.uptimeMillis() < end) {
             dismissBlockingSheetIfPresent()
-            if (device.findObject(byDesc("Open navigation")) != null) return
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return // autoISF build
             device.waitForIdle(IDLE_MS)
         }
         error("Overview never appeared within ${INIT_TIMEOUT}ms — UI stuck on splash or behind a sheet")
@@ -327,11 +327,9 @@ abstract class AbstractDanaEmulatorUiTest {
      * of the two wins is a race the test cannot control — it lost locally (button never rendered)
      * and won in CI (build 40254), on identical code. Manage → Pump management has no such gate, and
      * is also the route a user with a working pump actually takes.
-     * Not the nav drawer either: that is a fixed menu (history/statistics/maintenance/...) with no
-     * plugin entries.
      */
     protected fun openDanaPlugin() {
-        openVia("Manage", expect = PUMP_MANAGEMENT)
+        openVia("Manage", expect = "Site Rotation") // autoISF build: the home screen has a "Pump" tile of its own
         openVia(PUMP_MANAGEMENT, expect = "Unpair")
     }
 
@@ -425,13 +423,13 @@ abstract class AbstractDanaEmulatorUiTest {
     }
 
     /**
-     * Opens the Manage sheet and taps [action], scrolling the sheet to reach it.
-     * Temp basal / Extended bolus sit near the bottom of `ManageBottomSheet`, below the fold, so a
-     * plain find never sees them — the sheet has to be scrolled first.
+     * Opens the "Add" sheet and taps [action], scrolling the sheet to reach it.
+     * Temp basal / Extended bolus can sit below the fold of that sheet, so a plain find may not see
+     * them — the sheet has to be scrolled first.
      */
-    protected fun openManageAction(action: String) {
+    protected fun openAddAction(action: String) {
         repeat(OPEN_ATTEMPTS) {
-            click("Manage")
+            click("Add")
             if (scrollSheetToFind(action)) {
                 click(action)
                 return
@@ -439,7 +437,7 @@ abstract class AbstractDanaEmulatorUiTest {
             device.pressBack() // close the sheet and retry from the overview
             device.waitForIdle(IDLE_MS)
         }
-        error("'$action' not found in the Manage sheet")
+        error("'$action' not found in the Add sheet")
     }
 
     /** Swipes the open bottom sheet up until [label] is visible. */
@@ -526,7 +524,7 @@ abstract class AbstractDanaEmulatorUiTest {
         /** How long the test end waits for a command in flight before it gives the virtual pump the category. */
         private val VIRTUAL_PUMP_HOLD = 30.seconds
 
-        /** `core.ui.R.string.pump_management` — the Manage sheet's entry onto the active pump. */
+        /** `core.ui.R.string.pump_management` — the Manage page's entry onto the active pump. */
         private const val PUMP_MANAGEMENT = "Pump"
 
         // The first word of every number stepper's description (`core.ui.R.string.increment` /

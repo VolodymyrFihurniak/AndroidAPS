@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -66,9 +67,6 @@ class WizardDialogContentTest {
     private lateinit var bgPlusButton: String
     private lateinit var bgExpandButton: String
 
-    /** Result extras for 71% and a +1 U correction, built from the same templates as the screen. */
-    private lateinit var percentageAndCorrection: String
-
     @Before
     fun setUp() {
         // The app registers this at start. Without it every UiStrings text shows its key name.
@@ -87,14 +85,6 @@ class WizardDialogContentTest {
         // both: the row can be nudged while closed, and the open field has its own pair with the
         // same spoken names.
         bgExpandButton = ctx.getString(CoreUiR.string.a11y_expand_button_description, ctx.getString(CoreUiR.string.wizard_bg_label))
-        percentageAndCorrection = ctx.getString(
-            CoreUiR.string.value_in_parentheses,
-            ctx.getString(
-                UiR.string.wizard_percentage_and_correction,
-                ctx.getString(CoreUiR.string.units_format_percent, 71),
-                ctx.getString(CoreUiR.string.format_insulin_units_signed, 1.0)
-            )
-        )
     }
 
     @Test
@@ -112,6 +102,7 @@ class WizardDialogContentTest {
         var state by mutableStateOf(WizardDialogUiState())
         setWizard(uiState = { state })
         compose.runOnIdle { state = loaded(bgAgeMinutes = 2) }
+        openMore()
         // Closed means the pencil is still offered, not that the row has no controls.
         compose.onNodeWithContentDescription(bgExpandButton).assertExists()
     }
@@ -129,14 +120,91 @@ class WizardDialogContentTest {
     fun bgInputThatOpensByItselfDoesNotScroll() {
         setWizard(uiState = { loaded(hasBgData = false) })
         compose.mainClock.advanceTimeBy(2_000)
-        compose.onNodeWithText(calculationTitle).assertIsDisplayed()
+        // autoISF build: the carbs are the first thing on the redesigned screen
+        compose.onNode(hasSetTextAction() and hasText(ctx().getString(InterfacesR.string.carbs))).assertIsDisplayed()
     }
 
-    /** Percentage and correction are one text from the templates, not "(", values and ")" side by side. */
+    /** autoISF build: the result card shows the dose and the parts that make it. */
     @Test
-    fun resultShowsPercentageAndCorrectionInOneText() {
-        setWizard(uiState = { loaded().copy(hasResult = true, totalInsulin = 2.0, percentage = 71, directCorrection = 1.0) })
-        compose.onNodeWithText(percentageAndCorrection).assertIsDisplayed()
+    fun theResultShowsItsParts() {
+        setWizard(uiState = { loaded().copy(hasResult = true, totalInsulin = 1.9, carbs = 24, effectiveCarbs = 24, insulinFromCarbs = 2.4, insulinFromBG = 0.7, totalIOB = -1.2) })
+        compose.onNodeWithText(units(1.9)).assertExists()
+        compose.onNodeWithText(signed(2.4)).assertExists()
+        compose.onNodeWithText(signed(0.7)).assertExists()
+        compose.onNodeWithText(signed(-1.2)).assertExists()
+    }
+
+    @Test
+    fun aPartThatIsSwitchedOffIsNotShown() {
+        setWizard(uiState = { loaded().copy(hasResult = true, totalInsulin = 1.0, useBg = false, useIOB = false, insulinFromBG = 0.7, totalIOB = -1.2) })
+        compose.onNodeWithText(signed(0.7)).assertDoesNotExist()
+        compose.onNodeWithText(signed(-1.2)).assertDoesNotExist()
+    }
+
+    @Test
+    fun aChangedPercentageAndCorrectionArePartsOfTheResult() {
+        setWizard(uiState = { loaded().copy(hasResult = true, totalInsulin = 2.0, percentage = 71, directCorrection = 1.0, insulinFromCorrection = 1.0) })
+        compose.onNodeWithText(ctx().getString(CoreUiR.string.units_format_percent, 71)).assertExists()
+        compose.onNodeWithText(signed(1.0)).assertExists()
+    }
+
+    @Test
+    fun theButtonNamesTheDose() {
+        var confirmed = 0
+        setWizard(uiState = { loaded().copy(hasResult = true, okVisible = true, totalInsulin = 1.9) }, onConfirmClick = { confirmed++ })
+        compose.onNodeWithText(ctx().getString(UiR.string.wizard_button_deliver, units(1.9))).performClick()
+        assertThat(confirmed).isEqualTo(1)
+    }
+
+    @Test
+    fun theButtonNamesTheDoseAndTheCarbs() {
+        setWizard(uiState = { loaded().copy(hasResult = true, okVisible = true, totalInsulin = 1.9, carbs = 24, effectiveCarbs = 24) })
+        compose.onNodeWithText(ctx().getString(UiR.string.wizard_button_deliver_carbs, units(1.9), carbs(24))).assertIsDisplayed()
+    }
+
+    @Test
+    fun theButtonSaysRecordWhenThePumpCannotDeliver() {
+        setWizard(uiState = { loaded(forcedRecordOnly = true).copy(hasResult = true, okVisible = true, totalInsulin = 1.9) })
+        compose.onNodeWithText(ctx().getString(UiR.string.button_record, units(1.9))).assertIsDisplayed()
+    }
+
+    @Test
+    fun theButtonNamesTheCarbsWhenThereIsNoInsulin() {
+        setWizard(uiState = { loaded().copy(hasResult = true, okVisible = true, carbs = 12, effectiveCarbs = 12) })
+        compose.onNodeWithText(ctx().getString(UiR.string.button_record, carbs(12))).assertIsDisplayed()
+    }
+
+    @Test
+    fun theIncludeChipsSayTheirNamesAndSwitch() {
+        var trend: Boolean? = null
+        setWizard(uiState = { loaded() }, onTrendToggle = { trend = it })
+        compose.onNodeWithText(ctx().getString(UiR.string.wizard_toggle_iob)).assertExists()
+        compose.onNodeWithText(ctx().getString(UiR.string.wizard_toggle_trend)).performScrollTo().performClick()
+        assertThat(trend).isTrue()
+    }
+
+    @Test
+    fun theFromMealChipAsksForAFood() {
+        var asked = false
+        setWizard(uiState = { loaded() }, onFromMeal = { asked = true })
+        compose.onNodeWithText(ctx().getString(UiR.string.wizard_from_meal)).performScrollTo().performClick()
+        assertThat(asked).isTrue()
+    }
+
+    @Test
+    fun correctionAndPercentageAreFoldedUntilTapped() {
+        setWizard(uiState = { loaded() })
+        val correctionPlus = stepDescription(CoreUiR.string.wizard_correction, true, "0.10", "U")
+        compose.onNodeWithContentDescription(correctionPlus).assertDoesNotExist()
+        openMore()
+        compose.onNodeWithContentDescription(correctionPlus).assertExists()
+    }
+
+    /** An old BG must be seen and can be typed over, so its part of the screen does not stay folded. */
+    @Test
+    fun theFoldOpensByItselfWhenTheBgIsOld() {
+        setWizard(uiState = { loaded(bgAgeMinutes = 15) })
+        compose.onNodeWithContentDescription(bgPlusButton).assertExists()
     }
 
     /** A tap on the profile row opens the list straight away, and one tap on a name picks it. Before, the list needed a tap more. */
@@ -144,6 +212,7 @@ class WizardDialogContentTest {
     fun profileRowOpensTheListAndOneTapPicksAProfile() {
         var picked = -1
         setWizard(uiState = { loaded().copy(profileNames = listOf(DAY, NIGHT)) }, onProfileSelect = { picked = it })
+        openMore()
         // The row is one node with the current name in it. Closed, it offers to expand, which is
         // how a screen reader knows that the list is closed.
         compose.onNodeWithText(DAY)
@@ -182,6 +251,7 @@ class WizardDialogContentTest {
             uiState = { state },
             onDirectCorrectionChange = { state = state.copy(directCorrection = it) }
         )
+        openMore()
         if (expanded) {
             val ctx: Context = RuntimeEnvironment.getApplication()
             compose.onNodeWithContentDescription(
@@ -231,6 +301,7 @@ class WizardDialogContentTest {
             loaded().copy(hasResult = true, calculationExpanded = true, totalInsulin = 1.0, showNotes = !atBottom, simpleMode = atBottom)
         )
         setWizard(uiState = { state }, onPercentageChange = { state = state.copy(percentage = it.toInt()) })
+        openMore()
         if (expanded) {
             val ctx: Context = RuntimeEnvironment.getApplication()
             compose.onNodeWithContentDescription(
@@ -270,6 +341,18 @@ class WizardDialogContentTest {
         assertThat(compose.onNodeWithText(calculationTitle).fetchSemanticsNode().boundsInRoot.top).isWithin(1f).of(titleTop)
     }
 
+    private fun openMore() {
+        compose.onNodeWithText(ctx().getString(UiR.string.wizard_more)).performScrollTo().performClick()
+    }
+
+    private fun ctx(): Context = RuntimeEnvironment.getApplication()
+
+    private fun units(value: Double): String = ctx().getString(InterfacesR.string.format_insulin_units, value)
+
+    private fun signed(value: Double): String = ctx().getString(CoreUiR.string.format_insulin_units_signed, value)
+
+    private fun carbs(grams: Int): String = ctx().getString(InterfacesR.string.format_carbs, grams)
+
     private fun stepDescription(labelId: Int, increase: Boolean, step: String, unit: String): String {
         val ctx: Context = RuntimeEnvironment.getApplication()
         return ctx.getString(
@@ -308,7 +391,10 @@ class WizardDialogContentTest {
         onNavigateBack: () -> Unit = {},
         onProfileSelect: (Int) -> Unit = {},
         onPercentageChange: (Double) -> Unit = {},
-        onDirectCorrectionChange: (Double) -> Unit = {}
+        onDirectCorrectionChange: (Double) -> Unit = {},
+        onTrendToggle: (Boolean) -> Unit = {},
+        onConfirmClick: () -> Unit = {},
+        onFromMeal: () -> Unit = {}
     ) {
         compose.setContent {
             MaterialTheme {
@@ -329,14 +415,15 @@ class WizardDialogContentTest {
                         onProfileSelect = onProfileSelect,
                         onBgToggle = {},
                         onTTToggle = {},
-                        onTrendToggle = {},
+                        onTrendToggle = onTrendToggle,
                         onIOBToggle = {},
                         onCOBToggle = {},
                         onAlarmToggle = {},
                         onCalculationExpandToggle = {},
                         onNavigateBack = onNavigateBack,
-                        onConfirmClick = {},
-                        onSettingsClick = {}
+                        onConfirmClick = onConfirmClick,
+                        onSettingsClick = {},
+                        onFromMeal = onFromMeal
                     )
                 }
             }

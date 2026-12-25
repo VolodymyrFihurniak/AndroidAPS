@@ -269,17 +269,13 @@ fun GraphsSection(
     overlaidBarsHeight: Dp = 0.dp,
     /** autoISF build: added to the BG graph height, so on a phone the BG graph fills the screen below it. */
     bgExtraHeight: Dp = 0.dp,
-    /** autoISF build: shown under the graphs, above the room kept for the toolbar (the phone's statistics and actions). */
+    /** autoISF build: shown under the graphs, above the room kept at the end (the phone's statistics and actions). */
     footer: @Composable () -> Unit = {},
     /**
-     * autoISF build: the graphs in one card with a title, buttons for the time range, a legend and a hint, from the
+     * autoISF build: the graphs in one card with buttons for the time range and the menu of the layers, from the
      * user's concept. The phone overview uses it.
      */
-    cardStyle: Boolean = false,
-    /** autoISF build: the calendar button of the card, opens the history browser. */
-    onOpenHistory: (() -> Unit)? = null,
-    /** autoISF build: the card's title left out and the range buttons in one row with the history button (turned phone, tablet). */
-    compactHeader: Boolean = false
+    cardStyle: Boolean = false
 ) {
     val dateUtil = LocalDateUtil.current
     val savedGraphConfig by graphViewModel.graphConfigFlow.collectAsStateWithLifecycle()
@@ -554,13 +550,11 @@ fun GraphsSection(
                     bgViewportResetTrigger++
                 },
                 bgOverlays = graphConfig.bgOverlays,
-                onOpenHistory = onOpenHistory,
                 learnedAvailable = learnedAvailable,
                 onToggleLayer = if (isSimpleMode) null else ({ type ->
                     val current = graphConfig.bgOverlays
                     graphViewModel.updateGraphConfig(graphConfig.copy(bgOverlays = if (type in current) current - type else current + type))
-                }),
-                compact = compactHeader
+                })
             )
         }
         // Treatment Belt Graph - running mode background + therapy events. A hold or a tap shows the pill.
@@ -898,7 +892,7 @@ fun GraphsSection(
             )
         }
         // Add graph button. In simple mode, or with all graphs added, it stays as an invisible placeholder: its height
-        // is part of the space below the last graph, and the spacer alone is lower than the QuickLaunch toolbar.
+        // is part of the space below the last graph, so the section keeps its height.
         val canAddGraph = !isSimpleMode && activeCount < GraphConfig.MAX_SECONDARY_GRAPHS
         var showAddSheet by remember { mutableStateOf(false) }
         TextButton(
@@ -945,7 +939,7 @@ fun GraphsSection(
         }
     }
         footer()
-        // Spacer so the last graph / Add button isn't covered by QuickLaunch toolbar
+        // Room at the end, so the last graph / Add button can be scrolled clear of the buttons that float over it
         Spacer(Modifier.height(48.dp + overlaidBarsHeight))
     }
 }

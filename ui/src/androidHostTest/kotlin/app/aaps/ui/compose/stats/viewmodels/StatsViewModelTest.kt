@@ -16,7 +16,7 @@ import app.aaps.core.interfaces.stats.DexcomTirCalculator
 import app.aaps.core.interfaces.stats.TddCalculator
 import app.aaps.core.interfaces.stats.TirCalculator
 import app.aaps.core.interfaces.utils.DateUtil
-import app.aaps.core.keys.StringNonKey
+import app.aaps.core.keys.IntNonKey
 import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.ui.compose.stats.AgpStatsRange
@@ -62,9 +62,9 @@ internal class StatsViewModelTest {
     fun setUp() {
         MockitoAnnotations.openMocks(this)
         // StandardTestDispatcher defers every loadXxxStats() coroutine (no advanceUntilIdle), so we test the
-        // synchronous tab/update/toggle/dialog methods against the default state. init loads nothing (only the
-        // tab on screen is loaded, from onStart/selectTab) and reads preferences that are unstubbed here
-        // (false/0/null) -> the first tab, so loadCyclePatternData() runs only when a test opens the Cycle tab.
+        // synchronous period/page/dialog methods against the default state. init loads nothing (only the
+        // page on screen is loaded, from onStart/openDetail/selectPeriod) and reads preferences that are
+        // unstubbed here (0) -> 14 days.
         Dispatchers.setMain(StandardTestDispatcher())
         // init observes these. Unstubbed they are null, and a test that lets coroutines run would throw
         // an uncaught exception that fails an unrelated test after it.
@@ -73,11 +73,22 @@ internal class StatsViewModelTest {
         whenever(persistenceLayer.observeChanges(TB::class)).thenReturn(emptyFlow())
         whenever(persistenceLayer.observeChanges(EB::class)).thenReturn(emptyFlow())
         whenever(persistenceLayer.observeChanges(EPS::class)).thenReturn(emptyFlow())
-        sut = StatsViewModel(
-            tddCalculator, tirCalculator, dexcomTirCalculator, persistenceLayer,
-            rh, uel, dateUtil, profileUtil, preferences
-        )
+        sut = newViewModel()
     }
+
+    private fun newViewModel() = StatsViewModel(
+        tddCalculator, tirCalculator, dexcomTirCalculator, persistenceLayer,
+        rh, uel, dateUtil, profileUtil, preferences
+    )
+
+    private fun reading(timestamp: Long, mgdl: Double) = GV(
+        timestamp = timestamp,
+        raw = null,
+        value = mgdl,
+        trendArrow = TrendArrow.NONE,
+        noise = null,
+        sourceSensor = SourceSensor.UNKNOWN
+    )
 
     @AfterEach
     fun tearDown() = Dispatchers.resetMain()
@@ -90,46 +101,87 @@ internal class StatsViewModelTest {
     }
 
     @Test
-    fun `screen opens on the first tab when none was used yet`() {
-        assertThat(sut.uiState.value.selectedTab).isEqualTo(StatsTab.INSULIN)
+    fun `screen opens on the overview of the last 14 days`() {
+        assertThat(sut.uiState.value.detail).isNull()
+        assertThat(sut.uiState.value.periodDays).isEqualTo(14)
     }
 
     @Test
-    fun `screen opens on the tab used last`() {
-        whenever(preferences.get(StringNonKey.StatsTab)).thenReturn(StatsTab.GLUCOSE.name)
-        val viewModel = StatsViewModel(
-            tddCalculator, tirCalculator, dexcomTirCalculator, persistenceLayer,
-            rh, uel, dateUtil, profileUtil, preferences
-        )
-        assertThat(viewModel.uiState.value.selectedTab).isEqualTo(StatsTab.GLUCOSE)
+    fun `screen opens with the period used last`() {
+        whenever(preferences.get(IntNonKey.StatsPeriodDays)).thenReturn(90)
+
+        assertThat(newViewModel().uiState.value.periodDays).isEqualTo(90)
     }
 
     @Test
-    fun `selecting a tab shows it and remembers it`() {
-        sut.selectTab(StatsTab.TIME_IN_RANGE)
-        assertThat(sut.uiState.value.selectedTab).isEqualTo(StatsTab.TIME_IN_RANGE)
-        verify(preferences).put(StringNonKey.StatsTab, StatsTab.TIME_IN_RANGE.name)
+    fun `choosing a period remembers it`() {
+        sut.selectPeriod(30)
+
+        assertThat(sut.uiState.value.periodDays).isEqualTo(30)
+        verify(preferences).put(IntNonKey.StatsPeriodDays, 30)
     }
 
     @Test
-    fun `the cycle pattern is calculated only when its tab is opened`() = runBlocking<Unit> {
-        // Coroutines run here, so the 168 day calculation really starts once the tab is opened
+    fun `the overview counts the readings and the insulin of the chosen days`() = runBlocking<Unit> {
+        val now = 1_700_000_000_000L
+        whenever(dateUtil.now()).thenReturn(now)
+        whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any()))
+            .thenReturn(listOf(reading(now - 600_000, 100.0), reading(now - 300_000, 100.0), reading(now, 200.0)))
         Dispatchers.setMain(UnconfinedTestDispatcher())
-        val viewModel = StatsViewModel(
-            tddCalculator, tirCalculator, dexcomTirCalculator, persistenceLayer,
-            rh, uel, dateUtil, profileUtil, preferences
-        )
+        val viewModel = newViewModel()
+
+        viewModel.selectPeriod(30)
+
+        val state = withTimeout(10_000) { viewModel.uiState.first { !it.periodGlucoseLoading && !it.periodTddLoading } }
+        verifyBlocking(persistenceLayer) { getBgReadingsDataFromTimeToTime(now - 30 * 86_400_000L, now, true) }
+        verifyBlocking(tddCalculator) { calculate(30L, true) }
+        assertThat(state.periodGlucose?.readingCount).isEqualTo(3)
+        assertThat(state.periodGlucose?.tir?.inRange).isWithin(0.1).of(66.7)
+        // The range of the card is 3.9 to 10 mmol/l, not the marks of the home graph
+        assertThat(state.periodGlucose?.lowMgdl).isWithin(0.1).of(70.3)
+        assertThat(state.periodGlucose?.highMgdl).isWithin(0.1).of(180.2)
+    }
+
+    @Test
+    fun `the overview reports readings that cannot be loaded`() = runBlocking<Unit> {
+        whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any()))
+            .thenThrow(IllegalStateException("Database unavailable"))
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        val viewModel = newViewModel()
+
+        viewModel.onStart()
+
+        // Both loads are waited for, so no coroutine of this test is still running when the next test starts
+        val state = withTimeout(10_000) { viewModel.uiState.first { !it.periodGlucoseLoading && !it.periodTddLoading } }
+        assertThat(state.periodGlucoseError).isTrue()
+    }
+
+    @Test
+    fun `a page opens and closes back to the overview`() {
+        sut.openDetail(StatsDetail.TIME_IN_RANGE)
+        assertThat(sut.uiState.value.detail).isEqualTo(StatsDetail.TIME_IN_RANGE)
+
+        sut.closeDetail()
+        assertThat(sut.uiState.value.detail).isNull()
+    }
+
+    @Test
+    fun `the cycle pattern is calculated only when its page is opened`() = runBlocking<Unit> {
+        // Coroutines run here, so the 168 day calculation really starts once the page is opened
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        val viewModel = newViewModel()
+        viewModel.onStart()
         verifyBlocking(tddCalculator, never()) { calculate(any<Long>(), any<Long>(), any<Boolean>()) }
 
-        viewModel.selectTab(StatsTab.CYCLE)
+        viewModel.openDetail(StatsDetail.CYCLE)
         // Waited for, so no coroutine of this test is still running when the next test starts
         withTimeout(10_000) { viewModel.uiState.first { !it.tddCycleLoading } }
         verifyBlocking(tddCalculator, atLeastOnce()) { calculate(any<Long>(), any<Long>(), any<Boolean>()) }
     }
 
     @Test
-    fun `opening the glucose tab loads AGP for the selected range`() {
-        sut.selectTab(StatsTab.GLUCOSE)
+    fun `opening the glucose page loads AGP for the selected range`() {
+        sut.openDetail(StatsDetail.GLUCOSE)
         assertThat(sut.uiState.value.agpRange).isEqualTo(AgpStatsRange.TODAY)
         assertThat(sut.uiState.value.agpLoading).isTrue()
     }

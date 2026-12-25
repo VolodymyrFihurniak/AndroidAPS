@@ -5,19 +5,37 @@ import androidx.lifecycle.viewModelScope
 import app.aaps.core.data.configuration.Constants
 import app.aaps.core.data.time.SystemTimeZone
 import app.aaps.core.data.time.T
+import app.aaps.core.interfaces.concurrent.aapsIoDispatcher
+import app.aaps.core.interfaces.db.PersistenceLayer
+import app.aaps.core.interfaces.stats.TddCalculator
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.interfaces.utils.MidnightTime
 import app.aaps.core.interfaces.workflow.CalculationWorkflow
 import app.aaps.ui.compose.overview.graphs.GraphViewModel
+import app.aaps.ui.compose.stats.AgpStatsData
+import app.aaps.ui.compose.stats.calculateAgpStatsData
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
+
+/** autoISF build: the shown day in numbers. */
+data class HistoryDaySummary(
+    val glucose: AgpStatsData,
+    /** Insulin of the day in units, `null` without data. */
+    val insulin: Double?,
+    /** Hours of the day that have passed: 24, or less for today. */
+    val hours: Int
+)
 
 // Registers itself: @ViewModelKey infers the key from the class. No graph entry, and deliberately
 // unscoped so each screen gets its own.
@@ -28,13 +46,20 @@ class HistoryViewModel(
     private val historyScope: HistoryScope,
     private val calculationWorkflow: CalculationWorkflow,
     private val dateUtil: DateUtil,
-    private val graphViewModelFactory: GraphViewModel.Factory
+    private val graphViewModelFactory: GraphViewModel.Factory,
+    private val persistenceLayer: PersistenceLayer,
+    private val tddCalculator: TddCalculator
 ) : ViewModel() {
 
     val progress: StateFlow<Int> = historyScope.signals.progress
 
     private val _uiState = MutableStateFlow(buildState())
     val uiState: StateFlow<HistoryUiState> = _uiState.asStateFlow()
+
+    // autoISF build: the shown day in numbers
+    private val _summary = MutableStateFlow<HistoryDaySummary?>(null)
+    val summary: StateFlow<HistoryDaySummary?> = _summary.asStateFlow()
+    private var summaryJob: Job? = null
 
     init {
         // Always start at "today" on (re-)entry. The HistoryScope is app-scoped @SingleIn(AppScope::class)
@@ -102,7 +127,43 @@ class HistoryViewModel(
         historyScope.overviewData.toTime = historyScope.overviewData.fromTime + WINDOW_MS
         historyScope.overviewData.endTime = historyScope.overviewData.toTime
         _uiState.value = buildState()
+        loadSummary()
     }
+
+    /** autoISF build: count the shown day again. A day that was left before it was counted is dropped. */
+    private fun loadSummary() {
+        summaryJob?.cancel()
+        _summary.value = null
+        val from = windowMidnight()
+        val to = minOf(MidnightTime.daysBack(from, -1, SystemTimeZone.current()), dateUtil.now())
+        summaryJob = viewModelScope.launch {
+            _summary.value = withContext(aapsIoDispatcher) { daySummary(from, to) }
+        }
+    }
+
+    private suspend fun daySummary(from: Long, to: Long): HistoryDaySummary {
+        val readings = orNull { persistenceLayer.getBgReadingsDataFromTimeToTime(from, to, true) }.orEmpty()
+        val insulin = orNull { tddCalculator.calculateInterval(from, to, allowMissingData = true) }
+        return HistoryDaySummary(
+            glucose = calculateAgpStatsData(
+                readings = readings,
+                lowMgdl = Constants.STATS_RANGE_LOW_MMOL * Constants.MMOLL_TO_MGDL,
+                highMgdl = Constants.STATS_RANGE_HIGH_MMOL * Constants.MMOLL_TO_MGDL
+            ),
+            insulin = insulin?.totalAmount,
+            hours = ((to - from).coerceAtLeast(0) / T.hours(1).msecs().toDouble()).roundToInt()
+        )
+    }
+
+    /** A number that cannot be counted is shown as missing, the screen stays. */
+    private suspend fun <T> orNull(block: suspend () -> T): T? =
+        try {
+            block()
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (_: Exception) {
+            null
+        }
 
     // Launches rather than suspends: the five callers are UI callbacks, and the calculation is
     // fire-and-forget from their point of view.
