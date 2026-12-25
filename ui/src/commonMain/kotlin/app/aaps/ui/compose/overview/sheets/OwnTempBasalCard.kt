@@ -5,10 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -176,7 +178,10 @@ private fun UnitSwitch(asRate: Boolean, enabled: Boolean, onChange: (Boolean) ->
             colors = inkSegmentColors(),
             selected = asRate, onClick = { onChange(true) }, enabled = enabled,
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2), icon = {}
-        ) { Text(stringResource(CoreUiStrings.units_insulin_rate), maxLines = 1, softWrap = false) }
+        ) {
+            // The row asks for the narrowest width of the text, and "U/h" may break at the slash: without its full width the end was cut
+            Text(stringResource(CoreUiStrings.units_insulin_rate), maxLines = 1, softWrap = false, modifier = Modifier.width(IntrinsicSize.Max))
+        }
     }
 }
 
