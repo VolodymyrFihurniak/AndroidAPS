@@ -4,6 +4,7 @@ name: Native CGM CI
 # The results go to the branch claude/native-cgm-ci, because the cloud chat cannot read the artifact store.
 # A push runs the parts named in its commit message, for example [parts: quick apk]. Without a list: quick.
 # Parts: quick (the modules of this work), unit (everything), apk, walk (needs an APK of this or an older run).
+# The walk does only some steps with a list of their names, for example [steps: restart].
 # For the review only. Drop this file and .github/native-cgm before a merge.
 on:
   push:
@@ -22,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       parts: ${{ steps.p.outputs.parts }}
+      steps: ${{ steps.p.outputs.steps }}
     steps:
       - id: p
         env:
@@ -31,6 +33,7 @@ jobs:
           [ -n "$P" ] || P="quick"
           P=$(printf '%s' "$P" | tr -cd 'a-z ')
           echo "parts= $P " >> "$GITHUB_OUTPUT"
+          echo "steps=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[steps: \([A-Za-z0-9 ,]*\)\].*/\1/p' | head -1)" >> "$GITHUB_OUTPUT"
 
   tests:
     needs: plan
@@ -143,7 +146,9 @@ jobs:
       - name: Start the emulator
         run: bash .github/native-cgm/emulator.sh "system-images;android-35;google_apis;x86_64"
       - name: Walk through the screens
-        run: timeout 55m python3 .github/native-cgm/walk.py aaps-sensor.apk out
+        env:
+          STEPS: ${{ needs.plan.outputs.steps }}
+        run: timeout 55m python3 .github/native-cgm/walk.py aaps-sensor.apk out "$STEPS"
       - name: Push the pictures
         if: always()
         run: |
