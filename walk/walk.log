@@ -1,0 +1,41 @@
+[   17s] Performing Streamed Install
+Success
+[   30s] shot 001_wizard-welcome
+[   49s] shot 002_wizard-permissions
+[   58s] shot 003_folder-picker
+[   75s] shot 004_folder-picked
+[  176s] shot 005_wizard-sensor-picked
+[  242s] shot 006_wizard-profile
+[  285s] shot 007_wizard-pump-picked
+[  311s] setup finished, main screen: True
+[  312s] root: restarting adbd as root
+[  372s] language of the app: uk | phone: uk-UA uk-UA
+[  394s] == sensor screens
+[  404s] shot 008_main-screen
+[  414s] shot 009_main-screen-p2
+[  439s] shot 010_choice
+[  449s] shot 011_choice-p2
+[  472s] shot 012_scan
+[  481s] shot 013_scan-after-home
+[  482s] == Libre 3 file
+[  518s] shot 014_Libre-3-scan-without-keys
+[  525s] shot 015_Libre-3-account
+[  538s] shot 016_Libre-3-account-ID-typed
+[  543s] shot 017_Libre-3-account-ID-saved
+[  557s] shot 018_Libre-3-keys
+[  566s] shot 019_picker-other-json
+[  571s] shot 020_Libre-3-after-other-json
+[  579s] shot 021_picker-identity-json
+[  584s] shot 022_Libre-3-after-identity-json
+[  595s] shot 023_Libre-3-scan-with-keys
+[  598s] == emulated Dexcom
+[  627s] shot 024_Dexcom-code
+[  640s] shot 025_Dexcom-found
+[  666s] shot 026_Dexcom-sensor
+[  673s] shot 027_Dexcom-readings
+[  686s] shot 028_Dexcom-errors
+[  720s] shot 029_main-screen-with-values
+[  730s] shot 030_main-screen-with-values-p2
+[ 1104s] process before and after the screen was off: 2650 2650
+[ 1108s] shot 031_main-screen-after-the-background
+[ 1108s] crash buffer lines: 0 pictures: 31

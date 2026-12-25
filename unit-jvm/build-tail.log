@@ -1,0 +1,150 @@
+> Task :plugins:calibration:compileJvmTestJava NO-SOURCE
+> Task :plugins:calibration:jvmTestClasses
+> Task :plugins:calibration:jvmTest NO-SOURCE
+> Task :plugins:configuration:compileTestKotlinJvm NO-SOURCE
+> Task :plugins:configuration:compileJvmTestJava NO-SOURCE
+> Task :plugins:configuration:jvmTestClasses
+> Task :plugins:configuration:jvmTest NO-SOURCE
+> Task :plugins:constraints:compileTestKotlinJvm NO-SOURCE
+> Task :plugins:constraints:compileJvmTestJava NO-SOURCE
+> Task :plugins:constraints:jvmTestClasses
+> Task :plugins:constraints:jvmTest NO-SOURCE
+> Task :plugins:main:compileTestKotlinJvm NO-SOURCE
+> Task :plugins:main:compileJvmTestJava NO-SOURCE
+> Task :plugins:main:jvmTestClasses
+> Task :plugins:main:jvmTest NO-SOURCE
+> Task :plugins:sensitivity:compileTestKotlinJvm NO-SOURCE
+> Task :plugins:sensitivity:compileJvmTestJava NO-SOURCE
+> Task :plugins:sensitivity:jvmTestClasses
+> Task :plugins:sensitivity:jvmTest NO-SOURCE
+> Task :plugins:smoothing:compileTestKotlinJvm NO-SOURCE
+> Task :plugins:smoothing:compileJvmTestJava NO-SOURCE
+> Task :plugins:smoothing:jvmTestClasses
+> Task :plugins:smoothing:jvmTest NO-SOURCE
+> Task :implementation:compileTestKotlinJvm
+> Task :implementation:compileJvmTestJava NO-SOURCE
+> Task :implementation:jvmTestClasses
+> Task :plugins:sync:compileTestKotlinJvm
+> Task :plugins:sync:compileJvmTestJava NO-SOURCE
+> Task :plugins:sync:jvmTestClasses
+> Task :plugins:aps:jvmTest
+> Task :implementation:jvmTest
+> Task :plugins:sync:jvmTest
+> Task :pump:virtual:compileKotlinJvm
+> Task :pump:virtual:compileJvmMainJava NO-SOURCE
+> Task :pump:virtual:jvmMainClasses
+> Task :pump:virtual:jvmJar
+> Task :pump:virtual:compileTestKotlinJvm NO-SOURCE
+> Task :pump:virtual:compileJvmTestJava NO-SOURCE
+> Task :pump:virtual:jvmTestClasses
+> Task :pump:virtual:jvmTest NO-SOURCE
+
+> Task :ui:compileKotlinJvm
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'BolusRecommendation'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/insulinDialog/InsulinDialogScreen.kt:346
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ModelAdvice'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/insulinDialog/InsulinDialogScreen.kt:347
+Problem found: Kotlin compiler: SENSELESS_COMPARISON (id: SENSELESS_COMPARISON, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Condition is always 'true'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/main/MainNavigationBar.kt:145
+Problem found: Kotlin compiler: UNNECESSARY_NOT_NULL_ASSERTION (id: UNNECESSARY_NOT_NULL_ASSERTION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary non-null assertion (!!) on a non-null receiver of type 'StatusItem'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewTiles.kt:699
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:297
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:344
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:345
+
+> Task :ui:compileJvmMainJava NO-SOURCE
+> Task :ui:jvmMainClasses
+> Task :ui:jvmJar
+> Task :shared:clientbindings:compileKotlinJvm
+> Task :shared:clientbindings:compileJvmMainJava NO-SOURCE
+> Task :shared:clientbindings:jvmMainClasses
+> Task :shared:clientbindings:jvmJar
+> Task :shared:clientbindings:compileTestKotlinJvm
+> Task :shared:clientbindings:compileJvmTestJava NO-SOURCE
+> Task :shared:clientbindings:jvmTestClasses
+> Task :ui:compileTestKotlinJvm
+> Task :ui:compileJvmTestJava NO-SOURCE
+> Task :ui:jvmTestClasses
+> Task :plugins:source:compileKotlinJvm
+> Task :plugins:source:compileJvmMainJava NO-SOURCE
+> Task :plugins:source:jvmMainClasses
+> Task :plugins:source:jvmJar
+> Task :plugins:source:nativecgm:compileKotlinJvm NO-SOURCE
+> Task :plugins:source:nativecgm:compileJvmMainJava NO-SOURCE
+> Task :plugins:source:nativecgm:jvmMainClasses
+> Task :plugins:source:nativecgm:jvmJar
+> Task :shared:clientbindings:jvmTest
+> Task :plugins:source:compileTestKotlinJvm NO-SOURCE
+> Task :plugins:source:compileJvmTestJava NO-SOURCE
+> Task :plugins:source:jvmTestClasses
+> Task :plugins:source:jvmTest NO-SOURCE
+> Task :plugins:source:nativecgm:compileTestKotlinJvm NO-SOURCE
+> Task :plugins:source:nativecgm:compileJvmTestJava NO-SOURCE
+> Task :plugins:source:nativecgm:jvmTestClasses
+> Task :plugins:source:nativecgm:jvmTest NO-SOURCE
+> Task :ui:jvmTest
+> Task :appshell:compileKotlinJvm
+> Task :appshell:compileJvmMainJava NO-SOURCE
+> Task :appshell:jvmMainClasses
+> Task :appshell:jvmJar
+> Task :appshell:compileTestKotlinJvm NO-SOURCE
+> Task :appshell:compileJvmTestJava NO-SOURCE
+> Task :appshell:jvmTestClasses UP-TO-DATE
+> Task :appshell:jvmTest NO-SOURCE
+
+> Task :desktop:shell:compileKotlin
+Problem found: Kotlin compiler: SUSPICIOUS_UNUSED_MULTIBINDING (id: SUSPICIOUS_UNUSED_MULTIBINDING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    [Metro/SuspiciousUnusedMultibinding] Synthetic multibinding Set<PermissionProvider> is unused but
+        has 1 source binding(s)
+
+          No source location available - declared at app.aaps.plugins.automation.AutomationRuntime
+            app.aaps.plugins.automation.AutomationRuntime contributes a binding of app.aaps.core.interfaces.plugin.PermissionProvider
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+      help: did you possibly bind them to the wrong type or contribute them to the wrong scope?
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#suspiciousunusedmultibinding
+
+    [Metro/SuspiciousUnusedMultibinding] Synthetic multibinding @APS Map<Int, PluginBase> is unused but
+        has 1 source binding(s)
+
+          No source location available - declared at
+              app.aaps.plugins.constraints.objectives.ObjectivesPlugin
+            app.aaps.plugins.constraints.objectives.ObjectivesPlugin contributes a binding of @app.aaps.core.interfaces.di.APS app.aaps.core.interfaces.plugin.PluginBase
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+      help: did you possibly bind them to the wrong type or contribute them to the wrong scope?
+      note: similar multibindings: Map<Int, PluginBase>, Map<Int, Objective>
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#suspiciousunusedmultibinding
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/desktop/shell/src/main/kotlin/app/aaps/desktop/shell/di/DesktopAppGraph.kt:105
+
+> Task :desktop:shell:compileJava NO-SOURCE
+> Task :desktop:shell:classes
+> Task :desktop:shell:jar
+> Task :desktop:shell:compileTestKotlin
+> Task :desktop:shell:compileTestJava NO-SOURCE
+> Task :desktop:shell:testClasses
+> Task :desktop:shell:test
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8m 54s
+267 actionable tasks: 263 executed, 4 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

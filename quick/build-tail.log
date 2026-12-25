@@ -1,0 +1,150 @@
+> Task :pump:dana:danar:emulator:generateDebugAssets UP-TO-DATE
+> Task :pump:dana:danar:emulator:mergeDebugAssets
+> Task :pump:dana:danars:emulator:generateDebugAssets UP-TO-DATE
+> Task :pump:dana:danars:emulator:mergeDebugAssets
+> Task :app:mergeFullDebugAssets
+
+> Task :app:mergeFullDebugUnitTestManifest
+/home/runner/work/AndroidAPS/AndroidAPS/app/src/debug/AndroidManifest.xml:9:5-11:31 Warning:
+	uses-permission#android.permission.READ_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:9 to remove other declarations but no other declaration present
+/home/runner/work/AndroidAPS/AndroidAPS/app/src/debug/AndroidManifest.xml:12:5-14:31 Warning:
+	uses-permission#android.permission.WRITE_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:12 to remove other declarations but no other declaration present
+/home/runner/work/AndroidAPS/AndroidAPS/app/src/debug/AndroidManifest.xml Warning:
+	meta-data#androidx.work.WorkManagerInitializer was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/AndroidAPS/AndroidAPS/app/src/debug/AndroidManifest.xml Warning:
+	activity#androidx.glance.appwidget.action.ActionTrampolineActivity was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/AndroidAPS/AndroidAPS/app/src/debug/AndroidManifest.xml Warning:
+	activity#androidx.glance.appwidget.action.InvisibleActionTrampolineActivity was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+
+> Task :app:processFullDebugUnitTestManifest
+> Task :appshell:bundleAndroidMainClassesToRuntimeJar
+> Task :appshell:compressAndroidMainJavaRes FROM-CACHE
+> Task :workflow:bundleAndroidMainClassesToRuntimeJar
+> Task :workflow:compressAndroidMainJavaRes FROM-CACHE
+> Task :database:impl:bundleAndroidMainClassesToRuntimeJar
+> Task :database:impl:compressAndroidMainJavaRes FROM-CACHE
+> Task :database:persistence:bundleAndroidMainClassesToRuntimeJar
+> Task :database:persistence:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:automation:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:automation:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:calibration:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:calibration:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:configuration:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:configuration:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:constraints:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:constraints:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:main:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:main:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:sensitivity:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:sensitivity:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:smoothing:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:smoothing:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:sync:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:sync:compressAndroidMainJavaRes FROM-CACHE
+> Task :pump:carelevo:bundleLibRuntimeToJarDebug
+> Task :pump:carelevo:compressDebugJavaRes FROM-CACHE
+> Task :pump:combov2:bundleLibRuntimeToJarDebug
+> Task :pump:combov2:compressDebugJavaRes FROM-CACHE
+> Task :pump:common:bundleLibRuntimeToJarDebug
+> Task :pump:common:compressDebugJavaRes FROM-CACHE
+> Task :pump:diaconn:bundleLibRuntimeToJarDebug
+> Task :pump:diaconn:compressDebugJavaRes FROM-CACHE
+> Task :pump:eopatch:bundleLibRuntimeToJarDebug
+> Task :pump:eopatch:compressDebugJavaRes FROM-CACHE
+> Task :pump:equil:bundleLibRuntimeToJarDebug
+> Task :pump:equil:compressDebugJavaRes FROM-CACHE
+> Task :pump:insight:bundleLibRuntimeToJarDebug
+> Task :pump:insight:compressDebugJavaRes FROM-CACHE
+> Task :pump:medtronic:bundleLibRuntimeToJarDebug
+> Task :pump:medtronic:compressDebugJavaRes FROM-CACHE
+> Task :pump:medtrum:bundleLibRuntimeToJarDebug
+> Task :pump:medtrum:compressDebugJavaRes FROM-CACHE
+> Task :pump:rileylink:bundleLibRuntimeToJarDebug
+> Task :pump:rileylink:compressDebugJavaRes FROM-CACHE
+> Task :pump:virtual:bundleAndroidMainClassesToRuntimeJar
+> Task :pump:virtual:compressAndroidMainJavaRes FROM-CACHE
+> Task :pump:carelevo:emulator:bundleLibRuntimeToJarDebug
+> Task :pump:carelevo:emulator:compressDebugJavaRes FROM-CACHE
+> Task :pump:carelevo:protocol:bundleLibRuntimeToJarDebug
+> Task :pump:carelevo:protocol:compressDebugJavaRes FROM-CACHE
+> Task :pump:combov2:comboctl:bundleLibRuntimeToJarDebug
+> Task :pump:combov2:comboctl:compressDebugJavaRes FROM-CACHE
+> Task :pump:dana:common:bundleLibRuntimeToJarDebug
+> Task :pump:dana:common:compressDebugJavaRes FROM-CACHE
+> Task :pump:dana:danar:bundleLibRuntimeToJarDebug
+> Task :pump:dana:danar:compressDebugJavaRes FROM-CACHE
+> Task :pump:dana:danars:bundleLibRuntimeToJarDebug
+> Task :pump:dana:danars:compressDebugJavaRes FROM-CACHE
+> Task :pump:diaconn:emulator:bundleLibRuntimeToJarDebug
+> Task :pump:diaconn:emulator:compressDebugJavaRes FROM-CACHE
+> Task :pump:equil:emulator:bundleLibRuntimeToJarDebug
+> Task :pump:equil:emulator:compressDebugJavaRes FROM-CACHE
+> Task :pump:equil:protocol:bundleLibRuntimeToJarDebug
+> Task :pump:equil:protocol:compressDebugJavaRes FROM-CACHE
+> Task :pump:omnipod:common:bundleLibRuntimeToJarDebug
+> Task :pump:omnipod:common:compressDebugJavaRes FROM-CACHE
+> Task :pump:omnipod:dash:bundleLibRuntimeToJarDebug
+> Task :pump:omnipod:dash:compressDebugJavaRes FROM-CACHE
+> Task :pump:omnipod:eros:bundleLibRuntimeToJarDebug
+> Task :pump:omnipod:eros:compressDebugJavaRes FROM-CACHE
+> Task :pump:dana:danar:emulator:bundleLibRuntimeToJarDebug
+> Task :pump:dana:danar:emulator:compressDebugJavaRes FROM-CACHE
+> Task :pump:dana:danars:emulator:bundleLibRuntimeToJarDebug
+> Task :pump:dana:danars:emulator:compressDebugJavaRes FROM-CACHE
+> Task :ui:androidJar
+> Task :ui:preAndroidHostTestBuild UP-TO-DATE
+> Task :ui:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :ui:generateAndroidHostTestAssets UP-TO-DATE
+> Task :ui:mergeAndroidHostTestAssets
+> Task :ui:checkAndroidHostTestAarMetadata
+> Task :ui:mapAndroidHostTestSourceSetPaths
+> Task :ui:generateAndroidHostTestResources FROM-CACHE
+> Task :ui:mergeAndroidHostTestResources FROM-CACHE
+> Task :ui:mergeAndroidHostTestManifest
+> Task :ui:processAndroidHostTestManifest
+> Task :ui:processAndroidHostTestResources FROM-CACHE
+> Task :ui:packageAndroidHostTestForUnitTest
+> Task :ui:generateAndroidHostTestConfig
+> Task :ui:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :ui:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :ui:generateResourceAccessorsForCommonTest SKIPPED
+warn: removing resource info.nightscout.androidaps:string/all_dose_unit without required default value.
+warn: removing resource info.nightscout.androidaps:string/autosens_state_off without required default value.
+warn: removing resource info.nightscout.androidaps:string/carbs_and_bolus without required default value.
+warn: removing resource info.nightscout.androidaps:string/cleanup_db_confirm without required default value.
+warn: removing resource info.nightscout.androidaps:string/delta_minutes without required default value.
+warn: removing resource info.nightscout.androidaps:string/eopatch_shortname without required default value.
+warn: removing resource info.nightscout.androidaps:string/nav_home without required default value.
+warn: removing resource info.nightscout.androidaps:string/no_temp_basal_running without required default value.
+warn: removing resource info.nightscout.androidaps:string/stats_tab_cycle without required default value.
+
+> Task :ui:compileAndroidHostTest FROM-CACHE
+> Task :ui:extractAndroidHostTestJavaRes
+> Task :app:processFullDebugResources
+> Task :app:packageFullDebugUnitTestForUnitTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:compileFullDebugKotlin
+> Task :ui:testAndroidHostTest
+> Task :app:compileFullDebugJavaWithJavac
+> Task :app:bundleFullDebugClassesToRuntimeJar
+> Task :app:compressFullDebugJavaRes FROM-CACHE
+> Task :app:bundleFullDebugClassesToCompileJar
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:compileFullDebugUnitTestKotlin
+> Task :app:compileFullDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressFullDebugUnitTestJavaRes FROM-CACHE
+> Task :app:extractFullDebugUnitTestJavaRes
+> Task :app:generateFullDebugUnitTestConfig
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:testFullDebugUnitTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5m 37s
+1265 actionable tasks: 531 executed, 734 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

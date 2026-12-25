@@ -1,0 +1,11 @@
+-rw-r--r-- 1 runner runner 161293912 Dec 25 16:37 aaps-sensor.apk
+f65cd483811a1340e495def86df61a0bb011fb653763aa5aa4115bd59d1c60ca  aaps-sensor.apk
+package: name='info.nightscout.androidaps.sensortest' versionCode='1500' versionName='4.0.1-aisf3.2.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+minSdkVersion:'31'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.BLUETOOTH_CONNECT'
+V2 Signer: certificate DN: CN=Android Debug, O=Android, C=US
+V2 Signer: certificate SHA-256 digest: 2210d02ea0160985f86bf5f68569ed65efd2c7173243a8ac34c6557f5007f209
+V2 Signer: certificate SHA-1 digest: a415cad63551b8eb1ed47b47e31d7052b256ebc1
+V2 Signer: certificate MD5 digest: d9e5932dfefea41e170111121f662aaa

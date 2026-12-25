@@ -1,0 +1,32 @@
+gradle exit: 0
+BUILD SUCCESSFUL in 17m 9s
+TOTAL {'passed': 7159, 'skipped': 5}
+:app {'passed': 176}
+:pump:carelevo {'passed': 1968}
+:pump:carelevo:emulator {'passed': 93}
+:pump:carelevo:protocol {'passed': 157}
+:pump:combov2 {'passed': 30}
+:pump:combov2:comboctl {'passed': 129}
+:pump:common {'passed': 98}
+:pump:dana:common {'passed': 35}
+:pump:dana:danar {'passed': 183}
+:pump:dana:danar:emulator {'passed': 21}
+:pump:dana:danars {'passed': 311}
+:pump:dana:danars:emulator {'passed': 40}
+:pump:diaconn {'passed': 734}
+:pump:diaconn:emulator {'passed': 55}
+:pump:eopatch {'passed': 690}
+:pump:equil {'passed': 643}
+:pump:equil:emulator {'passed': 56}
+:pump:equil:protocol {'passed': 135}
+:pump:insight {'passed': 145}
+:pump:medtronic {'passed': 201}
+:pump:medtrum {'passed': 154, 'skipped': 5}
+:pump:omnipod:common {'passed': 82}
+:pump:omnipod:dash {'passed': 130}
+:pump:omnipod:eros {'passed': 138}
+:pump:rileylink {'passed': 335}
+:wear {'passed': 420}
+
+FAILED TESTS 0
+

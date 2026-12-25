@@ -1,0 +1,35 @@
+gradle exit: 1
+BUILD FAILED in 24s
+> Task :core:graph:testAndroidHostTest FAILED
+> Task :ui:testAndroidHostTest FAILED
+> Task :implementation:testAndroidHostTest FAILED
+> Task :appshell:testAndroidHostTest FAILED
+> Task :core:ui:testAndroidHostTest FAILED
+> Task :plugins:aps:testAndroidHostTest FAILED
+> Task :plugins:automation:testAndroidHostTest FAILED
+> Task :plugins:configuration:testAndroidHostTest FAILED
+> Task :plugins:calibration:testAndroidHostTest FAILED
+> Task :plugins:constraints:testAndroidHostTest FAILED
+> Task :plugins:source:testAndroidHostTest FAILED
+> Task :plugins:sync:testAndroidHostTest FAILED
+> Task :plugins:source:nativecgm:testAndroidHostTest FAILED
+TOTAL {'passed': 2571}
+:core:interfaces {'passed': 234}
+:core:keys {'passed': 28}
+:core:objects {'passed': 244}
+:core:utils {'passed': 54}
+:database:impl {'passed': 413}
+:database:persistence {'passed': 61}
+:plugins:main {'passed': 80}
+:plugins:sensitivity {'passed': 54}
+:plugins:smoothing {'passed': 8}
+:plugins:source:dexcomg7:driver {'passed': 388}
+:plugins:source:dexcomg7:emulator {'passed': 38}
+:plugins:source:dexcomg7:libkeks {'passed': 48}
+:plugins:source:nativecgm:driver {'passed': 651}
+:pump:virtual {'passed': 24}
+:shared:impl {'passed': 154}
+:workflow {'passed': 92}
+
+FAILED TESTS 0
+

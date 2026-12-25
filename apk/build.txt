@@ -1,0 +1,63 @@
+BUILD SUCCESSFUL in 1m 50s
+1119 actionable tasks: 623 executed, 496 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+> Task :app:generateAppStringOwners
+> Task :app:generateFullReleaseBuildConfig
+> Task :app:javaPreCompileFullRelease FROM-CACHE
+
+> Task :app:mergeFullReleaseResources
+/home/runner/work/AndroidAPS/AndroidAPS/pump/medtrum/build/intermediates/packaged_res/release/packageReleaseResources/values-de-rDE/values-de-rDE.xml:60:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+/home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:331:4: Multiple substitutions specified in non-positional format of string resource string/wear_action_tempt_range_error. Did you mean to add the formatted="false" attribute?
+
+> Task :app:parseFullReleaseLocalResources
+> Task :app:generateFullReleaseRFile FROM-CACHE
+> Task :app:mapFullReleaseSourceSetPaths
+> Task :app:compileFullReleaseNavigationResources FROM-CACHE
+> Task :app:checkFullReleaseAarMetadata
+> Task :app:createFullReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksFullRelease FROM-CACHE
+> Task :app:processFullReleaseMainManifest FROM-CACHE
+> Task :app:processFullReleaseManifest FROM-CACHE
+> Task :app:processFullReleaseManifestForPackage FROM-CACHE
+> Task :app:desugarFullReleaseFileDependencies FROM-CACHE
+> Task :app:mergeFullReleaseStartupProfile
+> Task :app:mergeExtDexFullRelease FROM-CACHE
+> Task :app:generateFullReleaseAssets UP-TO-DATE
+> Task :app:mergeFullReleaseArtProfile
+> Task :app:mergeFullReleaseAssets
+> Task :app:compressFullReleaseAssets FROM-CACHE
+> Task :app:collectFullReleaseDependencies
+> Task :app:sdkFullReleaseDependencyData
+> Task :app:validateSigningFullRelease
+> Task :app:writeFullReleaseAppMetadata
+> Task :app:writeFullReleaseSigningConfigVersions
+> Task :app:dataBindingGenBaseClassesFullRelease FROM-CACHE
+warn: removing resource info.nightscout.androidaps.sensortest:string/all_dose_unit without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/autosens_state_off without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/carbs_and_bolus without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/cleanup_db_confirm without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/delta_minutes without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/eopatch_shortname without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/nav_home without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/no_temp_basal_running without required default value.
+warn: removing resource info.nightscout.androidaps.sensortest:string/stats_tab_cycle without required default value.
+
+> Task :app:processFullReleaseResources
+> Task :app:optimizeFullReleaseResources
+> Task :app:compileFullReleaseKotlin
+> Task :app:compileFullReleaseJavaWithJavac
+> Task :app:dexBuilderFullRelease
+> Task :app:mergeFullReleaseGlobalSynthetics FROM-CACHE
+> Task :app:compressFullReleaseJavaRes FROM-CACHE
+> Task :app:mergeFullReleaseJavaResource
+> Task :app:mergeDexFullRelease
+> Task :app:compileFullReleaseArtProfile
+> Task :app:packageFullRelease
+> Task :app:createFullReleaseApkListingFileRedirect
+> Task :app:assembleFullRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 50s
+1119 actionable tasks: 623 executed, 496 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

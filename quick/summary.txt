@@ -1,0 +1,15 @@
+gradle exit: 0
+BUILD SUCCESSFUL in 5m 37s
+TOTAL {'passed': 1701}
+:app {'passed': 15}
+:core:interfaces {'passed': 234}
+:plugins:source {'passed': 225}
+:plugins:source:dexcomg7:driver {'passed': 388}
+:plugins:source:dexcomg7:emulator {'passed': 38}
+:plugins:source:dexcomg7:libkeks {'passed': 48}
+:plugins:source:nativecgm {'passed': 84}
+:plugins:source:nativecgm:driver {'passed': 651}
+:ui {'passed': 18}
+
+FAILED TESTS 0
+
