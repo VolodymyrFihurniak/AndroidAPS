@@ -69,7 +69,7 @@ import kotlin.math.abs
 @SingleIn(AppScope::class)
 @Inject
 class NativeCgmPlugin(
-    context: Context,
+    private val context: Context,
     rh: ResourceHelper,
     aapsLogger: AAPSLogger,
     preferences: Preferences,
@@ -128,7 +128,7 @@ class NativeCgmPlugin(
     override val sensorLifetimeHours: Int
         get() = libre2.snapshot.value?.let { T.msecs(it.endsAtMs - it.startedAtMs).hours().toInt() } ?: 0
 
-    override fun hasSensorError(): Boolean = libre2.snapshot.value?.phase in setOf(SensorPhase.ENDED, SensorPhase.FAILED)
+    override fun hasSensorError(): Boolean = libre2.snapshot.value?.phase in OVER
 
     override fun requiredPermissions(): List<PermissionGroup> = listOf(
         PermissionGroup(
@@ -147,6 +147,7 @@ class NativeCgmPlugin(
             libre2.snapshot.collect {
                 _attention.value = if (it == null) CgmAttention.NOT_PAIRED else null
                 _sensorTile.value = tileOf(it)
+                keepLink(it != null && it.phase !in OVER)
                 alert(it)
             }
         }
@@ -155,9 +156,20 @@ class NativeCgmPlugin(
     override suspend fun onStop() {
         scope?.cancel()
         scope = null
+        keepLink(false)
         notificationManager.dismiss(NotificationId.CGM_SENSOR_PROBLEM)
         posted = null
         super.onStop()
+    }
+
+    /** Whether Android was asked to keep the link in the background. */
+    private var linkKept = false
+
+    private fun keepLink(wanted: Boolean) {
+        if (wanted == linkKept) return
+        val refused = SensorLinkService.want(context, wanted)
+        // Refused while the app is in the background: asked again with the next message of the sensor
+        if (refused == null) linkKept = wanted else log("no service for the link: $refused")
     }
 
     /** The phone is held to a sensor. [startSerial]: the new sensor the user has confirmed to start, if any. */
@@ -315,6 +327,7 @@ class NativeCgmPlugin(
 
     private companion object {
 
+        val OVER = setOf(SensorPhase.ENDED, SensorPhase.FAILED)
         val OWN_SENSORS = setOf(SourceSensor.LIBRE_2)
         val HISTORY_CLOSE_MS = T.mins(7).msecs()
         val LATEST_FUTURE_MS = T.mins(2).msecs()
