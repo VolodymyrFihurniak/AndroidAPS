@@ -56,6 +56,7 @@
     <string name="sendsmsactiondescription">Надіслати SMS на всі номери</string>
     <string name="sendsmsactiontext">Надіслати SMS з текстом</string>
     <string name="starttemptarget">Запустити тимчасову ціль</string>
+    <string name="temp_target_in_words">%1$s %2$s на %3$s</string>
     <string name="islesser">менше ніж</string>
     <string name="isequalorlesser">дорівнює або менше ніж</string>
     <string name="isequal">дорівнює</string>

@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.aaps.core.data.model.TrendArrow
 import app.aaps.core.data.model.RM
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.notifications.NotificationLevel
@@ -287,7 +288,7 @@ private fun ValueRow(state: GlucoseBoardUiState) {
                 }
                 // An old trend says nothing about now, and with one reading there is none yet
                 if (live) Text(
-                    text = listOfNotNull(bg.trendDescription.takeIf { it.isNotBlank() && bg.trendArrow != null }, bg.deltaText).joinToString(", "),
+                    text = listOfNotNull(bg.trendDescription.takeIf { it.isNotBlank() && (bg.trendArrow ?: TrendArrow.NONE) != TrendArrow.NONE }, bg.deltaText).joinToString(", "),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(text = age, style = MaterialTheme.typography.bodyMedium)

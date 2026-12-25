@@ -56,6 +56,7 @@
     <string name="sendsmsactiondescription">Send SMS to all numbers</string>
     <string name="sendsmsactiontext">Send SMS with text</string>
     <string name="starttemptarget">Start temp target</string>
+    <string name="temp_target_in_words" comment="%1$s=target, %2$s=glucose unit, %3$s=duration with unit. Example: 8.0 mmol/L for 60 min">%1$s %2$s for %3$s</string>
     <string name="islesser">is less than</string>
     <string name="isequalorlesser">is equal or less than</string>
     <string name="isequal">is equal to</string>

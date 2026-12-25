@@ -516,7 +516,7 @@ def set_system(lang=None, dark=None, font=None, density=None):
         end = time.time() + 240
         while time.time() < end:
             nodes = tree()
-            if on_main(nodes, lang) or match(nodes, "Закрити аркуш"):
+            if on_main(nodes, lang) or match(nodes, "Закрити аркуш") or (lang == "uk" and match(nodes, PERMISSIONS[0])):
                 LANG = lang
                 break
             if on_main(nodes, "en"):
@@ -749,6 +749,8 @@ def sizes():
     sh("settings put system accelerometer_rotation 0")
     sh("settings put system user_rotation 1")
     time.sleep(5)
+    close_permissions(tree())
+    time.sleep(1)
     shot_all("головний екран альбомна", 5)
     sh("settings put system user_rotation 0")
 
@@ -767,7 +769,7 @@ def main():
         "menu": lambda: explore("меню", scroll_top, pages=1, only=lambda n: n.center[1] > bar_top()),
         "manage": lambda: explore("керування", lambda: tap(L("manage"), lowest=True), pages=3),
         "treatments": lambda: explore("лікування", lambda: tap(L("add"), lowest=True), pages=2),
-        "tiles": lambda: explore("плитка", scroll_top, pages=1, only=lambda n: n.center[1] <= bar_top()),
+        "tiles": lambda: explore("плитка", scroll_top, pages=4 if LOOK == "small" else 2, only=lambda n: n.center[1] <= bar_top()),
         "settings": lambda: explore("налаштування", lambda: open_manage_item("settings"), pages=5, deep_pages=3),
         "config": lambda: explore("конфігурація", lambda: open_manage_item("nav_configuration"), pages=2),
         "guard": guard_check,

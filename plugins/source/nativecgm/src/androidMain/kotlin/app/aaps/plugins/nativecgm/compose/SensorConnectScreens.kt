@@ -71,7 +71,7 @@ internal fun SensorChoiceScreen(errors: List<SensorError>, now: Long, onPick: (S
     SensorPage(buttons = {}) {
         SensorRows {
             SensorChoice.entries.forEach { choice ->
-                ListRow(title = choice.title, text = stringResource(choice.how), onClick = { onPick(choice.family) })
+                ListRow(title = choice.title, text = stringResource(choice.how), icon = IcCgmInsert, onClick = { onPick(choice.family) })
             }
         }
         // A sensor that cannot be connected has no screen of its own to look for the cause on

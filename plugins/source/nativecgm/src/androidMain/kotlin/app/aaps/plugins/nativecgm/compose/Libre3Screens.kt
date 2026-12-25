@@ -1,7 +1,5 @@
 package app.aaps.plugins.nativecgm.compose
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
@@ -17,7 +15,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +29,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import app.aaps.core.ui.compose.GROUP_SHAPE
 import app.aaps.core.ui.compose.ListRow
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.driver.libre3.Libre3KeySource
@@ -45,7 +41,7 @@ internal data class Libre3Setup(val keys: Int, val hasAccount: Boolean, val useA
 @Composable
 internal fun Libre3SetupRows(setup: Libre3Setup, onAccount: () -> Unit, onKeys: () -> Unit) {
     if (setup.keys == 0) StateCard(Tone.WARNING, Icons.Default.Warning, stringResource(R.string.native_cgm_keys_first), stringResource(R.string.native_cgm_keys_first_text))
-    Rows {
+    SensorRows {
         ListRow(
             title = stringResource(R.string.native_cgm_account), icon = Icons.Default.Cloud, onClick = onAccount,
             text = stringResource(if (setup.hasAccount) R.string.native_cgm_account_has else R.string.native_cgm_account_none)
@@ -91,7 +87,7 @@ internal fun Libre3AccountScreen(
             problem != null -> StateCard(Tone.WARNING, Icons.Default.Warning, stringResource(R.string.native_cgm_account_no), problemText(problem))
             else            -> StateCard(Tone.INFO, Icons.Default.Cloud, stringResource(R.string.native_cgm_account), stringResource(R.string.native_cgm_account_text))
         }
-        if (hasAccount) Rows { ListRow(title = stringResource(R.string.native_cgm_account_forget), text = stringResource(R.string.native_cgm_account_forget_text), opensPage = false, onClick = onForget) }
+        if (hasAccount) SensorRows { ListRow(title = stringResource(R.string.native_cgm_account_forget), text = stringResource(R.string.native_cgm_account_forget_text), opensPage = false, onClick = onForget) }
         else {
             SensorCard {
                 if (input.manual) Field(
@@ -104,7 +100,7 @@ internal fun Libre3AccountScreen(
                     Text(text = stringResource(R.string.native_cgm_account_password_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            Rows {
+            SensorRows {
                 val change = { onInput(input.copy(manual = !input.manual, password = "", problem = null)) }
                 ListRow(
                     title = stringResource(R.string.native_cgm_account_manual), text = stringResource(R.string.native_cgm_account_manual_text), enabled = !input.asking, onClick = change,
@@ -153,14 +149,14 @@ internal fun Libre3KeysScreen(
             setup.keys > 0  -> StateCard(Tone.INFO, Icons.Default.Check, stringResource(R.string.native_cgm_keys_has), stringResource(R.string.native_cgm_keys_has_text, setup.keys))
             else            -> StateCard(Tone.INFO, Icons.Default.Key, stringResource(R.string.native_cgm_keys_none), stringResource(R.string.native_cgm_identity_text))
         }
-        Rows {
+        SensorRows {
             ListRow(
                 title = stringResource(R.string.native_cgm_use_account), enabled = setup.hasAccount, onClick = { onUseAccount(!setup.useAccount) },
                 text = stringResource(if (setup.hasAccount) R.string.native_cgm_use_account_text else R.string.native_cgm_use_account_none),
                 trailing = { Switch(checked = setup.useAccount, onCheckedChange = null, enabled = setup.hasAccount) }
             )
         }
-        Rows {
+        SensorRows {
             ListRow(title = stringResource(R.string.native_cgm_identity_choose), text = stringResource(R.string.native_cgm_identity_what_text), enabled = !input.loading, opensPage = false, onClick = onFile)
             ListRow(
                 title = stringResource(R.string.native_cgm_keys_address), text = stringResource(R.string.native_cgm_keys_address_text), enabled = !input.loading, onClick = { onInput(input.copy(open = !input.open)) },
@@ -174,14 +170,8 @@ internal fun Libre3KeysScreen(
                 hint = if (source == null && input.url.isNotBlank() && input.sha256.isNotBlank()) stringResource(R.string.native_cgm_keys_not_yet) else null
             ) { onInput(input.copy(sha256 = it, problem = null)) }
         }
-        if (setup.keys > 0) Rows { ListRow(title = stringResource(R.string.native_cgm_keys_remove), opensPage = false, enabled = !input.loading, onClick = onRemove) }
+        if (setup.keys > 0) SensorRows { ListRow(title = stringResource(R.string.native_cgm_keys_remove), opensPage = false, enabled = !input.loading, onClick = onRemove) }
     }
-}
-
-/** Rows that belong together, on one card. */
-@Composable
-private fun Rows(content: @Composable ColumnScope.() -> Unit) {
-    Surface(color = Tone.PLAIN.container(), shape = GROUP_SHAPE) { Column(content = content) }
 }
 
 @Composable

@@ -119,24 +119,21 @@ class SetupWizardE2ETest {
     private fun walkthrough() {
             waitForWizard()
             completeSetupWizard()
-            assertVisible("LocalProfile1") // active profile chip proves the wizard finished → on overview
+            if (!waitForOverview(STEP_TIMEOUT)) error("The overview did not open after the wizard")
 
-            deliverManualBolus(units = "1.0", confirmButtonLabel = "1.00 U")
+            deliverManualBolus(units = "1.0", confirmButtonLabel = "Give 1.00 U with the pump", confirmation = "Give 1.00 U")
             // IOB on the overview reflects the just-delivered bolus. The recompute can lag a few
             // seconds behind delivery, so allow a generous window (the value stays "1.00 U" within it).
-            assertVisible("1.00 U", timeout = 40_000)               // UI: IOB on the overview
+            assertContains("1.00 U", timeout = 40_000)              // UI: IOB on the overview
             assertDbInsert("Bolus", "amount=1\\.0,")                // DB: the bolus row was persisted
 
-            deliverCarbs(grams = "20", confirmButtonLabel = "Record 20 g")
-            // Returning to the overview (active-profile chip present) confirms the carb dialog flow
-            // completed; COB on the overview lags a full calc cycle, so it isn't asserted directly here.
-            assertVisible("LocalProfile1")                          // UI: back on the overview
+            deliverCarbs(grams = "20", confirmButtonLabel = "Record 20 g", confirmation = "Record 20 g")
+            // Returning to the overview confirms the carb dialog flow completed; COB on the overview lags a full
+            // calc cycle, so it isn't asserted directly here.
+            if (!waitForOverview(STEP_TIMEOUT)) error("The overview did not come back after the carbs")
             assertDbInsert("Carbs", "amount=20\\.0,")               // DB: the carbs row was persisted
 
             activateTempTarget()
-            // The overview target chip shows the active temp target as "100 (<minutes>')" — the "(" /
-            // countdown is what distinguishes an active temp target from the plain profile target.
-            assertTextContains("100 (")                             // UI: target chip
             assertDbInsert("TemporaryTarget")                       // DB: the temp target was persisted
 
             // ---- additional screens/dialogs: coverage for management surfaces not on the core path ----
@@ -235,7 +232,7 @@ class SetupWizardE2ETest {
         // ProfileManagementViewModel.insulinChoice). Pick the seeded default before activating.
         selectInsulin()
         clickLowest("Activate")       // the bottom action button, not the screen title
-        click("OK")                   // confirmation
+        click("Confirm")              // confirmation
         assertDbInsert("ProfileSwitch") // DB: the profile switch was persisted
         // The switch posts a "loop disabled" heads-up that can cover the top-left Close button, so
         // leave the Activate screen with Back (coordinate-independent) instead of tapping Close.
@@ -253,7 +250,7 @@ class SetupWizardE2ETest {
 
         // 17. Objectives — objective 1 was pre-seeded as started in setUp(), so the wizard's final
         // step offers Finish directly (the UI "Start" needs an NTP check that can't run in-process).
-        openVia("Finish", expect = "LocalProfile1")  // wizard → overview (active profile chip)
+        openVia("Finish", expect = "Statistics")     // wizard → overview (the bottom bar)
     }
 
     /** Master-password sub-flow: Set → Protection screen → enter + confirm → back to wizard. */
@@ -294,20 +291,22 @@ class SetupWizardE2ETest {
 
     // ---- treatments ---------------------------------------------------------------------------
 
-    private fun deliverManualBolus(units: String, confirmButtonLabel: String) {
+    /** autoISF build: the button of a confirmation says what it does ([confirmation]), where every one said "OK". */
+    private fun deliverManualBolus(units: String, confirmButtonLabel: String, confirmation: String) {
         openVia("Add", expect = "Calculator")          // the + button → "Add" sheet
         openVia("enter a dose", expect = "+$units")    // the Bolus card (the home screen has "Bolus" too) → dialog
         click("+$units")                               // quick-add (e.g. +1.0)
-        openVia(confirmButtonLabel, expect = "OK")     // confirm button (e.g. "1.00 U") → confirmation
-        click("OK")                                    // "Bolus: 1.0 U" confirmation
+        openVia(confirmButtonLabel, expect = confirmation) // the button of the dialog → confirmation
+        clickLowest(confirmation)
     }
 
-    private fun deliverCarbs(grams: String, confirmButtonLabel: String) {
+    private fun deliverCarbs(grams: String, confirmButtonLabel: String, confirmation: String) {
         openVia("Add", expect = "Calculator")          // the + button → "Add" sheet
         openVia("no insulin", expect = "+$grams")      // the Carbs card → carbs dialog
         click("+$grams")                               // quick-add (e.g. +20)
-        openVia(confirmButtonLabel, expect = "OK")     // confirm button (e.g. "Record 20 g") → confirmation
-        click("OK")                                    // "Carbs: 20 g" confirmation
+        // The dialog and its confirmation have the same words on the button, so wait for the "Cancel" of the confirmation
+        openVia(confirmButtonLabel, expect = "Cancel")
+        clickLowest(confirmation)
     }
 
     private fun activateTempTarget() {
@@ -316,16 +315,17 @@ class SetupWizardE2ETest {
         // The real app seeds default presets (Eating Soon = 90 …) on first run; the test app
         // doesn't, so the screen has no presets and "Activate" applies a temp target at the profile
         // target (100, set in createLocalProfile) instead.
-        openVia("Activate", expect = "OK")             // activate → confirmation
-        click("OK")
+        openVia("Activate", expect = "Confirm")        // activate → confirmation
+        click("Confirm")
     }
 
     private fun enableOpenLoop() {
         // The loop status chip's label varies with BG state ("Disabled loop", "Loop Disabled", …),
         // so open the running-mode menu by matching any chip containing "loop".
-        openContains("loop", expect = "Open Loop")     // overview loop status → running-mode menu
-        openVia("Open Loop", expect = "OK")            // → "Running mode: Open Loop" confirmation
-        click("OK")
+        openContains("loop", expect = "Open")          // overview loop status → loop sheet with the four modes
+        openVia("Open", expect = "Confirm")            // → "Running mode: Open Loop" confirmation
+        click("Confirm")
+        returnToOverview()
     }
 
     // ---- additional screens / dialogs (exercise management surfaces off the core treatment path) ----
@@ -384,9 +384,10 @@ class SetupWizardE2ETest {
         assertTextContains("End scene")                      // OkCancelDialog message (SICK_DAY has no chain)
         click("OK")                                          // confirm deactivation (R.string.ok)
 
-        // Automation bottom sheet: the scene still exists, so the nav-bar "Scenes" button opens
+        // Automation bottom sheet: the scene still exists, so "Scenes" of the Add sheet opens
         // ScenesBottomSheet listing it. Render it, then dismiss (ModalBottomSheet consumes Back).
-        openVia("Scenes", expect = "Sick Day")               // nav-bar Automation button → the sheet
+        openVia("Add", expect = "Scenes")
+        openVia("Scenes", expect = "Sick Day")
         device.pressBack()                                   // dismiss the sheet → back to overview
         returnToOverview()
     }

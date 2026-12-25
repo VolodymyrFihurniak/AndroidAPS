@@ -743,7 +743,7 @@
     <string name="sheet_tt_hypo">Гіпо</string>
     <string name="sheet_tt_eating_soon">Скоро їжа</string>
     <string name="sheet_tt_activity">Активність</string>
-    <string name="sheet_meal_calculator">Калькулятор їжі</string>
+    <string name="sheet_meal_calculator">Страви, час і тривалість</string>
     <string name="sheet_pump_disconnect_in_loop">Час обирається в шторці «Петля», розділ «Тимчасово»</string>
     <string name="sheet_open">Відкрити</string>
     <string name="sheet_target_own_and_all">Своя ціль, шаблони й історія</string>
@@ -811,6 +811,9 @@
     <string name="quick_empty_title">Поки що порожньо</string>
     <string name="quick_empty_text">Збережіть звичний сніданок, і він з’явиться під кнопкою «+».</string>
     <string name="quick_create">Створити швидкий болюс</string>
+    <string name="scenes_empty_text">Сцена робить кілька дій одним натиском. Наприклад, перед спортом: вища ціль і менший профіль.</string>
+    <string name="scenes_create">Створити сцену</string>
+    <string name="food_empty_text">Збережіть страву з вуглеводами, і наступного разу її не доведеться рахувати.</string>
     <string name="profile_turn_on">Увімкнути</string>
     <string name="profile_change_percent">Інший відсоток</string>
     <string name="record_new">Новий запис</string>
