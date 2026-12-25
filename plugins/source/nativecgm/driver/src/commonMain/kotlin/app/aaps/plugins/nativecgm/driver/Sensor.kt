@@ -64,6 +64,16 @@ enum class SensorProblem {
     NOT_STARTED
 }
 
+/** What the user should know about the values of this sensor, all the time it is used. */
+enum class SensorHint {
+
+    /** The code of the sensor does not say how strong its signal is, so the maker's default stands in. The values can be wrong. */
+    UNKNOWN_SENSITIVITY,
+
+    /** The maker's app corrects its values with fingersticks. Here they are as the sensor sends them. */
+    WITHOUT_CORRECTION
+}
+
 /** All a screen needs to show the sensor. */
 data class SensorSnapshot(
     val family: SensorFamily,
@@ -83,7 +93,8 @@ data class SensorSnapshot(
     /** Since when there is a [problem]. */
     val problemSinceMs: Long? = null,
     /** The temperature under the sensor in degrees Celsius, when the sensor measures it. */
-    val temperature: Double? = null
+    val temperature: Double? = null,
+    val hint: SensorHint? = null
 )
 
 /** A driver of one sensor family. */

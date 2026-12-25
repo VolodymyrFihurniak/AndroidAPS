@@ -13,6 +13,7 @@ import app.aaps.plugins.nativecgm.driver.LinkDriverParts
 import app.aaps.plugins.nativecgm.driver.LinkedSensor
 import app.aaps.plugins.nativecgm.driver.SensorErrorKind
 import app.aaps.plugins.nativecgm.driver.SensorFamily
+import app.aaps.plugins.nativecgm.driver.SensorHint
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
 import app.aaps.plugins.nativecgm.driver.Talk
@@ -39,6 +40,8 @@ class AccuChekDriver(parts: LinkDriverParts) : LinkDriver(SensorFamily.ACCU_CHEK
     override fun isIt(found: Advertisement, sensor: LinkedSensor): Boolean = found.name.let { it != null && it.startsWith(NAME) && it.endsWith(sensor.serial) }
 
     override val appearsEvery: Duration get() = 5.minutes
+
+    override fun hint(sensor: LinkedSensor) = SensorHint.WITHOUT_CORRECTION
 
     override suspend fun talk(sensor: LinkedSensor, talk: Talk) {
         if (listOf(MEASUREMENT, STATUS, CONTROL, RECORDS).any { !talk.has(it) }) throw TalkEnd.NotUnderstood("no CGM service")

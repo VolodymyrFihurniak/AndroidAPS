@@ -111,6 +111,9 @@ abstract class LinkDriver(final override val family: SensorFamily, protected val
     /** The pause after a link that ended, before the next one. */
     protected open val pause: Duration get() = PAUSE
 
+    /** What to tell the user about the values of [sensor]. */
+    protected open fun hint(sensor: LinkedSensor): SensorHint? = null
+
     /** The sensor is not used any more: what the family keeps outside of [LinkedSensor] goes too. */
     protected open suspend fun forgotten() = Unit
 
@@ -447,7 +450,8 @@ abstract class LinkDriver(final override val family: SensorFamily, protected val
         return SensorSnapshot(
             family = family, model = s.model, serial = s.serial, phase = phase, linked = linked, startedAtMs = s.startedAtMs, warmupEndsAtMs = s.warmupEndsAtMs,
             endsAtMs = s.endsAtMs, lastReading = lastReading, lastContactMs = contact, problem = problem.takeIf { phase == SensorPhase.NO_VALUE },
-            problemSinceMs = problemSinceMs.takeIf { phase == SensorPhase.NO_VALUE }, temperature = temperature
+            problemSinceMs = problemSinceMs.takeIf { phase == SensorPhase.NO_VALUE }, temperature = temperature,
+            hint = hint(s)
         )
     }
 
