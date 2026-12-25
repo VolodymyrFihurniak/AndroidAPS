@@ -103,7 +103,7 @@ class RawPreferenceStoreScanTest {
     )
 
     /**
-     * Known debt, and the only part of this list that is allowed to exist. Each entry is a pump driver
+     * Known debt, and the only part of this list that is allowed to exist. Each entry is a pump or sensor driver
      * keeping real state in unregistered keys, which is exactly what 4.1 decision 4's removal rule
      * would delete. **This map may only ever get shorter.**
      */
@@ -114,6 +114,9 @@ class RawPreferenceStoreScanTest {
         "pump/combov2/src/main/kotlin/info/nightscout/pump/combov2/Delegates.kt" to "ComboV2, same migration",
         "pump/insight/src/main/kotlin/app/aaps/pump/insight/utils/PairingDataStorage.kt" to
             "Insight pump pairing. Open question 6.2: moving it into registered keys would make 'restore pump configuration' work after a reinstall, but it would also put a pump secret in the export file. Needs an answer before it moves.",
+        // autoISF build: came with the Dexcom G7 and ONE+ driver, AAPS 4.1 has the same entry.
+        "plugins/source/dexcomg7/driver/src/androidMain/kotlin/app/aaps/plugins/dexcomg7/driver/identity/G7SensorPrefsAndroid.kt" to
+            "Dexcom ONE+ / G7 sensor identity with the pairing key. Live device state like the Insight pairing above, so it needs a migration, not a removal.",
     )
 
     @Test

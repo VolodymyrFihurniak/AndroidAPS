@@ -3,10 +3,14 @@
 The helpers come from .github/mock-devices/walk.py: everything above its last block is run here.
 Usage: client.py <test APK of the full app> <AAPSClient APK> <out dir> <section>-<look>. For the review only, drop it before a merge.
 """
+import json
+import math
 import pathlib
 import sys
+import threading
 import time
 import traceback
+import urllib.request
 
 FULL_APK, CLIENT_APK, OUT_DIR, VARIANT = sys.argv[1:5]
 FULL, CLIENT = "info.nightscout.androidaps.test", "info.nightscout.aapsclient"
@@ -44,6 +48,24 @@ def preset(pkg, apk):
     d = f"/data/data/{pkg}"
     log(sh(f"mkdir -p {d}/shared_prefs && cp /data/local/tmp/prefs.xml {d}/shared_prefs/{pkg}_preferences.xml && "
            f"chown -R $(stat -c %u:%g {d}) {d}/shared_prefs && chmod 660 {d}/shared_prefs/*.xml && restorecon -R {d}/shared_prefs && ls -lZ {d}/shared_prefs"))
+
+
+def post_glucose(start, end):
+    """The full app never sends made up readings to Nightscout, so the client gets a curve from here."""
+    entries = [{"type": "sgv", "sgv": int(130 + 55 * math.sin(t / 5400)), "date": int(t * 1000), "device": "curve", "direction": "Flat",
+                "dateString": time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(t))} for t in range(int(start) // 300 * 300, int(end), 300)]
+    request = urllib.request.Request(f"http://localhost:1337/api/v1/entries.json?token={TOKEN}", json.dumps(entries).encode(), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=30) as r:
+        return r.status, len(entries)
+
+
+def glucose_every_5_minutes():
+    while True:
+        time.sleep(300 - time.time() % 300 + 2)
+        try:
+            post_glucose(time.time() - 600, time.time())
+        except Exception as e:
+            log("no glucose sent:", repr(e))
 
 
 def client_setup():
@@ -188,6 +210,8 @@ def control():
 
 
 def client_main():
+    log("glucose sent:", post_glucose(time.time() - 24 * 3600, time.time()))
+    threading.Thread(target=glucose_every_5_minutes, daemon=True).start()
     use(FULL)
     preset(FULL, FULL_APK)
     setup()
