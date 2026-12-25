@@ -28,6 +28,7 @@ import app.aaps.core.keys.IntKey
 import app.aaps.core.keys.KeysStringIds
 import app.aaps.core.keys.ProtectionType
 import app.aaps.core.keys.StringKey
+import app.aaps.core.keys.interfaces.AppPlatform
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.compose.LocalSnackbarHostState
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
@@ -91,6 +92,8 @@ class AllPreferencesScreenTest {
     @Before
     fun setUp() {
         TextRefIdRegistry.register("keys") { KeysStringIds.idOf(it) }
+        // A section with nothing to show has no row, and without a platform no setting is shown
+        whenever(screen.config.platform).thenReturn(AppPlatform.Android)
         whenever(activePlugin.getSpecificPluginsList(any())).thenReturn(ArrayList())
         whenever(activePlugin.getSpecificPluginsListByInterface(any())).thenReturn(ArrayList())
         whenever(preferences.get(DoubleKey.SafetyMaxBolus)).thenReturn(3.0)
