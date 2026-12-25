@@ -445,7 +445,12 @@ Found on pictures of every menu with the test devices, in Ukrainian, light and d
   in the *Average* card, the word *Active* on the insulin card.
 - **Version label.** It stands inside the header and keeps its size with a big font. Before, the tiles moved under it.
 - **Temp target cards.** The icon stands before the name. Before, a long name lay over it.
-- **Row names** in the calculator and the entry dialogs: a word wider than its row gets smaller letters, it is not broken.
+- **Names of rows, fields and buttons** in the calculator, the entry dialogs and the tile sheets: a word wider than its
+  place gets smaller letters, it is not broken.
+- **BG, IOB and COB** at the top of the insulin and carbs dialogs go onto a second line. Before, the COB was cut off on
+  a narrow screen with a big font.
+- **Bell.** The number on it is not cut with a big font.
+- **mmol/L** in the statistics, the history and the profile editor is in the language of the app.
 - **Objectives.** The texts of the test controls are translated.
 
 ### Test devices (not tested on a phone)
