@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.WordsText
 import kotlin.math.roundToInt
 
 /*
@@ -119,7 +120,7 @@ internal fun SheetCard(color: Color = MaterialTheme.colorScheme.surfaceContainer
 @Composable
 internal fun SheetTitle(title: String, subtitle: String = "", modifier: Modifier = Modifier, titleColor: Color = Color.Unspecified, subtitleColor: Color? = null) {
     Column(modifier = modifier) {
-        Text(text = title, style = MaterialTheme.typography.titleSmall, color = titleColor)
+        WordsText(text = title, style = MaterialTheme.typography.titleSmall, color = titleColor)
         if (subtitle.isNotEmpty())
             Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = subtitleColor ?: MaterialTheme.colorScheme.onSurfaceVariant)
     }

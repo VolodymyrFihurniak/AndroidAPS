@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,6 +51,7 @@ import app.aaps.core.interfaces.overview.graph.BgInfoData
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.ButtonLabel
 import app.aaps.core.ui.compose.StatusLevel
 import app.aaps.core.ui.compose.icons.IcCannulaChange
 import app.aaps.core.ui.compose.icons.IcCgmInsert
@@ -206,9 +208,9 @@ internal fun BgSheetBody(
                 onPlus = { value = (value + state.step).roundTo(state.step) }
             )
             SheetButtons {
-                Button(onClick = { onSave(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_save)) }
+                Button(onClick = { onSave(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_save)) }
                 if (state.canCalibrate)
-                    OutlinedButton(onClick = { onCalibrate(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(CoreUiStrings.calibration)) }
+                    OutlinedButton(onClick = { onCalibrate(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(CoreUiStrings.calibration)) }
             }
         }
         SheetLink(stringResource(UiStrings.sheet_bg_history), onHistory)
@@ -242,7 +244,7 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
                 Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small), modifier = Modifier.fillMaxWidth()) {
                     pair.forEachIndexed { col, (name, text, action) ->
                         val selected = row * 2 + col == running
-                        OutlinedButton(onClick = action, enabled = commandsAllowed, modifier = Modifier.weight(1f)) {
+                        OutlinedButton(onClick = action, enabled = commandsAllowed, contentPadding = PRESET_PADDING, modifier = Modifier.weight(1f)) {
                             SheetTitle(
                                 name, text, Modifier.fillMaxWidth(),
                                 titleColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
@@ -264,6 +266,9 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
 }
 
 private const val PRESET_CARDS = 3
+
+/** The card of a preset. Less than the padding of a button, so its name has room on a narrow screen. */
+private val PRESET_PADDING = PaddingValues(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
 
 // ----- Bolus
 
@@ -342,7 +347,7 @@ internal fun BolusSheetBody(
             ) { recordOnly = it == 1 }
         }
         SheetButtons {
-            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
+            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_calculator)) }
             val label = stringResource(if (recordOnly) UiStrings.sheet_record else UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, amount))
             if (recordOnly)
                 OutlinedButton(
@@ -351,9 +356,9 @@ internal fun BolusSheetBody(
                     border = BorderStroke(2.dp, if (commandsAllowed && amount > 0.0) warning else MaterialTheme.colorScheme.outline),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = warning),
                     modifier = Modifier.weight(1f)
-                ) { Text(label) }
+                ) { ButtonLabel(label) }
             else
-                Button(onClick = { onGive(amount, false) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) { Text(label) }
+                Button(onClick = { onGive(amount, false) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) { ButtonLabel(label) }
         }
         SheetLink(stringResource(UiStrings.sheet_full_dialog), onFullDialog)
     }
@@ -426,9 +431,9 @@ internal fun CarbsSheetBody(
         }
         SheetButtons {
             Button(onClick = { onEnter(grams, offset, CARB_TARGETS[target]) }, enabled = commandsAllowed && grams > 0, modifier = Modifier.weight(1f)) {
-                Text(stringResource(UiStrings.sheet_carbs_save, stringResource(InterfacesStrings.format_carbs, grams)))
+                ButtonLabel(stringResource(UiStrings.sheet_carbs_save, stringResource(InterfacesStrings.format_carbs, grams)))
             }
-            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
+            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_calculator)) }
         }
         SheetLink(stringResource(UiStrings.sheet_meal_calculator), onMealCalculator)
     }
@@ -650,8 +655,8 @@ internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean
                 onClick = { onSwitch(name, percents[percent], PROFILE_MINUTES[minutes]) },
                 enabled = commandsAllowed && name.isNotEmpty(),
                 modifier = Modifier.weight(1f)
-            ) { Text(stringResource(UiStrings.sheet_switch)) }
-            OutlinedButton(onClick = onView, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_profile_view)) }
+            ) { ButtonLabel(stringResource(UiStrings.sheet_switch)) }
+            OutlinedButton(onClick = onView, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_profile_view)) }
         }
     }
 }
@@ -691,8 +696,8 @@ internal fun PumpSheetBody(
             if (state.lastBolusText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_last_bolus), state.lastBolusText)
         }
         SheetButtons {
-            if (state.canRefresh) OutlinedButton(onClick = onRefresh, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_pump_refresh)) }
-            OutlinedButton(onClick = onHistory, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_pump_history)) }
+            if (state.canRefresh) OutlinedButton(onClick = onRefresh, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_pump_refresh)) }
+            OutlinedButton(onClick = onHistory, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_pump_history)) }
         }
         if (state.disconnected != null)
             InEffectCard(RM.Mode.DISCONNECTED_PUMP, state.disconnected, canResume = true, commandsAllowed = commandsAllowed, onResume = onReconnect)
