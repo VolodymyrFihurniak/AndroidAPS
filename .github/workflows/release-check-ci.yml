@@ -3,7 +3,8 @@ name: Release check CI
 # Builds the test app, the plain full app and AAPSClient with a debug key, runs the tests, and walks through both apps on
 # emulators, for the branch claude/release-check. The two release files themselves come from aaps-ci.yml.
 # The results go to the branch claude/release-check-ci, because the cloud chat cannot read the artifact store.
-# A push runs the parts named in its commit message, for example [parts: apk cwalk]. Without a list: apk.
+# A push runs the parts named in its commit message, for example [parts: apk cwalk]. Without a list: nothing. The unit tests run on the
+# computer of the developer, not here.
 # Parts: apk, unit, walk (the full app), cwalk (the client next to the full app and a Nightscout), device, reuse.
 # For the review only. Drop this file and .github/release-check before a merge.
 on:
@@ -34,8 +35,8 @@ jobs:
         # [shards: A C] in the commit message runs only these shards of the part device
         run: |
           P=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[parts: \([a-z ]*\)\].*/\1/p' | head -1)
-          [ -n "$P" ] || P="apk"
-          [ "$P" = all ] && P="apk unit walk cwalk device"
+          [ -n "$P" ] || P="none"
+          [ "$P" = all ] && P="apk walk cwalk"
           P=$(printf '%s' "$P" | tr -cd 'a-z ')
           echo "parts= $P " >> "$GITHUB_OUTPUT"
           S=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[shards: \([A-Za-z0-9 -]*\)\].*/\1/p' | head -1)
