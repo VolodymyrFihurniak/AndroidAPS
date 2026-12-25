@@ -4,7 +4,7 @@ plugins {
 }
 
 // The drivers of the sensors AAPS reads by itself, and their emulators: protocol and calculation only, all in
-// commonMain. No screens, no database, no dependency injection: :plugins:source:nativecgm has those.
+// commonMain, or in androidMain where it needs java.*. No screens, no database, no dependency injection: :plugins:source:nativecgm has those.
 kotlin {
     android {
         namespace = "app.aaps.plugins.nativecgm.driver"

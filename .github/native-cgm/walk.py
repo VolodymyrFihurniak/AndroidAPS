@@ -326,6 +326,15 @@ def setup():
     tap_node(scroll_find("I understand and agree"))
     next_to("Permissions")
     shot("wizard permissions")
+    try:
+        choose_folder()
+    except Exception as e:  # only the made up Dexcom needs it
+        log("!! no folder:", repr(e))
+        shot("FAILED folder")
+        for _ in range(4):
+            if match(tree(), "Next"):
+                break
+            back()
     next_to("Master password")
     tap("Set")
     for _ in range(3):
@@ -478,12 +487,52 @@ def open_sensor():
     time.sleep(2)
 
 
+def choose_folder():
+    """The AAPS folder with the file that makes AAPS emulate Dexcom sensors, picked in the file manager of the phone."""
+    sh("mkdir -p /sdcard/AAPS/extra && echo 1 > /sdcard/AAPS/extra/emulate_dexcom_g7")
+    row = wait("AAPS Directory")[0]
+    grant = min(match(tree(), "Grant"), key=lambda n: abs(n.center[1] - row.center[1]))
+    tap_node(grant)
+    time.sleep(3)
+    shot("folder picker")
+    if not match(tree(), "AAPS"):
+        for name in ("Show roots", "Sdk_gphone64_x86_64", "sdk_gphone64_x86_64"):
+            hits = match(tree(), name)
+            if hits:
+                tap_node(hits[0])
+                time.sleep(1)
+    tap("AAPS")
+    time.sleep(1)
+    tap("USE THIS FOLDER")
+    tap("ALLOW")
+    time.sleep(3)
+    shot("folder picked")
+
+
+# Codes no real sensor has. The drivers only have to take them.
+CODES = (
+    ("Medtrum Nano", ("1A2B3C4D",), None),
+    ("Accu-Chek SmartGuide", ("0104015630982343112512011726120121AB123456789", "123456"), None),
+    ("Sinocare iCan", ("826022F50005",), None),
+    ("Sibionics GS1 / 2 / GS3", ("AB12CD34",), "Sibionics GS3"),
+    ("AiDEX X / LinX", ("222227A2BC",), None),
+    ("Yuwell Anytime", ("SN80001234",), None),
+    ("Glutec MQ", ("MQ-0001",), None),
+)
+
+IDENTITY = """{"format":1,"curve":"P-256","identities":[{"label":"made up","privateKeyHex":"%s4444","certificateHex":"%s%s"}]}""" % (
+    "0" * 60,
+    "03000102030405060708090a0b0c0d0e0f1000005f92a79201000000000000000004a85b3aad6f3a346d85523141cb434e1caf4c642b2b3cc952cb07a635cb6a1df1"
+    "bcbdadb66bae8eb25eca92f8b08b67be02cc736150dd7ffcd3f019c875f9ffde", "0" * 128)
+
+
 def sensor_screens():
     home()
     scroll_top()
     shot_all("main screen", 3)
     open_sensor()
-    shot_all("choice", 2)
+    shot_all("choice", 3)
+    scroll_top()
     tap("Libre 2 / Libre 2 Plus")
     time.sleep(2)
     shot_all("scan", 2)
@@ -492,17 +541,133 @@ def sensor_screens():
     time.sleep(3)
     launch()
     shot("scan after home")
+    back()
 
 
-def background():
+def disconnect():
+    tap(L("native_cgm_disconnect"), lowest=True)
+    time.sleep(1)
+    shot("disconnect question")
+    tap("OK")
+    time.sleep(2)
+
+
+def open_choice():
+    """The list of sensors, also when a step before has left one connected."""
+    open_sensor()
+    if match(tree(), L("native_cgm_disconnect")):
+        disconnect()
+    wait(L("native_cgm_new_sensor"), 10)
+
+
+def connect_by_code(name, codes, kind):
+    def work():
+        tap_node(scroll_find(name))
+        time.sleep(2)
+        shot(f"{name} empty")
+        for i, code in enumerate(codes):
+            type_in(i, code)
+        if kind:
+            tap_node(scroll_find(kind))
+        shot_all(f"{name} typed", 2)
+        tap(L("native_cgm_connect"), lowest=True)
+        time.sleep(4)
+        shot_all(f"{name} connecting", 2)
+        disconnect()
+        if not wait(L("native_cgm_new_sensor"), 10):
+            raise RuntimeError("the list of sensors did not come back")
+    return work
+
+
+def survives_restart():
+    """A sensor and its page are there again after the app was ended."""
+    tap_node(scroll_find("Medtrum Nano"))
+    type_in(0, "1A2B3C4D")
+    tap(L("native_cgm_connect"), lowest=True)
+    time.sleep(3)
+    sh(f"am force-stop {PKG}")
+    launch()
+    time.sleep(8)
+    open_sensor()
+    if not wait("Medtrum TouchCare Nano", 15):
+        raise RuntimeError("the sensor was forgotten")
+    shot("after a restart")
+    disconnect()
+
+
+def libre3_file():
+    pathlib.Path("identity.json").write_text(IDENTITY)
+    pathlib.Path("other.json").write_text("{}")
+    adb("push", "identity.json", "/sdcard/Download/identity.json")
+    adb("push", "other.json", "/sdcard/Download/other.json")
+    sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/identity.json")
+    scroll_top()
+    tap_node(scroll_find("Libre 3 / 3 Plus"))
+    time.sleep(1)
+    shot("Libre 3 file")
+    for name in ("other.json", "identity.json"):
+        tap(L("native_cgm_identity_choose"), lowest=True)
+        time.sleep(3)
+        if not match(tree(), name):
+            for root in ("Show roots", "Downloads", "Завантаження"):
+                hits = match(tree(), root)
+                if hits:
+                    tap_node(hits[-1])
+                    time.sleep(1)
+        shot(f"picker {name}")
+        tap(name)
+        time.sleep(3)
+        shot(f"Libre 3 after {name}")
+    if not wait(L("native_cgm_hold"), 5):
+        raise RuntimeError("the scan did not open after the right file")
+    back()
+
+
+def emulated_dexcom():
+    """A made up Dexcom G7 that runs for three days already: its values go the whole way into AAPS."""
+    scroll_top()
+    tap_node(scroll_find("Dexcom G7 / ONE+"))
+    time.sleep(1)
+    shot("Dexcom code")
+    type_in(0, "2001")
+    tap(L("native_cgm_next"), lowest=True)
+    hits = wait("DX022001", 60)
+    shot("Dexcom found")
+    if hits:
+        tap_node(hits[0])
+    end = time.time() + 8 * 60
+    while time.time() < end:
+        time.sleep(15)
+        if match(tree(), L("native_cgm_just_now"), contains=True) and not match(tree(), L("native_cgm_connecting")):
+            break
+    shot_all("Dexcom sensor", 3)
+    tap(L("native_cgm_readings"))
+    time.sleep(2)
+    shot("Dexcom readings")
+    back()
+    scroll_top()
+    tap_node(scroll_find(L("native_cgm_errors")))
+    time.sleep(1)
+    shot_all("Dexcom errors", 2)
+    home()
+    scroll_top()
+    shot_all("main screen with values", 3)
+    # A second value has to come by itself, with the screen off
+    background(6 * 60)
+    home()
+    scroll_top()
+    shot("main screen after the background")
+
+
+def background(seconds=60):
     """The app stays alive with the screen off."""
     before = sh(f"pidof {PKG}").strip()
     sh("input keyevent 26")
-    time.sleep(60)
+    time.sleep(seconds)
     sh("input keyevent 26")
     sh("input keyevent 82")
     time.sleep(3)
-    log("process before and after a minute with the screen off:", before, sh(f"pidof {PKG}").strip())
+    log("process before and after the screen was off:", before, sh(f"pidof {PKG}").strip())
 
 
 def main():
@@ -510,7 +675,11 @@ def main():
     set_system(lang="uk", dark=False)
     time.sleep(20)
     step("sensor screens", sensor_screens)
-    step("background", background)
+    for name, codes, kind in CODES:
+        step(name, lambda: (open_choice(), connect_by_code(name, codes, kind)()))
+    step("restart", lambda: (open_choice(), survives_restart()))
+    step("Libre 3 file", lambda: (open_choice(), libre3_file()))
+    step("emulated Dexcom", lambda: (open_choice(), emulated_dexcom()))
 
 
 try:

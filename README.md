@@ -553,14 +553,33 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed.
   *All* opens it. With a closed loop, *All* holds many temporary basals.
 
 ### Direct sensors (experimental, not tested on a phone or a real sensor)
-* **BG source *Direct sensor*:** AAPS reads the sensor itself by Bluetooth, with no other app. Now Libre 2 and
-  Libre 2 Plus. The calculation and the protocol come from [Glucy](https://github.com/ctqvva/Glucy) 1.3.4-Alpha and
-  [Juggluco](https://github.com/j-kaltes/Juggluco) (GPL-3.0-or-later), the Bluetooth layer from AAPS 4.1.
-* **Connect:** Manage > the BG source, or the *Sensor* tile. Pick the sensor and hold the phone to it. A new sensor
-  is started only after a question. The scan takes the sensor away from LibreLink, Juggluco and xDrip+.
-* **Values:** one a minute, at the time the sensor measured them. No value goes to the loop during the warm-up of
-  60 minutes, while the signal jumps, with skin below 20 °C or above 40 °C, or when the sensor reports a fault. A gap of up
-  to 45 minutes is filled by Bluetooth, up to 8 hours by a scan. The *Libre special settings* count here too.
+* **BG source *Direct sensor*:** AAPS reads the sensor itself by Bluetooth, with no other app, one sensor at a time. The
+  protocols and calculations come from [Glucy](https://github.com/ctqvva/Glucy) 1.3.4-Alpha and
+  [Juggluco](https://github.com/j-kaltes/Juggluco) (GPL-3.0-or-later), the Bluetooth layer and Dexcom from AAPS 4.1.
+* **None of them was tried on a real sensor.** They were tested only with made up sensors, built from what the drivers
+  know. Compare with a fingerstick before the loop uses the values. The list of sensors in the app says the same.
+
+| Sensor | To connect it | Good to know |
+| --- | --- | --- |
+| Libre 2 / 2 Plus | hold the phone to it | a scan also fills a gap of up to 8 hours |
+| Libre 3 / 3 Plus | a file with the keys of Abbott's app, then hold the phone to it | only a sensor that AAPS has started; the file is not part of AAPS |
+| Dexcom G7 / ONE+ | the code on the applicator | a certificate once on a phone, from a QR code; it is not part of AAPS |
+| Medtrum Nano | the serial number | no value before the first fingerstick |
+| CareSens Air | the code on the box | |
+| Accu-Chek SmartGuide | the code on the applicator and the PIN | without the correction the maker's app makes after 12 hours |
+| Sinocare iCan | the serial number | must be started in the maker's app first |
+| Sibionics GS1, 2, GS3 | the code on the box | with the name alone the average sensitivity counts |
+| AiDEX X / LinX | the serial number, or from the list | connecting starts a new sensor; not the F series |
+| Yuwell Anytime | the name and the code of the sensor | Anytime 3 gives no value before its whole history was read |
+| Glutec MQ | the name | the first fingerstick gives the sensitivity, no value before it |
+
+* **Not possible:** Ottai / Syai and the F series of AiDEX need keys from the server of the maker. Libre 1 has no Bluetooth.
+* **Connect:** Manage > the BG source, or the *Sensor* tile. A new Libre is started only after a question. The sensor is
+  taken away from its other app.
+* **Values:** at the time the sensor measured them. No value goes to the loop during the warm-up, more than a day after
+  the end, outside of 20 to 600 mg/dL, from the future, from a damaged message, or when the sensor doubts it. A gap is filled
+  from the history of the sensor. The *Libre special settings* count for Libre 2 and 3 only.
+* **Fingerstick:** Medtrum Nano, AiDEX X, Anytime 5 and Glutec MQ can be calibrated on the screen of the sensor.
 * **Screen of the sensor:** its state and what to do, the last value, its start and end, the link, the skin
   temperature. The *Sensor* tile shows the same in short; a long press opens the supplies.
 * **Sensor errors:** a list of the last 3 weeks: when, what it means, how often, and the code of the sensor or the

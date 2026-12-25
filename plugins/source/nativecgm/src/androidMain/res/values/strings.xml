@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="native_cgm">Direct sensor</string>
-    <string name="description_source_native_cgm">AAPS reads the sensor itself over Bluetooth, with no other app. Now: Libre 2, Libre 2 Plus, Dexcom G7 and ONE+. Experimental.</string>
+    <string name="description_source_native_cgm">AAPS reads the sensor itself over Bluetooth, with no other app: Libre 2 and 3, Dexcom G7 and ONE+, Medtrum Nano, CareSens Air, Accu-Chek SmartGuide, Sinocare iCan, Sibionics, AiDEX X, Yuwell Anytime and Glutec MQ. Experimental.</string>
     <string name="native_cgm_needs_scan">The sensor does not answer this phone any more, another app may have taken it. Scan the sensor again.</string>
     <string name="native_cgm_ended">The sensor has reached the end of its time. Put on a new one.</string>
     <string name="native_cgm_failed">The sensor has stopped itself. Put on a new one.</string>
@@ -12,15 +12,11 @@
     <!-- autoISF build: the screens of the sensor -->
     <string name="native_cgm_sensor">Sensor</string>
     <string name="native_cgm_new_sensor">New sensor</string>
-    <string name="native_cgm_libre2">Libre 2 / 2 Plus</string>
     <string name="native_cgm_readings">Readings</string>
     <string name="native_cgm_ready" comment="Next to a sensor in the list: it can be connected">Ready</string>
-    <string name="native_cgm_later" comment="Next to a sensor in the list: it will be added later">Later</string>
     <string name="native_cgm_how_nfc">Scan with the phone</string>
     <string name="native_cgm_how_code_certificate">Code and certificate</string>
-    <string name="native_cgm_how_bluetooth">Bluetooth</string>
     <string name="native_cgm_how_qr_pin">QR code and PIN</string>
-    <string name="native_cgm_how_code">Code</string>
     <string name="native_cgm_how_qr">QR code</string>
     <string name="native_cgm_hold">Hold the phone to the sensor</string>
     <string name="native_cgm_hold_to_start">Hold the phone to the sensor to start it</string>
@@ -42,7 +38,7 @@
     <string name="native_cgm_scan_not_started">The sensor did not confirm the start. Scan it again: the scan shows whether it runs.</string>
     <string name="native_cgm_scan_no_bluetooth">The sensor was read, but its Bluetooth did not switch on. Scan it again.</string>
     <string name="native_cgm_scan_libre1">This is a Libre 1. It has no Bluetooth, so AAPS cannot read it by itself.</string>
-    <string name="native_cgm_scan_libre3">This is a Libre 3. AAPS cannot read it by itself yet.</string>
+    <string name="native_cgm_scan_libre3">This is a Libre 3, and it needs a key file first. Go back and pick Libre 3 in the list.</string>
     <string name="native_cgm_scan_unknown">This is not a Libre 2, or one from a region that is not known here.</string>
     <string name="native_cgm_scan_over">The time of this sensor is over. Put on a new one.</string>
     <string name="native_cgm_scan_failed_sensor">This sensor has stopped itself. Put on a new one.</string>
@@ -140,7 +136,6 @@
     <string name="native_cgm_err_not_stored_text">AAPS could not write it to its database. It tries again with the next message.</string>
     <string name="native_cgm_err_ended">The sensor has ended</string>
     <string name="native_cgm_err_failed">The sensor has failed</string>
-    <string name="native_cgm_g7">Dexcom G7 / ONE+</string>
     <string name="native_cgm_needs_code">The sensor refuses this phone. Open Direct sensor and connect it again with its code.</string>
     <string name="native_cgm_connect_again">Connect again</string>
     <string name="native_cgm_refused">The sensor refuses this phone</string>
@@ -173,4 +168,68 @@
     <string name="native_cgm_camera_ask">Ask again</string>
     <string name="native_cgm_torch_on">Turn the light on</string>
     <string name="native_cgm_torch_off">Turn the light off</string>
+    <string name="native_cgm_untested">Not tested on a real sensor yet</string>
+    <string name="native_cgm_untested_text">So far AAPS has read only made up sensors. Compare the values with a fingerstick before the loop uses them.</string>
+    <string name="native_cgm_not_tested" comment="Next to a sensor in the list: it was not used with a real sensor yet">Not tested</string>
+    <string name="native_cgm_how_nfc_file">Scan with the phone and a key file</string>
+    <string name="native_cgm_how_serial">Serial number</string>
+    <string name="native_cgm_how_serial_fingerstick">Serial number and fingersticks</string>
+    <string name="native_cgm_how_serial_app">Serial number, started in the maker\'s app</string>
+    <string name="native_cgm_how_name_code">Name and code</string>
+    <string name="native_cgm_how_name_fingerstick">Name and fingersticks</string>
+    <string name="native_cgm_scan_libre3_other">Another app has started this Libre 3, and it answers only that app. AAPS can use a Libre 3 it has started itself.</string>
+    <string name="native_cgm_name">Name of the sensor</string>
+    <string name="native_cgm_code_whole">The whole code</string>
+    <string name="native_cgm_code_or_name">Code or name of the sensor</string>
+    <string name="native_cgm_code_not_yet">This is not a whole code of this sensor yet.</string>
+    <string name="native_cgm_connect" comment="Button">Connect</string>
+    <string name="native_cgm_connect_camera">Hold the code on the box or the sensor in the frame</string>
+    <string name="native_cgm_which">Which one is it</string>
+    <string name="native_cgm_nearby" comment="Under the name of a sensor the phone hears">nearby, tap to pick</string>
+    <string name="native_cgm_cannot">AAPS cannot connect this sensor</string>
+    <string name="native_cgm_before">Before you go on</string>
+    <string name="native_cgm_one_app_text">Turn the sensor off in its other app on this phone. It talks to one app at a time.</string>
+    <string name="native_cgm_medtrum_text">Type the serial number that is printed on the sensor: up to 8 digits and letters A to F.</string>
+    <string name="native_cgm_medtrum_before">It gives no value until the first fingerstick, 30 minutes after the start. Turn it off in the Medtrum app first.</string>
+    <string name="native_cgm_caresens_text">Scan the square code on the box. The PIN is in it.</string>
+    <string name="native_cgm_accuchek_text">Scan the square code on the applicator. The PIN is printed beside it.</string>
+    <string name="native_cgm_accuchek_pin">PIN, 6 digits</string>
+    <string name="native_cgm_accuchek_before">The maker\'s app corrects the values with fingersticks after 12 hours. AAPS shows them without that correction, so they can be off.</string>
+    <string name="native_cgm_ican_text">Scan the code on the box, or type the serial number.</string>
+    <string name="native_cgm_ican_before">Start the sensor in the maker\'s app first: the app gives it its factory calibration. Then turn it off there and connect it here.</string>
+    <string name="native_cgm_sibionics_text">Scan the code on the box, or type the name on the sensor. The code says how strong its signal is; with the name alone the values can be off.</string>
+    <string name="native_cgm_sibionics_transmitter">Transmitter, if it is a separate part</string>
+    <string name="native_cgm_aidex_text">Pick the sensor if it is here, scan the code on the box, or type the serial number.</string>
+    <string name="native_cgm_aidex_before">A new sensor starts when you connect it, and that cannot be undone. Turn it off in its other app first.</string>
+    <string name="native_cgm_aidex_f">The keys of the F series are only on the server of the maker.</string>
+    <string name="native_cgm_anytime_text">Pick the sensor if it is here, or type its name: SN and 10 digits. Then scan the code of the sensor.</string>
+    <string name="native_cgm_anytime_code">Code of the sensor</string>
+    <string name="native_cgm_glutec_text">Pick the transmitter if it is here, or type its name.</string>
+    <string name="native_cgm_glutec_before">It gives no value until the first fingerstick, an hour after the start. Without the server of the maker only that fingerstick says how strong its signal is.</string>
+    <string name="native_cgm_refused_text_other">The code or PIN may be wrong, or another app uses the sensor. Turn it off there and connect it here again.</string>
+    <string name="native_cgm_identity">Key file, only once</string>
+    <string name="native_cgm_identity_text">A Libre 3 talks only to an app that has the keys of Abbott\'s app. AAPS does not have them. Choose the file with them: it stays on this phone and also counts for the next sensors.</string>
+    <string name="native_cgm_identity_what">Which file</string>
+    <string name="native_cgm_identity_what_text">A JSON file with \"identities\" in it, as other open apps for the Libre 3 use. AAPS does not download it.</string>
+    <string name="native_cgm_identity_choose">Choose the file</string>
+    <string name="native_cgm_identity_no">There are no keys in this file</string>
+    <string name="native_cgm_identity_no_text">It is another file, or it is damaged.</string>
+    <string name="native_cgm_fingerstick">Fingerstick</string>
+    <string name="native_cgm_fingerstick_none">Calibrate the sensor with a value of your meter</string>
+    <string name="native_cgm_fingerstick_given" comment="%1$s=value and time. Example: 5.6, 12:50, given to the sensor">%1$s, given to the sensor</string>
+    <string name="native_cgm_fingerstick_text">Type what your meter shows now. The sensor takes it with its next message.</string>
+    <string name="native_cgm_fingerstick_before">Do it only while your glucose is steady, not after food or insulin. A wrong value makes all the next ones wrong.</string>
+    <string name="native_cgm_fingerstick_give">Give it to the sensor</string>
+    <string name="native_cgm_fingerstick_enter">Enter a fingerstick</string>
+    <string name="native_cgm_fingerstick_far">Far from the value of the sensor</string>
+    <string name="native_cgm_fingerstick_far_text">Wash your hands and measure once more before you give it to the sensor.</string>
+    <string name="native_cgm_needs_fingerstick">The sensor gives no value until you calibrate it with a fingerstick.</string>
+    <string name="native_cgm_not_started">The sensor was not started, or it has no factory calibration. Start it in the maker\'s app, then connect it here again.</string>
+    <string name="native_cgm_err_needs_fingerstick">Fingerstick needed</string>
+    <string name="native_cgm_err_not_started">Sensor was not started</string>
+    <string name="native_cgm_err_fingerstick_refused">Fingerstick refused</string>
+    <string name="native_cgm_err_fingerstick_refused_text">The sensor did not take the value. Wait until your glucose is steady, then measure once more.</string>
+    <string name="native_cgm_hint">These values can be off</string>
+    <string name="native_cgm_hint_sensitivity">AAPS does not know how strong the signal of this sensor is, and uses the average. Compare it with your meter.</string>
+    <string name="native_cgm_hint_correction">The maker\'s app corrects this sensor, AAPS does not. Compare it with your meter.</string>
 </resources>

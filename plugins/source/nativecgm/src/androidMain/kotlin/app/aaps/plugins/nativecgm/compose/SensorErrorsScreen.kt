@@ -83,48 +83,54 @@ internal fun errorsAsText(errors: List<SensorError>, sensor: SensorSnapshot?, da
 
 @StringRes
 internal fun SensorErrorKind.title(): Int = when (this) {
-    SensorErrorKind.SCAN_MOVED         -> R.string.native_cgm_err_scan_moved
-    SensorErrorKind.SCAN_NOT_STARTED   -> R.string.native_cgm_err_scan_not_started
-    SensorErrorKind.SCAN_NO_BLUETOOTH  -> R.string.native_cgm_err_scan_no_bluetooth
-    SensorErrorKind.SCAN_NOT_SUPPORTED -> R.string.native_cgm_err_scan_not_supported
-    SensorErrorKind.SCAN_OVER          -> R.string.native_cgm_err_scan_over
-    SensorErrorKind.BLUETOOTH_OFF      -> R.string.native_cgm_err_bluetooth_off
-    SensorErrorKind.NOT_ALLOWED        -> R.string.native_cgm_err_not_allowed
-    SensorErrorKind.NOT_FOUND          -> R.string.native_cgm_err_not_found
-    SensorErrorKind.LINK_LOST          -> R.string.native_cgm_err_link_lost
-    SensorErrorKind.SILENT             -> R.string.native_cgm_err_silent
-    SensorErrorKind.LOGIN_REFUSED      -> R.string.native_cgm_err_login_refused
-    SensorErrorKind.NEEDS_SCAN         -> R.string.native_cgm_err_needs_scan
-    SensorErrorKind.DAMAGED            -> R.string.native_cgm_err_damaged
-    SensorErrorKind.PHONE_CLOCK        -> R.string.native_cgm_err_phone_clock
-    SensorErrorKind.TOO_COLD           -> R.string.native_cgm_err_too_cold
-    SensorErrorKind.TOO_WARM           -> R.string.native_cgm_err_too_warm
-    SensorErrorKind.UNSTABLE           -> R.string.native_cgm_err_unstable
-    SensorErrorKind.NOT_STORED         -> R.string.native_cgm_err_not_stored
-    SensorErrorKind.ENDED              -> R.string.native_cgm_err_ended
-    SensorErrorKind.FAILED             -> R.string.native_cgm_err_failed
+    SensorErrorKind.SCAN_MOVED          -> R.string.native_cgm_err_scan_moved
+    SensorErrorKind.SCAN_NOT_STARTED    -> R.string.native_cgm_err_scan_not_started
+    SensorErrorKind.SCAN_NO_BLUETOOTH   -> R.string.native_cgm_err_scan_no_bluetooth
+    SensorErrorKind.SCAN_NOT_SUPPORTED  -> R.string.native_cgm_err_scan_not_supported
+    SensorErrorKind.SCAN_OVER           -> R.string.native_cgm_err_scan_over
+    SensorErrorKind.BLUETOOTH_OFF       -> R.string.native_cgm_err_bluetooth_off
+    SensorErrorKind.NOT_ALLOWED         -> R.string.native_cgm_err_not_allowed
+    SensorErrorKind.NOT_FOUND           -> R.string.native_cgm_err_not_found
+    SensorErrorKind.LINK_LOST           -> R.string.native_cgm_err_link_lost
+    SensorErrorKind.SILENT              -> R.string.native_cgm_err_silent
+    SensorErrorKind.LOGIN_REFUSED       -> R.string.native_cgm_err_login_refused
+    SensorErrorKind.NEEDS_SCAN          -> R.string.native_cgm_err_needs_scan
+    SensorErrorKind.DAMAGED             -> R.string.native_cgm_err_damaged
+    SensorErrorKind.PHONE_CLOCK         -> R.string.native_cgm_err_phone_clock
+    SensorErrorKind.TOO_COLD            -> R.string.native_cgm_err_too_cold
+    SensorErrorKind.TOO_WARM            -> R.string.native_cgm_err_too_warm
+    SensorErrorKind.UNSTABLE            -> R.string.native_cgm_err_unstable
+    SensorErrorKind.NOT_STORED          -> R.string.native_cgm_err_not_stored
+    SensorErrorKind.NEEDS_CALIBRATION   -> R.string.native_cgm_err_needs_fingerstick
+    SensorErrorKind.NOT_STARTED         -> R.string.native_cgm_err_not_started
+    SensorErrorKind.CALIBRATION_REFUSED -> R.string.native_cgm_err_fingerstick_refused
+    SensorErrorKind.ENDED               -> R.string.native_cgm_err_ended
+    SensorErrorKind.FAILED              -> R.string.native_cgm_err_failed
 }
 
 @StringRes
 internal fun SensorErrorKind.text(): Int = when (this) {
-    SensorErrorKind.SCAN_MOVED         -> R.string.native_cgm_scan_moved
-    SensorErrorKind.SCAN_NOT_STARTED   -> R.string.native_cgm_scan_not_started
-    SensorErrorKind.SCAN_NO_BLUETOOTH  -> R.string.native_cgm_scan_no_bluetooth
-    SensorErrorKind.SCAN_NOT_SUPPORTED -> R.string.native_cgm_scan_unknown
-    SensorErrorKind.SCAN_OVER          -> R.string.native_cgm_scan_over
-    SensorErrorKind.BLUETOOTH_OFF      -> R.string.native_cgm_bluetooth_off_text
-    SensorErrorKind.NOT_ALLOWED        -> R.string.native_cgm_err_not_allowed_text
-    SensorErrorKind.NOT_FOUND          -> R.string.native_cgm_err_not_found_text
-    SensorErrorKind.LINK_LOST          -> R.string.native_cgm_err_link_lost_text
-    SensorErrorKind.SILENT             -> R.string.native_cgm_err_silent_text
-    SensorErrorKind.LOGIN_REFUSED      -> R.string.native_cgm_err_login_refused_text
-    SensorErrorKind.NEEDS_SCAN         -> R.string.native_cgm_taken_text
-    SensorErrorKind.DAMAGED            -> R.string.native_cgm_err_damaged_text
-    SensorErrorKind.PHONE_CLOCK        -> R.string.native_cgm_phone_clock
-    SensorErrorKind.TOO_COLD           -> R.string.native_cgm_err_too_cold_text
-    SensorErrorKind.TOO_WARM           -> R.string.native_cgm_err_too_warm_text
-    SensorErrorKind.UNSTABLE           -> R.string.native_cgm_unstable_text
-    SensorErrorKind.NOT_STORED         -> R.string.native_cgm_err_not_stored_text
-    SensorErrorKind.ENDED              -> R.string.native_cgm_ended
-    SensorErrorKind.FAILED             -> R.string.native_cgm_failed
+    SensorErrorKind.SCAN_MOVED          -> R.string.native_cgm_scan_moved
+    SensorErrorKind.SCAN_NOT_STARTED    -> R.string.native_cgm_scan_not_started
+    SensorErrorKind.SCAN_NO_BLUETOOTH   -> R.string.native_cgm_scan_no_bluetooth
+    SensorErrorKind.SCAN_NOT_SUPPORTED  -> R.string.native_cgm_scan_unknown
+    SensorErrorKind.SCAN_OVER           -> R.string.native_cgm_scan_over
+    SensorErrorKind.BLUETOOTH_OFF       -> R.string.native_cgm_bluetooth_off_text
+    SensorErrorKind.NOT_ALLOWED         -> R.string.native_cgm_err_not_allowed_text
+    SensorErrorKind.NOT_FOUND           -> R.string.native_cgm_err_not_found_text
+    SensorErrorKind.LINK_LOST           -> R.string.native_cgm_err_link_lost_text
+    SensorErrorKind.SILENT              -> R.string.native_cgm_err_silent_text
+    SensorErrorKind.LOGIN_REFUSED       -> R.string.native_cgm_err_login_refused_text
+    SensorErrorKind.NEEDS_SCAN          -> R.string.native_cgm_taken_text
+    SensorErrorKind.DAMAGED             -> R.string.native_cgm_err_damaged_text
+    SensorErrorKind.PHONE_CLOCK         -> R.string.native_cgm_phone_clock
+    SensorErrorKind.TOO_COLD            -> R.string.native_cgm_err_too_cold_text
+    SensorErrorKind.TOO_WARM            -> R.string.native_cgm_err_too_warm_text
+    SensorErrorKind.UNSTABLE            -> R.string.native_cgm_unstable_text
+    SensorErrorKind.NOT_STORED          -> R.string.native_cgm_err_not_stored_text
+    SensorErrorKind.NEEDS_CALIBRATION   -> R.string.native_cgm_needs_fingerstick
+    SensorErrorKind.NOT_STARTED         -> R.string.native_cgm_not_started
+    SensorErrorKind.CALIBRATION_REFUSED -> R.string.native_cgm_err_fingerstick_refused_text
+    SensorErrorKind.ENDED               -> R.string.native_cgm_ended
+    SensorErrorKind.FAILED              -> R.string.native_cgm_failed
 }

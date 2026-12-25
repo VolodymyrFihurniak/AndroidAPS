@@ -118,7 +118,7 @@ class Libre2Driver(
     }
 
     /** A scan has paired a sensor, or paired the same one again. */
-    suspend fun paired(scan: Libre2ScanResult.Paired) {
+    suspend fun paired(scan: LibreScanResult.Paired) {
         changing.withLock {
             val before = sensor.value
             if (before?.uid != scan.sensor.uid) {
@@ -476,6 +476,9 @@ class Libre2Driver(
             SensorProblem.TOO_WARM    -> errors?.add(SensorErrorKind.TOO_WARM, code)
             SensorProblem.UNSTABLE    -> errors?.add(SensorErrorKind.UNSTABLE, code)
             SensorProblem.PHONE_CLOCK -> errors?.add(SensorErrorKind.PHONE_CLOCK)
+            // Calibrated in the factory
+            SensorProblem.NEEDS_CALIBRATION,
+            SensorProblem.NOT_STARTED,
             null                      -> Unit
         }
         if (now == null) problemSinceMs = null
