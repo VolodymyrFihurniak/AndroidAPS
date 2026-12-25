@@ -478,6 +478,7 @@ class Libre2Driver(
             SensorProblem.PHONE_CLOCK -> errors?.add(SensorErrorKind.PHONE_CLOCK)
             // Calibrated in the factory
             SensorProblem.NEEDS_CALIBRATION,
+            SensorProblem.NOT_STARTED,
             null                      -> Unit
         }
         if (now == null) problemSinceMs = null

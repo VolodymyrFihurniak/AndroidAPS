@@ -58,7 +58,10 @@ enum class SensorProblem {
     PHONE_CLOCK,
 
     /** It gives no value until the user calibrates it with a fingerstick. */
-    NEEDS_CALIBRATION
+    NEEDS_CALIBRATION,
+
+    /** It was not started, or not with the maker's app, which gives it its factory calibration. */
+    NOT_STARTED
 }
 
 /** All a screen needs to show the sensor. */

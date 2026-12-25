@@ -343,6 +343,7 @@ abstract class LinkDriver(final override val family: SensorFamily, protected val
             SensorProblem.UNSTABLE    -> error(SensorErrorKind.UNSTABLE, code)
             SensorProblem.PHONE_CLOCK -> error(SensorErrorKind.PHONE_CLOCK)
             SensorProblem.NEEDS_CALIBRATION -> error(SensorErrorKind.NEEDS_CALIBRATION)
+            SensorProblem.NOT_STARTED -> error(SensorErrorKind.NOT_STARTED, code)
             null                      -> Unit
         }
         if (now == null) problemSinceMs = null
