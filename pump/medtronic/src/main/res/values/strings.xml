@@ -2,7 +2,7 @@
 <resources>
     <!-- Medtronic (MDT) - Base -->
     <string name="medtronic_name" translatable="false">Medtronic</string>
-    <string name="description_pump_medtronic">Pump integration for Medtronic, requires RileyLink device and specific Pump Model</string>
+    <string name="description_pump_medtronic">Needs a RileyLink. Works with some models only</string>
 
     <!-- MDT Configuration -->
     <string name="medtronic_serial_number">Pump Serial Number</string>

@@ -1,6 +1,6 @@
 <resources>
     <string name="carelevo">Carelevo</string>
-    <string name="carelevo_description">Pump integration for Carelevo</string>
+    <string name="carelevo_description">Carelevo patch pump</string>
 
     <string name="carelevo_alarm_channel_name">Carelevo alarms</string>
     <string name="carelevo_alarm_channel_description">Notifications for Carelevo patch alarms</string>

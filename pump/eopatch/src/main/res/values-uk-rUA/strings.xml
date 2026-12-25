@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="eopatch">EOPatch2</string>
-    <string name="eopatch_pump_description">Інтеграція помпи для EOPatch2 / GlucoMen Day</string>
+    <string name="eopatch_pump_description">EOPatch2, GlucoMen Day</string>
     <string name="eopatch_bolus_end_not_confirmed" comment="%1$s=insulin the patch reported, with its unit, for example: 1.50 U">Патч не підтвердив завершення болюсу. Записано %1$s, але патч міг ввести більше. Перевірте патч, перш ніж вводити ще інсулін.</string>
     <string name="low_reservoir">Попередження про низький резервуар</string>
     <string name="patch_expiration_reminders">Нагадування про закінчення терміну патча</string>

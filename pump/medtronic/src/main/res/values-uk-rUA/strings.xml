@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Medtronic (MDT) - Base -->
-    <string name="description_pump_medtronic">Інтеграція помпи Medtronic, потрібен пристрій RileyLink і конкретна модель помпи</string>
+    <string name="description_pump_medtronic">Потрібен RileyLink. Працює лише з деякими моделями</string>
     <!-- MDT Configuration -->
     <string name="medtronic_serial_number">Серійний номер помпи</string>
     <string name="medtronic_pump_type">Тип помпи</string>

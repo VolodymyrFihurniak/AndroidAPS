@@ -2,7 +2,7 @@
 <resources>
     <!-- MedtrumPump -->
     <string name="medtrum">Medtrum</string>
-    <string name="medtrum_pump_description">Інтеграція помпи Medtrum Nano та Medtrum 300U</string>
+    <string name="medtrum_pump_description">Medtrum Nano, Medtrum 300U</string>
     <string name="medtrum_pump_setting">Налаштування помпи Medtrum</string>
     <string name="pump_error">Помилка помпи: %1$s !! </string>
     <string name="pump_warning">Попередження помпи: %1$s</string>

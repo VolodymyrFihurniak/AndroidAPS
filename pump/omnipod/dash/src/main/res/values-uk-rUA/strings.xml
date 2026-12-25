@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Omnipod Dash - Description -->
-    <string name="omnipod_dash_pump_description">Інтеграція помпи для Omnipod Dash (нова модель з Bluetooth та синьою кришечкою голки).</string>
+    <string name="omnipod_dash_pump_description">Bluetooth, синя кришечка голки</string>
     <!-- Omnipod Dash - Overview -->
     <string name="omnipod_dash_overview_bluetooth_address">Адреса Bluetooth</string>
     <string name="omnipod_dash_overview_firmware_version_value">Прошивка %1$s / Bluetooth %2$s</string>

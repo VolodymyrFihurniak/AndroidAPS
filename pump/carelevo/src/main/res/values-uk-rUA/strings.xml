@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="carelevo">Carelevo</string>
-    <string name="carelevo_description">Інтеграція помпи для Carelevo</string>
+    <string name="carelevo_description">Помпа-пластир Carelevo</string>
     <string name="carelevo_alarm_channel_name">Тривоги Carelevo</string>
     <string name="carelevo_alarm_channel_description">Сповіщення про тривоги патча Carelevo</string>
     <string name="common_btn_ok">OK</string>

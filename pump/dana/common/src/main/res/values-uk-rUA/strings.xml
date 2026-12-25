@@ -3,7 +3,7 @@
     <string name="danars_pairingtimedout">Час спарювання вичерпано</string>
     <string name="danars_bonding_failed">Не вдалося спарувати помпу через Bluetooth, або спарювання скасовано. Спробуйте ще раз і введіть PIN, показаний на помпі.</string>
     <string name="danarspump">Dana-i/RS</string>
-    <string name="description_pump_dana_rs">Інтеграція помпи для помп DANA Diabecare RS і Dana-i</string>
+    <string name="description_pump_dana_rs">DANA Diabecare RS, Dana-i</string>
     <string name="maxbolusviolation">Порушення максимального болюсу</string>
     <string name="commanderror">Помилка команди</string>
     <string name="speederror">Помилка швидкості</string>
@@ -80,9 +80,9 @@
     <string name="danar_shutdown">Вимкнення [години]</string>
     <string name="danar_low_reservoir">Низький резервуар [Од]</string>
     <string name="danar_save_user_options">Зберегти параметри на помпі</string>
-    <string name="description_pump_dana_r">Інтеграція помпи для помп DANA Diabecare R</string>
-    <string name="description_pump_dana_r_korean">Інтеграція помпи для корейських внутрішніх помп DANA Diabecare R</string>
-    <string name="description_pump_dana_r_v2">Інтеграція помпи для помп DANA Diabecare R з оновленою прошивкою</string>
+    <string name="description_pump_dana_r">DANA Diabecare R</string>
+    <string name="description_pump_dana_r_korean">DANA Diabecare R для Кореї</string>
+    <string name="description_pump_dana_r_v2">DANA Diabecare R з оновленою прошивкою</string>
     <string name="devicenotfound">Вибраний пристрій не знайдено</string>
     <string name="danar_switchtouhmode">Змініть режим з Од/д на Од/год на помпі</string>
     <string name="danarkoreanpump">DanaR Korean</string>

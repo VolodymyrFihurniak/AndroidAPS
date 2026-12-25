@@ -144,7 +144,9 @@ private fun NotificationCard(
         icon = notification.id.category.toIcon(),
         title = notification.text,
         text = LocalDateUtil.current.timeString(notification.date),
+        // Red for what is urgent, yellow for the rest that waits for the user, so the group is not all grey
         strong = levelState != null,
+        warning = levelState == null,
         modifier = if (levelState != null) Modifier.semantics { stateDescription = levelState } else Modifier
     ) {
         FlowRow(

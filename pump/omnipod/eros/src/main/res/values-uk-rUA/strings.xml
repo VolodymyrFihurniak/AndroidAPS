@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Omnipod Eros - Description -->
-    <string name="omnipod_eros_pump_description">Інтеграція помпи Omnipod Eros (старіша модель із прозорою кришечкою голки). Потрібен пристрій RileyLink із прошивкою версії 2.0 або новішою.</string>
+    <string name="omnipod_eros_pump_description">Старіша модель, прозора кришечка голки. Потрібен RileyLink із прошивкою 2.0 або новішою</string>
     <!-- Omnipod Eros - Overview -->
     <!-- Omnipod Eros - Errors -->
     <string name="omnipod_eros_error_riley_link_address_invalid">Неправильна адреса RileyLink.</string>

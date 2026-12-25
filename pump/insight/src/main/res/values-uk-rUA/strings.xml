@@ -12,7 +12,7 @@
     <string name="started">Запущено</string>
     <string name="stopped">Зупинено</string>
     <string name="operating_mode">Робочий режим</string>
-    <string name="description_pump_insight_local">Інтеграція помп Accu-Chek Insight</string>
+    <string name="description_pump_insight_local">Accu-Chek Insight</string>
     <string name="not_inserted">Не вставлено</string>
     <string name="tdd_bolus">TDD болюс</string>
     <string name="tdd_basal">TDD базал</string>

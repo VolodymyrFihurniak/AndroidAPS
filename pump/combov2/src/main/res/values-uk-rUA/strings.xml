@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="combov2_plugin_name">Accu-Chek Combo</string>
-    <string name="combov2_plugin_description">Нативна інтеграція помпи для Accu-Chek Combo</string>
+    <string name="combov2_plugin_description">Accu-Chek Combo, без іншого застосунку</string>
     <string name="combov2_could_not_connect">Не вдалося підключитися до помпи</string>
     <string name="combov2_not_paired">Помпа не спарена</string>
     <string name="combov2_warning">Попередження Combo</string>

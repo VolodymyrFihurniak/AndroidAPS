@@ -12,7 +12,7 @@
     <string name="started">Started</string>
     <string name="stopped">Stopped</string>
     <string name="operating_mode">Operating mode</string>
-    <string name="description_pump_insight_local">Pump integration for Accu-Chek Insight pumps</string>
+    <string name="description_pump_insight_local">Accu-Chek Insight</string>
     <string name="not_inserted">Not inserted</string>
     <string name="tdd_bolus">TDD Bolus</string>
     <string name="tdd_basal">TDD Basal</string>

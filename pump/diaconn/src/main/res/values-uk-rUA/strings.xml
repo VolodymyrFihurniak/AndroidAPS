@@ -21,7 +21,7 @@
     <string name="settingextendedbolus">Встановлення подовженого болюсу</string>
     <string name="stoppingextendedbolus">Зупинка подовженого болюсу</string>
     <string name="updatingbasalrates">Оновлення базальних швидкостей</string>
-    <string name="description_pump_diaconn_g8">Інтеграція помпи для помп Diaconn G8</string>
+    <string name="description_pump_diaconn_g8">Diaconn G8</string>
     <string name="diaconn_g8_pump">Diaconn G8</string>
     <string name="maxbolusviolation">Порушення максимального болюсу</string>
     <string name="commanderror">Помилка команди</string>
