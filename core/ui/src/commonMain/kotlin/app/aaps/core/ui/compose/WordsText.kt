@@ -16,7 +16,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.isSp
 
 /**
  * autoISF build: a line of words that goes onto a second line when it does not fit. Where a single word is wider than
