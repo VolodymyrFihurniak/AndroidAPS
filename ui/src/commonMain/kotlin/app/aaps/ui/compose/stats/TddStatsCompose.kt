@@ -19,6 +19,7 @@ import app.aaps.core.data.aps.AverageTDD
 import app.aaps.core.data.model.TDD
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalDecimalFormatter
 import app.aaps.core.ui.compose.WordsText
@@ -153,25 +154,25 @@ fun TddTableHeaderRow() {
             text = stringResource(CoreUiStrings.basalrate),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
             color = LocalContentColor.current,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
         )
         WordsText(
             text = stringResource(InterfacesStrings.bolus),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
             color = LocalContentColor.current,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
         )
         WordsText(
             text = stringResource(CoreUiStrings.tdd_total),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
             color = LocalContentColor.current,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
         )
         WordsText(
             text = stringResource(InterfacesStrings.carbs),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
             color = LocalContentColor.current,
-            modifier = Modifier.weight(CARBS_WEIGHT)
+            modifier = Modifier.weight(CARBS_WEIGHT).padding(horizontal = AapsSpacing.extraSmall)
         )
     }
 }
