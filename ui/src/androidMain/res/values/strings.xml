@@ -213,7 +213,6 @@
     <!-- Treatments -->
     <string name="no_records_available">No records available</string>
     <string name="treatments_iob_label_string">IOB:</string>
-    <string name="carbs_and_bolus">Carbs and bolus</string>
     <string name="show_invalidated">Show invalidated</string>
     <string name="hide_invalidated">Hide invalidated</string>
     <string name="careportal_remove_started_events">Remove AAPS started entries</string>
@@ -355,6 +354,15 @@
     <string name="stats_link_insulin_days" comment="Link and page title">Insulin by day</string>
     <string name="stats_link_agp" comment="Link and page title. AGP=Ambulatory Glucose Profile">Daily profile (AGP)</string>
     <string name="stats_link_cycle" comment="Link and page title: daily insulin totals laid over 28-day cycles">Cycle by weeks</string>
+    <!-- autoISF build: the journal with filter chips -->
+    <string name="journal_filter_all" comment="Journal filter chip: every record. Keep it short.">All</string>
+    <string name="journal_filter_target" comment="Journal filter chip: temporary targets. Keep it short.">Target</string>
+    <string name="journal_filter_events" comment="Journal filter chip: careportal events, such as notes and sensor changes. Keep it short.">Events</string>
+    <string name="journal_filter_mode" comment="Journal filter chip: changes of the loop running mode. Keep it short.">Mode</string>
+    <string name="journal_filter_actions" comment="Journal filter chip: the log of actions of the user. Keep it short.">Actions</string>
+    <string name="journal_day_totals" comment="Header of one day in the journal. %1$s=bolus insulin, for example 6.20 U. %2$s=carbs, for example 110 g">Boluses %1$s, carbs %2$s</string>
+    <string name="journal_detail_pair" comment="Two short facts on the second line of a journal row, for example reason and duration: %1$s=first, %2$s=second">%1$s, %2$s</string>
+    <string name="journal_open_list" comment="Screen reader hint on a journal row. %1$s=name of a filter chip, for example Carbs">Open in %1$s</string>
     <string name="cycle_offset">Cycle offset</string>
     <string name="raw_tdd">Raw TDD</string>
     <string name="cleaned_tdd">Cleaned TDD</string>

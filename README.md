@@ -511,6 +511,10 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed.
   weeks. The screen remembers the chosen number of days.
 - **History** has the day between two arrows, and *Now* in the top bar. Under it are three numbers for that day:
   time in range, mean glucose and insulin. It says when the glucose readings cover only part of the day.
+- **Journal** (the old treatment history) opens on *All*: every record of the last 30 days in one list, by day, with
+  the bolus insulin and the carbs of each day. Basal insulin is not in that sum. Filter chips show one kind, with
+  boluses and carbs now apart. Records are removed, and removed records shown, under their chip; a tap on a record in
+  *All* opens it. With a closed loop, *All* holds many temporary basals.
 
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master

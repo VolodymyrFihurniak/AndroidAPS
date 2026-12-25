@@ -65,6 +65,17 @@ class TreatmentsViewModel(
     }
 
     // Child ViewModels - created lazily
+    val journalViewModel: JournalViewModel by lazy {
+        JournalViewModel(
+            persistenceLayer = persistenceLayer,
+            profileFunction = profileFunction,
+            activePlugin = activePlugin,
+            dateUtil = dateUtil,
+            aapsLogger = aapsLogger,
+            rxBus = rxBus
+        )
+    }
+
     val bolusCarbsViewModel: BolusCarbsViewModel by lazy {
         BolusCarbsViewModel(
             persistenceLayer = persistenceLayer,
