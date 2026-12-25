@@ -21,7 +21,6 @@ kotlin {
             implementation(project(":core:ui"))
             implementation(project(":core:utils"))
             implementation(project(":plugins:source"))
-            implementation(project(":plugins:source:dexcomg7:emulator"))
             implementation(project(":plugins:source:nativecgm:driver"))
 
             api(libs.jetbrains.compose.runtime)
@@ -31,6 +30,8 @@ kotlin {
             api(libs.jetbrains.lifecycle.runtime.compose)
         }
         androidMain.dependencies {
+            // Android is the only target of the Dexcom modules, so they cannot be in commonMain
+            implementation(project(":plugins:source:dexcomg7:emulator"))
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.core)
             // The codes on the box or the applicator of a sensor

@@ -2,7 +2,7 @@
 
 The helpers and the setup come from .github/mock-devices/walk.py. The setup follows
 app/src/androidTest/.../SetupWizardE2ETest.kt, but it drives the real APK from outside.
-Usage: walk.py <apk> <out dir>. For the review only, drop it before a merge.
+Usage: walk.py <apk> <out dir> [steps, by name]. For the review only, drop it before a merge.
 """
 import pathlib
 import re
@@ -13,6 +13,8 @@ import traceback
 import xml.etree.ElementTree as ET
 
 APK, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
+# The names of some steps, when only these are wanted
+ONLY = [s.strip() for s in "".join(sys.argv[3:]).split(",") if s.strip()]
 PKG = "info.nightscout.androidaps.sensortest"
 OUT.mkdir(parents=True, exist_ok=True)
 START = time.time()
@@ -471,6 +473,8 @@ def open_category(key):
 
 # ---- the sensor ----
 def step(name, work):
+    if ONLY and name not in ONLY:
+        return
     log("==", name)
     try:
         work()
@@ -598,9 +602,9 @@ def survives_restart():
 def libre3_file():
     pathlib.Path("identity.json").write_text(IDENTITY)
     pathlib.Path("other.json").write_text("{}")
-    adb("push", "identity.json", "/sdcard/Download/identity.json")
-    adb("push", "other.json", "/sdcard/Download/other.json")
-    sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/identity.json")
+    # The file manager opens where it was last: in the folder of AAPS
+    adb("push", "identity.json", "/sdcard/AAPS/identity.json")
+    adb("push", "other.json", "/sdcard/AAPS/other.json")
     scroll_top()
     tap_node(scroll_find("Libre 3 / 3 Plus"))
     time.sleep(1)
@@ -608,12 +612,6 @@ def libre3_file():
     for name in ("other.json", "identity.json"):
         tap(L("native_cgm_identity_choose"), lowest=True)
         time.sleep(3)
-        if not match(tree(), name):
-            for root in ("Show roots", "Downloads", "Завантаження"):
-                hits = match(tree(), root)
-                if hits:
-                    tap_node(hits[-1])
-                    time.sleep(1)
         shot(f"picker {name}")
         tap(name)
         time.sleep(3)

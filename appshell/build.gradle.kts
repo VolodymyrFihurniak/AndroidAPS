@@ -53,6 +53,8 @@ kotlin {
                 // graph against them. Adding or removing a plugin stays an edit in settings.gradle.
                 rootProject.subprojects
                     .filter { it.path.startsWith(":plugins:") && it.buildFile.exists() }
+                    // Libraries of :plugins:source:nativecgm for Android only, so the JVM part cannot have them
+                    .filterNot { it.path.startsWith(":plugins:source:dexcomg7:") }
                     .forEach { api(project(it.path)) }
 
                 api(libs.jetbrains.compose.runtime)
