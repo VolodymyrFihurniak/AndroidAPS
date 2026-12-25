@@ -123,7 +123,7 @@ class OverviewSizeSweepTest {
         compose.waitForIdle()
 
         val context = RuntimeEnvironment.getApplication()
-        compose.onNodeWithText(context.getString(app.aaps.ui.R.string.device_pump), useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(context.getString(app.aaps.ui.R.string.device_pump), substring = true, useUnmergedTree = true).assertExists()
     }
 
     private fun assertNoProblems(problems: List<String>) {

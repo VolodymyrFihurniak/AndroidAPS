@@ -1,6 +1,8 @@
 package app.aaps.plugins.automation.compose
 
 import app.aaps.core.data.model.GlucoseUnit
+import app.aaps.core.ui.CoreUiStrings
+import app.aaps.plugins.automation.AutomationStrings
 import app.aaps.plugins.automation.elements.Comparator
 import app.aaps.plugins.automation.triggers.Trigger
 import app.aaps.plugins.automation.triggers.TriggerBg
@@ -11,6 +13,7 @@ import app.aaps.plugins.automation.triggers.TriggerTestBase
 import com.google.common.truth.Truth.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.whenever
 
 /** autoISF build: a rule has to say in words exactly what it does, so nobody has to open it to know. */
@@ -18,6 +21,9 @@ class RuleInWordsTest : TriggerTestBase() {
 
     @BeforeEach fun units() {
         whenever(profileFunction.getUnits()).thenReturn(GlucoseUnit.MMOL)
+        doReturn("And").whenever(rh).gs(CoreUiStrings.and)
+        doReturn("Or").whenever(rh).gs(AutomationStrings.or)
+        doReturn("or only").whenever(rh).gs(AutomationStrings.rule_either)
     }
 
     private val low: Trigger get() = TriggerBg(triggerDeps).setUnits(GlucoseUnit.MMOL).setValue(4.0).comparator(Comparator.Compare.IS_LESSER)
