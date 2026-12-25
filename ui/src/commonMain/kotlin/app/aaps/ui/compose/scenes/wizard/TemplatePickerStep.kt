@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.FlatCard
 import app.aaps.core.ui.compose.pump.WizardStepLayout
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.compose.scenes.SceneIcons
@@ -44,7 +44,7 @@ internal fun TemplatePickerStep(onSelect: (SceneTemplate) -> Unit) {
         SceneTemplate.entries.forEach { template ->
             val templateName = stringResource(template.nameResId)
             val templateDesc = stringResource(template.descResId)
-            ElevatedCard(
+            FlatCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onSelect(template) }
