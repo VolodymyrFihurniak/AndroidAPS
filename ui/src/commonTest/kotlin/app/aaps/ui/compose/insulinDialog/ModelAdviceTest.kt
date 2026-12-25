@@ -126,6 +126,20 @@ class ModelAdviceTest {
         assertEquals(0.5, advice.units, 1e-9)
     }
 
+    /** Every mix of the numbers a model can give: never more units than the profile alone asks for, and none when it is not ready. */
+    @Test
+    fun `no advice is bigger than the dose of the profile`() {
+        val values = listOf(75.0, 100.0, 130.0, 180.0, 260.0, 400.0)
+        val isfs = listOf(10.0, 25.0, 50.0, 90.0, 200.0)
+        for (eventual in values) for (atProfile in values) for (isf in isfs) for (profileIsf in isfs) {
+            val forecast = forecast(eventual = eventual, isf = isf, profileIsf = profileIsf, eventualAtProfileIsf = atProfile)
+            val advice = advice(forecast)
+            val dose = if (advice.kind == ModelAdviceKind.MISSING) advice.units else 0.0
+            assertTrue(dose <= maxOf(0.0, (atProfile - 100.0) / profileIsf) + 1e-9, "$forecast: $dose U")
+            assertEquals(0.0, advice(forecast.copy(ready = false)).units)
+        }
+    }
+
     @Test
     fun `a learned ISF that gives a smaller dose is used`() =
         assertEquals(1.0, advice(forecast(eventual = 200.0, isf = 100.0, profileIsf = 50.0)).units, 1e-9)

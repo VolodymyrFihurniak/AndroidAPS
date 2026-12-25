@@ -841,6 +841,38 @@ class MasterActionExecutorImplTest : TestBaseWithProfile() {
         assertThat(prepared.lines.first { it.role == ConfirmationRole.BOLUS }.text).containsMatch("1[.,]33 U")
     }
 
+    /** autoISF build: the button of the confirmation names this amount ("Give 10.00 U"), so it must be what the pump gets. */
+    @Test
+    fun prepareBatch_theAmountOnTheButtonIsTheAmountThePumpGets() = runTest {
+        whenever(runningModeGuard.rejectionMessage(any())).thenReturn(null)
+        whenever(commandQueue.bolus(anyOrNull())).thenReturn(pumpEnactResultProvider().success(true))
+        stubPassthroughConstraints()
+        whenever(constraintsChecker.applyBolusConstraints(any())).thenAnswer { call ->
+            call.getArgument<Constraint<Double>>(0).also { it.setIfSmaller(10.0, "limit", this) }
+        }
+        testPumpPlugin.pumpDescription = PumpDescription().fillFor(PumpType.DANA_RS).also { it.bolusStep = 0.05 }
+        val executor = create()
+        val asked = listOf(0.05, 0.85, 3.45, 9.95, 10.0, 10.05, 12.4, 25.0)
+
+        val amounts = asked.map { insulin ->
+            val bolus = BatchAction.Bolus(insulin = insulin, carbs = 0, carbsTimeOffsetMinutes = 0, carbsDurationHours = 0, recordOnly = false, notes = "", timestamp = 0L, iCfg = null)
+            val prepared = executor.prepareBatch(listOf(bolus)) as MasterActionExecutor.PrepareResult.Preview
+            executor.confirm(prepared.bolusId, Sources.InsulinDialog, { })
+            val line = prepared.lines.first { it.role == ConfirmationRole.BOLUS }
+            assertThat(line.recordedOnly).isFalse()
+            // A dose the limit made smaller says so
+            assertThat(prepared.lines.any { it.role == ConfirmationRole.WARNING }).isEqualTo(insulin > 10.0)
+            line.amount!!.replace(',', '.').substringBefore(' ').toDouble()
+        }
+
+        val given = argumentCaptor<DetailedBolusInfo>()
+        verify(commandQueue, times(asked.size)).bolus(given.capture())
+        given.allValues.map { it.insulin }.forEachIndexed { i, units ->
+            assertThat(amounts[i]).isWithin(1e-9).of(units)
+            assertThat(units).isWithin(1e-9).of(minOf(asked[i], 10.0))
+        }
+    }
+
     // ---- confirm(onSuccess): the end of an asynchronous dose, for a caller that has to wait for it (SMS) ----
 
     @Test

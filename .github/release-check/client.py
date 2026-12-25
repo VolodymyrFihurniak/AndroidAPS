@@ -160,7 +160,10 @@ def pair():
         if hits:
             tap_node(hits[0])
             break
-    tap("OK")
+    if match(tree(), "OK"):
+        tap("OK")
+    else:
+        confirm()
     pin = None
     for _ in range(20):
         found = [re.sub(r"\D", "", n.text) for n in tree()]
@@ -192,13 +195,58 @@ def pair():
     shot("пара повна версія готово")
 
 
+def close_loop_of_the_full_app():
+    """So that the client has results of the loop to show."""
+    switch_app(FULL)
+    home()
+    scroll_top()
+    pill = min((n for n in tree() if n.pkg == PKG and n.clickable and n.label() and n.center[1] < size()[1] * 0.2), key=lambda n: n.center[0] + n.center[1])
+    log("the pill of the loop:", pill.label())
+    tap_node(pill)
+    settle()
+    shot("повна вікно петлі")
+    tap(L("sheet_loop_short_closed"))
+    settle()
+    shot("повна петля питання")
+    confirm()
+    time.sleep(5)
+    home()
+
+
 def control():
     """Commands from the client reach the full app."""
+    def bolus():
+        switch_app(CLIENT)
+        home()
+        tap(L("add"), lowest=True)
+        settle()
+        tap(L("bolus_card"))
+        settle()
+        shot("client болюс вікно")
+        tap("+1", contains=True)
+        settle()
+        shot("client болюс обрано 1")
+        confirm()
+        time.sleep(4)
+        settle()
+        shot("client болюс підтвердження")
+        confirm()
+        time.sleep(3)
+        shot("client болюс подається")
+        time.sleep(60)
+        shot("client після болюсу")
+        log("client after the bolus:", main_texts())
+        switch_app(FULL)
+        log("повна after the bolus of the client:", main_texts())
+        shot("повна після болюсу від client")
+
     def temp_target():
+        switch_app(CLIENT)
         tile(L("target") if STR[LANG].get("target") else "Target")
         shot_all("керування client ціль", 3)
 
     def menus():
+        switch_app(CLIENT)
         for key in ("add", "manage"):
             home()
             tap(L(key), lowest=True)
@@ -216,7 +264,8 @@ def control():
     step("both main screens", both)
     step("menus", menus)
     step("target", temp_target)
-    step("closed loop state after some minutes", lambda: (time.sleep(300), both()))
+    step("bolus from the client", bolus)
+    step("closed loop state after some minutes", lambda: (time.sleep(240), both()))
 
 
 def client_main():
@@ -227,6 +276,7 @@ def client_main():
     setup()
     client_setup()
     step("pairing", pair)
+    step("closed loop", close_loop_of_the_full_app)
     dark, font, density = {"light": (False, 1.0, None), "small": (True, 1.3, 540), "dark": (True, 1.0, None)}[LOOK]
     switch_app(FULL)
     set_system(lang="uk", dark=dark, font=font, density=density)
