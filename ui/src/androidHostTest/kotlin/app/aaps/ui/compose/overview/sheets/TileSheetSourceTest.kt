@@ -4,6 +4,7 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import app.aaps.core.data.model.EPS
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.ICfg
 import app.aaps.core.data.model.PS
@@ -238,9 +239,15 @@ class TileSheetSourceTest {
             timestamp = fixture.now - 20 * minute, basalBlocks = emptyList(), isfBlocks = emptyList(), icBlocks = emptyList(), targetBlocks = emptyList(),
             glucoseUnit = GlucoseUnit.MMOL, profileName = "Day", timeshift = 0, percentage = 70, duration = durationMinutes * minute, iCfg = ICfg("test", 0, 0)
         )
+        // Without an EPS no profile is active, and the sheet has no percentage and no time
+        val active = EPS(
+            timestamp = fixture.now - 20 * minute, basalBlocks = emptyList(), isfBlocks = emptyList(), icBlocks = emptyList(), targetBlocks = emptyList(),
+            glucoseUnit = GlucoseUnit.MMOL, originalProfileName = "Day", originalCustomizedName = "Day", originalTimeshift = 0, originalPercentage = 70,
+            iCfg = ICfg("test", 0, 0)
+        )
         fun text(running: PS?): String = runBlocking {
+            whenever(fixture.overview.persistenceLayer.getEffectiveProfileSwitchActiveAt(any())).thenReturn(active)
             whenever(fixture.overview.profileFunction.getRequestedProfile()).thenReturn(running)
-            whenever(fixture.overview.profileFunction.getOriginalProfileName()).thenReturn("Day")
             fixture.source(repository).profileSheet().activeText
         }
         assertTrue(text(switch(90)), text(switch(90)).contains("70 min"))
