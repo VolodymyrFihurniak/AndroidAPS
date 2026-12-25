@@ -2,9 +2,10 @@ package app.aaps.ui.compose.overview.sheets
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -114,9 +115,9 @@ internal fun OwnTempBasalCard(state: BasalSheetState, commandsAllowed: Boolean, 
         // first, because the advice is worked out for it, then the value, then the advice for that time.
         SheetCaption(stringResource(UiStrings.own_step_duration))
         SheetChips(TBR_MINUTES.map { durationText(it) }, minutesIndex, commandsAllowed) { minutesIndex = it }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SheetCaption(stringResource(UiStrings.own_step_value))
-            Spacer(Modifier.weight(1f))
+        // autoISF build: with a big font on a small screen the switch goes under the caption, beside it "U/h" was cut
+        FlowRow(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+            Box(Modifier.align(Alignment.CenterVertically)) { SheetCaption(stringResource(UiStrings.own_step_value)) }
             UnitSwitch(asRate, commandsAllowed && profileRate > 0.0) { rate ->
                 if (rate != asRate) {
                     put(if (ok != null) textOf(ok.percent, rate) else "")
