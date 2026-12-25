@@ -608,16 +608,38 @@ def libre3_file():
     scroll_top()
     tap_node(scroll_find("Libre 3 / 3 Plus"))
     time.sleep(1)
-    shot("Libre 3 file")
-    for name in ("other.json", "identity.json"):
-        tap(L("native_cgm_identity_choose"), lowest=True)
+    shot_all("Libre 3 scan without keys", 2)
+    # An account ID typed by hand. No sign-in here: this must not ask the real server
+    scroll_top()
+    tap_node(scroll_find(L("native_cgm_account")))
+    time.sleep(1)
+    shot("Libre 3 account")
+    tap(L("native_cgm_account_manual"))
+    type_in(0, "123456789")
+    hide_keyboard()
+    shot("Libre 3 account ID typed")
+    tap(L("native_cgm_account_save"), lowest=True)
+    if not wait(L("native_cgm_account_has"), 5):
+        raise RuntimeError("the account ID was not taken")
+    shot("Libre 3 account ID saved")
+    tap(L("native_cgm_to_scan"), lowest=True)
+    scroll_top()
+    tap_node(scroll_find(L("native_cgm_libre3")))
+    time.sleep(1)
+    shot_all("Libre 3 keys", 2)
+    for name, answer in (("other.json", "native_cgm_identity_no"), ("identity.json", "native_cgm_keys_has")):
+        scroll_top()
+        tap_node(scroll_find(L("native_cgm_identity_choose")))
         time.sleep(3)
         shot(f"picker {name}")
         tap(name)
-        time.sleep(3)
+        if not wait(L(answer), 10):
+            raise RuntimeError(f"wrong answer to {name}")
         shot(f"Libre 3 after {name}")
+    tap(L("native_cgm_to_scan"), lowest=True)
     if not wait(L("native_cgm_hold"), 5):
         raise RuntimeError("the scan did not open after the right file")
+    shot_all("Libre 3 scan with keys", 2)
     back()
 
 

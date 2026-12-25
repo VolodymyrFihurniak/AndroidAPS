@@ -13,7 +13,6 @@
     <string name="native_cgm_sensor">Sensor</string>
     <string name="native_cgm_new_sensor">New sensor</string>
     <string name="native_cgm_readings">Readings</string>
-    <string name="native_cgm_ready" comment="Next to a sensor in the list: it can be connected">Ready</string>
     <string name="native_cgm_how_nfc">Scan with the phone</string>
     <string name="native_cgm_how_code_certificate">Code and certificate</string>
     <string name="native_cgm_how_qr_pin">QR code and PIN</string>
@@ -38,7 +37,6 @@
     <string name="native_cgm_scan_not_started">The sensor did not confirm the start. Scan it again: the scan shows whether it runs.</string>
     <string name="native_cgm_scan_no_bluetooth">The sensor was read, but its Bluetooth did not switch on. Scan it again.</string>
     <string name="native_cgm_scan_libre1">This is a Libre 1. It has no Bluetooth, so AAPS cannot read it by itself.</string>
-    <string name="native_cgm_scan_libre3">This is a Libre 3, and it needs a key file first. Go back and pick Libre 3 in the list.</string>
     <string name="native_cgm_scan_unknown">This is not a Libre 2, or one from a region that is not known here.</string>
     <string name="native_cgm_scan_over">The time of this sensor is over. Put on a new one.</string>
     <string name="native_cgm_scan_failed_sensor">This sensor has stopped itself. Put on a new one.</string>
@@ -168,16 +166,11 @@
     <string name="native_cgm_camera_ask">Ask again</string>
     <string name="native_cgm_torch_on">Turn the light on</string>
     <string name="native_cgm_torch_off">Turn the light off</string>
-    <string name="native_cgm_untested">Not tested on a real sensor yet</string>
-    <string name="native_cgm_untested_text">So far AAPS has read only made up sensors. Compare the values with a fingerstick before the loop uses them.</string>
-    <string name="native_cgm_not_tested" comment="Next to a sensor in the list: it was not used with a real sensor yet">Not tested</string>
-    <string name="native_cgm_how_nfc_file">Scan with the phone and a key file</string>
     <string name="native_cgm_how_serial">Serial number</string>
     <string name="native_cgm_how_serial_fingerstick">Serial number and fingersticks</string>
     <string name="native_cgm_how_serial_app">Serial number, started in the maker\'s app</string>
     <string name="native_cgm_how_name_code">Name and code</string>
     <string name="native_cgm_how_name_fingerstick">Name and fingersticks</string>
-    <string name="native_cgm_scan_libre3_other">Another app has started this Libre 3, and it answers only that app. AAPS can use a Libre 3 it has started itself.</string>
     <string name="native_cgm_name">Name of the sensor</string>
     <string name="native_cgm_code_whole">The whole code</string>
     <string name="native_cgm_code_or_name">Code or name of the sensor</string>
@@ -207,10 +200,6 @@
     <string name="native_cgm_glutec_text">Pick the transmitter if it is here, or type its name.</string>
     <string name="native_cgm_glutec_before">It gives no value until the first fingerstick, an hour after the start. Without the server of the maker only that fingerstick says how strong its signal is.</string>
     <string name="native_cgm_refused_text_other">The code or PIN may be wrong, or another app uses the sensor. Turn it off there and connect it here again.</string>
-    <string name="native_cgm_identity">Key file, only once</string>
-    <string name="native_cgm_identity_text">A Libre 3 talks only to an app that has the keys of Abbott\'s app. AAPS does not have them. Choose the file with them: it stays on this phone and also counts for the next sensors.</string>
-    <string name="native_cgm_identity_what">Which file</string>
-    <string name="native_cgm_identity_what_text">A JSON file with \"identities\" in it, as other open apps for the Libre 3 use. AAPS does not download it.</string>
     <string name="native_cgm_identity_choose">Choose the file</string>
     <string name="native_cgm_identity_no">There are no keys in this file</string>
     <string name="native_cgm_identity_no_text">It is another file, or it is damaged.</string>
@@ -232,4 +221,60 @@
     <string name="native_cgm_hint">These values can be off</string>
     <string name="native_cgm_hint_sensitivity">AAPS does not know how strong the signal of this sensor is, and uses the average. Compare it with your meter.</string>
     <string name="native_cgm_hint_correction">The maker\'s app corrects this sensor, AAPS does not. Compare it with your meter.</string>
+    <string name="native_cgm_how_nfc_file">Scan with the phone and keys</string>
+    <string name="native_cgm_scan_libre3">A Libre 3 needs the keys of Abbott\'s app. Add them below, in \"Libre 3\". The sensor was not touched.</string>
+    <string name="native_cgm_scan_libre3_other">Another app has started this Libre 3, and it answers only the number of that app. If it was Abbott\'s app, add your LibreView account below and scan again.</string>
+    <string name="native_cgm_identity_text">A Libre 3 talks only to an app that has the keys of Abbott\'s app. AAPS does not have them, so you add them. They stay on this phone and also count for the next sensors.</string>
+    <string name="native_cgm_identity_what_text">A JSON file with \"identities\" in it</string>
+    <string name="native_cgm_libre3" comment="The name of a sensor">Libre 3</string>
+    <string name="native_cgm_to_scan" comment="Button">Go to the scan</string>
+    <string name="native_cgm_keys_first">Add the keys first</string>
+    <string name="native_cgm_keys_first_text">Without them AAPS does not touch a Libre 3.</string>
+    <string name="native_cgm_keys_has">The keys are here</string>
+    <string name="native_cgm_keys_has_text" comment="%1$d=how many keys. Example: 2 in all.">%1$d in all. They stay on this phone and are in no export.</string>
+    <string name="native_cgm_keys_none">No keys yet</string>
+    <string name="native_cgm_keys_loading">Downloading the keys</string>
+    <string name="native_cgm_keys_download" comment="Button">Download</string>
+    <string name="native_cgm_keys_address">From an address</string>
+    <string name="native_cgm_keys_address_text">Your own address of the file and its checksum</string>
+    <string name="native_cgm_keys_url">Address, https://</string>
+    <string name="native_cgm_keys_sha256">Checksum, SHA-256</string>
+    <string name="native_cgm_keys_not_yet">The address starts with https, and the checksum has 64 digits and letters A to F.</string>
+    <string name="native_cgm_keys_other_file">This is another file</string>
+    <string name="native_cgm_keys_other_file_text">The checksum does not fit, so AAPS did not open it. The keys from before still count.</string>
+    <string name="native_cgm_keys_no_answer">The file was not downloaded</string>
+    <string name="native_cgm_keys_no_answer_text">Check the address and the internet connection.</string>
+    <string name="native_cgm_keys_remove">Remove the keys</string>
+    <string name="native_cgm_keys_remove_text">A Libre 3 that is in use may lose its connection until you add the keys again.</string>
+    <string name="native_cgm_number_account" comment="Which number a new sensor is started with">Number of the LibreView account</string>
+    <string name="native_cgm_number_phone" comment="Which number a new sensor is started with">Number of this phone</string>
+    <string name="native_cgm_use_account">Use the LibreView account ID</string>
+    <string name="native_cgm_use_account_text">To move a sensor, use the number it was started with. Sensors already in AAPS keep theirs.</string>
+    <string name="native_cgm_use_account_none">There is no account ID yet</string>
+    <string name="native_cgm_account">LibreView account</string>
+    <string name="native_cgm_account_none">Only to move a sensor from Abbott\'s app</string>
+    <string name="native_cgm_account_has">The account ID is here</string>
+    <string name="native_cgm_account_has_text">Scan the sensor, and AAPS takes it over from Abbott\'s app of this account.</string>
+    <string name="native_cgm_account_text">A Libre 3 that was started in Abbott\'s app answers only the account of that app. With its ID the sensor can move to AAPS. A new sensor needs no account.</string>
+    <string name="native_cgm_account_email">Email</string>
+    <string name="native_cgm_account_password">Password</string>
+    <string name="native_cgm_account_password_text">The password goes to Abbott\'s server once. AAPS does not keep it, and sends no glucose there.</string>
+    <string name="native_cgm_password_show">Show the password</string>
+    <string name="native_cgm_password_hide">Hide the password</string>
+    <string name="native_cgm_account_get" comment="Button">Get the account ID</string>
+    <string name="native_cgm_account_asking">Asking LibreView</string>
+    <string name="native_cgm_account_manual">Type the ID</string>
+    <string name="native_cgm_account_manual_text">Without signing in</string>
+    <string name="native_cgm_account_id">Account ID</string>
+    <string name="native_cgm_account_id_text">The ID of LibreView, 36 characters, or the number that Juggluco or Glucy shows</string>
+    <string name="native_cgm_account_id_not_yet">This is not a whole account ID yet.</string>
+    <string name="native_cgm_account_save" comment="Button">Save</string>
+    <string name="native_cgm_account_forget">Remove the account ID</string>
+    <string name="native_cgm_account_forget_text">Sensors already in AAPS keep working.</string>
+    <string name="native_cgm_account_no">No account ID</string>
+    <string name="native_cgm_account_locked" comment="%1$d=minutes. Example: again in 5 min.">Too many tries. LibreView lets you in again in %1$d min.</string>
+    <string name="native_cgm_account_refused" comment="%1$s=the reason in a word of the server. Example: (notAuthenticated)">LibreView did not accept the email or the password (%1$s).</string>
+    <string name="native_cgm_account_no_answer" comment="%1$s=what failed. Example: (HTTP 503)">LibreView did not answer as expected (%1$s). Check the internet connection, or type the ID.</string>
+    <string name="native_cgm_account_other">The account is on another phone</string>
+    <string name="native_cgm_account_other_text">LibreView has tied this account to another phone. If you go on, Abbott\'s app there may be signed out.</string>
 </resources>

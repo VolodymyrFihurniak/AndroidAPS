@@ -44,8 +44,8 @@ import app.aaps.plugins.nativecgm.driver.SensorError
 import app.aaps.plugins.nativecgm.driver.SensorFamily
 import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 
-/** The families as the user knows them. [tested]: it was used with a real sensor, and gave right values. */
-internal enum class SensorChoice(val title: String, val how: Int, val family: SensorFamily, val tested: Boolean = false) {
+/** The families as the user knows them. */
+internal enum class SensorChoice(val title: String, val how: Int, val family: SensorFamily) {
 
     LIBRE_2("Libre 2 / Libre 2 Plus", R.string.native_cgm_how_nfc, SensorFamily.LIBRE_2),
     LIBRE_3("Libre 3 / 3 Plus", R.string.native_cgm_how_nfc_file, SensorFamily.LIBRE_3),
@@ -69,7 +69,6 @@ internal enum class SensorChoice(val title: String, val how: Int, val family: Se
 @Composable
 internal fun SensorChoiceScreen(errors: List<SensorError>, now: Long, onPick: (SensorFamily) -> Unit, onErrors: () -> Unit) {
     SensorPage(buttons = {}) {
-        if (SensorChoice.entries.any { !it.tested }) StateCard(Tone.WARNING, Icons.Default.Warning, stringResource(R.string.native_cgm_untested), stringResource(R.string.native_cgm_untested_text))
         SensorChoice.entries.forEach { choice ->
             SensorCard(Tone.INFO, onClick = { onPick(choice.family) }) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large)) {
@@ -78,10 +77,6 @@ internal fun SensorChoiceScreen(errors: List<SensorError>, now: Long, onPick: (S
                         Text(text = choice.title, style = MaterialTheme.typography.titleSmall)
                         Text(text = stringResource(choice.how), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Text(
-                        text = stringResource(if (choice.tested) R.string.native_cgm_ready else R.string.native_cgm_not_tested), style = MaterialTheme.typography.labelLarge,
-                        color = if (choice.tested) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
             }
         }
@@ -100,9 +95,9 @@ internal sealed interface ScanProgress {
     data class Problem(val result: LibreScanResult) : ScanProgress
 }
 
-/** 2. Holding the phone to the sensor. [starting]: the user has confirmed the start of a new one. */
+/** 2. Holding the phone to the sensor. [starting]: the user has confirmed the start of a new one. [setup]: what the family needs besides. */
 @Composable
-internal fun SensorScanScreen(nfc: SensorNfc.State, bluetoothOn: Boolean, progress: ScanProgress, starting: Boolean, onNfcSettings: () -> Unit, onCancel: () -> Unit) {
+internal fun SensorScanScreen(nfc: SensorNfc.State, bluetoothOn: Boolean, progress: ScanProgress, starting: Boolean, onNfcSettings: () -> Unit, onCancel: () -> Unit, setup: @Composable () -> Unit = {}) {
     SensorPage(
         buttons = {
             if (nfc == SensorNfc.State.OFF) MainButton(stringResource(R.string.native_cgm_nfc_settings), onNfcSettings)
@@ -133,6 +128,7 @@ internal fun SensorScanScreen(nfc: SensorNfc.State, bluetoothOn: Boolean, progre
             Ready(nfc == SensorNfc.State.READY, stringResource(R.string.native_cgm_nfc_on), stringResource(if (nfc == SensorNfc.State.MISSING) R.string.native_cgm_nfc_missing else R.string.native_cgm_nfc_off))
             Ready(bluetoothOn, stringResource(R.string.native_cgm_bluetooth_on), stringResource(R.string.native_cgm_bluetooth_off))
         }
+        if (!starting) setup()
         if (!starting) SensorCard(Tone.WARNING) {
             Text(text = stringResource(R.string.native_cgm_takes_over), style = MaterialTheme.typography.titleSmall)
             Text(text = stringResource(R.string.native_cgm_takes_over_text), style = MaterialTheme.typography.bodyMedium)
