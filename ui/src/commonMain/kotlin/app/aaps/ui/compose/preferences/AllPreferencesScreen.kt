@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.plugin.PluginType
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.autotune.Autotune
@@ -53,6 +54,7 @@ import app.aaps.core.ui.compose.preference.rememberPreferenceSectionState
 import app.aaps.core.ui.compose.preference.verticalScrollIndicators
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.labelRef
 import app.aaps.ui.search.BuiltInSearchables
 import kotlinx.coroutines.launch
 
@@ -274,7 +276,8 @@ private fun alertsValue(): String {
 @Composable
 private fun generalValue(): String? {
     val preferences = LocalPreferences.current
-    val units = StringKey.GeneralUnits.entries[preferences.get(StringKey.GeneralUnits)]?.let { stringResource(it) } ?: return null
+    // In the language of the app, the entries of the preference are English only
+    val units = stringResource(GlucoseUnit.fromText(preferences.get(StringKey.GeneralUnits)).labelRef)
     return if (preferences.simpleMode) stringResource(UiStrings.settings_value_general_simple, units) else units
 }
 

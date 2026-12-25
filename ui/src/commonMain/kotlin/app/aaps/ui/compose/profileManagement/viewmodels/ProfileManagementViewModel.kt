@@ -48,6 +48,7 @@ import app.aaps.core.ui.clientcontrol.failText
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.icons.IcProfile
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.labelRef
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -562,7 +563,9 @@ class ProfileManagementViewModel(
     fun getIcList(profile: Profile): String = profile.getIcList(rh, dateUtil)
     fun getIsfList(profile: Profile): String = profile.getIsfList(rh, dateUtil)
     fun getBasalList(profile: Profile): String = profile.getBasalList(rh, dateUtil)
-    fun getTargetList(profile: Profile): String = profile.getTargetList(rh, dateUtil)
+    /** autoISF build: the profile names the unit in English only, here it is in the language of the app like the ISF above it. */
+    fun getTargetList(profile: Profile): String =
+        profile.getTargetList(rh, dateUtil).replace(profile.units.displayLabel, rh.gs(profile.units.labelRef))
     fun formatBasalSum(basalSum: Double): String = rh.gs(InterfacesStrings.format_insulin_units, basalSum)
 
     /**
