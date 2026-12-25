@@ -225,7 +225,6 @@
     <string name="native_cgm_scan_libre3_other">Цей Libre 3 запустила інша програма, і він відповідає лише на її номер. Якщо це була програма Abbott, додайте нижче свій акаунт LibreView і відскануйте ще раз.</string>
     <string name="native_cgm_identity_text">Libre 3 відповідає лише програмі з ключами Abbott. AAPS їх не має, тож їх додаєте ви. Вони залишаться на цьому телефоні й підійдуть для наступних датчиків.</string>
     <string name="native_cgm_identity_what_text">Файл JSON, у якому є «identities»</string>
-    <string name="native_cgm_libre3">Libre 3</string>
     <string name="native_cgm_libre3_keys">Ключі Libre 3</string>
     <string name="native_cgm_to_scan">До сканування</string>
     <string name="native_cgm_keys_first">Спершу додайте ключі</string>
