@@ -37,6 +37,11 @@ Glucy 1.3.4-Alpha, https://github.com/ctqvva/Glucy, commit 9e422adf, GPL-3.0-or-
     The calculations of CareSens Air, Sibionics, Anytime and Glutec there were rebuilt from how the makers' apps behave. The
     files in src/androidHostTest/resources are results to compare them with, and come from the tests of Glucy.
 
+Juggluco, https://github.com/j-kaltes/Juggluco, GPL-3.0-or-later, as it is in Glucy
+    libre3/LibreViewLogin is written anew after Libreview.java: the addresses, the headers and the fields of the login.
+
+XZ for Java, https://tukaani.org/xz/java.html, 0BSD: a library, it unpacks a key file.
+
 RoundWhiteDiscKit, MIT: Glucy names it as a source for the messages and the login of Libre 3.
 
 DexcomG7Driver uses :plugins:source:dexcomg7:driver of AAPS 4.1, which has a NOTICE of its own.

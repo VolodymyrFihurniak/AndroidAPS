@@ -599,12 +599,12 @@ limit or PIN is changed, and every confirmation stays.
   protocols and calculations come from [Glucy](https://github.com/ctqvva/Glucy) 1.3.4-Alpha and
   [Juggluco](https://github.com/j-kaltes/Juggluco) (GPL-3.0-or-later), the Bluetooth layer and Dexcom from AAPS 4.1.
 * **None of them was tried on a real sensor.** They were tested only with made up sensors, built from what the drivers
-  know. Compare with a fingerstick before the loop uses the values. The list of sensors in the app says the same.
+  know. Compare with a fingerstick before the loop uses the values.
 
 | Sensor | To connect it | Good to know |
 | --- | --- | --- |
 | Libre 2 / 2 Plus | hold the phone to it | a scan also fills a gap of up to 8 hours |
-| Libre 3 / 3 Plus | a file with the keys of Abbott's app, then hold the phone to it | only a sensor that AAPS has started; the file is not part of AAPS |
+| Libre 3 / 3 Plus | the keys of Abbott's app, then hold the phone to it | the keys are not part of AAPS, see below |
 | Dexcom G7 / ONE+ | the code on the applicator | a certificate once on a phone, from a QR code; it is not part of AAPS |
 | Medtrum Nano | the serial number | no value before the first fingerstick |
 | CareSens Air | the code on the box | |
@@ -616,6 +616,15 @@ limit or PIN is changed, and every confirmation stays.
 | Glutec MQ | the name | the first fingerstick gives the sensitivity, no value before it |
 
 * **Not possible:** Ottai / Syai and the F series of AiDEX need keys from the server of the maker. Libre 1 has no Bluetooth.
+* **Libre 3, the keys:** a sensor answers only an app that has the keys of Abbott's app. They belong to Abbott, so AAPS has
+  neither the keys nor an address of them. The user adds them once: a JSON file, or an https address and the SHA-256 of
+  the file. A file with another checksum is not opened. The keys stay in the private storage of the app, out of every
+  export and log.
+* **Libre 3, the account:** a sensor that was started in Abbott's app answers only the number of that LibreView account.
+  To move it to AAPS, sign in to LibreView for the account ID, or type the ID. The password goes into one request to
+  Abbott's server, and is not kept. No glucose is sent there. A new sensor needs no account: it gets a number of this
+  phone. A sensor that AAPS has connected keeps its number when the choice changes. The sign-in was tried only with a
+  made up server.
 * **Connect:** Manage > the BG source, or the *Sensor* tile. A new Libre is started only after a question. The sensor is
   taken away from its other app.
 * **Values:** at the time the sensor measured them. No value goes to the loop during the warm-up, more than a day after

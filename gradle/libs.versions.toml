@@ -187,6 +187,7 @@ com-caverock-androidsvg = { group = "com.caverock", name = "androidsvg", version
 net-danlew-android-joda = { group = "net.danlew", name = "android.joda", version = "2.15.1" }
 joda-time = { group = "joda-time", name = "joda-time", version = "2.15.1" }
 org-skyscreamer-jsonassert = { group = "org.skyscreamer", name = "jsonassert", version = "1.5.3" }
+org-tukaani-xz = { group = "org.tukaani", name = "xz", version = "1.10" }
 # Test-only oracle. On Android `org.json` comes from the platform, so a plain JVM test has no real
 # implementation to compare against. This is AOSP's own org.json, repackaged for the JVM - NOT
 # Crockford's `org.json:json`, which is a different implementation and disagrees on real cases

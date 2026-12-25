@@ -2,6 +2,7 @@ package app.aaps.plugins.nativecgm
 
 import android.Manifest
 import android.content.Context
+import android.os.Build
 import android.os.SystemClock
 import app.aaps.core.data.model.GV
 import app.aaps.core.data.model.SourceSensor
@@ -45,6 +46,8 @@ import app.aaps.plugins.dexcomg7.driver.identity.G7SensorIdentity
 import app.aaps.plugins.dexcomg7.driver.scan.G7ScanResult
 import app.aaps.plugins.dexcomg7.emulator.EmulatedG7Platform
 import app.aaps.plugins.dexcomg7.emulator.G7EmulatorClock
+import app.aaps.plugins.nativecgm.compose.KeyProblem
+import app.aaps.plugins.nativecgm.compose.Libre3Setup
 import app.aaps.plugins.nativecgm.compose.NativeCgmComposeContent
 import app.aaps.plugins.nativecgm.driver.DriverLog
 import app.aaps.plugins.nativecgm.driver.LinkDriver
@@ -69,9 +72,12 @@ import app.aaps.plugins.nativecgm.driver.libre2.Libre2Driver
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2Scan
 import app.aaps.plugins.nativecgm.driver.libre2.LibreScanResult
 import app.aaps.plugins.nativecgm.driver.libre2.NfcTag
+import app.aaps.plugins.nativecgm.driver.libre3.HttpsWeb
 import app.aaps.plugins.nativecgm.driver.libre3.Libre3Driver
+import app.aaps.plugins.nativecgm.driver.libre3.Libre3KeySource
 import app.aaps.plugins.nativecgm.driver.libre3.Libre3Keys
 import app.aaps.plugins.nativecgm.driver.libre3.Libre3Scan
+import app.aaps.plugins.nativecgm.driver.libre3.LibreViewLogin
 import app.aaps.plugins.nativecgm.driver.medtrum.MedtrumDriver
 import app.aaps.plugins.nativecgm.driver.sibionics.SibionicsDriver
 import app.aaps.plugins.source.AbstractBgSourceWithSensorInsertLogPlugin
@@ -86,6 +92,7 @@ import java.io.File
 import java.security.SecureRandom
 import java.util.Calendar
 import java.util.GregorianCalendar
+import java.util.Locale
 import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -99,6 +106,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** autoISF build: the BG source for sensors AAPS talks to by itself, one sensor at a time. Each new driver is added here. */
 @ContributesIntoMap(AppScope::class, binding = binding<PluginBase>())
@@ -169,6 +177,24 @@ class NativeCgmPlugin(
 
     /** What this phone needs for a Libre 3. */
     val libre3Keys: Libre3Keys by lazy { Libre3Keys(FileSensorStore(context, "libre3keys"), random) }
+    internal fun libre3Setup() = Libre3Setup(libre3Keys.identities.size, libre3Keys.hasAccount, libre3Keys.useAccount)
+
+    /** Signs in to LibreView once for the ID of the account. Only the number made of it is kept. */
+    suspend fun libreViewAccount(email: String, password: String, replaceOther: Boolean): LibreViewLogin.Result = withContext(Dispatchers.IO) {
+        val here = Locale.getDefault()
+        LibreViewLogin(HttpsWeb(), libre3Keys.device, "${here.language}-${here.country}", Build.VERSION.RELEASE, ::log).account(email, password, replaceOther)
+            .also { if (it is LibreViewLogin.Result.Account) libre3Keys.setAccount(it.number) }
+    }
+
+    /** Takes the keys from the address of the user. Null when they are in. */
+    internal suspend fun libre3KeysFrom(source: Libre3KeySource): KeyProblem? = withContext(Dispatchers.IO) {
+        when (val result = source.fetch(HttpsWeb())) {
+            is Libre3KeySource.Result.File     -> if (libre3Keys.take(result.text)) null else KeyProblem.NO_KEYS
+            is Libre3KeySource.Result.NoAnswer -> KeyProblem.NO_ANSWER.also { log("keys: no answer, ${result.detail}") }
+            Libre3KeySource.Result.OtherFile   -> KeyProblem.OTHER_FILE
+        }
+    }
+
     private val libre3Scan by lazy { Libre3Scan(libre3Keys, dateUtil::now, ::log) }
     private val libre3: Libre3Driver by lazy { Libre3Driver(parts("libre3"), libre3Keys) }
 
