@@ -2,8 +2,6 @@ package app.aaps.e2e
 
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.uiautomator.By
-import androidx.test.uiautomator.Until
 import app.aaps.ComposeMainActivity
 import app.aaps.core.data.model.ICfg
 import app.aaps.core.data.plugin.PluginType
@@ -373,10 +371,9 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         // The quick-add chip is formatted to the pump's bolus step (Dana-i 0.05 → "+1.00").
         openVia("enter a dose", expect = BOLUS_CHIP) // autoISF build: the Bolus card; the home screen has "Bolus" too
         click(BOLUS_CHIP)
-        // The confirm button is labelled "OK" only while no dose is set; picking one relabels it to
-        // what it will do with that dose (autoISF build), which doubles as proof the chip registered.
+        // The confirm button names the dose once one is set (autoISF build), which doubles as proof the chip registered.
         click(BOLUS_CONFIRM)
-        click("OK")               // confirmation dialog → deliver
+        confirmInDialog()         // confirmation dialog → deliver
         checkBolusGivenAndRecorded(startedAt)
     }
 
@@ -393,8 +390,8 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         // Raise the percent above 100 so the confirm button enables; the duration is pre-set to the
         // pump's step. The first plus stepper is the percent (duration is the second).
         repeat(TBR_INCREASE_TAPS) { withStaleRetry { device.findObjects(byDescContains(INCREMENT)).first().click() } }
-        clickRegex("""\d+\s*%""")   // confirm button, labelled with the chosen percent
-        click("OK")                 // ElementConfirmationDialog → commit
+        clickRegex("""Start \d+\s*%""")   // confirm button, labelled with the chosen percent
+        confirmInDialog()                 // ElementConfirmationDialog → commit
         checkTempBasalRunsAndRecorded()
     }
 
@@ -403,14 +400,18 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         assertThat(isExtendedBolusRunning()).isFalse()
         waitForQueueIdle()
         openAddAction("Extended bolus")
-        // autoISF build: a release version may loop closed, so AAPS says first that an extended bolus stops the closed loop
-        if (device.wait(Until.hasObject(By.textContains("stop closed loop")), LOOP_WARNING_TIMEOUT)) click("OK")
         openViaDescContains("Extended bolus", expect = DECREMENT)
         // First plus stepper is the insulin amount; raise it above 0 to enable the confirm.
         repeat(EXTENDED_INCREASE_TAPS) { withStaleRetry { device.findObjects(byDescContains(INCREMENT)).first().click() } }
-        clickRegex("""\d+\.\d+\s*U""")   // confirm button, labelled with the chosen amount
-        click("OK")
+        clickRegex("""Give \d+\.\d+\s*U""")   // confirm button, labelled with the chosen amount
+        confirmInDialog()
         checkExtendedBolusRunsAndRecorded()
+    }
+
+    /** autoISF build: the button of a confirmation says what it does ("Give 1.00 U"), where every one said "OK". */
+    private fun confirmInDialog() {
+        assertVisible("Cancel")
+        withStaleRetry { device.findObjects(byTextRegex("""(Give|Start) .*|Confirm""")).maxBy { it.visibleBounds.top }.click() }
     }
 
     /** The pump gave the bolus, and AAPS stored it: a dose the pump gave but AAPS lost is IOB the loop does not see. */
@@ -608,7 +609,6 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         private const val BOLUS_TIMEOUT = 60_000L
         private const val COMMAND_TIMEOUT = 60_000L
         private const val TBR_INCREASE_TAPS = 3
-        private const val LOOP_WARNING_TIMEOUT = 5_000L
         private const val EXTENDED_INCREASE_TAPS = 3
         private const val QUEUE_TEMP_BASAL_PERCENT = 150
         private const val QUEUE_TEMP_BASAL_MINUTES = 60
