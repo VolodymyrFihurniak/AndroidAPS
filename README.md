@@ -443,6 +443,10 @@ Found on pictures of every menu with the test devices, in Ukrainian, light and d
 - **Maintenance.** The chips *Local* and *Cloud* are under the text and not beside it.
 - **Other cut texts.** The basal sums, the title of the *Activity* tile, the carbs column of the daily doses, the unit
   in the *Average* card, the word *Active* on the insulin card.
+- **Version label.** It stands inside the header and keeps its size with a big font. Before, the tiles moved under it.
+- **Temp target cards.** The icon stands before the name. Before, a long name lay over it.
+- **Row names** in the calculator and the entry dialogs: a word wider than its row gets smaller letters, it is not broken.
+- **Objectives.** The texts of the test controls are translated.
 
 ### Test devices (not tested on a phone)
 For trying the app on a phone without a sensor and a pump. They are temporary.
