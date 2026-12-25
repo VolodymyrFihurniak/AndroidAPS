@@ -254,7 +254,7 @@ internal fun GlucoseAlarmOff() {
         icon = Icons.Default.NotificationsOff,
         title = stringResource(UiStrings.settings_glucose_alarm_off),
         text = stringResource(UiStrings.settings_glucose_alarm_off_text),
-        strong = true
+        warning = true
     ) {
         Button(onClick = { enabled = true }, modifier = Modifier.padding(top = AapsSpacing.small)) { Text(stringResource(UiStrings.settings_turn_on)) }
     }
