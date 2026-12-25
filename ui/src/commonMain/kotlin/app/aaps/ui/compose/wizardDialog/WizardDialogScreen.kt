@@ -678,7 +678,7 @@ private fun ResultCard(
 @Composable
 private fun ResultParts(uiState: WizardDialogUiState, unitsLabel: String, bgIsOld: Boolean) {
     @Composable
-    fun units(value: Double) = stringResource(CoreUiStrings.format_insulin_units_signed, value)
+    fun units(value: Double) = stringResource(CoreUiStrings.format_insulin_units_signed, withoutMinusZero(value))
 
     if (uiState.effectiveCarbs > 0 || uiState.eCarbs > 0) {
         CalcRow(
@@ -784,7 +784,7 @@ private fun CalculationSteps(uiState: WizardDialogUiState, decimalFormatter: Dec
     if (uiState.useIOB) {
         CalcRow(
             label = stringResource(CoreUiStrings.iob),
-            value = stringResource(InterfacesStrings.format_insulin_units, uiState.totalIOB)
+            value = stringResource(InterfacesStrings.format_insulin_units, withoutMinusZero(uiState.totalIOB))
         )
     }
 
@@ -1089,3 +1089,6 @@ private fun carbsTypeEffect(type: CarbsType): String =
         type.eCarbsDelayMinutes,
         type.eCarbsDurationHours
     )
+
+/** autoISF build: a value that rounds to nothing is shown as 0.00 and not as -0.00. For the screen only */
+internal fun withoutMinusZero(units: Double): Double = if (abs(units) < 0.005) 0.0 else units

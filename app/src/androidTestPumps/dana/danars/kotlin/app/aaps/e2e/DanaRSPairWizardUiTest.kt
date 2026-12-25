@@ -135,7 +135,7 @@ class DanaRSPairWizardUiTest {
         val scenario = ActivityScenario.launch(ComposeMainActivity::class.java)
         try {
             waitForOverview()
-            openVia("Manage", expect = "Site Rotation") // autoISF build: the home screen has a "Pump" tile of its own
+            openVia("Manage", expect = "Insulin settings") // autoISF build: the home screen has a "Pump" tile of its own
             openVia(PUMP_MANAGEMENT, expect = "Pairing")   // unpaired → the overview offers Pairing
 
             openVia("Pairing", expect = DEVICE_NAME)       // wizard opens, auto-scans, lists the pump

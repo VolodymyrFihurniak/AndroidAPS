@@ -310,7 +310,7 @@ class SetupWizardE2ETest {
     }
 
     private fun activateTempTarget() {
-        openVia("Manage", expect = "Site Rotation")    // bottom bar → Manage page
+        openVia("Manage", expect = "Insulin settings")    // bottom bar → Manage page
         openVia("Temp Target", expect = "Activate")    // → temp-target screen
         // The real app seeds default presets (Eating Soon = 90 …) on first run; the test app
         // doesn't, so the screen has no presets and "Activate" applies a temp target at the profile
@@ -332,14 +332,14 @@ class SetupWizardE2ETest {
 
     /** Manage → Insulin: the insulin-management screen (carousel + nickname/peak/DIA editors). */
     private fun visitInsulinManagement() {
-        openVia("Manage", expect = "Site Rotation")    // open the Manage page (distinctive marker)
+        openVia("Manage", expect = "Insulin settings")    // open the Manage page (distinctive marker)
         openVia("Insulin settings", expect = "Add new insulin") // → insulin management screen
         returnToOverview()
     }
 
     /** Manage → Profile: the profile-management screen (clone/activate/edit the active profile). */
     private fun visitProfileManagement() {
-        openVia("Manage", expect = "Site Rotation")
+        openVia("Manage", expect = "Insulin settings")
         openVia("Profile", expect = "Clone")           // → profile management screen
         returnToOverview()
     }
@@ -354,7 +354,7 @@ class SetupWizardE2ETest {
      * has the pre-filled name so "Finish" is enabled.
      */
     private fun visitScenes() {
-        openVia("Manage", expect = "Site Rotation")
+        openVia("Manage", expect = "Insulin settings")
         openVia("Scenes", expect = "Scene")                 // Manage → Scenes → SceneList (its "+" FAB, desc "Scene")
         click("Scene")                                       // Add FAB (content-desc) → wizard
         assertVisible("Start from template")
@@ -443,7 +443,7 @@ class SetupWizardE2ETest {
     /** Manage → History browser (treatment-history list). */
     private fun visitHistoryBrowser() {
         clickOnManage("History browser")
-        check(device.wait(Until.gone(byText("Site Rotation")), STEP_TIMEOUT)) { "The history browser did not open" }
+        check(device.wait(Until.gone(byText("Insulin settings")), STEP_TIMEOUT)) { "The history browser did not open" }
         returnToOverview()
     }
 
@@ -717,7 +717,7 @@ class SetupWizardE2ETest {
 
     /** autoISF build: Manage → [card]. Scrolls the page down when the card is below the fold. */
     private fun clickOnManage(card: String) {
-        openVia("Manage", expect = "Site Rotation")
+        openVia("Manage", expect = "Insulin settings")
         if (!waitForVisible(card, 1500)) runCatching { device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 1f) }
         click(card)
     }

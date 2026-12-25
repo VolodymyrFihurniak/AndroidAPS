@@ -67,7 +67,7 @@ abstract class AbstractPumpUiTest {
         val activity = ActivityScenario.launch(ComposeMainActivity::class.java)
         try {
             screen.waitForOverview()
-            screen.openVia("Manage", expect = "Site Rotation") // autoISF build: the home screen has a "Pump" tile of its own
+            screen.openVia("Manage", expect = "Insulin settings") // autoISF build: the home screen has a "Pump" tile of its own
             screen.openVia(PUMP_MANAGEMENT, expect = screens.unpairedMark, exact = true)
 
             screens.pair(screen, scenario)

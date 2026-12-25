@@ -338,7 +338,7 @@ abstract class AbstractDanaEmulatorUiTest {
      * is also the route a user with a working pump actually takes.
      */
     protected fun openDanaPlugin() {
-        openVia("Manage", expect = "Site Rotation") // autoISF build: the home screen has a "Pump" tile of its own
+        openVia("Manage", expect = "Insulin settings") // autoISF build: the home screen has a "Pump" tile of its own
         openVia(PUMP_MANAGEMENT, expect = "Unpair")
     }
 
