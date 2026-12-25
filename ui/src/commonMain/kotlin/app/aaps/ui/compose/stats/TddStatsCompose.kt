@@ -1,29 +1,36 @@
 package app.aaps.ui.compose.stats
 
 import androidx.collection.LongSparseArray
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import app.aaps.core.data.aps.AverageTDD
 import app.aaps.core.data.model.TDD
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalDateUtil
-import app.aaps.core.ui.compose.LocalDecimalFormatter
-import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.ui.UiStrings
+import kotlin.math.roundToInt
 
 /**
  * Data class containing TDD (Total Daily Dose) statistics for profile calculations.
@@ -39,32 +46,18 @@ data class TddStatsData(
     val todayTdd: TDD?
 )
 
+/** Both are insulin, so both are blue: the basal full, the bolus light. */
+@Composable
+internal fun basalBarColor(): Color = AapsTheme.elementColors.insulin
+
+@Composable
+internal fun bolusBarColor(): Color = AapsTheme.elementColors.insulin.copy(alpha = 0.4f)
+
 /**
- * Composable that displays Total Daily Dose (TDD) statistics in a table format.
- * Used in ProfileHelperActivity (Tab 1 and Tab 3) to show insulin usage history.
+ * autoISF build: insulin by day. On top the average and of how many days it is, then a row for each day: a bar of basal
+ * and bolus, the total, and the parts in words. Today is not over, so it says so and is not in the average.
  *
- * The table displays:
- * - Historical TDD data: Date, Basal, Bolus, Total insulin, and Carbs for each day
- * - Average row: Calculated average TDD across the period (bold)
- * - Today row: Current day's TDD data (may be incomplete, bold)
- *
- * All values are formatted to 2 decimal places for insulin amounts and 0 decimals for carbs.
- *
- * **Table Structure:**
- * ```
- * Date       | Basal | Bolus | Total | Carbs
- * -----------|-------|-------|-------|-------
- * 2024-01-15 | 12.50 | 18.30 | 30.80 | 150
- * 2024-01-14 | 12.20 | 19.10 | 31.30 | 145
- * ...
- * -----------|-------|-------|-------|-------
- * Average    | 12.35 | 18.70 | 31.05 | 148
- * Today      | 8.50  | 12.40 | 20.90 | 95
- * ```
- *
- * @param tddStatsData TDD statistics data containing historical TDDs, average, and today's data
- * @param dateUtil Date formatting utility for displaying dates
- * @param modifier Modifier for the root Column
+ * It was a table with five columns of small numbers, in which a day that stands out could not be seen.
  */
 @Composable
 fun TddStatsCompose(
@@ -72,171 +65,95 @@ fun TddStatsCompose(
     modifier: Modifier = Modifier
 ) {
     val dateUtil = LocalDateUtil.current
-    val decimalFormatter = LocalDecimalFormatter.current
-    Column(modifier = modifier) {
-        // Header row with column labels
-        TddTableHeaderRow()
-
-        HorizontalDivider(
-            modifier = Modifier.padding(vertical = 8.dp)
+    // Newest first
+    val days = tddStatsData.tdds?.let { all -> (0 until all.size()).map { all.valueAt(it) } }.orEmpty().sortedByDescending { it.timestamp }
+    val today = tddStatsData.todayTdd
+    val highest = (days + listOfNotNull(today)).maxOfOrNull { it.totalAmount } ?: 0.0
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AapsSpacing.large)) {
+        tddStatsData.averageTdd?.takeIf { days.isNotEmpty() }?.let { Average(it.data, days.size) }
+        today?.let { TddDay(stringResource(UiStrings.tdd_today), it, highest) }
+        for (day in days) TddDay(
+            name = stringResource(UiStrings.tdd_day, dateUtil.dayNameString(day.timestamp), dateUtil.dateStringShort(day.timestamp)),
+            day = day,
+            highest = highest
         )
-
-        // Historical TDD data rows (one per day)
-        tddStatsData.tdds?.let { tdds ->
-            for (i in 0 until tdds.size()) {
-                val tdd = tdds.valueAt(i)
-                TddTableDataRow(
-                    date = dateUtil.dateString(tdd.timestamp),
-                    basal = decimalFormatter.to2Decimal(tdd.basalAmount),
-                    bolus = decimalFormatter.to2Decimal(tdd.bolusAmount),
-                    total = decimalFormatter.to2Decimal(tdd.totalAmount),
-                    carbs = decimalFormatter.to0Decimal(tdd.carbs)
-                )
-            }
-        }
-
-        // Average row
-        tddStatsData.averageTdd?.let { avg ->
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
-            TddTableDataRow(
-                date = stringResource(CoreUiStrings.average),
-                basal = decimalFormatter.to2Decimal(avg.data.basalAmount),
-                bolus = decimalFormatter.to2Decimal(avg.data.bolusAmount),
-                total = decimalFormatter.to2Decimal(avg.data.totalAmount),
-                carbs = decimalFormatter.to0Decimal(avg.data.carbs),
-                isBold = true
-            )
-        }
-
-        // Today row
-        tddStatsData.todayTdd?.let { today ->
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 8.dp)
-            )
-            TddTableDataRow(
-                date = stringResource(InterfacesStrings.today),
-                basal = decimalFormatter.to2Decimal(today.basalAmount),
-                bolus = decimalFormatter.to2Decimal(today.bolusAmount),
-                total = decimalFormatter.to2Decimal(today.totalAmount),
-                carbs = decimalFormatter.to0Decimal(today.carbs),
-                isBold = true
-            )
-        }
+        if (days.isEmpty() && today == null)
+            Text(stringResource(UiStrings.stats_no_insulin), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
-/** autoISF build: a wider last column, the Ukrainian word for carbs broke in its middle. The header and the rows share it. */
-private const val CARBS_WEIGHT = 1.3f
-
-/**
- * Composable that displays the header row of the TDD statistics table.
- * Shows column labels for Date, Basal rate, Bolus, Total, and Carbs.
- * All headers are bold and use labelMedium typography for visual hierarchy.
- * Uses weighted layout for consistent column alignment with data rows.
- */
 @Composable
-fun TddTableHeaderRow() {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        WordsText(
-            text = stringResource(CoreUiStrings.date),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Start),
-            color = LocalContentColor.current,
-            modifier = Modifier.weight(1.5f)
+private fun Average(average: TDD, days: Int) {
+    Column {
+        Text(
+            text = stringResource(UiStrings.stats_insulin_average, stringResource(InterfacesStrings.format_insulin_units, average.totalAmount), days),
+            style = MaterialTheme.typography.titleMedium
         )
-        WordsText(
-            text = stringResource(CoreUiStrings.basalrate),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
-            color = LocalContentColor.current,
-            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
-        )
-        WordsText(
-            text = stringResource(InterfacesStrings.bolus),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
-            color = LocalContentColor.current,
-            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
-        )
-        WordsText(
-            text = stringResource(CoreUiStrings.tdd_total),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
-            color = LocalContentColor.current,
-            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
-        )
-        WordsText(
-            text = stringResource(InterfacesStrings.carbs),
-            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
-            color = LocalContentColor.current,
-            modifier = Modifier.weight(CARBS_WEIGHT).padding(horizontal = AapsSpacing.extraSmall)
+        Share(stringResource(CoreUiStrings.basal), average.basalAmount, average.totalAmount, basalBarColor())
+        Share(stringResource(InterfacesStrings.bolus), average.bolusAmount, average.totalAmount, bolusBarColor())
+        Text(
+            text = stringResource(UiStrings.tdd_carbs, stringResource(InterfacesStrings.format_carbs, average.carbs.roundToInt())),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
 
-/**
- * Composable that displays a single data row in the TDD statistics table.
- * Shows insulin and carb values for a specific day or summary row (average/today).
- *
- * @param date The date string to display, or the label of a summary row (average/today)
- * @param basal Basal insulin amount formatted as string (e.g., "12.50")
- * @param bolus Bolus insulin amount formatted as string (e.g., "18.30")
- * @param total Total daily insulin formatted as string (e.g., "30.80")
- * @param carbs Total carbohydrates formatted as string (e.g., "150")
- * @param isBold Whether to display text in bold (true for average and today rows)
- */
 @Composable
-fun TddTableDataRow(
-    date: String,
-    basal: String,
-    bolus: String,
-    total: String,
-    carbs: String,
-    isBold: Boolean = false
-) {
+private fun Share(name: String, amount: Double, total: Double, color: Color) {
     Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
+            .padding(top = AapsSpacing.small)
+            .semantics(mergeDescendants = true) {}
     ) {
-        Text(
-            text = date,
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1.5f),
-            textAlign = TextAlign.Start
+        Box(
+            Modifier
+                .size(AapsSpacing.large)
+                .clip(CircleShape)
+                .background(color)
         )
+        Text(name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Text(
-            text = basal,
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center
+            text = stringResource(
+                UiStrings.tdd_share,
+                stringResource(InterfacesStrings.format_insulin_units, amount),
+                if (total > 0) (amount * 100 / total).roundToInt() else 0
+            ),
+            style = MaterialTheme.typography.titleSmall
         )
+    }
+}
+
+@Composable
+private fun TddDay(name: String, day: TDD, highest: Double) {
+    Column(modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}) {
+        Row {
+            Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+            Text(stringResource(InterfacesStrings.format_insulin_units, day.totalAmount), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+        }
+        if (highest > 0) Row(
+            horizontalArrangement = Arrangement.spacedBy(AapsSpacing.extraSmall),
+            modifier = Modifier
+                .fillMaxWidth((day.totalAmount / highest).toFloat().coerceIn(0f, 1f))
+                .padding(vertical = AapsSpacing.small)
+                .height(AapsSpacing.large)
+                .clip(MaterialTheme.shapes.extraSmall)
+        ) {
+            if (day.basalAmount > 0) Box(Modifier.weight(day.basalAmount.toFloat()).fillMaxHeight().background(basalBarColor()))
+            if (day.bolusAmount > 0) Box(Modifier.weight(day.bolusAmount.toFloat()).fillMaxHeight().background(bolusBarColor()))
+        }
         Text(
-            text = bolus,
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center
-        )
-        Text(
-            text = total,
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center
-        )
-        Text(
-            text = carbs,
-            style = MaterialTheme.typography.bodySmall,
-            fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(CARBS_WEIGHT),
-            textAlign = TextAlign.Center
+            text = stringResource(
+                UiStrings.tdd_day_parts,
+                stringResource(InterfacesStrings.format_insulin_units, day.basalAmount),
+                stringResource(InterfacesStrings.format_insulin_units, day.bolusAmount),
+                stringResource(InterfacesStrings.format_carbs, day.carbs.roundToInt())
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

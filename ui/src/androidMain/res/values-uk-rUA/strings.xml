@@ -322,6 +322,15 @@
     <string name="stats_band_low" comment="Name of a glucose band below the range">Низько</string>
     <string name="stats_band_very_low" comment="Name of a glucose band, the lowest one">Дуже низько</string>
     <string name="stats_coverage" comment="Warning that readings cover only part of the period. %1$d=days with readings, %2$d=days of the period">Дані глюкози є лише за %1$d з %2$d днів</string>
+    <string name="stats_coverage_detail">Числа нижче лише за ці дні.</string>
+    <string name="stats_in_range_goal">мета від 70%</string>
+    <string name="stats_hours_minutes">%1$d год %2$d хв</string>
+    <string name="stats_hours">%1$d год</string>
+    <string name="tdd_today">Сьогодні, день ще триває</string>
+    <string name="tdd_day">%1$s, %2$s</string>
+    <string name="tdd_day_parts">базал %1$s, болюси %2$s, вуглеводи %3$s</string>
+    <string name="tdd_share">%1$s, %2$d%%</string>
+    <string name="tdd_carbs">Вуглеводів %1$s на добу</string>
     <string name="stats_load_failed">Не вдалося завантажити дані глюкози.</string>
     <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Середня ГК, %1$s</string>
     <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
@@ -342,6 +351,10 @@
     <string name="journal_day_totals" comment="Header of one day in the journal. %1$s=bolus insulin, for example 6.20 U. %2$s=carbs, for example 110 g">Болюси %1$s, вуглеводи %2$s</string>
     <string name="journal_detail_pair" comment="Two short facts on the second line of a journal row, for example reason and duration: %1$s=first, %2$s=second">%1$s, %2$s</string>
     <string name="journal_open_list" comment="Screen reader hint on a journal row. %1$s=name of a filter chip, for example Carbs">Відкрити в «%1$s»</string>
+    <string name="journal_loop_basals">змін базалу: %1$d</string>
+    <string name="journal_loop_smbs">SMB: %1$d</string>
+    <string name="journal_loop_open">Показати кожне рішення</string>
+    <string name="journal_loop_close">Згорнути рішення</string>
     <string name="cycle_offset">Зсув циклу</string>
     <string name="raw_tdd">Необроблена TDD</string>
     <string name="cleaned_tdd">Очищена TDD</string>

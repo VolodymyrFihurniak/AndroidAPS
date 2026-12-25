@@ -343,6 +343,15 @@
     <string name="stats_band_low" comment="Name of a glucose band below the range">Low</string>
     <string name="stats_band_very_low" comment="Name of a glucose band, the lowest one">Very low</string>
     <string name="stats_coverage" comment="Warning that readings cover only part of the period. %1$d=days with readings, %2$d=days of the period">Glucose data for only %1$d of %2$d days</string>
+    <string name="stats_coverage_detail" comment="Under the warning that readings cover only part of the period">The numbers below are only for these days.</string>
+    <string name="stats_in_range_goal" comment="After the percent of time in range, small">goal from 70%</string>
+    <string name="stats_hours_minutes" comment="Part of a day. %1$d=hours, %2$d=minutes">%1$d h %2$d min</string>
+    <string name="stats_hours" comment="Part of a day in whole hours">%1$d h</string>
+    <string name="tdd_today" comment="Row of the insulin by day">Today, not over yet</string>
+    <string name="tdd_day" comment="%1$s=short day of the week, %2$s=short date">%1$s, %2$s</string>
+    <string name="tdd_day_parts" comment="Parts of the insulin of a day, small letters. Each with its unit">basal %1$s, bolus %2$s, carbs %3$s</string>
+    <string name="tdd_share" comment="%1$s=insulin with its unit, %2$d=its share of the day">%1$s, %2$d%%</string>
+    <string name="tdd_carbs" comment="%1$s=carbs with unit">Carbs %1$s a day</string>
     <string name="stats_load_failed">Could not load glucose data.</string>
     <string name="stats_mean_glucose" comment="Mean glucose value. %1$s=unit, for example mmol/L">Mean glucose, %1$s</string>
     <string name="stats_gmi" comment="Glucose management indicator, an estimate of HbA1c">GMI (≈ HbA1c)</string>
@@ -363,6 +372,10 @@
     <string name="journal_day_totals" comment="Header of one day in the journal. %1$s=bolus insulin, for example 6.20 U. %2$s=carbs, for example 110 g">Boluses %1$s, carbs %2$s</string>
     <string name="journal_detail_pair" comment="Two short facts on the second line of a journal row, for example reason and duration: %1$s=first, %2$s=second">%1$s, %2$s</string>
     <string name="journal_open_list" comment="Screen reader hint on a journal row. %1$s=name of a filter chip, for example Carbs">Open in %1$s</string>
+    <string name="journal_loop_basals" comment="What the loop did, small letters">basal changes: %1$d</string>
+    <string name="journal_loop_smbs" comment="What the loop did, small letters">SMBs: %1$d</string>
+    <string name="journal_loop_open" comment="Screen reader hint on a group of decisions of the loop">Show each decision</string>
+    <string name="journal_loop_close" comment="Screen reader hint">Hide the decisions</string>
     <string name="cycle_offset">Cycle offset</string>
     <string name="raw_tdd">Raw TDD</string>
     <string name="cleaned_tdd">Cleaned TDD</string>

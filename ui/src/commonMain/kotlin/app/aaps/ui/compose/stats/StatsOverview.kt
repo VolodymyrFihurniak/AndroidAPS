@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,6 +40,7 @@ import app.aaps.core.ui.compose.AapsCard
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalProfileUtil
+import app.aaps.core.ui.compose.NoticeCard
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.components.Choice
@@ -71,6 +73,14 @@ internal fun StatsOverview(
                 )
             }
         )
+        // A period that is only partly covered by readings must not look like a full one, so it is said before any number
+        state.periodGlucose?.takeIf { it.readingCount > 0 && it.availableDays < state.periodDays * ENOUGH_DATA }?.let { data ->
+            NoticeCard(
+                icon = Icons.Default.Info,
+                title = stringResource(UiStrings.stats_coverage, data.availableDays.roundToInt().coerceAtLeast(1), state.periodDays),
+                text = stringResource(UiStrings.stats_coverage_detail)
+            )
+        }
         TimeInRangeCard(state, onOpen, onRetry)
         state.periodGlucose?.takeIf { it.readingCount > 0 }?.let { MeanAndGmi(it) }
         InsulinCard(state, onOpen)
@@ -97,11 +107,19 @@ private fun TimeInRangeCard(state: StatsUiState, onOpen: (StatsDetail) -> Unit, 
                 ),
                 detail = stringResource(UiStrings.stats_for_days, state.periodDays)
             )
-            Text(
-                text = stringResource(UiStrings.stats_percent_whole, data.tir.inRange.roundToInt()),
-                style = MaterialTheme.typography.displayMedium,
-                color = colors.bgInRange
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                Text(
+                    text = stringResource(UiStrings.stats_percent_whole, data.tir.inRange.roundToInt()),
+                    style = MaterialTheme.typography.displayMedium,
+                    modifier = Modifier.alignByBaseline()
+                )
+                Text(
+                    text = stringResource(UiStrings.stats_in_range_goal),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.alignByBaseline()
+                )
+            }
             // From very high at the top to very low at the bottom, as on a glucose graph
             val bands = listOf(
                 Band(stringResource(UiStrings.stats_band_very_high), data.tir.veryHigh, colors.bgVeryHigh),
@@ -112,14 +130,6 @@ private fun TimeInRangeCard(state: StatsUiState, onOpen: (StatsDetail) -> Unit, 
             )
             BandBar(bands.asReversed())
             bands.forEach { BandLine(it) }
-            // A period that is only partly covered by readings must not look like a full one
-            if (data.availableDays < state.periodDays * ENOUGH_DATA) {
-                Text(
-                    text = stringResource(UiStrings.stats_coverage, data.availableDays.roundToInt().coerceAtLeast(1), state.periodDays),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
         } else {
             CardTitle(title = stringResource(CoreUiStrings.tir), detail = stringResource(UiStrings.stats_for_days, state.periodDays))
             when {
@@ -174,8 +184,26 @@ private fun BandLine(band: Band) {
     ) {
         Dot(band.color)
         Text(band.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        // A share of a day in minutes and hours says more than a percent
+        Text(timeOfDay(band.percent), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(UiStrings.agp_percent, band.percent), style = MaterialTheme.typography.titleSmall)
     }
+}
+
+@Composable
+private fun timeOfDay(percent: Double): String {
+    val minutes = minutesOfDay(percent)
+    return when {
+        minutes < 60      -> stringResource(InterfacesStrings.mins, minutes)
+        minutes % 60 == 0 -> stringResource(UiStrings.stats_hours, minutes / 60)
+        else              -> stringResource(UiStrings.stats_hours_minutes, minutes / 60, minutes % 60)
+    }
+}
+
+/** [percent] of a day in minutes. From three hours on in steps of ten, the readings are not more exact than that. */
+internal fun minutesOfDay(percent: Double): Int {
+    val minutes = (percent * 24 * 60 / 100).roundToInt()
+    return if (minutes < 180) minutes else (minutes / 10.0).roundToInt() * 10
 }
 
 @Composable
@@ -260,8 +288,8 @@ private fun InsulinCard(state: StatsUiState, onOpen: (StatsDetail) -> Unit) {
                 )
                 InsulinBars((0 until days.size()).map { days.valueAt(it).let { day -> day.basalAmount to day.bolusAmount } })
                 Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.extraLarge)) {
-                    Legend(stringResource(InterfacesStrings.bolus), AapsTheme.elementColors.insulin)
-                    Legend(stringResource(CoreUiStrings.basal), AapsTheme.elementColors.tempBasal)
+                    Legend(stringResource(CoreUiStrings.basal), basalBarColor())
+                    Legend(stringResource(InterfacesStrings.bolus), bolusBarColor())
                 }
             }
         }
@@ -272,8 +300,8 @@ private fun InsulinCard(state: StatsUiState, onOpen: (StatsDetail) -> Unit) {
 /** One bar a day, oldest first: basal at the bottom, bolus on top of it. */
 @Composable
 private fun InsulinBars(days: List<Pair<Double, Double>>) {
-    val basalColor = AapsTheme.elementColors.tempBasal
-    val bolusColor = AapsTheme.elementColors.insulin
+    val basalColor = basalBarColor()
+    val bolusColor = bolusBarColor()
     val highest = days.maxOf { (basal, bolus) -> basal + bolus }
     val description = stringResource(UiStrings.stats_insulin_chart)
     Canvas(
