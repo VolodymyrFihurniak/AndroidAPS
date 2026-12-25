@@ -1,4 +1,4 @@
-# AAPS 4.0.0 with autoISF 3.2.1 (release candidate)
+# AAPS 4.0.1 with autoISF 3.2.1 (release candidate)
 * For documentation about AAPS without autoISF, check the wiki: https://wiki.aaps.app
 * Everyone who’s been looping with AAPS needs to fill out the form after 3 days of looping
   https://docs.google.com/forms/d/14KcMjlINPMJHVt28MDRupa4sz4DDIooI4SrW0P3HSN8/viewform?c=0&w=1
@@ -468,7 +468,8 @@ Found on pictures of every menu with the test devices, in Ukrainian, light and d
 - **Objectives.** The texts of the test controls are translated.
 
 ### Test devices (not tested on a phone)
-For trying the app on a phone without a sensor and a pump. They are temporary.
+For trying the app on a phone without a sensor and a pump. They are temporary. They are only in the test app "AAPS Test":
+the usual AAPS and AAPSClient do not have them in their lists.
 * **Test pump** in Configuration > Pump: a virtual pump whose reservoir and battery go down and fill up
   again on their own.
 * **Test sensor (made up data)** in Configuration > BG Source: a reading every 5 minutes and, on the first start, the
@@ -680,6 +681,14 @@ release branch into this one.
 4. Check the AutoISF settings and the activity monitor settings, then start in open loop.
 
 # Building
+## Version of this build
+The version is `4.0.1-aisf3.2.1-b2`. The browser build puts its files into the folder `AAPS/4.0.1-aisf3.2.1-b2` of your
+Google Drive, so the files of an older build stay where they are.
+* `fullRelease` is the app that runs the loop. It has the id of AAPS (`info.nightscout.androidaps`), so it replaces the
+  AAPS on the phone when both are signed with the same key. Export the settings before.
+* `aapsclientRelease` is AAPSClient (`info.nightscout.aapsclient`), for a second phone. It sees and controls the first one
+  through Nightscout.
+
 ## How to build this branch within the Browser (Github Actions)
 1. Sign in to Github, or [create a new Github Account](https://github.com/signup) if you do not
    have one yet
