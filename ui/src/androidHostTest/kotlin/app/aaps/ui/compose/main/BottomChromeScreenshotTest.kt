@@ -4,8 +4,6 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -16,13 +14,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
-import app.aaps.core.interfaces.plugin.PluginBase
-import app.aaps.core.interfaces.plugin.PluginDescription
 import app.aaps.core.keys.StringKey
-import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.icons.IcBgCheck
-import app.aaps.core.ui.compose.icons.IcPluginObjectives
-import app.aaps.core.ui.compose.icons.Pump
 import app.aaps.ui.compose.testing.AapsScreenFixture
 import app.aaps.ui.compose.testing.setAapsContent
 import java.io.File
@@ -31,15 +23,14 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Design review only, not a regression test: draws the real bottom bar ([MainNavigationBar]) in the states a phone
- * goes through (a new install, after the setup wizard and the objectives) and writes PNGs to `ui/build/screenshots`.
+ * Design review only, not a regression test: draws the real bottom bar ([MainNavigationBar]) in its states and
+ * writes PNGs to `ui/build/screenshots`.
  * The overview screenshots never had the bars, so the bottom of the screen was never looked at. What must hold in
  * every state (five places, the "+" in the middle) is asserted in [MainNavigationBarTest].
  */
@@ -52,25 +43,10 @@ class BottomChromeScreenshotTest {
     val compose = createComposeRule()
 
     private lateinit var screen: AapsScreenFixture
-    private lateinit var pump: PluginBase
-    private lateinit var objectives: PluginBase
-    private lateinit var bgSource: PluginBase
 
     @Before
     fun setUp() {
         screen = AapsScreenFixture()
-        pump = mock<PluginBase>().also {
-            whenever(it.pluginDescription).thenReturn(PluginDescription().icon(Pump).pluginName(CoreUiStrings.pump))
-            whenever(it.name).thenReturn("Pump")
-        }
-        bgSource = mock<PluginBase>().also {
-            whenever(it.pluginDescription).thenReturn(PluginDescription().icon(IcBgCheck))
-            whenever(it.name).thenReturn("BG source")
-        }
-        objectives = mock<PluginBase>().also {
-            whenever(it.pluginDescription).thenReturn(PluginDescription().icon(IcPluginObjectives).pluginName(CoreUiStrings.objectives))
-            whenever(it.name).thenReturn("Objectives")
-        }
     }
 
     private fun dark() {
@@ -85,26 +61,12 @@ class BottomChromeScreenshotTest {
     }
 
     @Composable
-    private fun Bar(
-        pumpSetup: Boolean = false,
-        objectivesText: String? = null,
-        permissions: Boolean = false,
-        scenes: Int = 0,
-        loopAction: Boolean = false,
-        bgProblem: Boolean = false
-    ) = MainNavigationBar(
+    private fun Bar(manage: Boolean = false, history: Boolean = true) = MainNavigationBar(
+        onHomeClick = {},
         onManageClick = {},
         onTreatmentClick = {},
-        automationTotal = scenes,
-        automationCount = scenes,
-        pumpSetupPlugin = if (pumpSetup) pump else null,
-        bgSetupPlugin = if (bgProblem) bgSource else null,
-        bgQualityBadgeIcon = if (bgProblem) Icons.Default.Warning else null,
-        bgQualityBadgeTint = MaterialTheme.colorScheme.error,
-        objectivesSetupPlugin = if (objectivesText != null) objectives else null,
-        objectivesProgressText = objectivesText,
-        permissionsMissing = permissions,
-        loopActionAvailable = loopAction,
+        treatmentsHistoryEnabled = history,
+        manageSelected = manage,
         modifier = Modifier.fillMaxWidth()
     )
 
@@ -112,14 +74,9 @@ class BottomChromeScreenshotTest {
         compose.setAapsContent(screen) {
             Surface(color = MaterialTheme.colorScheme.background) {
                 Column {
-                    Caption("1 new install: permissions, pump, objectives 0/12 (permissions first)") { Bar(pumpSetup = true, objectivesText = "0/12", permissions = true) }
-                    Caption("2 permissions given: pump setup, objectives 0/12") { Bar(pumpSetup = true, objectivesText = "0/12") }
-                    Caption("3 pump ready, objectives 3/12") { Bar(objectivesText = "3/12") }
-                    Caption("4 objectives done (the case of the complaint)") { Bar() }
-                    Caption("5 objectives done, scenes exist") { Bar(scenes = 2) }
-                    Caption("6 objectives 3/12 and scenes (objectives first)") { Bar(objectivesText = "3/12", scenes = 2) }
-                    Caption("7 loop request waits (open loop), objectives 3/12") { Bar(objectivesText = "3/12", loopAction = true) }
-                    Caption("8 glucose source problem, objectives 3/12") { Bar(objectivesText = "3/12", bgProblem = true) }
+                    Caption("1 home") { Bar() }
+                    Caption("2 the Manage page") { Bar(manage = true) }
+                    Caption("3 no profile yet: no treatment log") { Bar(history = false) }
                 }
             }
         }

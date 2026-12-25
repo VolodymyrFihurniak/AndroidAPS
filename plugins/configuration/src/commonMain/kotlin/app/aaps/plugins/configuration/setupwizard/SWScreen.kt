@@ -18,6 +18,9 @@ class SWScreen(private val rh: TextResolver) {
     var visibility: (() -> Boolean)? = null
     var skippable = false
 
+    /** autoISF build: the stage this page belongs to, null for the welcome and the license */
+    var stage: SetupStage? = null
+
     fun with(header: TextRef): SWScreen {
         this.header = header
         return this

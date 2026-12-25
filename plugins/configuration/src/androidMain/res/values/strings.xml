@@ -4,9 +4,26 @@
     <string name="setupwizard_units_prompt">Select units you want to display values in</string>
     <string name="next_button">Next</string>
     <string name="previous_button">Prev</string>
-    <string name="setupwizard_finish">FINISH</string>
-    <string name="welcome">Welcome</string>
-    <string name="welcometosetupwizard">Welcome to setup wizard. It will guide you through the setup process.</string>
+    <string name="setupwizard_finish">Finish</string>
+    <string name="welcome">Welcome to AAPS</string>
+    <string name="welcometosetupwizard">The setup has a few stages. Every answer is saved at once, and you can go back at any time.</string>
+    <string name="stage_phone" comment="Name of a stage of the first setup">This phone</string>
+    <string name="stage_phone_detail">Permissions, a password, basic settings</string>
+    <string name="stage_sensor" comment="Name of a stage of the first setup">Sensor</string>
+    <string name="stage_sensor_detail">Where the glucose comes from, and Nightscout if you use it</string>
+    <string name="stage_master" comment="Name of a stage of the first setup of a client">The main phone</string>
+    <string name="stage_master_detail">Nightscout and the pairing</string>
+    <string name="stage_profile" comment="Name of a stage of the first setup">Profile</string>
+    <string name="stage_profile_detail">Age and limits, insulin, then basal, IC, ISF and target from your doctor</string>
+    <string name="stage_pump" comment="Name of a stage of the first setup">Pump</string>
+    <string name="stage_pump_detail">Which pump it is, and the connection to it</string>
+    <string name="stage_algorithm" comment="Name of a stage of the first setup">Algorithm</string>
+    <string name="stage_algorithm_detail">How the loop calculates, and the first objective</string>
+    <string name="stage_step" comment="%1$d=number of the stage, %2$d=how many there are, %3$s=its name">Stage %1$d of %2$d: %3$s</string>
+    <string name="stage_page" comment="Pages of one stage">Page %1$d of %2$d</string>
+    <string name="stage_in_list" comment="A stage in the list on the first page">%1$d. %2$s</string>
+    <string name="stage_restore" comment="On the first page, when a copy was found on the phone">Do you have a copy of your settings?</string>
+    <string name="stage_restore_detail">In the first stage you can restore it, and then most questions are answered already.</string>
     <string name="end_user_license_agreement">End User License Agreement</string>
     <string name="end_user_license_agreement_text">MUST NOT BE USED TO MAKE MEDICAL DECISIONS. THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.</string>
     <string name="end_user_license_agreement_i_understand">I UNDERSTAND AND AGREE</string>

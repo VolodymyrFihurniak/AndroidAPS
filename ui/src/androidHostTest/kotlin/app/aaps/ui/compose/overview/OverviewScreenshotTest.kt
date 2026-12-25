@@ -337,7 +337,7 @@ class OverviewScreenshotTest {
                     statusLightsDef = statusLightsDef, onNavigate = {}, onIobChipClick = {}, paddingValues = PaddingValues(bottom = barHeight)
                 )
                 val barModifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { if (it.height > 0) barHeightPx = it.height }
-                MainNavigationBar(onManageClick = {}, onTreatmentClick = {}, modifier = barModifier)
+                MainNavigationBar(onHomeClick = {}, onManageClick = {}, onTreatmentClick = {}, modifier = barModifier)
             }
         }
         compose.waitForIdle()

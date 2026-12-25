@@ -7,33 +7,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import app.aaps.core.interfaces.plugin.PluginBase
-import app.aaps.core.interfaces.plugin.PluginDescription
+import androidx.compose.ui.test.performClick
+import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.resources.TextRefIdRegistry
-import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.icons.IcPluginObjectives
-import app.aaps.core.ui.compose.icons.Pump
-import app.aaps.ui.R
+import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.ui.UiStringIds
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -58,175 +51,34 @@ class MainNavigationBarTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private lateinit var availableThree: String
-    private lateinit var availableOne: String
-    private lateinit var attention: String
-    private lateinit var objectivesProgress: String
-    private lateinit var historyLabel: String
-    private lateinit var permissionsLabel: String
-    private lateinit var loopLabel: String
-
     @Before
     fun setUp() {
-        // What MainApp does at startup: a TextRef owned by this module resolves through the registry,
-        // and without it every one of these states would read as its raw resource name.
+        // What MainApp does at startup: a TextRef owned by this module resolves through the registry
         TextRefIdRegistry.register("ui") { name -> UiStringIds.idOf(name) }
-        val app = RuntimeEnvironment.getApplication()
-        // Taken from the resources rather than hard coded, so editing the wording cannot make the
-        // test lie about what is spoken.
-        availableThree = app.getString(R.string.a11y_badge_available, 3)
-        availableOne = app.getString(R.string.a11y_badge_available, 1)
-        attention = app.getString(R.string.a11y_badge_attention)
-        historyLabel = app.getString(R.string.nav_history)
-        permissionsLabel = app.getString(R.string.permission_nav_label)
-        loopLabel = app.getString(R.string.loop_accept_nav_label)
-        objectivesProgress = app.getString(R.string.a11y_objectives_progress, 9, 10)
     }
 
-    private fun objectivesPlugin(): PluginBase = mock<PluginBase>().also {
-        whenever(it.pluginDescription).thenReturn(
-            PluginDescription().icon(IcPluginObjectives).pluginName(CoreUiStrings.objectives)
-        )
-        whenever(it.name).thenReturn("Objectives")
-    }
-
-    @Test
-    fun objectivesProgressIsSpokenAsAStateOnTheItem() {
-        compose.setContent {
-            MaterialTheme {
-                MainNavigationBar(
-                    onManageClick = {},
-                    objectivesSetupPlugin = objectivesPlugin(),
-                    objectivesProgressText = "9/10",
-                    objectivesProgressDescription = objectivesProgress
-                )
-            }
-        }
-
-        compose.onNode(hasStateDescription(objectivesProgress)).assertIsDisplayed()
-    }
-
-    @Test
-    fun aCountingBadgeIsSpokenAsAStateOnTheItem() {
-        compose.setContent {
-            MaterialTheme {
-                // autoISF build: the treatments button left the bar, Scenes carries a counting badge too
-                MainNavigationBar(onManageClick = {}, automationTotal = 3, automationCount = 3)
-            }
-        }
-
-        compose.onNode(hasStateDescription(availableThree)).assertIsDisplayed()
-    }
-
-    @Test
-    fun anItemWithoutABadgeGetsNoState() {
-        compose.setContent {
-            MaterialTheme {
-                MainNavigationBar(onManageClick = {}, automationTotal = 3, automationCount = 0)
-            }
-        }
-
-        // Scenes has no badge at a count of zero, and Manage never has one. A state on either
-        // would be read out on every pass over the bar for no reason.
-        val availableZero = RuntimeEnvironment.getApplication().getString(R.string.a11y_badge_available, 0)
-        compose.onAllNodes(hasStateDescription(availableZero)).assertCountEquals(0)
-    }
-
-    private fun pumpPlugin(): PluginBase = mock<PluginBase>().also {
-        whenever(it.pluginDescription).thenReturn(PluginDescription().icon(Pump))
-        whenever(it.name).thenReturn("Pump")
-    }
-
-    /** The bar with the "+", as the home screen builds it, in one of the states a phone goes through */
+    /** The bar with the "+", as the home screen builds it */
     @Composable
-    private fun StateBar(
-        permissions: Boolean = false,
-        pump: Boolean = false,
-        objectives: Boolean = false,
-        scenes: Int = 0,
-        loopAction: Boolean = false
-    ) = MainNavigationBar(
-        onManageClick = {},
-        onTreatmentClick = {},
-        automationTotal = scenes,
-        automationCount = scenes,
-        pumpSetupPlugin = if (pump) pumpPlugin() else null,
-        objectivesSetupPlugin = if (objectives) objectivesPlugin() else null,
-        objectivesProgressText = if (objectives) "9/10" else null,
-        objectivesProgressDescription = if (objectives) objectivesProgress else null,
-        permissionsMissing = permissions,
-        loopActionAvailable = loopAction
-    )
+    private fun Bar(treatmentsHistoryEnabled: Boolean = true, manageSelected: Boolean = false, onHomeClick: () -> Unit = {}, onManageClick: () -> Unit = {}, onNavigate: (NavigationRequest) -> Unit = {}) =
+        MainNavigationBar(
+            onHomeClick = onHomeClick,
+            onManageClick = onManageClick,
+            onTreatmentClick = {},
+            onNavigate = onNavigate,
+            treatmentsHistoryEnabled = treatmentsHistoryEnabled,
+            manageSelected = manageSelected
+        )
 
     private fun show(bar: @Composable () -> Unit) {
         compose.setContent { MaterialTheme { bar() } }
     }
 
     @Test
-    fun theFourthPlaceShowsTheFirstThatApplies() {
-        // Everything that needs the user is on: the loop request wins, nothing else is shown in its place
-        show { StateBar(permissions = true, pump = true, objectives = true, scenes = 2, loopAction = true) }
-
-        compose.onNodeWithText(loopLabel).assertIsDisplayed()
-        compose.onNodeWithText(permissionsLabel).assertDoesNotExist()
-        compose.onNodeWithText(historyLabel).assertDoesNotExist()
-        compose.onAllNodes(hasStateDescription(objectivesProgress)).assertCountEquals(0)
-        compose.onAllNodes(hasStateDescription(availableThree)).assertCountEquals(0)
-    }
-
-    @Test
-    fun missingPermissionsComeBeforeSetupAndObjectives() {
-        show { StateBar(permissions = true, pump = true, objectives = true, scenes = 2) }
-
-        compose.onNodeWithText(permissionsLabel).assertIsDisplayed()
-        compose.onAllNodes(hasStateDescription(objectivesProgress)).assertCountEquals(0)
-        compose.onNodeWithText(historyLabel).assertDoesNotExist()
-    }
-
-    @Test
-    fun pumpSetupComesBeforeObjectives() {
-        show { StateBar(pump = true, objectives = true, scenes = 2) }
-
-        compose.onNodeWithText("Pump").assertIsDisplayed()
-        compose.onAllNodes(hasStateDescription(attention)).assertCountEquals(1)
-        compose.onAllNodes(hasStateDescription(objectivesProgress)).assertCountEquals(0)
-    }
-
-    @Test
-    fun objectivesComeBeforeScenesAndHistory() {
-        show { StateBar(objectives = true, scenes = 2) }
-
-        compose.onNode(hasStateDescription(objectivesProgress)).assertIsDisplayed()
-        compose.onAllNodes(hasStateDescription(availableThree)).assertCountEquals(0)
-        compose.onNodeWithText(historyLabel).assertDoesNotExist()
-    }
-
-    @Test
-    fun scenesComeBeforeHistory() {
-        show { StateBar(scenes = 2) }
-
-        compose.onAllNodes(hasStateDescription(RuntimeEnvironment.getApplication().getString(R.string.a11y_badge_available, 2))).assertCountEquals(1)
-        compose.onNodeWithText(historyLabel).assertDoesNotExist()
-    }
-
-    @Test
-    fun historyTakesTheFourthPlaceWhenNothingNeedsTheUser() {
-        // The state after the objectives are done, which was the broken one
-        show { StateBar() }
-
-        compose.onNodeWithText(historyLabel).assertIsDisplayed()
-        compose.onAllNodes(hasStateDescription(availableOne)).assertCountEquals(0)
-    }
-
-    @Test
     fun theFivePlacesNeverMoveAndThePlusIsInTheMiddle() {
         val states: List<@Composable () -> Unit> = listOf(
-            { StateBar(permissions = true, pump = true, objectives = true) },
-            { StateBar(pump = true, objectives = true) },
-            { StateBar(objectives = true) },
-            { StateBar() },
-            { StateBar(scenes = 2) },
-            { StateBar(loopAction = true) }
+            { Bar() },
+            { Bar(manageSelected = true) },
+            { Bar(treatmentsHistoryEnabled = false) }
         )
         show {
             Column {
@@ -252,12 +104,23 @@ class MainNavigationBarTest {
     }
 
     @Test
+    fun everyButtonOpensItsOwnPage() {
+        val opened = mutableListOf<String>()
+        show { Bar(onHomeClick = { opened += "home" }, onManageClick = { opened += "manage" }, onNavigate = { opened += (it as NavigationRequest.Element).type.name }) }
+
+        val buttons = compose.onAllNodes(hasClickAction())
+        for (place in listOf(0, 1, 3, 4)) buttons[place].performClick()
+
+        assertEquals(listOf("home", ElementType.TREATMENTS.name, ElementType.STATISTICS.name, "manage"), opened)
+    }
+
+    @Test
     fun thePlusStaysForShortcutsOnAClientThatIsNotPaired() {
         // Without shortcuts there is nothing behind the "+" for it, with them it is the way to them
         show {
             Column {
-                Box(Modifier.testTag("none")) { MainNavigationBar(onManageClick = {}, masterOrPairedClient = false, onTreatmentClick = {}) }
-                Box(Modifier.testTag("some")) { MainNavigationBar(onManageClick = {}, masterOrPairedClient = false, onTreatmentClick = {}, hasShortcuts = true) }
+                Box(Modifier.testTag("none")) { MainNavigationBar(onHomeClick = {}, onManageClick = {}, masterOrPairedClient = false, onTreatmentClick = {}) }
+                Box(Modifier.testTag("some")) { MainNavigationBar(onHomeClick = {}, onManageClick = {}, masterOrPairedClient = false, onTreatmentClick = {}, hasShortcuts = true) }
             }
         }
 
@@ -266,9 +129,17 @@ class MainNavigationBarTest {
     }
 
     @Test
-    fun manageIsMarkedWhileItsPageIsOpen() {
-        show { MainNavigationBar(onManageClick = {}, manageSelected = true) }
+    fun theOpenPageIsMarked() {
+        show {
+            Column {
+                Box(Modifier.testTag("home")) { Bar() }
+                Box(Modifier.testTag("manage")) { Bar(manageSelected = true) }
+            }
+        }
 
-        compose.onNodeWithText("Manage").assertIsSelected()
+        compose.onNode(hasText("Home") and hasAnyAncestor(hasTestTag("home"))).assertIsSelected()
+        compose.onNode(hasText("Manage") and hasAnyAncestor(hasTestTag("home"))).assertIsNotSelected()
+        compose.onNode(hasText("Manage") and hasAnyAncestor(hasTestTag("manage"))).assertIsSelected()
+        compose.onNode(hasText("Home") and hasAnyAncestor(hasTestTag("manage"))).assertIsNotSelected()
     }
 }
