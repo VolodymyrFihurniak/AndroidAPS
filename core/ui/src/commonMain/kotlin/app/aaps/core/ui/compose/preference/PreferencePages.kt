@@ -142,7 +142,7 @@ private fun PreferencePageContent(
                     AdaptivePreferenceItem(key = item, onShowMessage = onShowMessage, visibilityContext = visibilityContext)
                 }
 
-                is PreferenceSubScreenDef -> if (shouldShowSubScreenInline(item, visibilityContext)) ListRow(
+                is PreferenceSubScreenDef -> if (shouldShowSubScreenInline(item, visibilityContext) && item.hasShownItems()) ListRow(
                     title = stringResource(item.title),
                     icon = item.icon,
                     text = item.summary?.let { stringResource(it) } ?: item.namesOfItems(),
@@ -152,6 +152,25 @@ private fun PreferencePageContent(
             }
         }
     }
+}
+
+/**
+ * Whether the page of this group has anything on it. Simple mode hides many settings, and the page "Loop", with its one
+ * setting, was empty then: such a group has no row.
+ */
+@Composable
+fun PreferenceSubScreenDef.hasShownItems(): Boolean {
+    var shown = items.isEmpty() // a group that draws itself
+    // No early end: every call has to happen each time this is composed
+    for (item in items) {
+        val isShown = when (item) {
+            is PreferenceKey          -> isPreferenceShown(item)
+            is PreferenceSubScreenDef -> item.hasShownItems()
+            else                      -> true
+        }
+        shown = shown || isShown
+    }
+    return shown
 }
 
 /** "Max bolus, max carbs": what is in a group, for a group that has no better words. */
