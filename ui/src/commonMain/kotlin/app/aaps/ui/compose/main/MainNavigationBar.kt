@@ -191,4 +191,4 @@ private val TREATMENT_PILL_WIDTH = 56.dp
 private val TREATMENT_PILL_HEIGHT = 32.dp
 
 /** autoISF build: on a small screen the label of the last button touched the edge of the screen. */
-private val LABEL_EDGE = Modifier.padding(horizontal = 3.dp)
+private val LABEL_EDGE = Modifier.padding(horizontal = 1.dp)
