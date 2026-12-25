@@ -41,10 +41,15 @@ import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalPreferences
 import app.aaps.core.ui.compose.ToolbarConfig
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
+import app.aaps.plugins.dexcomg7.driver.identity.G7Gs1ApplicatorParser
+import app.aaps.plugins.dexcomg7.driver.identity.G7SensorIdentity
+import app.aaps.plugins.dexcomg7.driver.pairing.G7PairingCertsQr
+import app.aaps.plugins.dexcomg7.driver.scan.G7ScanResult
 import app.aaps.plugins.nativecgm.NativeCgmPlugin
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.SensorNfc
-import app.aaps.plugins.nativecgm.driver.SensorPhase
+import app.aaps.plugins.nativecgm.driver.SensorFamily
+import app.aaps.plugins.nativecgm.driver.dexcomg7.DexcomG7Driver
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
 import app.aaps.plugins.source.compose.BgSourceComposeContent
 import kotlinx.coroutines.delay
@@ -55,11 +60,19 @@ import app.aaps.core.ui.compose.stringResource as refResource
 /** autoISF build: the screens of the direct sensor: the sensor in use, or the way to connect one. */
 class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposablePluginContent {
 
-    private enum class Page { SENSOR, CHOICE, SCAN, NEW_SENSOR, ERRORS, READINGS }
+    private enum class Page {
+        SENSOR, CHOICE, ERRORS, READINGS,
+
+        // Libre 2
+        SCAN, NEW_SENSOR,
+
+        // Dexcom G7
+        CERTIFICATE, CERTIFICATE_CAMERA, CODE, CODE_CAMERA, FIND
+    }
 
     @Composable
     override fun Render(setToolbarConfig: (ToolbarConfig) -> Unit, onNavigateBack: () -> Unit, onSettings: (() -> Unit)?) {
-        val snapshot by plugin.libre2.snapshot.collectAsStateWithLifecycle()
+        val snapshot by plugin.sensor.collectAsStateWithLifecycle(plugin.sensorNow)
         val errors by plugin.errors.all.collectAsStateWithLifecycle()
         val adapter by plugin.bluetooth.collectAsStateWithLifecycle()
         val dateUtil = LocalDateUtil.current
@@ -76,6 +89,10 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
         var startSerial by remember { mutableStateOf<String?>(null) }
         var progress by remember { mutableStateOf<ScanProgress>(ScanProgress.Waiting) }
         var disconnecting by rememberSaveable { mutableStateOf(false) }
+
+        var code by rememberSaveable { mutableStateOf("") }
+        var scannedCode by remember { mutableStateOf<G7SensorIdentity?>(null) }
+        var certificateRefused by remember { mutableStateOf(false) }
 
         val sensor = snapshot
         val home = if (sensor == null) Page.CHOICE else Page.SENSOR
@@ -96,10 +113,30 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             asked = Page.SCAN
         }
 
+        /** The first page to connect a sensor of [family]. */
+        fun connect(family: SensorFamily) {
+            before = if (page == Page.CHOICE) Page.CHOICE else Page.SENSOR
+            when (family) {
+                SensorFamily.LIBRE_2   -> scan()
+                SensorFamily.DEXCOM_G7 -> {
+                    // The same sensor again has the same code
+                    code = if (page == Page.SENSOR) plugin.dexcomG7.code.orEmpty() else ""
+                    scannedCode = null
+                    certificateRefused = false
+                    asked = if (plugin.dexcomG7.hasCertificates) Page.CODE else Page.CERTIFICATE
+                }
+            }
+        }
+
         val back: () -> Unit = {
             when (page) {
                 home                    -> onNavigateBack()
-                Page.SCAN, Page.ERRORS  -> asked = before
+                Page.CERTIFICATE_CAMERA -> asked = Page.CERTIFICATE
+                Page.CODE_CAMERA,
+                Page.FIND               -> asked = Page.CODE
+                Page.SCAN, Page.ERRORS,
+                Page.CERTIFICATE,
+                Page.CODE               -> asked = before
                 else                    -> asked = Page.SENSOR
             }
         }
@@ -123,10 +160,11 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 SensorInfoScreen(
                     SensorInfoState(
                         sensor, used, now, bluetoothOn = adapter != AdapterState.OFF,
-                        calibration = if (onSettings == null) null else preferences.get(DoubleKey.FslCalOffset) to preferences.get(DoubleKey.FslCalSlope),
+                        // A Dexcom has done it itself
+                        calibration = if (onSettings == null || sensor.family != SensorFamily.LIBRE_2) null else preferences.get(DoubleKey.FslCalOffset) to preferences.get(DoubleKey.FslCalSlope),
                         errors = errors
                     ),
-                    onScan = { before = Page.SENSOR; scan() },
+                    onAgain = { connect(sensor.family) },
                     onNewSensor = { asked = Page.CHOICE },
                     onDisconnect = { disconnecting = true },
                     onErrors = { open(Page.ERRORS) },
@@ -134,7 +172,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 )
             }
 
-            Page.CHOICE     -> SensorChoiceScreen(errors, now, onPick = { before = Page.CHOICE; scan() }, onErrors = { open(Page.ERRORS) })
+            Page.CHOICE     -> SensorChoiceScreen(errors, now, onPick = { connect(it) }, onErrors = { open(Page.ERRORS) })
 
             Page.SCAN       -> {
                 val nfc = scanning(startSerial, onReading = { progress = ScanProgress.Reading }) { result ->
@@ -160,9 +198,64 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
             Page.NEW_SENSOR -> found?.let {
                 NewSensorScreen(
                     it, recordsChange = preferences.get(BooleanKey.BgSourceCreateSensorChange),
-                    replacing = sensor != null && sensor.phase !in setOf(SensorPhase.ENDED, SensorPhase.FAILED),
+                    replacing = sensor?.isInUse() == true,
                     onStart = { scan(it.serial) }, onNotNow = { asked = Page.SENSOR }
                 )
+            }
+
+            Page.CERTIFICATE        -> CertificateScreen(certificateRefused, onScan = { asked = Page.CERTIFICATE_CAMERA }, onCancel = back)
+
+            Page.CERTIFICATE_CAMERA -> CameraScreen(
+                stringResource(R.string.native_cgm_certificate_camera),
+                onScanned = { text ->
+                    val parts = G7PairingCertsQr.parse(text)
+                    if (parts != null) {
+                        plugin.dexcomG7.keepCertificates(parts)
+                        asked = Page.CODE
+                    } else {
+                        certificateRefused = true
+                        asked = Page.CERTIFICATE
+                    }
+                    true
+                },
+                onCancel = back
+            )
+
+            Page.CODE               -> CodeScreen(
+                code, bluetoothOn = adapter != AdapterState.OFF, replacing = sensor?.isInUse() == true && sensor?.family != SensorFamily.DEXCOM_G7,
+                onCode = { code = it }, onScan = { asked = Page.CODE_CAMERA }, onNext = { asked = Page.FIND }, onCancel = back
+            )
+
+            Page.CODE_CAMERA        -> CameraScreen(
+                stringResource(R.string.native_cgm_code_camera),
+                onScanned = { text ->
+                    // Any other code on the box is passed over
+                    val identity = G7Gs1ApplicatorParser.parse(text)?.takeIf { it.rawGs1 != null }
+                    if (identity != null) {
+                        scannedCode = identity
+                        code = identity.pin
+                        asked = Page.FIND
+                    }
+                    identity != null
+                },
+                onCancel = back
+            )
+
+            Page.FIND               -> {
+                val identity = identityOf(code, scannedCode)
+                var sensors by remember { mutableStateOf(emptyList<G7ScanResult>()) }
+                fun pick(target: G7ScanResult) {
+                    if (identity == null) return
+                    scope.launch { plugin.picked(target, identity) }
+                    asked = Page.SENSOR
+                }
+                LaunchedEffect(identity, adapter) {
+                    if (identity != null && adapter != AdapterState.OFF) plugin.dexcomG7.search(identity).collect { heard ->
+                        sensors = heard
+                        DexcomG7Driver.theOne(heard, identity)?.let { pick(it) }
+                    }
+                }
+                FindScreen(sensors, scanned = identity?.serial != null, bluetoothOn = adapter != AdapterState.OFF, onPick = { pick(it) }, onCancel = back)
             }
 
             Page.ERRORS     -> SensorErrorsScreen(errors) {
@@ -174,7 +267,7 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
 
         if (disconnecting) OkCancelDialog(
             title = stringResource(R.string.native_cgm_disconnect),
-            message = stringResource(R.string.native_cgm_disconnect_text),
+            message = stringResource(if (sensor?.family == SensorFamily.DEXCOM_G7) R.string.native_cgm_disconnect_text_code else R.string.native_cgm_disconnect_text),
             onConfirm = {
                 disconnecting = false
                 scope.launch { plugin.disconnect() }
@@ -192,6 +285,11 @@ class NativeCgmComposeContent(private val plugin: NativeCgmPlugin) : ComposableP
                 Page.CHOICE     -> R.string.native_cgm_new_sensor
                 Page.SCAN,
                 Page.NEW_SENSOR -> R.string.native_cgm_libre2
+                Page.CERTIFICATE,
+                Page.CERTIFICATE_CAMERA,
+                Page.CODE,
+                Page.CODE_CAMERA,
+                Page.FIND       -> R.string.native_cgm_g7
                 Page.ERRORS     -> R.string.native_cgm_errors
                 else            -> R.string.native_cgm_sensor
             }

@@ -82,6 +82,8 @@ enum class ExternalOptions(val filename: String) {
     // Advisory tier — resolves to the ALERT-severity cause of the same condition, a plain user-clearable alarm.
     EMULATE_CARELEVO_LOW_BATTERY_ALERT("emulate_carelevo_low_battery_alert"),
     EMULATE_CARELEVO_INVALID_TEMPERATURE("emulate_carelevo_invalid_temperature"),
+    // Made up Dexcom G7 sensors in place of the ones near the phone. Under the same name in AAPS 4.1.
+    EMULATE_DEXCOM_G7("emulate_dexcom_g7"),
 }
 
 @Suppress("PropertyName")

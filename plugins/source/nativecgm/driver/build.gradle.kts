@@ -13,12 +13,16 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core:interfaces"))
+            api(project(":plugins:source:dexcomg7:driver"))
             api(project.dependencies.platform(libs.kotlinx.serialization.bom))
             api(libs.kotlinx.serialization.json)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
             implementation(libs.kotlinx.coroutines.test)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(project(":plugins:source:dexcomg7:emulator"))
         }
     }
 }

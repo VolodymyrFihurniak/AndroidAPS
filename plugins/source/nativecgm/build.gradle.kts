@@ -21,6 +21,7 @@ kotlin {
             implementation(project(":core:ui"))
             implementation(project(":core:utils"))
             implementation(project(":plugins:source"))
+            implementation(project(":plugins:source:dexcomg7:emulator"))
             implementation(project(":plugins:source:nativecgm:driver"))
 
             api(libs.jetbrains.compose.runtime)
@@ -32,6 +33,12 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.core)
+            // The codes on the box or the applicator of a sensor
+            implementation(libs.androidx.camera.camera2)
+            implementation(libs.androidx.camera.core)
+            implementation(libs.androidx.camera.lifecycle)
+            implementation(libs.androidx.camera.view)
+            implementation(libs.com.google.zxing.core)
         }
         // Hand written: the test convention plugins apply com.android.library, which a multiplatform module cannot.
         getByName("androidHostTest").dependencies {

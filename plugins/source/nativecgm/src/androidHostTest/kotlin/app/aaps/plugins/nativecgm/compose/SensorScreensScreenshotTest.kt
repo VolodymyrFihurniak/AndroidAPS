@@ -27,6 +27,8 @@ import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalPreferences
 import app.aaps.core.ui.compose.LocalProfileUtil
+import app.aaps.plugins.dexcomg7.driver.identity.G7Gs1ApplicatorParser
+import app.aaps.plugins.dexcomg7.driver.scan.G7ScanResult
 import app.aaps.plugins.nativecgm.SensorNfc
 import app.aaps.plugins.nativecgm.driver.SensorError
 import app.aaps.plugins.nativecgm.driver.SensorErrorKind
@@ -37,6 +39,7 @@ import app.aaps.plugins.nativecgm.driver.SensorReading
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
 import com.google.common.truth.Truth.assertThat
+import org.junit.Assert.assertEquals
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Before
 import org.junit.Rule
@@ -110,6 +113,12 @@ class SensorScreensScreenshotTest {
         File(dir, "sensor_$name${if (dark) "_dark" else ""}.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    private fun dexcom(phase: SensorPhase, startedAgo: Long = 3 * day, valueAgo: Long? = 2 * minute, contactAgo: Long? = 2 * minute) = SensorSnapshot(
+        family = SensorFamily.DEXCOM_G7, model = "Dexcom G7 15 Day", serial = "123456789012", phase = phase, linked = contactAgo != null && phase != SensorPhase.NEEDS_SCAN,
+        startedAtMs = now - startedAgo, warmupEndsAtMs = now - startedAgo + 62 * minute, endsAtMs = now - startedAgo + 15 * day + day / 2,
+        lastReading = valueAgo?.let { SensorReading(now - it, 104.0, -0.4, fromHistory = false) }, lastContactMs = contactAgo?.let { now - it }
+    )
+
     private fun sensor(
         phase: SensorPhase, startedAgo: Long = 3 * day - 90 * minute, valueAgo: Long? = 0, mgdl: Double = 122.0, rate: Double? = 1.5, contactAgo: Long? = 0,
         problem: SensorProblem? = null, temperature: Double? = 33.1
@@ -133,6 +142,28 @@ class SensorScreensScreenshotTest {
             SensorInfoState(sensor, sensor.lastReading?.mgdl, now, bluetoothOn, 0.0 to 1.0, errors),
             { clicked("scan") }, { clicked("new") }, { clicked("disconnect") }, { clicked("errors") }, { clicked("calibration") }
         )
+    }
+
+    @Test fun dexcomCertificate() = shot("40_dexcom_certificate", title = "Dexcom G7 / ONE+") { CertificateScreen(refused = true, {}, {}) }
+    @Test fun dexcomCode() = shot("41_dexcom_code", title = "Dexcom G7 / ONE+") { CodeScreen("", bluetoothOn = true, replacing = false, {}, {}, {}, {}) }
+    @Test fun dexcomCodeTyped() = shot("41_dexcom_code_typed", dark = true, title = "Dexcom G7 / ONE+") { CodeScreen("4807", bluetoothOn = true, replacing = true, {}, {}, {}, {}) }
+    @Test fun dexcomFind() = shot("42_dexcom_find", title = "Dexcom G7 / ONE+") {
+        FindScreen(listOf(G7ScanResult("", "DXCM4k", -58), G7ScanResult("", "DX02aS", -84, phoneSlotHeld = true)), scanned = false, bluetoothOn = true, {}, {})
+    }
+    @Test fun dexcomWarmup() = info("43_dexcom_warmup", dexcom(SensorPhase.WARMING_UP, startedAgo = 21 * minute, valueAgo = null))
+    @Test fun dexcomWorking() = info("44_dexcom_working", dexcom(SensorPhase.WORKING))
+    @Test fun dexcomRefused() = info("45_dexcom_refused", dexcom(SensorPhase.NEEDS_SCAN, valueAgo = 40 * minute, contactAgo = 40 * minute))
+
+    @Test
+    fun aCodeOfFourDigitsLeadsOn() {
+        val done = mutableListOf<String>()
+        shot("41_dexcom_code_next") { CodeScreen("4807", bluetoothOn = true, replacing = false, { done += it }, { done += "scan" }, { done += "next" }, {}) }
+        compose.onNodeWithText("Далі").performClick()
+        assertEquals(listOf("next"), done)
+        val scanned = G7Gs1ApplicatorParser.parse("0100386270001863211234567890123\u001d2404807")!!
+        assertEquals(scanned, identityOf("4807", scanned))
+        assertEquals(null, identityOf("1111", scanned)?.serial)
+        assertEquals(null, identityOf("48", scanned))
     }
 
     @Test fun choice() = shot("01_choice", title = "Новий датчик") { SensorChoiceScreen(emptyList(), now, {}, {}) }

@@ -51,7 +51,7 @@ class NativeCgmPluginTest : TestBaseWithProfile() {
         whenever(preferences.get(BooleanKey.FslCalibrationTrigger)).thenReturn(false)
         whenever(preferences.get(BooleanKey.FslCalibrationEnd)).thenReturn(true)
         whenever(preferences.get(BooleanKey.BgSourceCreateSensorChange)).thenReturn(true)
-        plugin = NativeCgmPlugin(context, rh, aapsLogger, preferences, notificationManager, EmulatedBleCentral(), persistenceLayer, dateUtil, profileUtil)
+        plugin = NativeCgmPlugin(context, rh, aapsLogger, preferences, notificationManager, config, EmulatedBleCentral(), persistenceLayer, dateUtil, profileUtil)
     }
 
     private fun reading(minutesAgo: Int, mgdl: Double, fromHistory: Boolean = false, rate: Double? = null) =
@@ -89,6 +89,19 @@ class NativeCgmPluginTest : TestBaseWithProfile() {
         whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any())).thenReturn(listOf(other))
         plugin.store(SourceSensor.LIBRE_2, listOf(reading(60, 110.0, fromHistory = true), reading(45, 111.0, fromHistory = true), reading(0, 112.0)))
         assertThat(stored().map { it.timestamp }).containsExactly(now - 45 * minute, now)
+    }
+
+    @Test
+    fun `a Dexcom value is stored as it is, and the same reading once`() = runTest {
+        whenever(preferences.get(DoubleKey.FslCalSlope)).thenReturn(1.1)
+        val other = GV(timestamp = now - 10 * minute - 20_000, value = 100.0, raw = null, noise = null, trendArrow = TrendArrow.FLAT, sourceSensor = SourceSensor.DEXCOM_G7)
+        whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any())).thenReturn(listOf(other))
+        plugin.store(SourceSensor.DEXCOM_G7, listOf(reading(10, 101.0), reading(5, 102.0, fromHistory = true), reading(0, 103.0, rate = -2.1)))
+        val values = stored()
+        assertThat(values.map { it.timestamp }).containsExactly(now - 5 * minute, now).inOrder()
+        assertThat(values.map { it.value }).containsExactly(102.0, 103.0).inOrder()
+        assertThat(values.last().trendArrow).isEqualTo(TrendArrow.SINGLE_DOWN)
+        assertThat(values.last().sourceSensor).isEqualTo(SourceSensor.DEXCOM_G7)
     }
 
     @Test

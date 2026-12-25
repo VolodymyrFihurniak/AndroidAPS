@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="native_cgm">Direct sensor</string>
-    <string name="description_source_native_cgm">AAPS reads the sensor itself over Bluetooth, with no other app. Now: Libre 2 and Libre 2 Plus. Experimental.</string>
+    <string name="description_source_native_cgm">AAPS reads the sensor itself over Bluetooth, with no other app. Now: Libre 2, Libre 2 Plus, Dexcom G7 and ONE+. Experimental.</string>
     <string name="native_cgm_needs_scan">The sensor does not answer this phone any more, another app may have taken it. Scan the sensor again.</string>
     <string name="native_cgm_ended">The sensor has reached the end of its time. Put on a new one.</string>
     <string name="native_cgm_failed">The sensor has stopped itself. Put on a new one.</string>
@@ -124,10 +124,10 @@
     <string name="native_cgm_err_link_lost">Connection lost</string>
     <string name="native_cgm_err_link_lost_text">AAPS connects again by itself. Often one is no problem; many a day mean a weak signal.</string>
     <string name="native_cgm_err_silent">Sensor sent nothing</string>
-    <string name="native_cgm_err_silent_text">It was connected, but no message came for 2.5 minutes. AAPS connected anew.</string>
+    <string name="native_cgm_err_silent_text">It was connected, but no message came. AAPS connects again by itself.</string>
     <string name="native_cgm_err_login_refused">Sensor refused the phone</string>
-    <string name="native_cgm_err_login_refused_text">Once can be chance. After 3 in a row AAPS asks for a scan.</string>
-    <string name="native_cgm_err_needs_scan">A new scan was needed</string>
+    <string name="native_cgm_err_login_refused_text">Once can be chance. After 3 in a row AAPS asks you to connect the sensor again.</string>
+    <string name="native_cgm_err_needs_scan">The sensor must be connected again</string>
     <string name="native_cgm_err_damaged">Damaged message</string>
     <string name="native_cgm_err_damaged_text">It was not used. The next good message fills the gap.</string>
     <string name="native_cgm_err_phone_clock">The time on the phone is wrong</string>
@@ -140,4 +140,37 @@
     <string name="native_cgm_err_not_stored_text">AAPS could not write it to its database. It tries again with the next message.</string>
     <string name="native_cgm_err_ended">The sensor has ended</string>
     <string name="native_cgm_err_failed">The sensor has failed</string>
+    <string name="native_cgm_g7">Dexcom G7 / ONE+</string>
+    <string name="native_cgm_needs_code">The sensor refuses this phone. Open Direct sensor and connect it again with its code.</string>
+    <string name="native_cgm_connect_again">Connect again</string>
+    <string name="native_cgm_refused">The sensor refuses this phone</string>
+    <string name="native_cgm_refused_text">The code may be wrong, or another app uses the sensor. AAPS has stopped, so that the sensor does not lock itself.</string>
+    <string name="native_cgm_put_on_new_code">Put on a new one and connect it</string>
+    <string name="native_cgm_disconnect_text_code">AAPS stops reading it, and the loop gets no values. The sensor itself goes on: it can be connected again with its code, here or in another app.</string>
+    <string name="native_cgm_certificate">Certificate, only once</string>
+    <string name="native_cgm_certificate_text">A new Dexcom asks the app for a certificate, and AAPS does not have one. Scan a QR code with it: it stays on this phone and also counts for the next sensors.</string>
+    <string name="native_cgm_certificate_where">Where to get the code</string>
+    <string name="native_cgm_certificate_where_text">The xDrip+ guide for the Dexcom G7 has such a code. The code on the applicator does not work here.</string>
+    <string name="native_cgm_certificate_scan">Scan the certificate</string>
+    <string name="native_cgm_certificate_camera">Hold the QR code with the certificate in the frame</string>
+    <string name="native_cgm_certificate_no">There is no certificate in this code</string>
+    <string name="native_cgm_certificate_no_text">Scan the QR code from the guide, not the one on the sensor.</string>
+    <string name="native_cgm_code_title">The code of the sensor</string>
+    <string name="native_cgm_code_text">It is on the applicator: a square code and 4 digits under it. With the square code AAPS finds the sensor by itself.</string>
+    <string name="native_cgm_code_label">4 digits</string>
+    <string name="native_cgm_code_scan">Scan the code</string>
+    <string name="native_cgm_code_camera">Hold the square code on the applicator in the frame</string>
+    <string name="native_cgm_next">Next</string>
+    <string name="native_cgm_g7_one_app">The sensor talks to one app</string>
+    <string name="native_cgm_g7_one_app_text">Before you connect it, turn it off in the Dexcom app, xDrip+ or Juggluco on this phone. Otherwise the sensor may refuse AAPS.</string>
+    <string name="native_cgm_find">Looking for the sensor</string>
+    <string name="native_cgm_find_scanned">AAPS connects it as soon as it hears it. This can take up to 5 minutes.</string>
+    <string name="native_cgm_find_pick">Tap the sensor you have put on. It can take up to 5 minutes until it is here.</string>
+    <string name="native_cgm_find_busy">another phone uses it</string>
+    <string name="native_cgm_find_signal" comment="%1$d=signal strength in dBm, always negative. Example: Signal −67 dBm">Signal %1$d dBm</string>
+    <string name="native_cgm_camera_refused">AAPS may not use the camera</string>
+    <string name="native_cgm_camera_refused_text">Allow it to scan the code. The 4 digits of a sensor can also be typed.</string>
+    <string name="native_cgm_camera_ask">Ask again</string>
+    <string name="native_cgm_torch_on">Turn the light on</string>
+    <string name="native_cgm_torch_off">Turn the light off</string>
 </resources>

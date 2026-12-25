@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="native_cgm">Датчик напряму</string>
-    <string name="description_source_native_cgm">AAPS сам читає датчик по Bluetooth, без іншої програми. Зараз: Libre 2 та Libre 2 Plus. Експериментально.</string>
+    <string name="description_source_native_cgm">AAPS сам читає датчик по Bluetooth, без іншої програми. Зараз: Libre 2, Libre 2 Plus, Dexcom G7 та ONE+. Експериментально.</string>
     <string name="native_cgm_needs_scan">Датчик більше не відповідає цьому телефону, можливо, його забрала інша програма. Відскануйте датчик ще раз.</string>
     <string name="native_cgm_ended">Термін роботи датчика завершився. Поставте новий.</string>
     <string name="native_cgm_failed">Датчик вимкнувся сам. Поставте новий.</string>
@@ -123,10 +123,10 @@
     <string name="native_cgm_err_link_lost">Зв\'язок обірвався</string>
     <string name="native_cgm_err_link_lost_text">AAPS під\'єднується знову сам. Поодинокі обриви не страшні, а багато на день означають слабкий сигнал.</string>
     <string name="native_cgm_err_silent">Датчик мовчав</string>
-    <string name="native_cgm_err_silent_text">Зв\'язок був, але 2,5 хвилини не було повідомлень. AAPS під\'єднався заново.</string>
+    <string name="native_cgm_err_silent_text">Зв\'язок був, а повідомлень не було. AAPS під\'єднується знову сам.</string>
     <string name="native_cgm_err_login_refused">Датчик відмовив телефону</string>
-    <string name="native_cgm_err_login_refused_text">Один раз може бути випадково. Після 3 поспіль AAPS попросить відсканувати датчик.</string>
-    <string name="native_cgm_err_needs_scan">Потрібне повторне сканування</string>
+    <string name="native_cgm_err_login_refused_text">Один раз може бути випадково. Після 3 поспіль AAPS попросить підключити датчик знову.</string>
+    <string name="native_cgm_err_needs_scan">Датчик треба підключити знову</string>
     <string name="native_cgm_err_damaged">Пошкоджене повідомлення</string>
     <string name="native_cgm_err_damaged_text">Його не використано. Пропуск заповнить наступне справне повідомлення.</string>
     <string name="native_cgm_err_phone_clock">Час на телефоні не збігається</string>
@@ -139,4 +139,37 @@
     <string name="native_cgm_err_not_stored_text">AAPS не зміг записати його в базу. Спробує ще раз із наступним повідомленням.</string>
     <string name="native_cgm_err_ended">Термін датчика завершився</string>
     <string name="native_cgm_err_failed">Датчик вийшов із ладу</string>
+    <string name="native_cgm_g7">Dexcom G7 / ONE+</string>
+    <string name="native_cgm_needs_code">Датчик відмовляє цьому телефону. Відкрийте «Датчик напряму» і підключіть його знову з кодом.</string>
+    <string name="native_cgm_connect_again">Підключити ще раз</string>
+    <string name="native_cgm_refused">Датчик відмовляє телефону</string>
+    <string name="native_cgm_refused_text">Можливо, код неправильний або датчиком користується інша програма. AAPS зупинив спроби, щоб датчик не заблокувався.</string>
+    <string name="native_cgm_put_on_new_code">Поставте новий і підключіть його</string>
+    <string name="native_cgm_disconnect_text_code">AAPS перестане його читати, і петля не отримуватиме значень. Сам датчик працюватиме далі: його можна підключити знову з кодом, тут або в іншій програмі.</string>
+    <string name="native_cgm_certificate">Сертифікат, лише один раз</string>
+    <string name="native_cgm_certificate_text">Новий Dexcom просить у програми сертифікат, а в AAPS його немає. Відскануйте QR-код із ним: він залишиться на цьому телефоні й підійде для наступних датчиків.</string>
+    <string name="native_cgm_certificate_where">Де взяти код</string>
+    <string name="native_cgm_certificate_where_text">Такий код є в інструкції xDrip+ для Dexcom G7. Код з аплікатора тут не підходить.</string>
+    <string name="native_cgm_certificate_scan">Сканувати сертифікат</string>
+    <string name="native_cgm_certificate_camera">Наведіть рамку на QR-код із сертифікатом</string>
+    <string name="native_cgm_certificate_no">У цьому коді немає сертифіката</string>
+    <string name="native_cgm_certificate_no_text">Відскануйте QR-код з інструкції, а не з датчика.</string>
+    <string name="native_cgm_code_title">Код датчика</string>
+    <string name="native_cgm_code_text">Він на аплікаторі: квадратний код і 4 цифри під ним. За квадратним кодом AAPS сам знайде датчик.</string>
+    <string name="native_cgm_code_label">4 цифри</string>
+    <string name="native_cgm_code_scan">Сканувати код</string>
+    <string name="native_cgm_code_camera">Наведіть рамку на квадратний код на аплікаторі</string>
+    <string name="native_cgm_next">Далі</string>
+    <string name="native_cgm_g7_one_app">Датчик говорить з однією програмою</string>
+    <string name="native_cgm_g7_one_app_text">Спершу вимкніть його в програмі Dexcom, xDrip+ або Juggluco на цьому телефоні. Інакше датчик може відмовити AAPS.</string>
+    <string name="native_cgm_find">Шукаю датчик</string>
+    <string name="native_cgm_find_scanned">AAPS підключить його, щойно почує. Це може тривати до 5 хвилин.</string>
+    <string name="native_cgm_find_pick">Торкніться датчика, який ви поставили. Він може з\'явитися тут за 5 хвилин.</string>
+    <string name="native_cgm_find_busy">ним користується інший телефон</string>
+    <string name="native_cgm_find_signal">Сигнал %1$d dBm</string>
+    <string name="native_cgm_camera_refused">AAPS не має доступу до камери</string>
+    <string name="native_cgm_camera_refused_text">Дозвольте його, щоб сканувати код. 4 цифри датчика можна ввести вручну.</string>
+    <string name="native_cgm_camera_ask">Запитати ще раз</string>
+    <string name="native_cgm_torch_on">Увімкнути світло</string>
+    <string name="native_cgm_torch_off">Вимкнути світло</string>
 </resources>

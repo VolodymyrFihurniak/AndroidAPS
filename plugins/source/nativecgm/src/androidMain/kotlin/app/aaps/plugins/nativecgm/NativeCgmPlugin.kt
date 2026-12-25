@@ -2,6 +2,7 @@ package app.aaps.plugins.nativecgm
 
 import android.Manifest
 import android.content.Context
+import android.os.SystemClock
 import app.aaps.core.data.model.GV
 import app.aaps.core.data.model.SourceSensor
 import app.aaps.core.data.model.TE
@@ -10,6 +11,8 @@ import app.aaps.core.data.plugin.PluginType
 import app.aaps.core.data.time.T
 import app.aaps.core.data.ue.Sources
 import app.aaps.core.interfaces.InterfacesStrings
+import app.aaps.core.interfaces.configuration.Config
+import app.aaps.core.interfaces.configuration.ExternalOptions
 import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.interfaces.logging.AAPSLogger
 import app.aaps.core.interfaces.logging.LTag
@@ -34,13 +37,21 @@ import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.compose.icons.IcGenericCgm
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
+import app.aaps.plugins.dexcomg7.driver.G7AndroidPlatform
+import app.aaps.plugins.dexcomg7.driver.identity.G7SensorIdentity
+import app.aaps.plugins.dexcomg7.driver.scan.G7ScanResult
+import app.aaps.plugins.dexcomg7.emulator.EmulatedG7Platform
+import app.aaps.plugins.dexcomg7.emulator.G7EmulatorClock
 import app.aaps.plugins.nativecgm.compose.NativeCgmComposeContent
+import app.aaps.plugins.nativecgm.driver.SensorDriver
 import app.aaps.plugins.nativecgm.driver.SensorErrorKind
 import app.aaps.plugins.nativecgm.driver.SensorErrors
+import app.aaps.plugins.nativecgm.driver.SensorFamily
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
+import app.aaps.plugins.nativecgm.driver.dexcomg7.DexcomG7Driver
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2Driver
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2Scan
 import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
@@ -57,13 +68,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import java.security.SecureRandom
 import kotlin.math.abs
 
-/** autoISF build: the BG source for sensors AAPS talks to by itself. Now Libre 2; each new driver is added here. */
+/** autoISF build: the BG source for sensors AAPS talks to by itself, one sensor at a time. Each new driver is added here. */
 @ContributesIntoMap(AppScope::class, binding = binding<PluginBase>())
 @IntKey(405)
 @SingleIn(AppScope::class)
@@ -74,6 +87,7 @@ class NativeCgmPlugin(
     aapsLogger: AAPSLogger,
     preferences: Preferences,
     notificationManager: NotificationManager,
+    private val config: Config,
     private val central: BleCentral,
     private val persistenceLayer: PersistenceLayer,
     private val dateUtil: DateUtil,
@@ -112,6 +126,34 @@ class NativeCgmPlugin(
         )
     }
 
+    /** Made up sensors, for a phone without one, or null. */
+    private val emulatedG7: EmulatedG7Platform? by lazy {
+        if (config.isEnabled(ExternalOptions.EMULATE_DEXCOM_G7)) EmulatedG7Platform(G7AndroidPlatform(context), G7EmulatorClock(elapsedMs = SystemClock::elapsedRealtime)) else null
+    }
+
+    /** The codes of the made up sensors, to scan one without a camera. */
+    val emulatedCodes: List<String> get() = emulatedG7?.sensors?.all?.filter { !it.paired }?.map { it.applicatorCode }.orEmpty()
+
+    val dexcomG7: DexcomG7Driver by lazy {
+        DexcomG7Driver(
+            platform = emulatedG7 ?: G7AndroidPlatform(context),
+            clock = dateUtil::now,
+            adapter = if (emulatedG7 == null) central.adapterState else null,
+            onReadings = { store(SourceSensor.DEXCOM_G7, it) },
+            onStarted = ::recordSensorChange,
+            errors = errors,
+            log = ::log
+        )
+    }
+
+    private val drivers: List<SensorDriver> by lazy { listOf(libre2, dexcomG7) }
+
+    /** The sensor in use, or null. Only one: to connect a sensor of another kind forgets the one before. */
+    val sensor: Flow<SensorSnapshot?> by lazy { combine(drivers.map { it.snapshot }) { all -> all.firstOrNull { it != null } } }
+
+    /** [sensor] at this moment. */
+    val sensorNow: SensorSnapshot? get() = drivers.firstNotNullOfOrNull { it.snapshot.value }
+
     private var scope: CoroutineScope? = null
 
     private val _attention = MutableStateFlow<CgmAttention?>(null)
@@ -121,14 +163,14 @@ class NativeCgmPlugin(
     override val sensorTile: StateFlow<SensorTileState> = _sensorTile
 
     /** Whether the phone's Bluetooth is on, for the screens. */
-    val bluetooth: StateFlow<AdapterState> get() = central.adapterState
+    val bluetooth: StateFlow<AdapterState> get() = if (emulatedG7 == null) central.adapterState else MutableStateFlow(AdapterState.ON)
 
     override val sourceGroup: BgSourceGroup get() = BgSourceGroup.DIRECT
 
     override val sensorLifetimeHours: Int
-        get() = libre2.snapshot.value?.let { T.msecs(it.endsAtMs - it.startedAtMs).hours().toInt() } ?: 0
+        get() = sensorNow?.let { T.msecs(it.endsAtMs - it.startedAtMs).hours().toInt() } ?: 0
 
-    override fun hasSensorError(): Boolean = libre2.snapshot.value?.phase in OVER
+    override fun hasSensorError(): Boolean = sensorNow?.phase in OVER
 
     override fun requiredPermissions(): List<PermissionGroup> = listOf(
         PermissionGroup(
@@ -142,9 +184,9 @@ class NativeCgmPlugin(
         super.onStart()
         val running = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         scope = running
-        running.launch { libre2.run() }
+        drivers.forEach { running.launch { it.run() } }
         running.launch {
-            libre2.snapshot.collect {
+            sensor.collect {
                 _attention.value = if (it == null) CgmAttention.NOT_PAIRED else null
                 _sensorTile.value = tileOf(it)
                 keepLink(it != null && it.phase !in OVER)
@@ -177,6 +219,7 @@ class NativeCgmPlugin(
         val result = scan.scan(tag, uid, libre2.paired, startSerial)
         when (result) {
             is Libre2ScanResult.Paired       -> {
+                forgetOthers(libre2)
                 libre2.paired(result)
                 recordSensorChange(result.sensor.startedAtMs)
             }
@@ -209,8 +252,16 @@ class NativeCgmPlugin(
         else                             -> emptyList()
     }.filter { it.isNotEmpty() }.joinToString(", ")
 
-    /** The user gives up the sensor on this phone. It goes on running, and can be scanned again. */
-    suspend fun disconnect() = libre2.forget()
+    /** The user has picked a Dexcom G7 or ONE+ to use from now on. */
+    suspend fun picked(target: G7ScanResult, identity: G7SensorIdentity) {
+        forgetOthers(dexcomG7)
+        dexcomG7.pair(target, identity)
+    }
+
+    private suspend fun forgetOthers(used: SensorDriver) = drivers.filter { it !== used }.forEach { it.forget() }
+
+    /** The user gives up the sensor on this phone. It goes on running, and can be connected again. */
+    suspend fun disconnect() = drivers.forEach { it.forget() }
 
     /** The settings of the source, with the calibration of the Libre values that also counts here. */
     override fun getPreferenceScreenContent() = PreferenceSubScreenDef(
@@ -230,15 +281,20 @@ class NativeCgmPlugin(
 
     internal suspend fun store(sensor: SourceSensor, readings: List<SensorReading>) {
         val now = dateUtil.now()
-        val history = readings.filter { it.fromHistory }
+        val dexcom = sensor == SourceSensor.DEXCOM_G7
+        // A Dexcom sends the same reading again, with a time that is some seconds off.
+        val close = if (dexcom) SAME_READING_MS else HISTORY_CLOSE_MS
+        val mayBeKnown = readings.filter { dexcom || it.fromHistory }
         // A gap may have been filled by another source meanwhile, or the time before the pairing by the app used then.
         val known =
-            if (history.isEmpty()) emptyList()
-            else persistenceLayer.getBgReadingsDataFromTimeToTime(history.minOf { it.timeMs } - HISTORY_CLOSE_MS, history.maxOf { it.timeMs } + HISTORY_CLOSE_MS, true).map { it.timestamp }
+            if (mayBeKnown.isEmpty()) emptyList()
+            else persistenceLayer.getBgReadingsDataFromTimeToTime(mayBeKnown.minOf { it.timeMs } - close, mayBeKnown.maxOf { it.timeMs } + close, true).map { it.timestamp }
         val values = readings
             .filter { it.timeMs <= now + LATEST_FUTURE_MS }
-            .filter { r -> !r.fromHistory || known.none { abs(it - r.timeMs) < HISTORY_CLOSE_MS } }
+            .filter { r -> r !in mayBeKnown || known.none { abs(it - r.timeMs) < close } }
             .map { r ->
+                // The sensor has calibrated and smoothed it already
+                if (dexcom) return@map GV(timestamp = r.timeMs, value = r.mgdl, raw = null, noise = null, trendArrow = arrow(r), sourceSensor = sensor)
                 val units = profileUtil.units
                 val calibrated: Double
                 val value: Double
@@ -252,11 +308,13 @@ class NativeCgmPlugin(
                 }
                 GV(
                     timestamp = r.timeMs, value = value, raw = calibrated, noise = r.mgdl,
-                    trendArrow = r.ratePerMinute?.let { TrendArrow.fromSlope(it) } ?: TrendArrow.NONE, sourceSensor = sensor
+                    trendArrow = arrow(r), sourceSensor = sensor
                 )
             }
         if (values.isNotEmpty()) persistenceLayer.insertCgmSourceData(Sources.BG, values, emptyList(), null)
     }
+
+    private fun arrow(reading: SensorReading): TrendArrow = reading.ratePerMinute?.let { TrendArrow.fromSlope(it) } ?: TrendArrow.NONE
 
     /** What AAPS uses for [reading], in mg/dL: with the calibration and smoothing of the user, or null when it is not stored. */
     suspend fun usedValue(reading: SensorReading): Double? =
@@ -280,7 +338,7 @@ class NativeCgmPlugin(
     private fun alert(snapshot: SensorSnapshot?) {
         val minutes = snapshot?.problemSinceMs?.let { T.msecs(dateUtil.now() - it).mins().toInt() } ?: 0
         val text = when (snapshot?.phase) {
-            SensorPhase.NEEDS_SCAN -> R.string.native_cgm_needs_scan
+            SensorPhase.NEEDS_SCAN -> if (snapshot.family == SensorFamily.LIBRE_2) R.string.native_cgm_needs_scan else R.string.native_cgm_needs_code
             SensorPhase.ENDED      -> R.string.native_cgm_ended
             SensorPhase.FAILED     -> R.string.native_cgm_failed
             SensorPhase.NO_VALUE   ->
@@ -328,8 +386,10 @@ class NativeCgmPlugin(
     private companion object {
 
         val OVER = setOf(SensorPhase.ENDED, SensorPhase.FAILED)
-        val OWN_SENSORS = setOf(SourceSensor.LIBRE_2)
+        val OWN_SENSORS = setOf(SourceSensor.LIBRE_2, SourceSensor.DEXCOM_G7)
         val HISTORY_CLOSE_MS = T.mins(7).msecs()
+        /** As in the Dexcom driver of AAPS 4.1: a sensor gives a reading every 5 minutes. */
+        val SAME_READING_MS = T.mins(4).msecs()
         val LATEST_FUTURE_MS = T.mins(2).msecs()
 
         /** The start of a running sensor is worked out from its counter, and a change recorded by hand is not exact either. */

@@ -3,7 +3,7 @@ package app.aaps.plugins.nativecgm.driver
 import kotlinx.coroutines.flow.StateFlow
 
 /** The sensors this module talks to by itself. One entry is added with each driver. */
-enum class SensorFamily { LIBRE_2 }
+enum class SensorFamily { LIBRE_2, DEXCOM_G7 }
 
 /** One glucose value of a sensor. */
 data class SensorReading(

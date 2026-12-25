@@ -48,7 +48,7 @@ import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
 internal enum class SensorChoice(val title: String, val how: Int, val family: SensorFamily? = null) {
 
     LIBRE_2("Libre 2 / Libre 2 Plus", R.string.native_cgm_how_nfc, SensorFamily.LIBRE_2),
-    DEXCOM_G7("Dexcom G7 / ONE+", R.string.native_cgm_how_code_certificate),
+    DEXCOM_G7("Dexcom G7 / ONE+", R.string.native_cgm_how_code_certificate, SensorFamily.DEXCOM_G7),
     MEDTRUM_NANO("Medtrum Nano", R.string.native_cgm_how_bluetooth),
     CARESENS_AIR("CareSens Air", R.string.native_cgm_how_qr_pin),
     ACCU_CHEK("Accu-Chek SmartGuide", R.string.native_cgm_how_code),
@@ -134,7 +134,7 @@ internal fun SensorScanScreen(nfc: SensorNfc.State, bluetoothOn: Boolean, progre
 }
 
 @Composable
-private fun Ready(ok: Boolean, yes: String, no: String) {
+internal fun Ready(ok: Boolean, yes: String, no: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
         Icon(if (ok) Icons.Default.Check else Icons.Default.Close, contentDescription = null, tint = if (ok) AapsTheme.generalColors.bgInRange else MaterialTheme.colorScheme.error)
         Text(text = if (ok) yes else no, style = MaterialTheme.typography.bodyMedium)

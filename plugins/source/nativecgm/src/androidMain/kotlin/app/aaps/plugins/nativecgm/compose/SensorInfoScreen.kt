@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.BluetoothDisabled
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
@@ -38,6 +39,7 @@ import app.aaps.core.ui.extensions.directionToDescription
 import app.aaps.core.ui.extensions.directionToIcon
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.driver.SensorError
+import app.aaps.plugins.nativecgm.driver.SensorFamily
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
@@ -58,22 +60,23 @@ internal class SensorInfoState(
 
 /** autoISF build: the sensor in use. The card on top says how it is doing and what to do, the data under it are always the same. */
 @Composable
-internal fun SensorInfoScreen(state: SensorInfoState, onScan: () -> Unit, onNewSensor: () -> Unit, onDisconnect: () -> Unit, onErrors: () -> Unit, onCalibration: () -> Unit) {
+internal fun SensorInfoScreen(state: SensorInfoState, onAgain: () -> Unit, onNewSensor: () -> Unit, onDisconnect: () -> Unit, onErrors: () -> Unit, onCalibration: () -> Unit) {
     val sensor = state.sensor
-    val over = sensor.phase == SensorPhase.ENDED || sensor.phase == SensorPhase.FAILED
+    val over = !sensor.isInUse()
+    val again = stringResource(if (sensor.family == SensorFamily.LIBRE_2) R.string.native_cgm_scan_again else R.string.native_cgm_connect_again)
     SensorPage(
         buttons = {
             when (sensor.phase) {
                 SensorPhase.ENDED,
                 SensorPhase.FAILED      -> MainButton(stringResource(R.string.native_cgm_connect_new), onNewSensor)
 
-                SensorPhase.NEEDS_SCAN  -> MainButton(stringResource(R.string.native_cgm_scan), onScan)
+                SensorPhase.NEEDS_SCAN  -> MainButton(if (sensor.family == SensorFamily.LIBRE_2) stringResource(R.string.native_cgm_scan) else again, onAgain)
                 // Without Bluetooth a scan does not help
                 SensorPhase.SIGNAL_LOST ->
-                    if (state.bluetoothOn) MainButton(stringResource(R.string.native_cgm_scan_again), onScan)
-                    else OtherButton(stringResource(R.string.native_cgm_scan_again), onScan)
+                    if (state.bluetoothOn) MainButton(again, onAgain) else OtherButton(again, onAgain)
 
-                SensorPhase.WORKING     -> OtherButton(stringResource(R.string.native_cgm_scan_again), onScan)
+                // A scan also fills a gap in the values. A Dexcom does that by itself.
+                SensorPhase.WORKING     -> if (sensor.family == SensorFamily.LIBRE_2) OtherButton(again, onAgain)
                 else                    -> Unit
             }
             if (!over) OtherButton(stringResource(R.string.native_cgm_disconnect), onDisconnect)
@@ -93,14 +96,18 @@ internal fun SensorInfoScreen(state: SensorInfoState, onScan: () -> Unit, onNewS
     }
 }
 
+/** Its time is not over, and it has not failed. */
+internal fun SensorSnapshot.isInUse(): Boolean = phase != SensorPhase.ENDED && phase != SensorPhase.FAILED
+
 @Composable
 private fun StateOf(state: SensorInfoState) {
     val sensor = state.sensor
     val dateUtil = LocalDateUtil.current
-    if (!state.bluetoothOn && sensor.phase !in setOf(SensorPhase.ENDED, SensorPhase.FAILED)) {
+    if (!state.bluetoothOn && sensor.isInUse()) {
         StateCard(Tone.WARNING, Icons.Default.BluetoothDisabled, stringResource(R.string.native_cgm_bluetooth_off), stringResource(R.string.native_cgm_bluetooth_off_text))
         return
     }
+    val putOnNew = if (sensor.family == SensorFamily.LIBRE_2) R.string.native_cgm_put_on_new else R.string.native_cgm_put_on_new_code
     when (sensor.phase) {
         SensorPhase.CONNECTING  -> StateCard(Tone.INFO, Icons.Default.Bluetooth, stringResource(R.string.native_cgm_connecting), stringResource(R.string.native_cgm_connecting_text))
 
@@ -134,14 +141,16 @@ private fun StateOf(state: SensorInfoState) {
             )
         )
 
-        SensorPhase.NEEDS_SCAN  -> StateCard(Tone.WARNING, Icons.Default.Nfc, stringResource(R.string.native_cgm_scan_once_more), stringResource(R.string.native_cgm_taken_text))
+        SensorPhase.NEEDS_SCAN  ->
+            if (sensor.family == SensorFamily.LIBRE_2) StateCard(Tone.WARNING, Icons.Default.Nfc, stringResource(R.string.native_cgm_scan_once_more), stringResource(R.string.native_cgm_taken_text))
+            else StateCard(Tone.WARNING, Icons.Default.Key, stringResource(R.string.native_cgm_refused), stringResource(R.string.native_cgm_refused_text))
 
         SensorPhase.ENDED       -> StateCard(
             Tone.BAD, Icons.Default.CheckCircle,
-            stringResource(R.string.native_cgm_worked_days, T.msecs(sensor.endsAtMs - sensor.startedAtMs).days().toInt()), stringResource(R.string.native_cgm_put_on_new)
+            stringResource(R.string.native_cgm_worked_days, T.msecs(sensor.endsAtMs - sensor.startedAtMs).days().toInt()), stringResource(putOnNew)
         )
 
-        SensorPhase.FAILED      -> StateCard(Tone.BAD, Icons.Default.Warning, stringResource(R.string.native_cgm_stopped_itself), stringResource(R.string.native_cgm_put_on_new))
+        SensorPhase.FAILED      -> StateCard(Tone.BAD, Icons.Default.Warning, stringResource(R.string.native_cgm_stopped_itself), stringResource(putOnNew))
     }
 }
 
