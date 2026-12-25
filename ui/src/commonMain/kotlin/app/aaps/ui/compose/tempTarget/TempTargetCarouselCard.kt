@@ -3,6 +3,7 @@ package app.aaps.ui.compose.tempTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,8 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.TT
@@ -45,6 +44,7 @@ import app.aaps.core.ui.compose.icons.IcTtEatingSoon
 import app.aaps.core.ui.compose.icons.IcTtHypo
 import app.aaps.core.ui.compose.icons.IcTtManual
 import app.aaps.core.ui.compose.stringResource
+import app.aaps.ui.compose.overview.FitText
 import kotlinx.coroutines.delay
 
 /**
@@ -122,17 +122,6 @@ fun TempTargetCarouselCard(
         elevation = CardDefaults.cardElevation(defaultElevation = if (isActiveCard) 8.dp else 2.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // TT icon in top left corner (matches original dialog icons)
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(8.dp)
-                    .size(32.dp),
-                tint = badgeColor
-            )
-
             // Padding and spacing are deliberately tighter than the 16/8 defaults: name + target +
             // duration + badge needs a few dp more than a 200dp card leaves, and a Column measures
             // its children in order, so the shortfall lands entirely on the last one — the badge was
@@ -150,15 +139,17 @@ fun TempTargetCarouselCard(
                     isActiveCard   -> stringResource(getTTReasonStringRes(reason))
                     else           -> ""
                 }
-                Text(
-                    text = nameText,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = contentColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center
-                )
+                // autoISF build: the icon stands before the name. In the corner of the card it lay under a long name.
+                // The name gets smaller before it is cut.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(28.dp), tint = badgeColor)
+                    FitText(
+                        text = nameText,
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+                        color = contentColor,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(6.dp))
 
