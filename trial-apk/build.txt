@@ -1,0 +1,36 @@
+BUILD SUCCESSFUL in 15m 28s
+1425 actionable tasks: 1299 executed, 126 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+> Task :wear:compressAapsclientReleaseAssets
+> Task :wear:extractAapsclientReleaseVersionControlInfo
+> Task :wear:compressAapsclientReleaseJavaRes FROM-CACHE
+> Task :wear:mergeAapsclientReleaseJavaResource
+> Task :wear:optimizeAapsclientReleaseResources
+> Task :wear:collectAapsclientReleaseDependencies
+> Task :wear:sdkAapsclientReleaseDependencyData
+> Task :wear:validateSigningAapsclientRelease
+> Task :wear:writeAapsclientReleaseAppMetadata
+> Task :wear:writeAapsclientReleaseSigningConfigVersions
+> Task :wear:mergeDexFullRelease
+> Task :wear:mergeDexAapsclientRelease
+> Task :wear:compileFullReleaseArtProfile
+> Task :wear:packageFullRelease
+> Task :wear:createFullReleaseApkListingFileRedirect
+> Task :wear:assembleFullRelease
+> Task :app:compileAapsclientReleaseArtProfile
+> Task :app:packageAapsclientRelease
+> Task :app:createAapsclientReleaseApkListingFileRedirect
+> Task :app:assembleAapsclientRelease
+> Task :wear:compileAapsclientReleaseArtProfile
+> Task :wear:packageAapsclientRelease
+> Task :wear:createAapsclientReleaseApkListingFileRedirect
+> Task :wear:assembleAapsclientRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 15m 28s
+1425 actionable tasks: 1299 executed, 126 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+BUILD SUCCESSFUL in 5m 25s
+337 actionable tasks: 300 executed, 29 from cache, 8 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

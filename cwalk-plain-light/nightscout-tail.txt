@@ -1,0 +1,40 @@
+ensuring index for: entries.srvModified
+ensuring index for: entries.isValid
+ensuring index for: food.identifier
+ensuring index for: food.srvModified
+ensuring index for: food.isValid
+ensuring index for: profile.identifier
+ensuring index for: profile.srvModified
+ensuring index for: profile.isValid
+ensuring index for: settings.identifier
+ensuring index for: settings.srvModified
+ensuring index for: settings.isValid
+ensuring index for: treatments.identifier
+ensuring index for: treatments.srvModified
+ensuring index for: treatments.isValid
+Production environment detected, enabling Minify
+Listening on port 1337 0.0.0.0
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+ Prefs: { warn: 30, urgent: 60, enableAlerts: undefined }
+For the Basal plugin to function you need a treatment profile
+Reloading auth data
+Roles listed
+[32mALARM SOCKET: [0memitted clear_alarm to subscribed clients
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile
+For the COB plugin to derive COB from treatments you need a treatment profile with both sens and carbratio fields
+For the Basal plugin to function you need a treatment profile

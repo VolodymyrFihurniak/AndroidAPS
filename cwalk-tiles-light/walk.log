@@ -1,0 +1,96 @@
+[    0s] glucose sent: (200, 289)
+[   18s] info.nightscout.androidaps.test Performing Streamed Install
+Success
+[   22s] reverse: 1337
+[   22s] total 8
+-rw-rw---- 1 u0_a209 u0_a209 u:object_r:app_data_file:s0  286 2026-12-25 18:23 info.nightscout.androidaps.test_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[   29s] Performing Streamed Install
+Success
+[   49s] shot 001_wizard-welcome
+[   68s] shot 002_wizard-permissions
+[  153s] shot 003_wizard-test-sensor-picked
+[  250s] shot 004_wizard-profile
+[  282s] confirm: Confirm
+[  299s] shot 005_wizard-test-pump-picked
+[  326s] setup finished, main screen: True
+[  328s] info.nightscout.aapsclient Performing Streamed Install
+Success
+[  331s] reverse: 
+[  331s] total 8
+-rw-rw---- 1 u0_a210 u0_a210 u:object_r:app_data_file:s0  286 2026-12-25 18:28 info.nightscout.aapsclient_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[  341s] shot 006_client-майстер-початок
+[  344s] shot 007_client-майстер-The-setup-has-a-few-stages-Every-answer-is-sa
+[  352s] shot 008_client-майстер-MUST-NOT-BE-USED-TO-MAKE-MEDICAL-DECISIONS-TH
+[  361s] shot 009_client-майстер-Stage-1-of-2-This-phone
+[  407s] shot 010_client-майстер-Stage-2-of-2-The-main-phone
+[  442s] client setup finished, main screen: True
+[  442s] shot 011_client-головний-екран-після-майстра
+[  442s] == pairing
+[  474s] shot 012_пара-авторизовані-клієнти
+[  496s] shot 013_пара-спосіб
+[  506s] the PIN is shown: True
+[  534s] shot 014_пара-client-введення-PIN
+[  553s] shot 015_пара-client-після-PIN
+[  565s] shot 016_пара-client-після-PIN
+[  577s] shot 017_пара-client-готово
+[  590s] shot 018_пара-повна-версія-готово
+[  590s] == closed loop
+[  623s] the pill of the loop: Disabled loop
+[  629s] shot 019_повна-вікно-петлі
+[  637s] shot 020_повна-петля-питання
+[  643s] confirm: Confirm
+[  654s] root: adbd is already running as root
+[  709s] language of the app: uk | phone: uk-UA uk-UA
+[  727s] reverse: 1337
+[  769s] client main screen: ['Закрита петля, 0 хв тому', 'Простий режим', 'Пошук', 'Сповіщення: 2', 'Глюкоза: 10,1, високий, стабільно, дельта -0,1, щойно', 'Діапазон 4,0–10,0', 'через 30 хв ≈ 6,2', 'Базал піднято до 1,25 Од/год, ще 30 хв', 'Перевірте джерело глюкози', 'NSClient ГК, Плоскі дані, ймовірно некоректні', 'Застосунку бракує дозволів', "Без них датчик чи помпа можуть втратити зв'язок", 'IOB', '0,11\xa0Од', 'болюс 0,10 Од', 'COB', '0\xa0г', 'активні', 'Базал', '1,25\xa0Од/год', 'ще 30 хв', 'Болюс', '≈0,15\xa0Од', 'петля дасть сама (SMB)', 'Ціль', '5,5 - 6,0', 'із профілю', 'Профіль', 'LocalProfile1', '100 %', '59 Од', 'помпа, мало', '—', 'датчик', '—', 'канюля', 'Помпа: 80% 0 хв тому', 'OAPS: 0 хв тому', 'ALG: SMB', 'UPLD: ⚡ 100%', 'Розгорнути', '3 год', '6 год', '12 год', '24 год', 'Шари', 'Графік глюкози. Останні значення 10,1, 10,2, 10,2, 10,2, 10,2. IOB: 0,11 Од. COB: 0 г', 'Головна', 'Журнал', 'Додати', 'Статистика', 'Керувати']
+[  769s] == all options, light theme
+[  806s] shot 021_простий-режим-вимкнено
+[  904s] shot 022_світла-тема
+[  904s] == explore client плитка
+[  916s] shot 023_client-плитка
+[  935s] shot 024_client-плитка-Закрита-петля-3-хв-тому
+[  954s] skip Пошук
+[  971s] shot 025_client-плитка-Сповіщення-2
+[ 1001s] shot 026_client-плитка-Глюкоза-10-1-високий-стабільно-дельта-0-1-4-хв
+[ 1030s] shot 027_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[ 1041s] shot 028_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[ 1051s] shot 029_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[ 1061s] shot 030_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[ 1071s] shot 031_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[ 1099s] shot 032_client-плитка-Застосунку-бракує-дозволів-Без-них-датчик-чи-п
+[ 1129s] shot 033_client-плитка-IOB-0-14-Од-болюс-0-10-Од
+[ 1158s] shot 034_client-плитка-COB-0-г-активні
+[ 1188s] shot 035_client-плитка-Базал-0-95-Од-год-ще-28-хв
+[ 1218s] shot 036_client-плитка-Болюс-Не-потрібен-Прогноз-у-нормі
+[ 1247s] shot 037_client-плитка-Ціль-5-5-6-0-із-профілю
+[ 1277s] shot 038_client-плитка-Глюкоза-10-1-високий-стабільно-9-хв-тому-заста
+[ 1307s] shot 039_client-плитка-Болюс-Немає-даних-петлі
+[ 1337s] shot 040_client-плитка-Профіль-LocalProfile1-100
+[ 1366s] shot 041_client-плитка-Глюкоза-10-1-високий-стабільно-10-хв-тому-заст
+[ 1396s] shot 042_client-плитка-59-Од-помпа-мало
+[ 1426s] shot 043_client-плитка-датчик
+[ 1455s] shot 044_client-плитка-канюля
+[ 1485s] shot 045_client-плитка-Помпа-79-6-хв-тому-OAPS-1-хв-тому-ALG-SMB-UPLD
+[ 1495s] shot 046_client-плитка-Помпа-79-6-хв-тому-OAPS-1-хв-тому-ALG-SMB-UPLD
+[ 1505s] shot 047_client-плитка-Помпа-79-6-хв-тому-OAPS-1-хв-тому-ALG-SMB-UPLD
+[ 1532s] shot 048_client-плитка-Згорнути
+[ 1542s] shot 049_client-плитка-Згорнути-p2
+[ 1552s] shot 050_client-плитка-Згорнути-p3
+[ 1562s] shot 051_client-плитка-Згорнути-p4
+[ 1592s] shot 052_client-плитка-COB-н-д-активні
+[ 1621s] shot 053_client-плитка-Розгорнути
+[ 1632s] shot 054_client-плитка-Розгорнути-p2
+[ 1642s] shot 055_client-плитка-Розгорнути-p3
+[ 1669s] shot 056_client-плитка-Закрита-петля-без-даних-15-хв
+[ 1698s] shot 057_client-плитка-Немає-сигналу-15-хв-Останнє-10-1-о-18-35-Базал
+[ 1718s] crash buffer lines: 0 pictures: 57

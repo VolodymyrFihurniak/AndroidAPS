@@ -1,0 +1,88 @@
+[    0s] glucose sent: (200, 289)
+[   21s] info.nightscout.androidaps.test Performing Streamed Install
+Success
+[   26s] reverse: 1337
+[   26s] total 8
+-rw-rw---- 1 u0_a209 u0_a209 u:object_r:app_data_file:s0  286 2026-12-25 17:53 info.nightscout.androidaps.test_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[   39s] Performing Streamed Install
+Success
+[   60s] shot 001_wizard-welcome
+[   80s] shot 002_wizard-permissions
+[  166s] shot 003_wizard-test-sensor-picked
+[  263s] shot 004_wizard-profile
+[  296s] confirm: Confirm
+[  313s] shot 005_wizard-test-pump-picked
+[  339s] setup finished, main screen: True
+[  343s] info.nightscout.aapsclient Performing Streamed Install
+Success
+[  346s] reverse: 
+[  346s] total 8
+-rw-rw---- 1 u0_a210 u0_a210 u:object_r:app_data_file:s0  286 2026-12-25 17:59 info.nightscout.aapsclient_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[  356s] shot 006_client-майстер-початок
+[  359s] shot 007_client-майстер-The-setup-has-a-few-stages-Every-answer-is-sa
+[  367s] shot 008_client-майстер-MUST-NOT-BE-USED-TO-MAKE-MEDICAL-DECISIONS-TH
+[  376s] shot 009_client-майстер-Stage-1-of-2-This-phone
+[  423s] shot 010_client-майстер-Stage-2-of-2-The-main-phone
+[  458s] client setup finished, main screen: True
+[  458s] shot 011_client-головний-екран-після-майстра
+[  458s] == pairing
+[  490s] shot 012_пара-авторизовані-клієнти
+[  512s] shot 013_пара-спосіб
+[  522s] the PIN is shown: True
+[  550s] shot 014_пара-client-введення-PIN
+[  570s] shot 015_пара-client-після-PIN
+[  582s] shot 016_пара-client-після-PIN
+[  595s] shot 017_пара-client-готово
+[  607s] shot 018_пара-повна-версія-готово
+[  607s] == closed loop
+[  641s] the pill of the loop: Disabled loop
+[  647s] shot 019_повна-вікно-петлі
+[  654s] shot 020_повна-петля-питання
+[  661s] confirm: Confirm
+[  672s] root: adbd is already running as root
+[  738s] language of the app: uk | phone: uk-UA uk-UA
+[  760s] reverse: 1337
+[  804s] client main screen: ['Закрита петля, 0 хв тому', 'Простий режим', 'Пошук', 'Сповіщення: 2', 'Глюкоза: 10,2, високий, стабільно, дельта 0,0, 1 хв тому', 'Діапазон 4,0–10,0', 'через 30 хв ≈ 6,0', 'Базал піднято до 0,90 Од/год, ще 30 хв', 'Застосунку бракує дозволів', "Без них датчик чи помпа можуть втратити зв'язок", 'IOB', '0,00\xa0Од', 'болюс 0,00 Од', 'COB', '0\xa0г', 'активні', 'Базал', '0,90\xa0Од/год', 'ще 30 хв', 'Болюс', 'Не потрібен', 'Прогноз у нормі', 'Ціль', '5,5 - 6,0', 'із профілю', 'Профіль', 'LocalProfile1', '100 %', '60 Од', 'помпа, мало', '—', 'датчик', '—', 'канюля', 'Помпа: 80% 0 хв тому', 'OAPS: 0 хв тому', 'ALG: SMB', 'UPLD: ⚡ 100%', 'Розгорнути', '3 год', '6 год', '12 год', '24 год', 'Шари', 'Графік глюкози. Останні значення 10,2, 10,2, 10,2, 10,2, 10,1. IOB: 0,00 Од. COB: 0 г', 'Головна', 'Журнал', 'Додати', 'Статистика', 'Керувати']
+[  804s] == all options, light theme
+[  842s] shot 021_простий-режим-вимкнено
+[  940s] shot 022_світла-тема
+[  940s] == explore client лікування
+[  954s] shot 023_client-лікування
+[  987s] shot 024_client-лікування-Закрити-аркуш
+[  997s] shot 025_client-лікування-Закрити-аркуш-p2
+[ 1007s] shot 026_client-лікування-Закрити-аркуш-p3
+[ 1018s] shot 027_client-лікування-Закрити-аркуш-p4
+[ 1046s] shot 028_client-лікування-Маркер-переміщення
+[ 1056s] shot 029_client-лікування-Маркер-переміщення-p2
+[ 1083s] shot 030_client-лікування-Налаштування
+[ 1114s] shot 031_client-лікування-Змінити
+[ 1124s] shot 032_client-лікування-Змінити-p2
+[ 1134s] shot 033_client-лікування-Змінити-p3
+[ 1145s] shot 034_client-лікування-Змінити-p4
+[ 1155s] shot 035_client-лікування-Змінити-p5
+[ 1183s] shot 036_client-лікування-Болюс-ввести-дозу
+[ 1214s] shot 037_client-лікування-Вуглеводи-без-інсуліну
+[ 1248s] shot 038_client-лікування-Калькулятор-порахувати-дозу
+[ 1258s] shot 039_client-лікування-Калькулятор-порахувати-дозу-p2
+[ 1296s] shot 040_client-лікування-Тимч-ціль-їжа-спорт-гіпо
+[ 1328s] shot 041_client-лікування-Скасувати-0-90-Од-год
+[ 1359s] shot 042_client-лікування-Подовжений-болюс
+[ 1390s] shot 043_client-лікування-Встановлення-датчика
+[ 1420s] shot 044_client-лікування-Заповнити-канюлю
+[ 1451s] shot 045_client-лікування-Заміна-батареї-помпи
+[ 1481s] shot 046_client-лікування-Контроль-ГК
+[ 1512s] shot 047_client-лікування-Тренування
+[ 1543s] shot 048_client-лікування-Примітка
+[ 1573s] shot 049_client-лікування-Питання
+[ 1604s] shot 050_client-лікування-Оголошення
+[ 1644s] crash buffer lines: 0 pictures: 50

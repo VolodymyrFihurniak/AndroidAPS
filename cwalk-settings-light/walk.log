@@ -1,0 +1,79 @@
+[    0s] glucose sent: (200, 289)
+[   24s] info.nightscout.androidaps.test Performing Streamed Install
+Success
+[   29s] reverse: 1337
+[   29s] total 8
+-rw-rw---- 1 u0_a209 u0_a209 u:object_r:app_data_file:s0  286 2026-12-25 19:50 info.nightscout.androidaps.test_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[   41s] Performing Streamed Install
+Success
+[   63s] shot 001_wizard-welcome
+[   83s] shot 002_wizard-permissions
+[  169s] shot 003_wizard-test-sensor-picked
+[  266s] shot 004_wizard-profile
+[  299s] confirm: Confirm
+[  316s] shot 005_wizard-test-pump-picked
+[  342s] setup finished, main screen: True
+[  345s] info.nightscout.aapsclient Performing Streamed Install
+Success
+[  348s] reverse: 
+[  349s] total 8
+-rw-rw---- 1 u0_a210 u0_a210 u:object_r:app_data_file:s0  286 2026-12-25 19:56 info.nightscout.aapsclient_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[  359s] shot 006_client-майстер-початок
+[  362s] shot 007_client-майстер-The-setup-has-a-few-stages-Every-answer-is-sa
+[  370s] shot 008_client-майстер-MUST-NOT-BE-USED-TO-MAKE-MEDICAL-DECISIONS-TH
+[  379s] shot 009_client-майстер-Stage-1-of-2-This-phone
+[  426s] shot 010_client-майстер-Stage-2-of-2-The-main-phone
+[  460s] client setup finished, main screen: True
+[  461s] shot 011_client-головний-екран-після-майстра
+[  461s] == pairing
+[  492s] shot 012_пара-авторизовані-клієнти
+[  514s] shot 013_пара-спосіб
+[  524s] the PIN is shown: True
+[  552s] shot 014_пара-client-введення-PIN
+[  572s] shot 015_пара-client-після-PIN
+[  584s] shot 016_пара-client-після-PIN
+[  596s] shot 017_пара-client-готово
+[  609s] shot 018_пара-повна-версія-готово
+[  609s] == closed loop
+[  642s] the pill of the loop: Disabled loop
+[  648s] shot 019_повна-вікно-петлі
+[  656s] shot 020_повна-петля-питання
+[  662s] confirm: Confirm
+[  673s] root: adbd is already running as root
+[  740s] language of the app: uk | phone: uk-UA uk-UA
+[  762s] reverse: 1337
+[  806s] client main screen: ['Закрита петля, 0 хв тому', 'Простий режим', 'Пошук', 'Сповіщення: 2', 'Глюкоза: 8,2, стабільно, дельта -0,2, 3 хв тому', 'Діапазон 4,0–10,0', 'через 30 хв ≈ 13,8, висока', 'Базал піднято до 2,40 Од/год, ще 30 хв', 'Застосунку бракує дозволів', "Без них датчик чи помпа можуть втратити зв'язок", 'IOB', '0,43\xa0Од', 'болюс 0,40 Од', 'COB', '0\xa0г', 'активні', 'Базал', '2,40\xa0Од/год', 'ще 30 хв', 'Болюс', '≈2,76\xa0Од', 'петля дасть сама (SMB)', 'Ціль', '5,5 - 6,0', 'із профілю', 'Профіль', 'LocalProfile1', '100 %', '59 Од', 'помпа, мало', '—', 'датчик', '—', 'канюля', 'Помпа: 80% 0 хв тому', 'OAPS: 0 хв тому', 'ALG: SMB', 'UPLD: ⚡ 100%', 'Розгорнути', '3 год', '6 год', '12 год', '24 год', 'Шари', 'Графік глюкози. Останні значення 8,2, 8,4, 8,5, 8,7, 8,8. IOB: 0,43 Од. COB: 0 г', 'Головна', 'Журнал', 'Додати', 'Статистика', 'Керувати']
+[  806s] == all options, light theme
+[  843s] shot 021_простий-режим-вимкнено
+[  942s] shot 022_світла-тема
+[  942s] == explore client налаштування
+[  963s] shot 023_client-налаштування
+[  973s] shot 024_client-налаштування-p2
+[ 1018s] no change: Знайти налаштування
+[ 1058s] shot 025_client-налаштування-Увімкнути
+[ 1069s] shot 026_client-налаштування-Увімкнути-p2
+[ 1118s] shot 027_client-налаштування-Безпека-Макс-болюс-3-00-Од-макс-48-г
+[ 1170s] shot 028_client-налаштування-OpenAPS-SMB-Макс-базал-1-00-Од-год-макс
+[ 1180s] shot 029_client-налаштування-OpenAPS-SMB-Макс-базал-1-00-Од-год-макс
+[ 1190s] shot 030_client-налаштування-OpenAPS-SMB-Макс-базал-1-00-Од-год-макс
+[ 1241s] shot 031_client-налаштування-Налаштування-засвоєння-Sensitivity-Oref1
+[ 1293s] shot 032_client-налаштування-Помпа-BT-Watchdog
+[ 1345s] shot 033_client-налаштування-NSClientV3-URL-Nightscout-Токен-доступу
+[ 1398s] shot 034_client-налаштування-Сигнали-Сигнал-без-глюкози-через-30-хв
+[ 1450s] shot 035_client-налаштування-Загальне-ммоль-л
+[ 1502s] shot 036_client-налаштування-Вигляд-Світла-тема
+[ 1555s] shot 037_client-налаштування-Захист-Болюс-Без-захисту
+[ 1607s] shot 038_client-налаштування-Назад
+[ 1617s] shot 039_client-налаштування-Назад-p2
+[ 1686s] shot 040_client-налаштування-Файли-й-резервні-копії-Отримувач-email-К
+[ 1828s] crash buffer lines: 0 pictures: 40

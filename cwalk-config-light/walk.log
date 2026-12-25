@@ -1,0 +1,77 @@
+[    0s] glucose sent: (200, 289)
+[   19s] info.nightscout.androidaps.test Performing Streamed Install
+Success
+[   23s] reverse: 1337
+[   23s] total 8
+-rw-rw---- 1 u0_a209 u0_a209 u:object_r:app_data_file:s0  286 2026-12-25 17:58 info.nightscout.androidaps.test_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[   32s] Performing Streamed Install
+Success
+[   53s] shot 001_wizard-welcome
+[   71s] shot 002_wizard-permissions
+[  156s] shot 003_wizard-test-sensor-picked
+[  252s] shot 004_wizard-profile
+[  284s] confirm: Confirm
+[  301s] shot 005_wizard-test-pump-picked
+[  327s] setup finished, main screen: True
+[  330s] info.nightscout.aapsclient Performing Streamed Install
+Success
+[  333s] reverse: 
+[  333s] total 8
+-rw-rw---- 1 u0_a210 u0_a210 u:object_r:app_data_file:s0  286 2026-12-25 18:04 info.nightscout.aapsclient_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[  343s] shot 006_client-майстер-початок
+[  346s] shot 007_client-майстер-The-setup-has-a-few-stages-Every-answer-is-sa
+[  354s] shot 008_client-майстер-MUST-NOT-BE-USED-TO-MAKE-MEDICAL-DECISIONS-TH
+[  363s] shot 009_client-майстер-Stage-1-of-2-This-phone
+[  409s] shot 010_client-майстер-Stage-2-of-2-The-main-phone
+[  443s] client setup finished, main screen: True
+[  443s] shot 011_client-головний-екран-після-майстра
+[  443s] == pairing
+[  475s] shot 012_пара-авторизовані-клієнти
+[  497s] shot 013_пара-спосіб
+[  506s] the PIN is shown: True
+[  534s] shot 014_пара-client-введення-PIN
+[  554s] shot 015_пара-client-після-PIN
+[  565s] shot 016_пара-client-після-PIN
+[  578s] shot 017_пара-client-готово
+[  590s] shot 018_пара-повна-версія-готово
+[  590s] == closed loop
+[  624s] the pill of the loop: Disabled loop
+[  629s] shot 019_повна-вікно-петлі
+[  637s] shot 020_повна-петля-питання
+[  643s] confirm: Confirm
+[  654s] root: adbd is already running as root
+[  717s] language of the app: uk | phone: uk-UA uk-UA
+[  735s] reverse: 1337
+[  777s] client main screen: ['Закрита петля, 0 хв тому', 'Простий режим', 'Пошук', 'Сповіщення: 2', 'Глюкоза: 10,2, високий, стабільно, дельта 0,0, 1 хв тому', 'Діапазон 4,0–10,0', 'через 30 хв ≈ 6,1', 'Базал піднято до 1,10 Од/год, ще 30 хв', 'Застосунку бракує дозволів', "Без них датчик чи помпа можуть втратити зв'язок", 'IOB', '0,01\xa0Од', 'болюс 0,00 Од', 'COB', '0\xa0г', 'активні', 'Базал', '1,10\xa0Од/год', 'ще 30 хв', 'Болюс', '≈0,17\xa0Од', 'петля дасть сама (SMB)', 'Ціль', '5,5 - 6,0', 'із профілю', 'Профіль', 'LocalProfile1', '100 %', '60 Од', 'помпа, мало', '—', 'датчик', '—', 'канюля', 'Помпа: 80% 0 хв тому', 'OAPS: 0 хв тому', 'ALG: SMB', 'UPLD: ⚡ 100%', 'Розгорнути', '3 год', '6 год', '12 год', '24 год', 'Шари', 'Графік глюкози. Останні значення 10,2, 10,2, 10,2, 10,2, 10,2. IOB: 0,01 Од. COB: 0 г', 'Головна', 'Журнал', 'Додати', 'Статистика', 'Керувати']
+[  777s] == all options, light theme
+[  814s] shot 021_простий-режим-вимкнено
+[  912s] shot 022_світла-тема
+[  912s] == explore client конфігурація
+[  933s] shot 023_client-конфігурація
+[  976s] shot 024_client-конфігурація-Згладжування-Синхронізується-з-основним
+[ 1028s] shot 025_client-конфігурація-Калібрування-Синхронізується-з-основним
+[ 1080s] shot 026_client-конфігурація-Визначення-чутливості-Синхронізується-з
+[ 1131s] shot 027_client-конфігурація-Sensitivity-Oref1
+[ 1183s] shot 028_client-конфігурація-APS-Синхронізується-з-основним-телефоном
+[ 1235s] shot 029_client-конфігурація-OpenAPS-SMB
+[ 1286s] shot 030_client-конфігурація-Зв-язок-NSClientV3
+[ 1338s] shot 031_client-конфігурація-NSClientV3
+[ 1348s] shot 032_client-конфігурація-NSClientV3-p2
+[ 1358s] shot 033_client-конфігурація-NSClientV3-p3
+[ 1369s] shot 034_client-конфігурація-NSClientV3-p4
+[ 1379s] shot 035_client-конфігурація-NSClientV3-p5
+[ 1428s] shot 036_client-конфігурація-Загальне-нічого-не-ввімкнено
+[ 1480s] shot 037_client-конфігурація-Експериментальне-нічого-не-ввімкнено
+[ 1532s] shot 038_client-конфігурація-Назад
+[ 1542s] shot 039_client-конфігурація-Назад-p2
+[ 1599s] crash buffer lines: 0 pictures: 39

@@ -1,0 +1,40 @@
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:10:07.426Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:10:08.462Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+notify: c78e0125df6a26c51c2577ef2fd522867cc8a0bf has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:10:12.452Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+notify: c78e0125df6a26c51c2577ef2fd522867cc8a0bf has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:10:25.908Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:11:25.923Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:12:25.926Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:13:25.933Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:14:25.935Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:15:02.025Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.1U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:15:09.502Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}
+notify: 43fb44503e81ee69836f2260f07d087bbb64e058 has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:15:14.240Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}
+notify: 43fb44503e81ee69836f2260f07d087bbb64e058 has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:15:25.938Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}

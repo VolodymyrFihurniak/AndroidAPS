@@ -1,0 +1,150 @@
+    'fun connectGatt(p0: Context!, p1: Boolean, p2: BluetoothGattCallback!, p3: Int): BluetoothGatt!' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/implementation/src/androidMain/kotlin/app/aaps/implementation/pump/ble/AndroidBleCentral.kt:364
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun setPin(p0: ByteArray!): Boolean' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/implementation/src/androidMain/kotlin/app/aaps/implementation/pump/ble/AndroidBleCentral.kt:616
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/implementation/src/commonMain/kotlin/app/aaps/implementation/protection/PasswordCheckImpl.kt:44
+
+> Task :implementation:bundleAndroidMainClassesToCompileJar
+> Task :wear:testAapsclientDebugUnitTest
+> Task :shared:tests:compileAndroidMain
+> Task :shared:tests:bundleAndroidMainClassesToCompileJar
+> Task :implementation:bundleAndroidMainClassesToRuntimeJar
+> Task :implementation:compressAndroidMainJavaRes
+> Task :shared:tests:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:tests:compressAndroidMainJavaRes
+
+> Task :plugins:sync:compileAndroidMain
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:182
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:183
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:184
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:185
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:186
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:187
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:188
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:189
+
+> Task :plugins:sync:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:sync:compressAndroidMainJavaRes
+> Task :plugins:sync:bundleAndroidMainClassesToCompileJar
+
+> Task :ui:compileAndroidMain
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'BolusRecommendation'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/insulinDialog/InsulinDialogScreen.kt:345
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ModelAdvice'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/insulinDialog/InsulinDialogScreen.kt:346
+Problem found: Kotlin compiler: SENSELESS_COMPARISON (id: SENSELESS_COMPARISON, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Condition is always 'true'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/main/MainNavigationBar.kt:111
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ComposableFunction0<Unit>'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/overview/OverviewMainCards.kt:114
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:307
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:360
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:361
+
+> Task :ui:compressAndroidMainJavaRes
+> Task :ui:bundleAndroidMainClassesToCompileJar
+> Task :ui:bundleAndroidMainClassesToRuntimeJar
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:source:compileAndroidMain
+> Task :plugins:source:compressAndroidMainJavaRes
+> Task :plugins:source:bundleAndroidMainClassesToCompileJar
+> Task :plugins:source:bundleAndroidMainClassesToRuntimeJar
+
+> Task :plugins:source:nativecgm:compileAndroidMain
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'SensorSnapshot'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/src/androidMain/kotlin/app/aaps/plugins/nativecgm/compose/NativeCgmComposeContent.kt:300
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/src/androidMain/kotlin/app/aaps/plugins/nativecgm/compose/NativeCgmComposeContent.kt:499
+
+> Task :plugins:source:nativecgm:bundleAndroidMainClassesToCompileJar
+> Task :plugins:source:nativecgm:compressAndroidMainJavaRes
+> Task :plugins:source:nativecgm:bundleAndroidMainClassesToRuntimeJar
+> Task :appshell:compileAndroidMain
+> Task :appshell:bundleAndroidMainClassesToCompileJar
+> Task :appshell:bundleAndroidMainClassesToRuntimeJar
+> Task :appshell:compressAndroidMainJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :app:compileAapsclientDebugKotlin
+Problem found: Kotlin compiler: UNUSED_GRAPH_INPUT_WARNING (id: UNUSED_GRAPH_INPUT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    [Metro/UnusedGraphInputs] Graph input MetroMemberInjector is unused and can be removed
+
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#unusedgraphinputs
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/app/src/main/kotlin/app/aaps/di/metro/AppRootGraph.kt:554
+Problem found: Kotlin compiler: UNUSED_GRAPH_INPUT_WARNING (id: UNUSED_GRAPH_INPUT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    [Metro/UnusedGraphInputs] Graph input PumpEmulators is unused and can be removed
+
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#unusedgraphinputs
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/app/src/main/kotlin/app/aaps/di/metro/AppRootGraph.kt:566
+
+> Task :app:compileAapsclientDebugJavaWithJavac
+> Task :app:compressAapsclientDebugJavaRes
+> Task :app:bundleAapsclientDebugClassesToRuntimeJar
+> Task :app:bundleAapsclientDebugClassesToCompileJar
+> Task :app:compileAapsclientDebugUnitTestKotlin
+> Task :app:compileAapsclientDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressAapsclientDebugUnitTestJavaRes
+> Task :app:extractAapsclientDebugUnitTestJavaRes
+> Task :app:generateAapsclientDebugUnitTestConfig
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:testAapsclientDebugUnitTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8m 37s
+575 actionable tasks: 558 executed, 17 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

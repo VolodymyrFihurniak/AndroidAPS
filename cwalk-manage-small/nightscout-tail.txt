@@ -1,0 +1,40 @@
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:47:12.129Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 0.8U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:48:12.135Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 0.8U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:49:12.135Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 0.8U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:50:02.020Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 0.8U","group":"default","plugin":"treatmentnotify"}
+notify: c78e0125df6a26c51c2577ef2fd522867cc8a0bf has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:50:07.793Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 5 min\nValue: 0.8U","group":"default","plugin":"treatmentnotify"}
+notify: c78e0125df6a26c51c2577ef2fd522867cc8a0bf has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:50:08.827Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Temp Basal","message":"\nDuration: 30 min\nValue: 1.25U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:50:09.284Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}
+notify: 43fb44503e81ee69836f2260f07d087bbb64e058 has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:50:12.134Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}
+notify: 43fb44503e81ee69836f2260f07d087bbb64e058 has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:50:14.306Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:51:12.157Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:52:12.154Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:53:12.175Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Correction Bolus","message":"\nInsulin: 0.10U","group":"default","plugin":"treatmentnotify"}

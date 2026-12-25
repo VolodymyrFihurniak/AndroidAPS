@@ -1,0 +1,71 @@
+[    0s] glucose sent: (200, 289)
+[   20s] info.nightscout.androidaps.test Performing Streamed Install
+Success
+[   24s] reverse: 1337
+[   24s] total 8
+-rw-rw---- 1 u0_a209 u0_a209 u:object_r:app_data_file:s0  286 2026-12-25 18:26 info.nightscout.androidaps.test_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[   36s] Performing Streamed Install
+Success
+[   59s] shot 001_wizard-welcome
+[   78s] shot 002_wizard-permissions
+[  163s] shot 003_wizard-test-sensor-picked
+[  259s] shot 004_wizard-profile
+[  291s] confirm: Confirm
+[  308s] shot 005_wizard-test-pump-picked
+[  334s] setup finished, main screen: True
+[  337s] info.nightscout.aapsclient Performing Streamed Install
+Success
+[  340s] reverse: 
+[  340s] total 8
+-rw-rw---- 1 u0_a210 u0_a210 u:object_r:app_data_file:s0  286 2026-12-25 18:31 info.nightscout.aapsclient_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[  351s] shot 006_client-майстер-початок
+[  353s] shot 007_client-майстер-The-setup-has-a-few-stages-Every-answer-is-sa
+[  361s] shot 008_client-майстер-MUST-NOT-BE-USED-TO-MAKE-MEDICAL-DECISIONS-TH
+[  370s] shot 009_client-майстер-Stage-1-of-2-This-phone
+[  416s] shot 010_client-майстер-Stage-2-of-2-The-main-phone
+[  450s] client setup finished, main screen: True
+[  451s] shot 011_client-головний-екран-після-майстра
+[  451s] == pairing
+[  482s] shot 012_пара-авторизовані-клієнти
+[  504s] shot 013_пара-спосіб
+[  514s] the PIN is shown: True
+[  542s] shot 014_пара-client-введення-PIN
+[  561s] shot 015_пара-client-після-PIN
+[  574s] shot 016_пара-client-після-PIN
+[  586s] shot 017_пара-client-готово
+[  598s] shot 018_пара-повна-версія-готово
+[  598s] == closed loop
+[  632s] the pill of the loop: Disabled loop
+[  637s] shot 019_повна-вікно-петлі
+[  645s] shot 020_повна-петля-питання
+[  651s] confirm: Confirm
+[  662s] root: adbd is already running as root
+[  726s] language of the app: uk | phone: uk-UA uk-UA
+[  744s] reverse: 1337
+[  786s] client main screen: ['Закрита петля, 0 хв тому', 'Простий режим', 'Пошук', 'Сповіщення: 2', 'Глюкоза: 10,1, високий, стабільно, дельта -0,1, 3 хв тому', 'Діапазон 4,0–10,0', 'через 30 хв ≈ 6,2', 'Базал піднято до 1,15 Од/год, ще 30 хв', 'Перевірте джерело глюкози', 'NSClient ГК, Плоскі дані, ймовірно некоректні', 'Застосунку бракує дозволів', 'Головна', 'Журнал', 'Додати', 'Статистика', 'Керувати']
+[  786s] == explore client плитка
+[  798s] shot 021_client-плитка
+[  817s] shot 022_client-плитка-Закрита-петля-1-хв-тому
+[  827s] shot 023_client-плитка-Закрита-петля-1-хв-тому-p2
+[  837s] shot 024_client-плитка-Закрита-петля-1-хв-тому-p3
+[  864s] skip Пошук
+[  880s] shot 025_client-плитка-Сповіщення-2
+[  909s] shot 026_client-плитка-Глюкоза-10-1-високий-стабільно-дельта-0-1-5-хв
+[  938s] shot 027_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[  949s] shot 028_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[  959s] shot 029_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[  969s] shot 030_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[  979s] shot 031_client-плитка-Перевірте-джерело-глюкози-NSClient-ГК-Плоскі-д
+[ 1006s] shot 032_client-плитка-Застосунку-бракує-дозволів
+[ 1017s] shot 033_client-плитка-Застосунку-бракує-дозволів-p2
+[ 1043s] crash buffer lines: 0 pictures: 33

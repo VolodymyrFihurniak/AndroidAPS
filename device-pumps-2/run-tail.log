@@ -1,0 +1,602 @@
+app/build/outputs/apk/full/debug/app-full-debug.apk: Performing Streamed Install
+Success
+app/build/outputs/apk/androidTest/full/debug/app-full-debug-androidTest.apk: Performing Streamed Install
+Success
+scenario work list, 21 items:
+run app.aaps.e2e.DiaconnScenarioTest 0
+run app.aaps.e2e.DiaconnScenarioTest 1
+run app.aaps.e2e.EquilScenarioTest 0
+run app.aaps.e2e.EquilScenarioTest 1
+run app.aaps.e2e.DanaRv2ScenarioTest 0
+run app.aaps.e2e.DanaRv2ScenarioTest 1
+run app.aaps.e2e.DanaRScenarioTest 0
+run app.aaps.e2e.DanaRScenarioTest 1
+run app.aaps.e2e.CarelevoScenarioTest 0
+run app.aaps.e2e.CarelevoScenarioTest 1
+run app.aaps.e2e.DanaRKoreanScenarioTest 0
+run app.aaps.e2e.DanaRKoreanScenarioTest 1
+run app.aaps.e2e.DanaRSScenarioTest 0
+run app.aaps.e2e.DanaRSScenarioTest 1
+restart app.aaps.e2e.CarelevoScenarioTest
+restart app.aaps.e2e.DanaRKoreanScenarioTest
+restart app.aaps.e2e.DanaRSScenarioTest
+restart app.aaps.e2e.DanaRScenarioTest
+restart app.aaps.e2e.DanaRv2ScenarioTest
+restart app.aaps.e2e.DiaconnScenarioTest
+restart app.aaps.e2e.EquilScenarioTest
+=== emulator-5554 takes run app.aaps.e2e.DiaconnScenarioTest 1 ===
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 360 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 420 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 480 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 540 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 600 s
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusThePumpStopsCountsWhatItGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusThePumpStopsCountsWhatItGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DiaconnScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 651.976
+
+OK (12 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DiaconnScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DiaconnScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DiaconnScenarioTest-run-1 attempt 1 coverage: 634822 bytes
+DiaconnScenarioTest-run-1 on emulator-5554: rc=0 in 656 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRv2ScenarioTest 1 ===
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 360 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 420 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 480 s
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRv2ScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 533.642
+
+OK (14 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRv2ScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRv2ScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DanaRv2ScenarioTest-run-1 attempt 1 coverage: 628229 bytes
+DanaRv2ScenarioTest-run-1 on emulator-5554: rc=0 in 536 s
+=== emulator-5554 takes run app.aaps.e2e.CarelevoScenarioTest 1 ===
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 360 s
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpSwitchedAwayAndBackKeepsItsTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anOcclusionRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anOcclusionRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Needs two runs with -e killRestart 1 and 2
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.appKilledDuringABolus(AbstractPumpScenarioTest.kt:605)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 406.244
+
+OK (12 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- CarelevoScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+CarelevoScenarioTest-run-1 attempt 1 coverage: 742303 bytes
+CarelevoScenarioTest-run-1 on emulator-5554: rc=0 in 410 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRSScenarioTest 1 ===
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 300 s
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpSwitchedAwayAndBackKeepsItsTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Needs two runs with -e killRestart 1 and 2
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.appKilledDuringABolus(AbstractPumpScenarioTest.kt:605)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRSScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 300.318
+
+OK (14 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRSScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRSScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DanaRSScenarioTest-run-1 attempt 1 coverage: 618733 bytes
+DanaRSScenarioTest-run-1 on emulator-5554: rc=0 in 306 s
+=== emulator-5554 takes restart app.aaps.e2e.DanaRScenarioTest ===
+--- app.aaps.e2e.DanaRScenarioTest app restart, run 1 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 19.022
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+--- app.aaps.e2e.DanaRScenarioTest app restart, run 2 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 22.763
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+DanaRScenarioTest-restart on emulator-5554: rc=0 in 45 s
+emulator-5554: scenario work list done

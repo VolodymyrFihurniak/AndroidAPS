@@ -1,0 +1,42 @@
+== apks/b2-wear-full.apk: info.nightscout.androidaps
+package: name='info.nightscout.androidaps' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCoden
+application-label:'AAPS'
+launchable-activity: name='app.aaps.wear.interaction.menus.MainMenuActivity'  label='AAPS' icon=''
+launchable-activity: name='app.aaps.wear.interaction.actions.QuickSnoozeActivity'  label='AAPS Snooze Alert' icon='res/u4.xml'
+face cwf.apk: info.nightscout.androidaps.watchfacepush.cwf
+face wfs.apk: info.nightscout.androidaps.watchfacepush.wfs
+install: Success
+== apks/b2-wear-aapsclient.apk: info.nightscout.aapsclient
+package: name='info.nightscout.aapsclient' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-aapsclient' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkV
+application-label:'AAPSClient'
+launchable-activity: name='app.aaps.wear.interaction.menus.MainMenuActivity'  label='AAPSClient' icon=''
+launchable-activity: name='app.aaps.wear.interaction.actions.QuickSnoozeActivity'  label='AAPS Snooze Alert' icon='res/u4.xml'
+face cwf.apk: info.nightscout.aapsclient.watchfacepush.cwf
+face wfs.apk: info.nightscout.aapsclient.watchfacepush.wfs
+install: Success
+== apks/trial-wear-full.apk: info.nightscout.androidaps.trial
+package: name='info.nightscout.androidaps.trial' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-test' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkV
+application-label:'AAPS Тест'
+launchable-activity: name='app.aaps.wear.interaction.menus.MainMenuActivity'  label='AAPS Тест' icon=''
+launchable-activity: name='app.aaps.wear.interaction.actions.QuickSnoozeActivity'  label='AAPS Snooze Alert' icon='res/u4.xml'
+face cwf.apk: info.nightscout.androidaps.trial.watchfacepush.cwf
+face wfs.apk: info.nightscout.androidaps.trial.watchfacepush.wfs
+install: Success
+== apks/trial-wear-aapsclient.apk: info.nightscout.aapsclient.trial
+package: name='info.nightscout.aapsclient.trial' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-test-aapsclient' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' 
+application-label:'Client Тест'
+launchable-activity: name='app.aaps.wear.interaction.menus.MainMenuActivity'  label='Client Тест' icon=''
+launchable-activity: name='app.aaps.wear.interaction.actions.QuickSnoozeActivity'  label='AAPS Snooze Alert' icon='res/u4.xml'
+face cwf.apk: info.nightscout.aapsclient.trial.watchfacepush.cwf
+face wfs.apk: info.nightscout.aapsclient.trial.watchfacepush.wfs
+install: Success
+info.nightscout.androidaps runs
+info.nightscout.aapsclient runs
+info.nightscout.androidaps.trial runs
+info.nightscout.aapsclient.trial runs
+package:info.nightscout.androidaps.trial
+package:info.nightscout.aapsclient
+package:info.nightscout.aapsclient.trial
+package:info.nightscout.androidaps
+crashes: 0
+RESULT ok

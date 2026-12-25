@@ -1,0 +1,8 @@
+gradle exit: 0
+BUILD SUCCESSFUL in 8m 37s
+TOTAL {'passed': 559}
+:app {'passed': 139}
+:wear {'passed': 420}
+
+FAILED TESTS 0
+

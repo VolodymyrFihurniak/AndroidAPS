@@ -1,0 +1,150 @@
+> Task :pump:equil:protocol:packageDebugUnitTestForUnitTest
+> Task :pump:equil:protocol:generateDebugUnitTestConfig
+> Task :pump:omnipod:common:preDebugUnitTestBuild UP-TO-DATE
+> Task :pump:omnipod:common:checkDebugUnitTestAarMetadata
+> Task :pump:omnipod:common:mapDebugUnitTestSourceSetPaths
+> Task :pump:omnipod:common:generateDebugUnitTestResources FROM-CACHE
+
+> Task :pump:omnipod:common:mergeDebugUnitTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :pump:omnipod:common:mergeDebugUnitTestManifest
+> Task :pump:omnipod:common:processDebugUnitTestManifest
+> Task :pump:equil:protocol:testDebugUnitTest
+> Task :pump:omnipod:common:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :pump:omnipod:common:generateDebugUnitTestAssets UP-TO-DATE
+> Task :pump:omnipod:common:mergeDebugUnitTestAssets
+> Task :pump:omnipod:dash:preDebugUnitTestBuild UP-TO-DATE
+> Task :pump:omnipod:dash:checkDebugUnitTestAarMetadata
+> Task :pump:omnipod:dash:mapDebugUnitTestSourceSetPaths
+> Task :pump:omnipod:dash:generateDebugUnitTestResources FROM-CACHE
+warn: removing resource app.aaps.pump.omnipod.common.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.omnipod.common.test:string/cleanup_db_confirm without required default value.
+
+> Task :pump:omnipod:common:processDebugUnitTestResources
+
+> Task :pump:omnipod:dash:mergeDebugUnitTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :pump:omnipod:common:compileDebugUnitTestKotlin
+> Task :pump:omnipod:common:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:common:compressDebugUnitTestJavaRes
+> Task :pump:omnipod:common:extractDebugUnitTestJavaRes
+> Task :pump:omnipod:common:packageDebugUnitTestForUnitTest
+> Task :pump:omnipod:common:generateDebugUnitTestConfig
+> Task :pump:omnipod:dash:mergeDebugUnitTestManifest
+> Task :pump:omnipod:dash:processDebugUnitTestManifest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :pump:equil:emulator:testDebugUnitTest
+> Task :pump:omnipod:dash:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :pump:omnipod:dash:generateDebugUnitTestAssets UP-TO-DATE
+> Task :pump:diaconn:emulator:testDebugUnitTest
+> Task :pump:omnipod:dash:mergeDebugUnitTestAssets
+> Task :pump:omnipod:eros:preDebugUnitTestBuild UP-TO-DATE
+> Task :pump:dana:danar:emulator:preDebugUnitTestBuild UP-TO-DATE
+> Task :pump:omnipod:eros:checkDebugUnitTestAarMetadata
+> Task :pump:omnipod:eros:mapDebugUnitTestSourceSetPaths
+> Task :pump:omnipod:eros:generateDebugUnitTestResources FROM-CACHE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+warn: removing resource app.aaps.pump.omnipod.dash.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.omnipod.dash.test:string/cleanup_db_confirm without required default value.
+
+> Task :pump:dana:danar:emulator:checkDebugUnitTestAarMetadata
+> Task :pump:dana:danar:emulator:mapDebugUnitTestSourceSetPaths
+> Task :pump:dana:danar:emulator:generateDebugUnitTestResources FROM-CACHE
+
+> Task :pump:omnipod:eros:mergeDebugUnitTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :pump:omnipod:dash:processDebugUnitTestResources
+> Task :pump:omnipod:dash:kspDebugUnitTestKotlin
+> Task :pump:omnipod:common:testDebugUnitTest
+> Task :pump:omnipod:dash:packageDebugUnitTestForUnitTest
+> Task :pump:omnipod:eros:mergeDebugUnitTestManifest
+> Task :pump:omnipod:eros:processDebugUnitTestManifest
+> Task :pump:omnipod:eros:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :pump:omnipod:eros:generateDebugUnitTestAssets UP-TO-DATE
+> Task :pump:omnipod:eros:mergeDebugUnitTestAssets
+> Task :pump:dana:danars:emulator:preDebugUnitTestBuild UP-TO-DATE
+> Task :pump:dana:danars:emulator:checkDebugUnitTestAarMetadata
+> Task :pump:dana:danars:emulator:mapDebugUnitTestSourceSetPaths
+> Task :pump:dana:danars:emulator:generateDebugUnitTestResources FROM-CACHE
+
+> Task :pump:dana:danar:emulator:mergeDebugUnitTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :pump:omnipod:dash:compileDebugUnitTestKotlin
+> Task :pump:omnipod:dash:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:dash:compressDebugUnitTestJavaRes
+> Task :pump:omnipod:dash:extractDebugUnitTestJavaRes
+> Task :pump:omnipod:dash:generateDebugUnitTestConfig
+
+> Task :pump:dana:danars:emulator:mergeDebugUnitTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :pump:dana:danar:emulator:mergeDebugUnitTestManifest
+> Task :pump:dana:danar:emulator:processDebugUnitTestManifest
+warn: removing resource app.aaps.pump.omnipod.eros.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.omnipod.eros.test:string/cleanup_db_confirm without required default value.
+
+> Task :pump:dana:danar:emulator:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :pump:dana:danar:emulator:generateDebugUnitTestAssets UP-TO-DATE
+> Task :pump:omnipod:eros:processDebugUnitTestResources
+> Task :pump:omnipod:eros:kspDebugUnitTestKotlin
+> Task :pump:dana:danar:emulator:mergeDebugUnitTestAssets
+> Task :pump:omnipod:eros:packageDebugUnitTestForUnitTest
+> Task :pump:dana:danars:emulator:mergeDebugUnitTestManifest
+> Task :pump:dana:danars:emulator:processDebugUnitTestManifest
+warn: removing resource app.aaps.pump.danar.emulator.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.danar.emulator.test:string/cleanup_db_confirm without required default value.
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :pump:dana:danar:emulator:processDebugUnitTestResources
+> Task :pump:dana:danar:emulator:compileDebugUnitTestKotlin
+> Task :pump:dana:danar:emulator:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :pump:dana:danar:emulator:compressDebugUnitTestJavaRes FROM-CACHE
+> Task :pump:dana:danar:emulator:extractDebugUnitTestJavaRes
+> Task :pump:dana:danar:emulator:packageDebugUnitTestForUnitTest
+> Task :pump:dana:danar:emulator:generateDebugUnitTestConfig
+> Task :pump:omnipod:eros:compileDebugUnitTestKotlin
+warn: removing resource app.aaps.pump.danars.emulator.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.danars.emulator.test:string/cleanup_db_confirm without required default value.
+
+> Task :pump:dana:danars:emulator:processDebugUnitTestResources
+> Task :pump:omnipod:eros:compileDebugUnitTestJavaWithJavac
+> Task :pump:omnipod:eros:compressDebugUnitTestJavaRes
+> Task :pump:omnipod:eros:extractDebugUnitTestJavaRes
+> Task :pump:omnipod:eros:generateDebugUnitTestConfig
+> Task :pump:dana:danars:emulator:compileDebugUnitTestKotlin
+> Task :pump:dana:danars:emulator:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :pump:dana:danars:emulator:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :pump:dana:danars:emulator:compressDebugUnitTestJavaRes FROM-CACHE
+> Task :pump:dana:danars:emulator:extractDebugUnitTestJavaRes
+> Task :pump:dana:danars:emulator:generateDebugUnitTestAssets UP-TO-DATE
+> Task :pump:dana:danars:emulator:mergeDebugUnitTestAssets
+> Task :pump:dana:danars:emulator:packageDebugUnitTestForUnitTest
+> Task :pump:dana:danars:emulator:generateDebugUnitTestConfig
+> Task :pump:dana:danar:emulator:testDebugUnitTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :pump:omnipod:dash:testDebugUnitTest
+> Task :pump:dana:danars:emulator:testDebugUnitTest
+> Task :pump:omnipod:eros:testDebugUnitTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':pump:combov2:comboctl:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/AndroidAPS/AndroidAPS/pump/combov2/comboctl/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 13m 46s
+1387 actionable tasks: 1239 executed, 148 from cache

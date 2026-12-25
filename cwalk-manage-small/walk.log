@@ -1,0 +1,112 @@
+[    0s] glucose sent: (200, 289)
+[   22s] info.nightscout.androidaps.test Performing Streamed Install
+Success
+[   27s] reverse: 1337
+[   27s] total 8
+-rw-rw---- 1 u0_a209 u0_a209 u:object_r:app_data_file:s0  286 2026-12-25 18:20 info.nightscout.androidaps.test_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[   41s] Performing Streamed Install
+Success
+[   65s] shot 001_wizard-welcome
+[   85s] shot 002_wizard-permissions
+[  172s] shot 003_wizard-test-sensor-picked
+[  269s] shot 004_wizard-profile
+[  302s] confirm: Confirm
+[  319s] shot 005_wizard-test-pump-picked
+[  346s] setup finished, main screen: True
+[  349s] info.nightscout.aapsclient Performing Streamed Install
+Success
+[  352s] reverse: 
+[  352s] total 8
+-rw-rw---- 1 u0_a210 u0_a210 u:object_r:app_data_file:s0  286 2026-12-25 18:26 info.nightscout.aapsclient_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[  362s] shot 006_client-майстер-початок
+[  365s] shot 007_client-майстер-The-setup-has-a-few-stages-Every-answer-is-sa
+[  373s] shot 008_client-майстер-MUST-NOT-BE-USED-TO-MAKE-MEDICAL-DECISIONS-TH
+[  382s] shot 009_client-майстер-Stage-1-of-2-This-phone
+[  429s] shot 010_client-майстер-Stage-2-of-2-The-main-phone
+[  464s] client setup finished, main screen: True
+[  464s] shot 011_client-головний-екран-після-майстра
+[  464s] == pairing
+[  496s] shot 012_пара-авторизовані-клієнти
+[  519s] shot 013_пара-спосіб
+[  529s] the PIN is shown: True
+[  557s] shot 014_пара-client-введення-PIN
+[  577s] shot 015_пара-client-після-PIN
+[  589s] shot 016_пара-client-після-PIN
+[  601s] shot 017_пара-client-готово
+[  614s] shot 018_пара-повна-версія-готово
+[  614s] == closed loop
+[  648s] the pill of the loop: Disabled loop
+[  654s] shot 019_повна-вікно-петлі
+[  662s] shot 020_повна-петля-питання
+[  668s] confirm: Confirm
+[  679s] root: adbd is already running as root
+[  745s] language of the app: uk | phone: uk-UA uk-UA
+[  767s] reverse: 1337
+[  809s] client main screen: ['Закрита петля, 0 хв тому', 'Простий режим', 'Пошук', 'Сповіщення: 2', 'Глюкоза: 10,2, високий, стабільно, дельта -0,1, 3 хв тому', 'Діапазон 4,0–10,0', 'через 30 хв ≈ 6,4', 'Базал піднято до 1,25 Од/год, ще 30 хв', 'Перевірте джерело глюкози', 'NSClient ГК, Плоскі дані, ймовірно некоректні', 'Застосунку бракує дозволів', 'Головна', 'Журнал', 'Додати', 'Статистика', 'Керувати']
+[  809s] == explore client керування
+[  822s] shot 021_client-керування
+[  833s] shot 022_client-керування-p2
+[  843s] shot 023_client-керування-p3
+[  865s] shot 024_client-керування-Профіль-LocalProfile1
+[  899s] shot 025_client-керування-Види-інсуліну-Novorapid-75m-8h-U100
+[  940s] shot 026_client-керування-Тимчасові-цілі-шаблонів-3
+[  951s] shot 027_client-керування-Тимчасові-цілі-шаблонів-3-p2
+[  992s] shot 028_client-керування-Швидкі-болюси-ще-немає
+[ 1025s] shot 029_client-керування-Автоматизація-увімкнено-правил-2-з-7
+[ 1036s] shot 030_client-керування-Автоматизація-увімкнено-правил-2-з-7-p2
+[ 1046s] shot 031_client-керування-Автоматизація-увімкнено-правил-2-з-7-p3
+[ 1056s] shot 032_client-керування-Автоматизація-увімкнено-правил-2-з-7-p4
+[ 1066s] shot 033_client-керування-Автоматизація-увімкнено-правил-2-з-7-p5
+[ 1098s] shot 034_client-керування-Сцени
+[ 1131s] shot 035_client-керування-Назад
+[ 1141s] shot 036_client-керування-Назад-p2
+[ 1152s] shot 037_client-керування-Назад-p3
+[ 1162s] shot 038_client-керування-Назад-p4
+[ 1172s] shot 039_client-керування-Назад-p5
+[ 1179s] skip Пошук
+[ 1200s] shot 040_client-керування-Сповіщення-2
+[ 1233s] shot 041_client-керування-Головна
+[ 1261s] shot 042_client-керування-Журнал
+[ 1271s] shot 043_client-керування-Журнал-p2
+[ 1302s] shot 044_client-керування-Додати
+[ 1312s] shot 045_client-керування-Додати-p2
+[ 1322s] shot 046_client-керування-Додати-p3
+[ 1363s] shot 047_client-керування-Статистика
+[ 1373s] shot 048_client-керування-Статистика-p2
+[ 1384s] shot 049_client-керування-Статистика-p3
+[ 1394s] shot 050_client-керування-Статистика-p4
+[ 1429s] no change: ще немає
+[ 1450s] shot 051_client-керування-Сцени-ще-немає
+[ 1485s] shot 052_client-керування-Їжа-ще-немає
+[ 1520s] shot 053_client-керування-Помічник-профілю
+[ 1530s] shot 054_client-керування-Помічник-профілю-p2
+[ 1573s] shot 055_client-керування-Перегляд-історії
+[ 1608s] shot 056_client-керування-Джерело-глюкози-NSClient-ГК
+[ 1619s] shot 057_client-керування-Джерело-глюкози-NSClient-ГК-p2
+[ 1629s] shot 058_client-керування-Джерело-глюкози-NSClient-ГК-p3
+[ 1639s] shot 059_client-керування-Джерело-глюкози-NSClient-ГК-p4
+[ 1650s] shot 060_client-керування-Джерело-глюкози-NSClient-ГК-p5
+[ 1695s] shot 061_client-керування-Місця-введення
+[ 1732s] shot 062_client-керування-Спарувати-з-основним-пристроєм
+[ 1768s] shot 063_client-керування-Налаштування
+[ 1778s] shot 064_client-керування-Налаштування-p2
+[ 1789s] shot 065_client-керування-Налаштування-p3
+[ 1799s] shot 066_client-керування-Налаштування-p4
+[ 1843s] shot 067_client-керування-Алгоритм-і-модулі
+[ 1854s] shot 068_client-керування-Алгоритм-і-модулі-p2
+[ 1898s] shot 069_client-керування-Файли-й-резервні-копії
+[ 1908s] shot 070_client-керування-Файли-й-резервні-копії-p2
+[ 1919s] shot 071_client-керування-Файли-й-резервні-копії-p3
+[ 1929s] shot 072_client-керування-Файли-й-резервні-копії-p4
+[ 1939s] shot 073_client-керування-Файли-й-резервні-копії-p5
+[ 1963s] crash buffer lines: 0 pictures: 73

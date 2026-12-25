@@ -1,0 +1,40 @@
+notify: 3568a77bdd5f5b38e1ba8c69da706104e8eb909e has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:38:26.029Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+notify: 3568a77bdd5f5b38e1ba8c69da706104e8eb909e has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:38:31.935Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+notify: 3568a77bdd5f5b38e1ba8c69da706104e8eb909e has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:38:38.487Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+notify: 3568a77bdd5f5b38e1ba8c69da706104e8eb909e has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:38:39.629Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+notify: 3568a77bdd5f5b38e1ba8c69da706104e8eb909e has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:38:43.650Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:39:31.951Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:40:02.021Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+notify: 3568a77bdd5f5b38e1ba8c69da706104e8eb909e has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:40:12.138Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+notify: 3568a77bdd5f5b38e1ba8c69da706104e8eb909e has ALREADY been sent
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:40:31.946Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:41:31.951Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}
+[32mALARM SOCKET: [0memitted notification to subscribed clients
+2026-12-25T18:42:31.967Z	EMITTING NOTIFICATION:
+  {"level":"Info","title":"Note","message":"\nNotes: AAPS запущено – Google sdk_gphone64_x86_64","group":"default","plugin":"treatmentnotify"}

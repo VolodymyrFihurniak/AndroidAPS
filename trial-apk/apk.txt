@@ -1,0 +1,58 @@
+== apks/aaps-client.apk
+package: name='info.nightscout.aapsclient' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-aapsclient' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkV
+application-label:'AAPSClient'
+application-label-af:'AAPSClient'
+grep: write error: Broken pipe
+V3.0 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b
+uses-permission: name='app.aaps.weardata.permission'
+permission: app.aaps.weardata.permission
+== apks/aaps-full.apk
+package: name='info.nightscout.androidaps' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCoden
+application-label:'AAPS'
+application-label-af:'AAPS'
+grep: write error: Broken pipe
+V3.0 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b
+uses-permission: name='app.aaps.weardata.permission'
+permission: app.aaps.weardata.permission
+== apks/aaps-test.apk
+package: name='info.nightscout.androidaps.test' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersion
+application-label:'AAPS Test'
+application-label-af:'AAPS Test'
+grep: write error: Broken pipe
+V2 Signer: certificate SHA-256 digest: 7159aa556f1cf8a01c9b1a69acf9724b91ff0612ca6d0a871ee7048481ab534e
+== apks/b2-wear-aapsclient.apk
+package: name='info.nightscout.aapsclient' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-aapsclient' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkV
+application-label:'AAPSClient'
+application-label-af:'AAPSClient'
+grep: write error: Broken pipe
+V2 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b
+== apks/b2-wear-full.apk
+package: name='info.nightscout.androidaps' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCoden
+application-label:'AAPS'
+application-label-af:'AAPS'
+grep: write error: Broken pipe
+V2 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b
+== apks/trial-aapsclient.apk
+package: name='info.nightscout.aapsclient.trial' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-test-aapsclient' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' 
+application-label:'Client Тест'
+application-label-af:'Client Тест'
+grep: write error: Broken pipe
+V2 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b
+== apks/trial-full.apk
+package: name='info.nightscout.androidaps.trial' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-test' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkV
+application-label:'AAPS Тест'
+application-label-af:'AAPS Тест'
+grep: write error: Broken pipe
+V2 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b
+== apks/trial-wear-aapsclient.apk
+package: name='info.nightscout.aapsclient.trial' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-test-aapsclient' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' 
+application-label:'Client Тест'
+application-label-af:'Client Тест'
+grep: write error: Broken pipe
+V2 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b
+== apks/trial-wear-full.apk
+package: name='info.nightscout.androidaps.trial' versionCode='1500' versionName='4.0.1-aisf3.2.1-b2-test' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkV
+application-label:'AAPS Тест'
+application-label-af:'AAPS Тест'
+grep: write error: Broken pipe
+V2 Signer: certificate SHA-256 digest: 9ed7215c7949d0937f070f53e87d3562a919dd23c4ab9862667d8ddef63cc24b

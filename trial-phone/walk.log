@@ -1,0 +1,83 @@
+[   19s] old test app: Success
+[   34s] CHECK ok   working app installs 
+[   46s] CHECK ok   working client installs 
+[   57s] Performing Streamed Install
+Success
+[   77s] shot 001_wizard-welcome
+[   96s] shot 002_wizard-permissions
+[  181s] shot 003_wizard-test-sensor-picked
+[  278s] shot 004_wizard-profile
+[  311s] confirm: Confirm
+[  328s] shot 005_wizard-test-pump-picked
+[  354s] setup finished, main screen: True
+[  357s] shot 006_working-app-is-set-up
+[  369s] CHECK ok   working client runs 
+[  376s] files with settings and data: {'info.nightscout.androidaps': 35, 'info.nightscout.aapsclient': 33}
+[  376s] CHECK ok   there is data to compare 
+[  380s] CHECK ok   test app installs next to the others Success
+[  386s] CHECK ok   test client installs next to the others Success
+[  386s] ['package:info.nightscout.androidaps.trial', 'package:info.nightscout.aapsclient', 'package:info.nightscout.aapsclient.trial', 'package:info.nightscout.androidaps.test', 'package:info.nightscout.androidaps']
+[  386s] CHECK ok   all five apps are there 
+[  392s] Performing Streamed Install
+Success
+[  410s] shot 007_wizard-welcome
+[  429s] shot 008_wizard-permissions
+[  514s] shot 009_wizard-test-sensor-picked
+[  611s] shot 010_wizard-profile
+[  644s] confirm: Confirm
+[  661s] shot 011_wizard-test-pump-picked
+[  687s] setup finished, main screen: True
+[  690s] shot 012_test-app-is-set-up
+[  702s] shot 013_test-client-started
+[  702s] CHECK ok   test client runs 
+[  864s] CHECK ok   test app runs 
+[  864s] CHECK ok   info.nightscout.androidaps is still stopped 
+[  864s] CHECK ok   info.nightscout.androidaps: settings and data are the same 
+[  864s] CHECK ok   info.nightscout.aapsclient is still stopped 
+[  864s] CHECK ok   info.nightscout.aapsclient: settings and data are the same 
+[  870s] INFO a plain glucose message wakes the working app: False
+[  876s] INFO a glucose message for stopped apps too wakes the working app: True
+[  876s] receivers of the watch data of AAPSClient: 2 receivers found:
+  Receiver #0:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    info.nightscout.aapsclient/app.aaps.plugins.sync.wear.receivers.WearDataReceiver
+  Receiver #1:
+    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
+    info.nightscout.androidaps/app.aaps.plugins.sync.wear.receivers.WearDataReceiver
+
+[  876s] Permissions:
+  Permission [app.aaps.weardata.permission] (d15a9bc):
+    sourcePackage=info.nightscout.androidaps
+    uid=10210 gids=[] type=0 prot=signature
+    perm=PermissionInfo{e3f9406 app.aaps.weardata.permission}
+    flags=0x0
+
+Packages:
+  Package [info.nightscout.aapsclient] (4786190):
+    appId=10211
+    pkg=Package{a5b9a89 info.nightscout.aapsclient}
+    codePath=/data/app/~~JAirtMopcbpLKb-rhB_u4A==/info.nightscout.aapsclient-vX081-BZf9Hth9fuYocqzg==
+
+[  889s] shot 014_working-app-after-the-test-app
+[  901s] shot 015_working-client-after
+[  913s] shot 016_test-client-after
+[  926s] shot 017_test-app-after
+[  926s] CHECK ok   info.nightscout.androidaps runs, all at the same time 
+[  926s] info.nightscout.androidaps versionName=4.0.1-aisf3.2.1-b2
+Failed to write while dumping service package: Broken pipe
+[  926s] CHECK ok   info.nightscout.aapsclient runs, all at the same time 
+[  926s] info.nightscout.aapsclient versionName=4.0.1-aisf3.2.1-b2-aapsclient
+Failed to write while dumping service package: Broken pipe
+[  926s] CHECK ok   info.nightscout.androidaps.trial runs, all at the same time 
+[  926s] info.nightscout.androidaps.trial versionName=4.0.1-aisf3.2.1-b2-test
+Failed to write while dumping service package: Broken pipe
+[  926s] CHECK ok   info.nightscout.aapsclient.trial runs, all at the same time 
+[  926s] info.nightscout.aapsclient.trial versionName=4.0.1-aisf3.2.1-b2-test-aapsclient
+Failed to write while dumping service package: Broken pipe
+[  932s] shot 018_names-and-icons
+[  932s] Success
+[  932s] Success
+[  932s] CHECK ok   working apps stay after the test apps are removed 
+[  958s] shot 019_working-app-after-the-test-apps-were-removed
+[  958s] crash buffer lines: 0 pictures: 19
+[  958s] RESULT all checks ok

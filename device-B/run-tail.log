@@ -1,0 +1,205 @@
+app/build/outputs/apk/full/debug/app-full-debug.apk: Performing Streamed Install
+Success
+app/build/outputs/apk/androidTest/full/debug/app-full-debug-androidTest.apk: Performing Streamed Install
+Success
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=expiry scheduler enqueues unique work when a temporary RM is written
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=queue gate rejects bolus when mode is DISCONNECTED_PUMP
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=queue gate rejects bolus when mode is DISCONNECTED_PUMP
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=queue gate rejects extended bolus when mode is DISCONNECTED_PUMP
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=queue gate rejects extended bolus when mode is DISCONNECTED_PUMP
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=expiry scheduler cancels work when active mode becomes permanent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=expiry scheduler cancels work when active mode becomes permanent
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=gate rejects non-zero TBR during DISCONNECTED_PUMP even via commandQueue with real profile
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=gate rejects non-zero TBR during DISCONNECTED_PUMP even via commandQueue with real profile
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=source invariance - handleRunningModeChange and direct persistenceLayer produce the same pump state
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=source invariance - handleRunningModeChange and direct persistenceLayer produce the same pump state
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=queue gate reflects the mode active at call time not at startup
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=queue gate reflects the mode active at call time not at startup
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=expiry worker cancels zero-TBR at natural RM end
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.RunningModeReconcilerIntegrationTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=expiry worker cancels zero-TBR at natural RM end
+INSTRUMENTATION_STATUS_CODE: -3
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSPairWizardUiTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRSPairWizardUiTest:
+INSTRUMENTATION_STATUS: test=danaPairWizard_rendersEveryStep
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSPairWizardUiTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=danaPairWizard_rendersEveryStep
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRUiTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRUiTest:
+INSTRUMENTATION_STATUS: test=pumpScreens_pairUseAndUnpair
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRUiTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pumpScreens_pairUseAndUnpair
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRsEmulatorPumpTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRsEmulatorPumpTest:
+INSTRUMENTATION_STATUS: test=connect_completesV1HandshakeAgainstEmulator
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRsEmulatorPumpTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=connect_completesV1HandshakeAgainstEmulator
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRsEmulatorPumpTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=connect_completesV3HandshakeAgainstEmulator
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRsEmulatorPumpTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=connect_completesV3HandshakeAgainstEmulator
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRsEmulatorPumpTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pumpCommands_reachTheEmulator
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRsEmulatorPumpTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pumpCommands_reachTheEmulator
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EmulatedOptionsTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.EmulatedOptionsTest:
+INSTRUMENTATION_STATUS: test=optionsNotAskedForStayOff
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EmulatedOptionsTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=31
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=optionsNotAskedForStayOff
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 289.768
+
+OK (30 tests)
+
+
+INSTRUMENTATION_CODE: -1
+12-25 12:57:01.823 I/E2E_PumpUi( 3441): DanaRv2Plugin: no suspend on its screens

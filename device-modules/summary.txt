@@ -1,0 +1,10 @@
+tasks:  :pump:omnipod:dash:connectedDebugAndroidTest :pump:omnipod:eros:connectedDebugAndroidTest :database:impl:connectedAndroidDeviceTest :plugins:sync:connectedAndroidDeviceTest
+gradle exit: 0
+TOTAL {'passed': 34}
+:database:impl {'passed': 21}
+:plugins:sync {'passed': 10}
+:pump:omnipod:dash {'passed': 2}
+:pump:omnipod:eros {'passed': 1}
+
+FAILED TESTS 0
+

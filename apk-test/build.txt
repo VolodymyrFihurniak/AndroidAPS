@@ -1,0 +1,63 @@
+BUILD SUCCESSFUL in 4m 42s
+1119 actionable tasks: 875 executed, 244 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:360
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'ManageUiState'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/ui/src/commonMain/kotlin/app/aaps/ui/compose/treatmentsSheet/TreatmentBottomSheet.kt:361
+
+> Task :ui:bundleAndroidMainClassesToRuntimeJar
+> Task :ui:bundleAndroidMainClassesToCompileJar
+> Task :ui:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:sync:compileAndroidMain
+> Task :plugins:sync:bundleAndroidMainClassesToCompileJar
+> Task :plugins:sync:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:sync:bundleAndroidMainClassesToRuntimeJar
+> Task :ui:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:sync:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:source:compileAndroidMain
+> Task :plugins:source:bundleAndroidMainClassesToCompileJar
+> Task :plugins:source:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:source:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:source:compressAndroidMainJavaRes FROM-CACHE
+
+> Task :plugins:source:nativecgm:compileAndroidMain
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'SensorSnapshot'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/src/androidMain/kotlin/app/aaps/plugins/nativecgm/compose/NativeCgmComposeContent.kt:300
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/src/androidMain/kotlin/app/aaps/plugins/nativecgm/compose/NativeCgmComposeContent.kt:499
+
+> Task :plugins:source:nativecgm:bundleAndroidMainClassesToCompileJar
+> Task :plugins:source:nativecgm:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:source:nativecgm:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:source:nativecgm:compressAndroidMainJavaRes FROM-CACHE
+> Task :appshell:compileAndroidMain
+> Task :appshell:bundleAndroidMainClassesToRuntimeJar
+> Task :appshell:bundleLibRuntimeToDirAndroidMain
+> Task :appshell:compressAndroidMainJavaRes FROM-CACHE
+> Task :appshell:bundleAndroidMainClassesToCompileJar
+> Task :app:compileFullReleaseKotlin
+> Task :app:compileFullReleaseJavaWithJavac
+> Task :app:dexBuilderFullRelease
+> Task :app:mergeFullReleaseGlobalSynthetics FROM-CACHE
+> Task :app:compressFullReleaseJavaRes FROM-CACHE
+> Task :app:mergeFullReleaseJavaResource
+> Task :app:mergeDexFullRelease
+> Task :app:compileFullReleaseArtProfile
+> Task :app:packageFullRelease
+> Task :app:createFullReleaseApkListingFileRedirect
+> Task :app:assembleFullRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 42s
+1119 actionable tasks: 875 executed, 244 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

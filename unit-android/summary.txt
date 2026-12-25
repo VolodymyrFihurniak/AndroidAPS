@@ -1,0 +1,57 @@
+gradle exit: 1
+BUILD FAILED in 13m 46s
+> Task :pump:combov2:comboctl:testDebugUnitTest FAILED
+TOTAL {'passed': 7160, 'skipped': 5, 'failed': 1}
+:app {'passed': 178}
+:pump:carelevo {'passed': 1968}
+:pump:carelevo:emulator {'passed': 93}
+:pump:carelevo:protocol {'passed': 157}
+:pump:combov2 {'passed': 30}
+:pump:combov2:comboctl {'passed': 128, 'failed': 1}
+:pump:common {'passed': 98}
+:pump:dana:common {'passed': 35}
+:pump:dana:danar {'passed': 183}
+:pump:dana:danar:emulator {'passed': 21}
+:pump:dana:danars {'passed': 311}
+:pump:dana:danars:emulator {'passed': 40}
+:pump:diaconn {'passed': 734}
+:pump:diaconn:emulator {'passed': 55}
+:pump:eopatch {'passed': 690}
+:pump:equil {'passed': 643}
+:pump:equil:emulator {'passed': 56}
+:pump:equil:protocol {'passed': 135}
+:pump:insight {'passed': 145}
+:pump:medtronic {'passed': 201}
+:pump:medtrum {'passed': 154, 'skipped': 5}
+:pump:omnipod:common {'passed': 82}
+:pump:omnipod:dash {'passed': 130}
+:pump:omnipod:eros {'passed': 138}
+:pump:rileylink {'passed': 335}
+:wear {'passed': 420}
+
+FAILED TESTS 1
+:pump:combov2:comboctl info.nightscout.comboctl.base.PumpIOTest > eventsOfConfirmedBlocksAreKeptWhenTheReadFails()
+org.opentest4j.AssertionFailedError: Expected value to be true.
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:142)
+	at kotlin.test.junit5.JUnit5Asserter.fail(JUnitSupport.kt:56)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1545)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1555)
+	at kotlin.test.junit5.JUnit5Asserter.assertTrue(JUnitSupport.kt:30)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertTrue(Assertions.kt:44)
+	at kotlin.test.AssertionsKt.assertTrue(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertTrue$default(Assertions.kt:42)
+	at kotlin.test.AssertionsKt.assertTrue$default(Unknown Source)
+	at info.nightscout.comboctl.base.PumpIOTest$eventsOfConfirmedBlocksAreKeptWhenTheReadFails$1.invokeSuspend(PumpIOTest.kt:723)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(Unknown Source)
+	at info.nightscout.comboctl.base.testUtils.UtilityFunctionsKt.runBlockingWithWatchdog(UtilityFunctions.kt:32)
+	at info.nightscout.comboctl.base.testUtils.UtilityFunctionsKt.runBlockingWithWatchdog$default(UtilityFunctions.kt:27)
+	at info.nightscout.comboctl.base.PumpIOTest.eventsOfConfirmedBlocksAreKeptWhenTheReadFails(PumpIOTest.kt:704)
+causes:

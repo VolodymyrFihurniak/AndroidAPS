@@ -1,0 +1,63 @@
+BUILD SUCCESSFUL in 5m 9s
+710 actionable tasks: 475 executed, 235 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+> Task :wear:compileAapsclientReleaseArtProfile
+> Task :wear:packageAapsclientRelease
+> Task :wear:createAapsclientReleaseApkListingFileRedirect
+> Task :wear:assembleAapsclientRelease
+> Task :plugins:source:compileAndroidMain
+> Task :plugins:source:bundleAndroidMainClassesToCompileJar
+> Task :plugins:source:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:source:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:source:compressAndroidMainJavaRes FROM-CACHE
+
+> Task :plugins:source:nativecgm:compileAndroidMain
+Problem found: Kotlin compiler: UNNECESSARY_SAFE_CALL (id: UNNECESSARY_SAFE_CALL, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Unnecessary safe call on a non-null receiver of type 'SensorSnapshot'.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/src/androidMain/kotlin/app/aaps/plugins/nativecgm/compose/NativeCgmComposeContent.kt:300
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/src/androidMain/kotlin/app/aaps/plugins/nativecgm/compose/NativeCgmComposeContent.kt:499
+
+> Task :plugins:source:nativecgm:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:source:nativecgm:bundleAndroidMainClassesToCompileJar
+> Task :plugins:source:nativecgm:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:source:nativecgm:compressAndroidMainJavaRes FROM-CACHE
+> Task :appshell:compileAndroidMain
+> Task :appshell:bundleAndroidMainClassesToRuntimeJar
+> Task :appshell:bundleAndroidMainClassesToCompileJar
+> Task :appshell:compressAndroidMainJavaRes FROM-CACHE
+> Task :appshell:bundleLibRuntimeToDirAndroidMain
+
+> Task :app:compileAapsclientReleaseKotlin
+Problem found: Kotlin compiler: UNUSED_GRAPH_INPUT_WARNING (id: UNUSED_GRAPH_INPUT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    [Metro/UnusedGraphInputs] Graph input MetroMemberInjector is unused and can be removed
+
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#unusedgraphinputs
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/app/src/main/kotlin/app/aaps/di/metro/AppRootGraph.kt:554
+Problem found: Kotlin compiler: UNUSED_GRAPH_INPUT_WARNING (id: UNUSED_GRAPH_INPUT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    [Metro/UnusedGraphInputs] Graph input PumpEmulators is unused and can be removed
+
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#unusedgraphinputs
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/app/src/main/kotlin/app/aaps/di/metro/AppRootGraph.kt:566
+
+> Task :app:compileAapsclientReleaseJavaWithJavac
+> Task :app:dexBuilderAapsclientRelease
+> Task :app:mergeAapsclientReleaseGlobalSynthetics FROM-CACHE
+> Task :app:compressAapsclientReleaseJavaRes FROM-CACHE
+> Task :app:mergeAapsclientReleaseJavaResource
+> Task :app:mergeDexAapsclientRelease
+> Task :app:compileAapsclientReleaseArtProfile
+> Task :app:packageAapsclientRelease
+> Task :app:createAapsclientReleaseApkListingFileRedirect
+> Task :app:assembleAapsclientRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5m 9s
+710 actionable tasks: 475 executed, 235 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

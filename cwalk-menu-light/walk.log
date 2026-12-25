@@ -1,0 +1,68 @@
+[    0s] glucose sent: (200, 289)
+[   26s] info.nightscout.androidaps.test Performing Streamed Install
+Success
+[   29s] reverse: 1337
+[   29s] total 8
+-rw-rw---- 1 u0_a209 u0_a209 u:object_r:app_data_file:s0  286 2026-12-25 19:04 info.nightscout.androidaps.test_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[   42s] Performing Streamed Install
+Success
+[   66s] shot 001_wizard-welcome
+[   87s] shot 002_wizard-permissions
+[  176s] shot 003_wizard-test-sensor-picked
+[  278s] shot 004_wizard-profile
+[  312s] confirm: Confirm
+[  329s] shot 005_wizard-test-pump-picked
+[  356s] setup finished, main screen: True
+[  360s] info.nightscout.aapsclient Performing Streamed Install
+Success
+[  363s] reverse: 
+[  363s] total 8
+-rw-rw---- 1 u0_a210 u0_a210 u:object_r:app_data_file:s0  286 2026-12-25 19:09 info.nightscout.aapsclient_preferences.xml
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+
+[  374s] shot 006_client-майстер-початок
+[  377s] shot 007_client-майстер-The-setup-has-a-few-stages-Every-answer-is-sa
+[  385s] shot 008_client-майстер-MUST-NOT-BE-USED-TO-MAKE-MEDICAL-DECISIONS-TH
+[  394s] shot 009_client-майстер-Stage-1-of-2-This-phone
+[  443s] shot 010_client-майстер-Stage-2-of-2-The-main-phone
+[  478s] client setup finished, main screen: True
+[  479s] shot 011_client-головний-екран-після-майстра
+[  479s] == pairing
+[  511s] shot 012_пара-авторизовані-клієнти
+[  535s] shot 013_пара-спосіб
+[  545s] the PIN is shown: True
+[  574s] shot 014_пара-client-введення-PIN
+[  595s] shot 015_пара-client-після-PIN
+[  607s] shot 016_пара-client-після-PIN
+[  619s] shot 017_пара-client-готово
+[  632s] shot 018_пара-повна-версія-готово
+[  632s] == closed loop
+[  667s] the pill of the loop: Disabled loop
+[  673s] shot 019_повна-вікно-петлі
+[  681s] shot 020_повна-петля-питання
+[  688s] confirm: Confirm
+[  699s] root: adbd is already running as root
+[  766s] language of the app: uk | phone: uk-UA uk-UA
+[  791s] reverse: 1337
+[  835s] client main screen: ['Закрита петля, 0 хв тому', 'Простий режим', 'Пошук', 'Сповіщення: 2', 'Глюкоза: 9,5, стабільно, дельта -0,1, 2 хв тому', 'Діапазон 4,0–10,0', 'через 30 хв ≈ 10,1, висока', 'Базал піднято до 2,40 Од/год, ще 30 хв', 'Застосунку бракує дозволів', "Без них датчик чи помпа можуть втратити зв'язок", 'IOB', '0,43\xa0Од', 'болюс 0,40 Од', 'COB', '0\xa0г', 'активні', 'Базал', '2,40\xa0Од/год', 'ще 30 хв', 'Болюс', '≈1,83\xa0Од', 'петля дасть сама (SMB)', 'Ціль', '5,5 - 6,0', 'із профілю', 'Профіль', 'LocalProfile1', '100 %', '59 Од', 'помпа, мало', '—', 'датчик', '—', 'канюля', 'Помпа: 80% 0 хв тому', 'OAPS: 0 хв тому', 'ALG: SMB', 'UPLD: ⚡ 100%', 'Розгорнути', '3 год', '6 год', '12 год', '24 год', 'Шари', 'Графік глюкози. Останні значення 9,5, 9,6, 9,7, 9,8, 9,9. IOB: 0,43 Од. COB: 0 г', 'Головна', 'Журнал', 'Додати', 'Статистика', 'Керувати']
+[  835s] == all options, light theme
+[  874s] shot 021_простий-режим-вимкнено
+[  976s] shot 022_світла-тема
+[  976s] == explore client меню
+[  993s] shot 023_client-меню
+[ 1013s] shot 024_client-меню-Журнал
+[ 1045s] shot 025_client-меню-Додати
+[ 1076s] shot 026_client-меню-Статистика
+[ 1087s] shot 027_client-меню-Статистика-p2
+[ 1117s] shot 028_client-меню-Керувати
+[ 1128s] shot 029_client-меню-Керувати-p2
+[ 1139s] shot 030_client-меню-Керувати-p3
+[ 1159s] crash buffer lines: 0 pictures: 30

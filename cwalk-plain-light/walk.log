@@ -1,0 +1,19 @@
+[   17s] Performing Streamed Install
+Success
+[   40s] shot 001_wizard-welcome
+[   60s] shot 002_wizard-permissions
+[  145s] shot 003_wizard-test-sensor-picked
+[  241s] shot 004_wizard-profile
+[  274s] confirm: Confirm
+[  290s] shot 005_wizard-test-pump-picked
+[  317s] setup finished, main screen: True
+[  349s] shot 006_plain-configbuilder-bgsource
+[  349s] configbuilder_bgsource ['AAPS reads the sensor itself over Bluetooth, with no other app: Libre 2 and 3, Dexcom G7 and ONE+, Medtrum Nano, CareSens Air, Accu-Chek SmartGuide, Sinocare iCan, Sibionics, AiDEX X, Yuwell Anytime and Glutec MQ. Experimental.', 'BG Source', 'BYODA', 'Choose one. Only one can be active at a time.', 'Direct sensor', 'Downloads BG data from Nightscout', 'Generate random BG data (Demo mode only)', 'Glimp', 'Glunovo', 'Instara', 'Intelligo', 'MM640g', 'MicroTech CGM App', 'NSClient BG', 'Notification Reader', 'Open plugin', 'Poctech', 'Random BG', 'Read glucose values from notifications posted by official CGM apps (Dexcom, Medtronic, Eversense, etc.).', 'Receive BG values from Glimp.', 'Receive BG values from Poctech app', 'Receive BG values from Tomato app (MiaoMiao device)', "Receive BG values from the 'Build Your Own Dexcom App'.", 'Receive BG values from the 600SeriesAndroidUploader.', 'Receive BG values from the Instara App.', 'Receive BG values from xDrip+ and compatible apps (Juggluco etc.).', 'Receive CGM values from LinX, LinX vista, Equil G. Smart 2, Diaexpert 2 etc.', 'Receive glucose data from Patched Sibionic SI App or from Sibionics App.', 'Receive glucose data from Patched Sino App.', 'Receive glucose data from Syai/Ottai App.', 'Receive values from Glunovo app', 'Receive values from Intelligo app', 'SI App', 'Sino App', 'Syai/Ottai', 'Tomato (MiaoMiao)', 'xDrip+ BG']
+[  349s] RESULT configbuilder_bgsource test devices offered: none
+[  402s] shot 007_plain-configbuilder-pump
+[  402s] configbuilder_pump ['Accu-Chek Combo', 'Accu-Chek Combo, with no other app', 'Accu-Chek Insight', 'Bluetooth, blue needle cap', 'Carelevo', 'Carelevo patch pump', 'Choose one. Only one can be active at a time.', 'DANA Diabecare R', 'DANA Diabecare R for Korea', 'DANA Diabecare R with upgraded firmware', 'DANA Diabecare RS, Dana-i', 'Dana-i/RS', 'DanaR', 'DanaR Korean', 'DanaRv2', 'Diaconn G8', 'EOPatch2', 'EOPatch2, GlucoMen Day', 'Equil', 'Equil 5.3 or newer Patch Pump', 'Gives no insulin. For the open loop, or a pump that AAPS does not know', 'Medtronic', 'Medtrum', 'Medtrum Nano, Medtrum 300U', 'Needs a RileyLink. Works with some models only', 'Omnipod Dash', 'Omnipod Eros', 'Open plugin', 'Pump', 'Settings', 'The older model, transparent needle cap. Needs a RileyLink with firmware 2.0 or newer', 'Virtual Pump']
+[  402s] RESULT configbuilder_pump test devices offered: none
+[  435s] shot 008_plain-main-screen
+[  446s] shot 009_plain-main-screen-p2
+[  456s] shot 010_plain-main-screen-p3
+[  465s] crash buffer lines: 0 pictures: 10
