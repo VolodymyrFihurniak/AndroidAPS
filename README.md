@@ -450,7 +450,9 @@ Found on pictures of every menu with the test devices, in Ukrainian, light and d
 - **BG, IOB and COB** at the top of the insulin and carbs dialogs go onto a second line. Before, the COB was cut off on
   a narrow screen with a big font.
 - **Bell.** The number on it is not cut with a big font.
-- **mmol/L** in the statistics, the history and the profile editor is in the language of the app.
+- A glucose value older than 9 minutes is always struck out. Before, the mark could stay off when the signal was lost.
+- **Manage** page: the cards stay under the header when the page scrolls. Before, they moved under the name of the page.
+- **mmol/L** in the statistics, the history, the profile and the settings summary is in the language of the app.
 - **Objectives.** The texts of the test controls are translated.
 
 ### Test devices (not tested on a phone)
