@@ -1,5 +1,6 @@
 package app.aaps.ui.compose.overview
 
+import app.aaps.core.data.aps.BasalData
 import app.aaps.core.data.model.GV
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.SourceSensor
@@ -97,6 +98,7 @@ internal class OverviewDataCacheOldBgTest {
         whenever(profileFunction.getUnits()).thenReturn(GlucoseUnit.MGDL)
         val iobCobCalculator: IobCobCalculator = mock()
         whenever(iobCobCalculator.ads).thenReturn(mock<AutosensDataStore>())
+        whenever(iobCobCalculator.getBasalData(any(), any())).thenReturn(BasalData())
 
         sut = OverviewDataCacheImpl(
             aapsLogger = mock<AAPSLogger>(),

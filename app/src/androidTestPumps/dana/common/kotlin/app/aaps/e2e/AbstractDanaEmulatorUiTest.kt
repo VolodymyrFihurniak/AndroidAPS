@@ -298,7 +298,9 @@ abstract class AbstractDanaEmulatorUiTest {
         val end = SystemClock.uptimeMillis() + INIT_TIMEOUT
         while (SystemClock.uptimeMillis() < end) {
             dismissBlockingSheetIfPresent()
-            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return // autoISF build
+            // autoISF build: the overview is the bottom bar with no Back arrow of the app over it. A phone bar with
+            // three buttons has a "Back" of its own.
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back").pkg(PKG)) == null) return
             device.waitForIdle(IDLE_MS)
         }
         error("Overview never appeared within ${INIT_TIMEOUT}ms — UI stuck on splash or behind a sheet")
