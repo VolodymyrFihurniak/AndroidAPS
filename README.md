@@ -700,12 +700,35 @@ release branch into this one.
 
 # Building
 ## Version of this build
-The version is `4.0.1-aisf3.2.1-b2`. The browser build puts its files into the folder `AAPS/4.0.1-aisf3.2.1-b2` of your
+The version is `4.0.1-aisf3.2.1-b2-test`. The browser build puts its files into the folder `AAPS/4.0.1-aisf3.2.1-b2-test` of your
 Google Drive, so the files of an older build stay where they are.
 * `fullRelease` is the app that runs the loop. It has the id of AAPS (`info.nightscout.androidaps`), so it replaces the
   AAPS on the phone when both are signed with the same key. Export the settings before.
 * `aapsclientRelease` is AAPSClient (`info.nightscout.aapsclient`), for a second phone. It sees and controls the first one
   through Nightscout.
+
+### This branch: a separate app to try a new version
+The branch `claude/release-test-app` builds the same code as version `4.0.1-aisf3.2.1-b2`, but as separate apps. Both files are
+signed with the same key as always, and the version is `4.0.1-aisf3.2.1-b2-test`.
+
+| Variant | Name under the icon | Id |
+|---|---|---|
+| `fullRelease` | AAPS Тест | `info.nightscout.androidaps.trial` |
+| `aapsclientRelease` | Client Тест | `info.nightscout.aapsclient.trial` |
+
+They install next to the working apps and have their own settings and their own database. The files for the watch have the
+same new ids, because a watch only talks to the phone app with its own id. The line `aapsTrial=true` in `gradle.properties`
+switches this on, and without it the build is the normal one.
+
+The two apps are separate, but the things around them are not. Before you use the test app, think of these:
+* **The pump and the sensor**: only one of the two apps may be connected. Choose the virtual pump in the test app. An imported
+  settings file brings the real pump and its pairing with it.
+* **Nightscout**: two apps that upload to the same site mix their treatments, profile and settings there, and AAPSClient would
+  follow both. Give the test app another site, or leave the upload off.
+* **SMS commands**: when they are on in both apps, both answer the same message.
+* **The folder on the phone and the cloud**: choose another folder for the test app, so that its exports do not mix with the others.
+* **Glucose from another app**, such as xDrip+: both apps get it when both have this source.
+* **Data of AAPSClient on the watch of the same phone** (`app.aaps.weardata.permission`): this stays with the working AAPS.
 
 ## How to build this branch within the Browser (Github Actions)
 1. Sign in to Github, or [create a new Github Account](https://github.com/signup) if you do not

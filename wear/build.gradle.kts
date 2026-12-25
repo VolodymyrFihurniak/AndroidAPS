@@ -29,6 +29,10 @@ fun generateDate(): String {
 android {
     namespace = "app.aaps.wear"
 
+    // autoISF build: the watch app of the separate app to try a new version, see `-PaapsTrial` in app/build.gradle.kts
+    val trialApp = providers.gradleProperty("aapsTrial").isPresent
+    if (trialApp) sourceSets.getByName("main") { res.directories.add("../app/src/trial/res") }
+
     defaultConfig {
         minSdk = Versions.wearMinSdk
         targetSdk = Versions.wearTargetSdk
@@ -50,13 +54,13 @@ android {
     productFlavors {
         create("full") {
             isDefault = true
-            applicationId = "info.nightscout.androidaps"
+            applicationId = if (trialApp) "info.nightscout.androidaps.trial" else "info.nightscout.androidaps"
             dimension = "standard"
-            resValue("string", "app_name", "AAPS")
-            resValue("string", "label_actions_activity", "AAPS")
+            resValue("string", "app_name", if (trialApp) "AAPS Тест" else "AAPS")
+            resValue("string", "label_actions_activity", if (trialApp) "AAPS Тест" else "AAPS")
             resValue("color", "flavor_header_color", "#B0BEC5")
             versionName = Versions.appVersion
-            manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
+            manifestPlaceholders["appIcon"] = if (trialApp) "@mipmap/ic_trial" else "@mipmap/ic_launcher"
         }
         create("pumpcontrol") {
             applicationId = "info.nightscout.aapspumpcontrol"
@@ -68,13 +72,13 @@ android {
             manifestPlaceholders["appIcon"] = "@mipmap/ic_pumpcontrol"
         }
         create("aapsclient") {
-            applicationId = "info.nightscout.aapsclient"
+            applicationId = if (trialApp) "info.nightscout.aapsclient.trial" else "info.nightscout.aapsclient"
             dimension = "standard"
-            resValue("string", "app_name", "AAPSClient")
-            resValue("string", "label_actions_activity", "AAPSClient")
+            resValue("string", "app_name", if (trialApp) "Client Тест" else "AAPSClient")
+            resValue("string", "label_actions_activity", if (trialApp) "Client Тест" else "AAPSClient")
             resValue("color", "flavor_header_color", "#E8C50C")
             versionName = Versions.appVersion + "-aapsclient"
-            manifestPlaceholders["appIcon"] = "@mipmap/ic_yellowowl"
+            manifestPlaceholders["appIcon"] = if (trialApp) "@mipmap/ic_client_trial" else "@mipmap/ic_yellowowl"
         }
         create("aapsclient2") {
             applicationId = "info.nightscout.aapsclient2"

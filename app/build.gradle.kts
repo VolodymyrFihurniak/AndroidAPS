@@ -63,6 +63,10 @@ androidComponents {
 // `-PaapsSensorTest` does the same under another id, for the sensors that AAPS reads itself.
 val sensorTestApp = providers.gradleProperty("aapsSensorTest").isPresent
 val testApp = sensorTestApp || providers.gradleProperty("aapsTestApp").isPresent
+// `-PaapsTrial` builds the same app and the same AAPSClient as always, without the test pump and the test sensor, only under
+// their own ids, names and icons. They install next to the working apps, to try a new version there first.
+// The ids in `wear` and `wear/watchfacepush` follow, because a watch only talks to the phone app with its own id.
+val trialApp = !testApp && providers.gradleProperty("aapsTrial").isPresent
 
 android {
 
@@ -91,13 +95,14 @@ android {
             applicationId = when {
                 sensorTestApp -> "info.nightscout.androidaps.sensortest"
                 testApp       -> "info.nightscout.androidaps.test"
+                trialApp      -> "info.nightscout.androidaps.trial"
                 else          -> "info.nightscout.androidaps"
             }
             dimension = "standard"
-            resValue("string", "app_name", if (sensorTestApp) "AAPS Sensor" else if (testApp) "AAPS Test" else "AAPS")
+            resValue("string", "app_name", if (sensorTestApp) "AAPS Sensor" else if (testApp) "AAPS Test" else if (trialApp) "AAPS Тест" else "AAPS")
             versionName = Versions.appVersion
-            manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
-            manifestPlaceholders["appIconRound"] = "@mipmap/ic_launcher_round"
+            manifestPlaceholders["appIcon"] = if (trialApp) "@mipmap/ic_trial" else "@mipmap/ic_launcher"
+            manifestPlaceholders["appIconRound"] = if (trialApp) "@mipmap/ic_trial" else "@mipmap/ic_launcher_round"
         }
         create("pumpcontrol") {
             applicationId = "info.nightscout.aapspumpcontrol"
@@ -108,12 +113,13 @@ android {
             manifestPlaceholders["appIconRound"] = "@null"
         }
         create("aapsclient") {
-            applicationId = "info.nightscout.aapsclient"
+            applicationId = if (trialApp) "info.nightscout.aapsclient.trial" else "info.nightscout.aapsclient"
             dimension = "standard"
-            resValue("string", "app_name", "AAPSClient")
+            // Short, so that the word stays whole under the icon
+            resValue("string", "app_name", if (trialApp) "Client Тест" else "AAPSClient")
             versionName = Versions.appVersion + "-aapsclient"
-            manifestPlaceholders["appIcon"] = "@mipmap/ic_yellowowl"
-            manifestPlaceholders["appIconRound"] = "@mipmap/ic_yellowowl"
+            manifestPlaceholders["appIcon"] = if (trialApp) "@mipmap/ic_client_trial" else "@mipmap/ic_yellowowl"
+            manifestPlaceholders["appIconRound"] = if (trialApp) "@mipmap/ic_client_trial" else "@mipmap/ic_yellowowl"
         }
         create("aapsclient2") {
             applicationId = "info.nightscout.aapsclient2"
@@ -143,8 +149,9 @@ android {
 
 
     sourceSets {
-        // autoISF build: the test app gives up the permission that the real AAPS on the phone owns
-        if (testApp) getByName("release") { manifest.srcFile("src/testApp/AndroidManifest.xml") }
+        // autoISF build: the test apps give up the permission that the real AAPS on the phone owns
+        if (testApp || trialApp) getByName("release") { manifest.srcFile("src/testApp/AndroidManifest.xml") }
+        if (trialApp) getByName("main") { res.directories.add("src/trial/res") }
 
         getByName("aapsclient2") { kotlin.directories.add("src/aapsclient/kotlin") }
         getByName("aapsclient3") { kotlin.directories.add("src/aapsclient/kotlin") }

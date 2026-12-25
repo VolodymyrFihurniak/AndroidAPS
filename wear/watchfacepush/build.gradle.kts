@@ -63,6 +63,10 @@ android {
         }
     }
 
+    // autoISF build: must follow the ids in wear/build.gradle.kts, because Watch Face Push asks for the id of the watch app
+    // plus the ending below
+    val trialApp = providers.gradleProperty("aapsTrial").isPresent
+
     // "standard" first, so a variant reads as the wear flavor it belongs to: fullWfsRelease.
     // The standard flavor sets the client app id, the face flavor appends the face suffix that
     // Watch Face Push requires.
@@ -70,9 +74,9 @@ android {
     productFlavors {
         create("full") {
             isDefault = true
-            applicationId = "info.nightscout.androidaps"
+            applicationId = if (trialApp) "info.nightscout.androidaps.trial" else "info.nightscout.androidaps"
             dimension = "standard"
-            resValue("string", "watchface_name", "AAPS")
+            resValue("string", "watchface_name", if (trialApp) "AAPS Тест" else "AAPS")
         }
         create("pumpcontrol") {
             applicationId = "info.nightscout.aapspumpcontrol"
@@ -80,9 +84,9 @@ android {
             resValue("string", "watchface_name", "Pumpcontrol")
         }
         create("aapsclient") {
-            applicationId = "info.nightscout.aapsclient"
+            applicationId = if (trialApp) "info.nightscout.aapsclient.trial" else "info.nightscout.aapsclient"
             dimension = "standard"
-            resValue("string", "watchface_name", "AAPSClient")
+            resValue("string", "watchface_name", if (trialApp) "Client Тест" else "AAPSClient")
         }
         create("aapsclient2") {
             applicationId = "info.nightscout.aapsclient2"
