@@ -20,45 +20,35 @@ import app.aaps.core.ui.compose.AapsTheme
  */
 @Composable
 fun List<ConfirmationLine>.toAnnotatedString(primaryColor: Color): AnnotatedString {
-    // Resolve theme colors once (each is a @Composable read; the build lambda below is not Composable).
-    val insulin = AapsTheme.elementColors.insulin
-    val carbs = AapsTheme.elementColors.carbs
-    val cob = AapsTheme.elementColors.cob
-    val warning = MaterialTheme.colorScheme.error
-    val info = AapsTheme.elementColors.tempTarget
-    val tempTarget = AapsTheme.generalColors.inProgress
-    val scene = AapsTheme.elementColors.scene
-    val loopClosed = AapsTheme.elementColors.loopClosed
-    val loopOpen = AapsTheme.elementColors.loopOpened
-    val loopLgs = AapsTheme.elementColors.loopLgs
-    val loopSuspended = AapsTheme.elementColors.loopSuspended
-    val loopDisabled = AapsTheme.elementColors.loopDisabled
-    val loopDisconnected = AapsTheme.elementColors.loopDisconnected
-    fun color(role: ConfirmationRole): Color? = when (role) {
-        ConfirmationRole.NORMAL            -> null
-        ConfirmationRole.PRIMARY           -> primaryColor
-        ConfirmationRole.BOLUS             -> insulin
-        ConfirmationRole.CARBS             -> carbs
-        ConfirmationRole.COB               -> cob
-        ConfirmationRole.WARNING           -> warning
-        ConfirmationRole.INFO              -> info
-        ConfirmationRole.TEMP_TARGET       -> tempTarget
-        ConfirmationRole.SCENE             -> scene
-        ConfirmationRole.LOOP_CLOSED       -> loopClosed
-        ConfirmationRole.LOOP_OPEN         -> loopOpen
-        ConfirmationRole.LOOP_LGS          -> loopLgs
-        // Suspend TEXT is yellow everywhere (belt graph, wear status header, confirm lines) so it
-        // stays distinguishable from disabled red; only suspend ICONS are red.
-        ConfirmationRole.LOOP_SUSPENDED    -> loopSuspended
-        ConfirmationRole.LOOP_DISABLED     -> loopDisabled
-        ConfirmationRole.LOOP_DISCONNECTED -> loopDisconnected
-    }
+    // Theme colors are resolved first: the build lambda below is not Composable
+    val colors = ConfirmationRole.entries.associateWith { if (it == ConfirmationRole.PRIMARY) primaryColor else confirmationColor(it) }
     return buildAnnotatedString {
         this@toAnnotatedString.forEachIndexed { index, confirmationLine ->
             if (index > 0) append("\n")
-            val tint = color(confirmationLine.role)
+            val tint = colors[confirmationLine.role]
             if (tint == null) append(confirmationLine.text)
             else withStyle(SpanStyle(color = tint)) { append(confirmationLine.text) }
         }
     }
+}
+
+/** The theme colour of a line. Null for [ConfirmationRole.NORMAL], and for [ConfirmationRole.PRIMARY], which has the colour of its dialog. */
+@Composable
+internal fun confirmationColor(role: ConfirmationRole): Color? = when (role) {
+    ConfirmationRole.NORMAL, ConfirmationRole.PRIMARY -> null
+    ConfirmationRole.BOLUS                            -> AapsTheme.elementColors.insulin
+    ConfirmationRole.CARBS                            -> AapsTheme.elementColors.carbs
+    ConfirmationRole.COB                              -> AapsTheme.elementColors.cob
+    ConfirmationRole.WARNING                          -> MaterialTheme.colorScheme.error
+    ConfirmationRole.INFO                             -> AapsTheme.elementColors.tempTarget
+    ConfirmationRole.TEMP_TARGET                      -> AapsTheme.generalColors.inProgress
+    ConfirmationRole.SCENE                            -> AapsTheme.elementColors.scene
+    ConfirmationRole.LOOP_CLOSED                      -> AapsTheme.elementColors.loopClosed
+    ConfirmationRole.LOOP_OPEN                        -> AapsTheme.elementColors.loopOpened
+    ConfirmationRole.LOOP_LGS                         -> AapsTheme.elementColors.loopLgs
+    // Suspend TEXT is yellow everywhere (belt graph, wear status header, confirm lines) so it
+    // stays distinguishable from disabled red; only suspend ICONS are red.
+    ConfirmationRole.LOOP_SUSPENDED                   -> AapsTheme.elementColors.loopSuspended
+    ConfirmationRole.LOOP_DISABLED                    -> AapsTheme.elementColors.loopDisabled
+    ConfirmationRole.LOOP_DISCONNECTED                -> AapsTheme.elementColors.loopDisconnected
 }

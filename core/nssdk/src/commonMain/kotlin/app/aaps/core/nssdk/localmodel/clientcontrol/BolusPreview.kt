@@ -60,5 +60,8 @@ data class WizardDetailDto(
 @Serializable
 data class ConfirmationLineDto(
     val role: String,
-    val text: String
+    val text: String,
+    // autoISF build: the value of the line alone, see ConfirmationLine. Left out by an older master, ignored by an older client.
+    val amount: String? = null,
+    val recordedOnly: Boolean = false
 )

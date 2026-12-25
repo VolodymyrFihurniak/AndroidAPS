@@ -371,7 +371,9 @@ class BolusWizard(
                         InterfacesStrings.confirmation_line,
                         rh.gs(InterfacesStrings.bolus),
                         if (percentageCorrection != 100) rh.gs(InterfacesStrings.insulin_with_percentage, insulin, percentageCorrection) else insulin
-                    )
+                    ),
+                    amount = insulin,
+                    recordedOnly = config.AAPSCLIENT || forcedRecordOnly
                 )
             }
             if (carbs > 0 && !advisor) {
@@ -383,7 +385,8 @@ class BolusWizard(
                 }
                 line(
                     ConfirmationRole.CARBS,
-                    rh.gs(InterfacesStrings.confirmation_line, rh.gs(InterfacesStrings.carbs), carbsWithTime)
+                    rh.gs(InterfacesStrings.confirmation_line, rh.gs(InterfacesStrings.carbs), carbsWithTime),
+                    amount = carbsText
                 )
             }
             if (insulinFromCOB > 0) {
