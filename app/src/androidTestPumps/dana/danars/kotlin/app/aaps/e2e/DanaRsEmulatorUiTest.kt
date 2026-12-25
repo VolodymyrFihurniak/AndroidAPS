@@ -2,6 +2,8 @@ package app.aaps.e2e
 
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Until
 import app.aaps.ComposeMainActivity
 import app.aaps.core.data.model.ICfg
 import app.aaps.core.data.plugin.PluginType
@@ -401,6 +403,8 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         assertThat(isExtendedBolusRunning()).isFalse()
         waitForQueueIdle()
         openAddAction("Extended bolus")
+        // autoISF build: a release version may loop closed, so AAPS says first that an extended bolus stops the closed loop
+        if (device.wait(Until.hasObject(By.textContains("stop closed loop")), LOOP_WARNING_TIMEOUT)) click("OK")
         openViaDescContains("Extended bolus", expect = DECREMENT)
         // First plus stepper is the insulin amount; raise it above 0 to enable the confirm.
         repeat(EXTENDED_INCREASE_TAPS) { withStaleRetry { device.findObjects(byDescContains(INCREMENT)).first().click() } }
@@ -604,6 +608,7 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         private const val BOLUS_TIMEOUT = 60_000L
         private const val COMMAND_TIMEOUT = 60_000L
         private const val TBR_INCREASE_TAPS = 3
+        private const val LOOP_WARNING_TIMEOUT = 5_000L
         private const val EXTENDED_INCREASE_TAPS = 3
         private const val QUEUE_TEMP_BASAL_PERCENT = 150
         private const val QUEUE_TEMP_BASAL_MINUTES = 60
