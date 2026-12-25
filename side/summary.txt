@@ -1,0 +1,29 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+V2 Signer: certificate SHA-256 digest: e0a8ee32bcaa5d557debd1c7bfe16fd840e0826c0e3662e5ab09dc513160590e
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+V2 Signer: certificate SHA-256 digest: 3ff3246541ddd5cb3f50d33a889a93de16cf13904b2b4873da47e5aab605d315
+real: Success
+test: Success
+real app installed: yes
+test app installed: yes
+Status: ok
+info.nightscout.androidaps runs: yes
+Status: ok
+info.nightscout.androidaps.test runs: yes
+data of the real app untouched: yes
+  Permission [app.aaps.weardata.permission] (c9fd6e1):
+    sourcePackage=info.nightscout.androidaps
+    uid=10209 gids=[] type=0 prot=signature
+    perm=PermissionInfo{68d3c06 app.aaps.weardata.permission}
+    flags=0x0
+  Permission [android.permission.BIND_CONDITION_PROVIDER_SERVICE] (51092c7):
+    sourcePackage=android
+crashes: 0

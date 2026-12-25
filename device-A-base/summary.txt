@@ -1,0 +1,14 @@
+attempt 1: Tests run: 4,  Failures: 1 
+1) danaPumpUi_readsAndWritesTheEmulatedPump(app.aaps.e2e.DanaRsEmulatorUiTest)
+java.lang.IllegalStateException: Timed out after 30000ms looking for '1.00 U'
+	at app.aaps.e2e.AbstractDanaEmulatorUiTest.boundsOf(AbstractDanaEmulatorUiTest.kt:424)
+	at app.aaps.e2e.AbstractDanaEmulatorUiTest.boundsOf$default(AbstractDanaEmulatorUiTest.kt:409)
+	at app.aaps.e2e.AbstractDanaEmulatorUiTest.click(AbstractDanaEmulatorUiTest.kt:401)
+	at app.aaps.e2e.DanaRsEmulatorUiTest.bolusFromUi(DanaRsEmulatorUiTest.kt:376)
+	at app.aaps.e2e.DanaRsEmulatorUiTest.deliverInsulinFromUi(DanaRsEmulatorUiTest.kt:315)
+	at app.aaps.e2e.DanaRsEmulatorUiTest.danaPumpUi_readsAndWritesTheEmulatedPump(DanaRsEmulatorUiTest.kt:226)
+
+FAILURES!!!
+Tests run: 4,  Failures: 1
+
+

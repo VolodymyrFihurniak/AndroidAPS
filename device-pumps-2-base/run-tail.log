@@ -1,0 +1,1008 @@
+app/build/outputs/apk/full/debug/app-full-debug.apk: Performing Streamed Install
+Success
+app/build/outputs/apk/androidTest/full/debug/app-full-debug-androidTest.apk: Performing Streamed Install
+Success
+scenario work list, 21 items:
+run app.aaps.e2e.DiaconnScenarioTest 0
+run app.aaps.e2e.DiaconnScenarioTest 1
+run app.aaps.e2e.EquilScenarioTest 0
+run app.aaps.e2e.EquilScenarioTest 1
+run app.aaps.e2e.DanaRv2ScenarioTest 0
+run app.aaps.e2e.DanaRv2ScenarioTest 1
+run app.aaps.e2e.DanaRScenarioTest 0
+run app.aaps.e2e.DanaRScenarioTest 1
+run app.aaps.e2e.CarelevoScenarioTest 0
+run app.aaps.e2e.CarelevoScenarioTest 1
+run app.aaps.e2e.DanaRKoreanScenarioTest 0
+run app.aaps.e2e.DanaRKoreanScenarioTest 1
+run app.aaps.e2e.DanaRSScenarioTest 0
+run app.aaps.e2e.DanaRSScenarioTest 1
+restart app.aaps.e2e.CarelevoScenarioTest
+restart app.aaps.e2e.DanaRKoreanScenarioTest
+restart app.aaps.e2e.DanaRSScenarioTest
+restart app.aaps.e2e.DanaRScenarioTest
+restart app.aaps.e2e.DanaRv2ScenarioTest
+restart app.aaps.e2e.DiaconnScenarioTest
+restart app.aaps.e2e.EquilScenarioTest
+=== emulator-5554 takes run app.aaps.e2e.DiaconnScenarioTest 1 ===
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 360 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 420 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 480 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 540 s
+emulator-5554: DiaconnScenarioTest-run-1 attempt 1 still runs after 600 s
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusThePumpStopsCountsWhatItGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusThePumpStopsCountsWhatItGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=13
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DiaconnScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 632.089
+
+OK (12 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DiaconnScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DiaconnScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DiaconnScenarioTest-run-1 attempt 1 coverage: 631977 bytes
+DiaconnScenarioTest-run-1 on emulator-5554: rc=0 in 636 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRv2ScenarioTest 1 ===
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 360 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 420 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 480 s
+emulator-5554: DanaRv2ScenarioTest-run-1 attempt 1 still runs after 540 s
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRv2ScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 537.23
+There was 1 failure:
+1) aLostProfileWriteIsNotDone(app.aaps.e2e.DanaRv2ScenarioTest)
+alarm FAILED_UPDATE_PROFILE
+expected to contain: FAILED_UPDATE_PROFILE
+but was            : [PROFILE_SET_OK]
+	at app.aaps.e2e.scenario.PumpScenario.checkAlarm(PumpScenario.kt:524)
+	at app.aaps.e2e.AbstractDanaRScenarioTest.aLostProfileWriteIsNotDone(AbstractDanaRScenarioTest.kt:255)
+
+FAILURES!!!
+Tests run: 14,  Failures: 1
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRv2ScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRv2ScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+12-24 11:17:11.786 I/System.out(10724): RetryRule: aLostProfileWriteIsNotDone(app.aaps.e2e.DanaRv2ScenarioTest) FAILED, not retried (a wrong result): AssertionErrorWithFacts: alarm FAILED_UPDATE_PROFILE
+DanaRv2ScenarioTest-run-1 attempt 1 coverage: 586059 bytes
+--- what happened in aLostProfileWriteIsNotDone ---
+12-24 11:16:53.498 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 01h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 02h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 03h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 04h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 05h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 06h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 07h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 08h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 09h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 10h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 11h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 12h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 13h: 0.5
+12-24 11:16:53.499 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 14h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 15h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 16h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 17h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 18h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 19h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 20h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 21h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 22h: 0.5
+12-24 11:16:53.500 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 23h: 0.5
+12-24 11:16:53.701 D/PUMP    (10724): [DefaultDispatcher-worker-61]: [AbstractDanaRPlugin.isThisProfileSet():180]: Diff found. Hour: 0 Pump: 0.5 Profile: 0.6
+12-24 11:16:53.709 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingPumpTime.<init>():14]: New message
+12-24 11:16:53.710 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingPumpTime.handleMessage():26]: Pump time: 12/24/26 11:16 AM Phone time: Thu Dec 24 11:16:53 PST 2026
+12-24 11:16:53.911 D/PUMP    (10724): [DefaultDispatcher-worker-61]: [DanaRv2ExecutionService.getPumpStatus():119]: Pump time difference: 0 seconds
+12-24 11:16:53.922 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingShippingInfo.<init>():12]: New message
+12-24 11:16:53.923 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingShippingInfo.handleMessage():19]: Serial number: DAN47138EM
+12-24 11:16:53.923 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingShippingInfo.handleMessage():20]: Shipping date: 1704096000000
+12-24 11:16:53.923 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingShippingInfo.handleMessage():21]: Shipping country: INT
+12-24 11:16:54.125 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingActiveProfile.<init>():12]: New message
+12-24 11:16:54.126 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingActiveProfile.handleMessage():17]: Active profile number: 0
+12-24 11:16:54.328 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingMeal.<init>():15]: New message
+12-24 11:16:54.329 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-47]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:16:54.333 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():25]: Basal step: 0.01
+12-24 11:16:54.333 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():26]: Bolus step: 0.1
+12-24 11:16:54.336 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():27]: Bolus enabled: true
+12-24 11:16:54.336 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():28]: Melody time: 0
+12-24 11:16:54.336 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():29]: Block time: 0
+12-24 11:16:54.336 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():30]: Is Config U/d: false
+12-24 11:16:54.539 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingBasal.<init>():13]: New message
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 00h: 0.5
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 01h: 0.5
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 02h: 0.5
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 03h: 0.5
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 04h: 0.5
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 05h: 0.5
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 06h: 0.5
+12-24 11:16:54.540 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 07h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 08h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 09h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 10h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 11h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 12h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 13h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 14h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 15h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 16h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 17h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 18h: 0.5
+12-24 11:16:54.541 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 19h: 0.5
+12-24 11:16:54.542 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 20h: 0.5
+12-24 11:16:54.542 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 21h: 0.5
+12-24 11:16:54.542 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 22h: 0.5
+12-24 11:16:54.542 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 23h: 0.5
+12-24 11:16:54.744 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingMaxValues.<init>():12]: New message
+12-24 11:16:54.745 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMaxValues.handleMessage():19]: Max bolus: 10.0
+12-24 11:16:54.745 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMaxValues.handleMessage():20]: Max basal: 3.0
+12-24 11:16:54.745 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMaxValues.handleMessage():21]: Total daily max units: 25
+12-24 11:16:54.947 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingGlucose.<init>():16]: New message
+12-24 11:16:54.948 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingGlucose.handleMessage():22]: Pump units: MGDL
+12-24 11:16:54.948 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingGlucose.handleMessage():23]: Easy basal mode: 0
+12-24 11:16:55.151 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingActiveProfile.<init>():12]: New message
+12-24 11:16:55.151 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingActiveProfile.handleMessage():17]: Active profile number: 0
+12-24 11:16:55.336 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-27]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:16:55.354 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingProfileRatios.<init>():13]: New message
+12-24 11:16:55.355 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():30]: Pump units (saved): MGDL
+12-24 11:16:55.355 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():31]: Current pump CIR: 0
+12-24 11:16:55.355 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():32]: Current pump CF: 0.0
+12-24 11:16:55.355 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():33]: Current pump AI: 0.0
+12-24 11:16:55.355 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():34]: Current pump target: 0.0
+12-24 11:16:55.355 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():35]: Current pump AIDR: 0
+12-24 11:16:55.558 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingUserOptions.<init>():12]: New message
+12-24 11:16:55.558 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [0]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [1]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [2]1
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [3]15
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [4]5
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [5]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [6]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [7]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [8]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [9]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [10]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [11]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [12]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [13]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [14]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [15]0
+12-24 11:16:55.559 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [16]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [17]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [18]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [19]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [20]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [21]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [22]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [23]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [24]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [25]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [26]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [27]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [28]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [29]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [30]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [31]0
+12-24 11:16:55.560 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [32]20
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():36]: timeDisplayType24: true
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():37]: Button scroll: false
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():38]: BeepAndAlarm: 1
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():39]: screen timeout: 15
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():40]: BackLight: 5
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():41]: Selected language: 0
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():42]: Units: mg/dl
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():43]: Shutdown: 0
+12-24 11:16:55.561 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():44]: Low reservoir: 20
+12-24 11:16:55.763 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgSettingProfileRatiosAll.<init>():13]: New message
+12-24 11:16:55.764 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():36]: Pump units: MGDL
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():37]: Current pump morning CIR: 0
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():38]: Current pump morning CF: 0.0
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():39]: Current pump afternoon CIR: 0
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():40]: Current pump afternoon CF: 0.0
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():41]: Current pump evening CIR: 0
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():42]: Current pump evening CF: 0.0
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():43]: Current pump night CIR: 0
+12-24 11:16:55.765 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():44]: Current pump night CF: 0.0
+12-24 11:16:56.270 D/PUMPCOMM(10724): [DefaultDispatcher-worker-61]: [MsgHistoryEventsV2.<init>():44]: Loading event history from: 
+12-24 11:16:56.270 D/PUMP    (10724): [DefaultDispatcher-worker-61]: [DanaRv2ExecutionService.loadEvents():330]: Loading event history from: 
+12-24 11:16:56.271 D/PUMPCOMM(10724): [Thread-111]: [MsgHistoryEventsV2.handleMessage():53]: Last record received
+12-24 11:16:56.346 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-1]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:16:56.691 D/PUMPCOMM(10724): [DefaultDispatcher-worker-15]: [MsgSettingBasal.<init>():13]: New message
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 00h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 01h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 02h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 03h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 04h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 05h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 06h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 07h: 0.5
+12-24 11:16:56.693 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 08h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 09h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 10h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 11h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 12h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 13h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 14h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 15h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 16h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 17h: 0.5
+12-24 11:16:56.694 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 18h: 0.5
+12-24 11:16:56.695 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 19h: 0.5
+12-24 11:16:56.695 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 20h: 0.5
+12-24 11:16:56.695 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 21h: 0.5
+12-24 11:16:56.695 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 22h: 0.5
+12-24 11:16:56.695 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 23h: 0.5
+12-24 11:16:56.899 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-15]: [CommandSetProfile.execute():40]: Result success: false enacted: false profile: PS(value=PS(id=2, version=0, dateCreated=1798139805932, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139805924, utcOffset=-28800000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=120, duration=0, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@96b72cb)
+12-24 11:16:56.935 D/PUMP    (10724): [DefaultDispatcher-worker-65]: [AbstractDanaRPlugin.isThisProfileSet():180]: Diff found. Hour: 0 Pump: 0.5 Profile: 0.6
+12-24 11:16:56.935 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-65]: [CommandQueueImplementation.isThisProfileSet$suspendImpl():983]: Current profile: EPS(value=EPS(id=1, version=0, dateCreated=1798139805875, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139805874, utcOffset=-28800000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, originalProfileName=LocalProfile1, originalCustomizedName=LocalProfile1, originalTimeshift=0, originalPercentage=100, originalDuration=0, originalEnd=1798139791805, originalPsId=1, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@96b72cb)
+12-24 11:16:56.935 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-65]: [CommandQueueImplementation.isThisProfileSet$suspendImpl():984]: New profile: PS(value=PS(id=2, version=0, dateCreated=1798139805932, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139805924, utcOffset=-28800000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=120, duration=0, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@96b72cb)
+12-24 11:16:56.936 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-65]: [CommandQueueImplementation.add():499]: Adding: CommandSetProfile - SET PROFILE
+12-24 11:16:57.008 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-65]: [CommandExecutor.drainOnce():299]: performing SET PROFILE
+12-24 11:16:57.058 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [AbstractDanaRPlugin.isThisProfileSet():180]: Diff found. Hour: 0 Pump: 0.5 Profile: 0.6
+12-24 11:16:57.058 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-11]: [CommandQueueImplementation.isThisProfileSet$suspendImpl():983]: Current profile: EPS(value=EPS(id=1, version=0, dateCreated=1798139805875, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139805874, utcOffset=-28800000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, originalProfileName=LocalProfile1, originalCustomizedName=LocalProfile1, originalTimeshift=0, originalPercentage=100, originalDuration=0, originalEnd=1798139791805, originalPsId=1, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@96b72cb)
+12-24 11:16:57.058 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-11]: [CommandQueueImplementation.isThisProfileSet$suspendImpl():984]: New profile: PS(value=PS(id=2, version=0, dateCreated=1798139805932, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139805924, utcOffset=-28800000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=120, duration=0, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@96b72cb)
+12-24 11:16:57.098 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 0:00 is 0.6000099999999999
+12-24 11:16:57.098 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 1:00 is 0.6000099999999999
+12-24 11:16:57.098 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 2:00 is 0.6000099999999999
+12-24 11:16:57.098 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 3:00 is 0.6000099999999999
+12-24 11:16:57.098 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 4:00 is 0.6000099999999999
+12-24 11:16:57.098 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 5:00 is 0.6000099999999999
+12-24 11:16:57.099 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 6:00 is 0.6000099999999999
+12-24 11:16:57.099 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 7:00 is 0.6000099999999999
+12-24 11:16:57.099 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 8:00 is 0.6000099999999999
+12-24 11:16:57.099 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 9:00 is 0.6000099999999999
+12-24 11:16:57.105 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 10:00 is 0.6000099999999999
+12-24 11:16:57.105 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 11:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 12:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 13:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 14:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 15:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 16:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 17:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 18:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 19:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 20:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 21:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 22:00 is 0.6000099999999999
+12-24 11:16:57.106 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaPump.buildDanaRProfileRecord():505]: NS basal value for 23:00 is 0.6000099999999999
+12-24 11:16:57.111 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSetBasalProfile.<init>():19]: Set basal profile: 0
+12-24 11:16:57.129 D/PUMPCOMM(10724): [Thread-111]: [MsgSetBasalProfile.handleMessage():29]: Set basal profile result: 1
+12-24 11:16:57.339 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSetActivateBasalProfile.<init>():15]: Activate basal profile: 0
+12-24 11:16:57.340 D/PUMPCOMM(10724): [Thread-111]: [MsgSetActivateBasalProfile.handleMessage():24]: Activate basal profile result: 1
+12-24 11:16:57.356 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-13]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:16:57.567 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgStatus.<init>():12]: New message
+12-24 11:16:57.573 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgStatusBasic.<init>():12]: New message
+12-24 11:16:57.578 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgStatusTempBasal.<init>():15]: New message
+12-24 11:16:57.580 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgStatusBolusExtended.<init>():15]: New message
+12-24 11:16:57.582 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgCheckValueV2.<init>():18]: New message
+12-24 11:16:57.583 D/PUMPCOMM(10724): [Thread-111]: [MsgCheckValueV2.handleMessage():23]: New firmware confirmed
+12-24 11:16:57.583 D/PUMPCOMM(10724): [Thread-111]: [MsgCheckValueV2.handleMessage():51]: Model: 03 
+12-24 11:16:57.583 D/PUMPCOMM(10724): [Thread-111]: [MsgCheckValueV2.handleMessage():52]: Protocol: 02 
+12-24 11:16:57.583 D/PUMPCOMM(10724): [Thread-111]: [MsgCheckValueV2.handleMessage():53]: Product Code: 00 
+12-24 11:16:57.796 D/PUMPCOMM(10724): [Thread-111]: [MsgStatus.handleMessage():26]: Daily total: 5.0
+12-24 11:16:57.797 D/PUMPCOMM(10724): [Thread-111]: [MsgStatus.handleMessage():27]: Is extended bolus running: false
+12-24 11:16:57.797 D/PUMPCOMM(10724): [Thread-111]: [MsgStatus.handleMessage():28]: Extended bolus min: 0
+12-24 11:16:57.797 D/PUMPCOMM(10724): [Thread-111]: [MsgStatus.handleMessage():29]: Extended bolus amount: 0.0
+12-24 11:16:57.797 D/PUMPCOMM(10724): [Thread-111]: [MsgStatus.handleMessage():30]: Last bolus time: null
+12-24 11:16:57.797 D/PUMPCOMM(10724): [Thread-111]: [MsgStatus.handleMessage():31]: Last bolus amount: null
+12-24 11:16:57.797 D/PUMPCOMM(10724): [Thread-111]: [MsgStatus.handleMessage():32]: IOB: 0.0
+12-24 11:16:57.998 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBasic.handleMessage():28]: Pump suspended: false
+12-24 11:16:57.999 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBasic.handleMessage():29]: Calculator enabled: true
+12-24 11:16:57.999 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBasic.handleMessage():30]: Daily total units: 5.0
+12-24 11:16:57.999 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBasic.handleMessage():31]: Max daily total units: 25
+12-24 11:16:57.999 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBasic.handleMessage():32]: Reservoir remaining units: 150.0
+12-24 11:16:57.999 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBasic.handleMessage():33]: Bolus blocked: false
+12-24 11:16:57.999 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBasic.handleMessage():34]: Current basal: 0.6
+12-24 11:16:58.211 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusTempBasal.handleMessage():46]: Temp basal stopped. Previous state: false
+12-24 11:16:58.211 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusTempBasal.handleMessage():51]: Is temp basal running: false
+12-24 11:16:58.211 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusTempBasal.handleMessage():52]: Is APS temp basal running: false
+12-24 11:16:58.211 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusTempBasal.handleMessage():53]: Current temp basal percent: 0
+12-24 11:16:58.211 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusTempBasal.handleMessage():54]: Current temp basal remaining min: 0
+12-24 11:16:58.211 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusTempBasal.handleMessage():55]: Current temp basal total min: 0
+12-24 11:16:58.211 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusTempBasal.handleMessage():56]: Current temp basal start: 
+12-24 11:16:58.357 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-3]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():41]: Extended bolus stopped. Previous state: false
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():46]: Is extended bolus running: false
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():47]: Extended bolus min: 0
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():48]: Extended bolus amount: 0.0
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():49]: Extended bolus so far in minutes: 0
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():50]: Extended bolus absolute rate: 0.0
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():51]: Extended bolus start: 
+12-24 11:16:58.422 D/PUMPCOMM(10724): [Thread-111]: [MsgStatusBolusExtended.handleMessage():52]: Extended bolus remaining minutes: 0
+12-24 11:16:58.642 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingPumpTime.<init>():14]: New message
+12-24 11:16:58.643 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingPumpTime.handleMessage():26]: Pump time: 12/24/26 11:16 AM Phone time: Thu Dec 24 11:16:58 PST 2026
+12-24 11:16:58.844 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaRv2ExecutionService.getPumpStatus():119]: Pump time difference: 0 seconds
+12-24 11:16:58.856 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingShippingInfo.<init>():12]: New message
+12-24 11:16:58.857 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingShippingInfo.handleMessage():19]: Serial number: DAN47138EM
+12-24 11:16:58.857 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingShippingInfo.handleMessage():20]: Shipping date: 1704096000000
+12-24 11:16:58.857 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingShippingInfo.handleMessage():21]: Shipping country: INT
+12-24 11:16:59.059 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingActiveProfile.<init>():12]: New message
+12-24 11:16:59.060 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingActiveProfile.handleMessage():17]: Active profile number: 0
+12-24 11:16:59.262 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingMeal.<init>():15]: New message
+12-24 11:16:59.263 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():25]: Basal step: 0.01
+12-24 11:16:59.264 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():26]: Bolus step: 0.1
+12-24 11:16:59.264 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():27]: Bolus enabled: true
+12-24 11:16:59.264 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():28]: Melody time: 0
+12-24 11:16:59.264 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():29]: Block time: 0
+12-24 11:16:59.264 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMeal.handleMessage():30]: Is Config U/d: false
+12-24 11:16:59.366 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-50]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:16:59.466 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingBasal.<init>():13]: New message
+12-24 11:16:59.467 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 00h: 0.6
+12-24 11:16:59.467 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 01h: 0.6
+12-24 11:16:59.467 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 02h: 0.6
+12-24 11:16:59.467 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 03h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 04h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 05h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 06h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 07h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 08h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 09h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 10h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 11h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 12h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 13h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 14h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 15h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 16h: 0.6
+12-24 11:16:59.468 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 17h: 0.6
+12-24 11:16:59.469 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 18h: 0.6
+12-24 11:16:59.469 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 19h: 0.6
+12-24 11:16:59.469 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 20h: 0.6
+12-24 11:16:59.469 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 21h: 0.6
+12-24 11:16:59.469 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 22h: 0.6
+12-24 11:16:59.469 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingBasal.handleMessage():24]: Basal 23h: 0.6
+12-24 11:16:59.671 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingMaxValues.<init>():12]: New message
+12-24 11:16:59.672 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMaxValues.handleMessage():19]: Max bolus: 10.0
+12-24 11:16:59.672 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMaxValues.handleMessage():20]: Max basal: 3.0
+12-24 11:16:59.672 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingMaxValues.handleMessage():21]: Total daily max units: 25
+12-24 11:16:59.874 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingGlucose.<init>():16]: New message
+12-24 11:16:59.875 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingGlucose.handleMessage():22]: Pump units: MGDL
+12-24 11:16:59.875 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingGlucose.handleMessage():23]: Easy basal mode: 0
+12-24 11:17:00.078 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingActiveProfile.<init>():12]: New message
+12-24 11:17:00.078 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingActiveProfile.handleMessage():17]: Active profile number: 0
+12-24 11:17:00.281 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingProfileRatios.<init>():13]: New message
+12-24 11:17:00.281 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():30]: Pump units (saved): MGDL
+12-24 11:17:00.281 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():31]: Current pump CIR: 0
+12-24 11:17:00.282 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():32]: Current pump CF: 0.0
+12-24 11:17:00.282 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():33]: Current pump AI: 0.0
+12-24 11:17:00.282 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():34]: Current pump target: 0.0
+12-24 11:17:00.282 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatios.handleMessage():35]: Current pump AIDR: 0
+12-24 11:17:00.377 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-22]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:00.484 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingUserOptions.<init>():12]: New message
+12-24 11:17:00.485 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [0]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [1]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [2]1
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [3]15
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [4]5
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [5]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [6]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [7]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [8]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [9]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [10]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [11]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [12]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [13]0
+12-24 11:17:00.486 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [14]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [15]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [16]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [17]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [18]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [19]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [20]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [21]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [22]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [23]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [24]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [25]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [26]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [27]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [28]0
+12-24 11:17:00.487 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [29]0
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [30]0
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [31]0
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():19]: [32]20
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():36]: timeDisplayType24: true
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():37]: Button scroll: false
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():38]: BeepAndAlarm: 1
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():39]: screen timeout: 15
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():40]: BackLight: 5
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():41]: Selected language: 0
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():42]: Units: mg/dl
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():43]: Shutdown: 0
+12-24 11:17:00.488 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingUserOptions.handleMessage():44]: Low reservoir: 20
+12-24 11:17:00.690 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgSettingProfileRatiosAll.<init>():13]: New message
+12-24 11:17:00.691 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():36]: Pump units: MGDL
+12-24 11:17:00.691 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():37]: Current pump morning CIR: 0
+12-24 11:17:00.691 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():38]: Current pump morning CF: 0.0
+12-24 11:17:00.691 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():39]: Current pump afternoon CIR: 0
+12-24 11:17:00.691 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():40]: Current pump afternoon CF: 0.0
+12-24 11:17:00.691 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():41]: Current pump evening CIR: 0
+12-24 11:17:00.692 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():42]: Current pump evening CF: 0.0
+12-24 11:17:00.692 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():43]: Current pump night CIR: 0
+12-24 11:17:00.692 D/PUMPCOMM(10724): [Thread-111]: [MsgSettingProfileRatiosAll.handleMessage():44]: Current pump night CF: 0.0
+12-24 11:17:01.194 D/PUMPCOMM(10724): [DefaultDispatcher-worker-11]: [MsgHistoryEventsV2.<init>():44]: Loading event history from: 
+12-24 11:17:01.194 D/PUMP    (10724): [DefaultDispatcher-worker-11]: [DanaRv2ExecutionService.loadEvents():330]: Loading event history from: 
+12-24 11:17:01.195 D/PUMPCOMM(10724): [Thread-111]: [MsgHistoryEventsV2.handleMessage():53]: Last record received
+12-24 11:17:01.389 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-53]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:01.619 D/PUMPCOMM(10724): [DefaultDispatcher-worker-29]: [MsgSettingBasal.<init>():13]: New message
+12-24 11:17:01.629 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-29]: [CommandSetProfile.execute():40]: Result success: true enacted: true profile: PS(value=PS(id=2, version=0, dateCreated=1798139805932, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139805924, utcOffset=-28800000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=120, duration=0, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@96b72cb)
+12-24 11:17:01.670 D/DATABASE(10724): [DefaultDispatcher-worker-18]: [PersistenceLayerImpl$insertOrUpdateEffectiveProfileSwitch$2.invokeSuspend():1126]: Inserted EffectiveProfileSwitch EffectiveProfileSwitch(id=2, version=0, dateCreated=1798139821655, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139821654, utcOffset=-28800000, basalBlocks=[Block(duration=86400000, amount=0.6)], isfBlocks=[Block(duration=86400000, amount=41.66666666666667)], icBlocks=[Block(duration=86400000, amount=8.333333333333334)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, originalProfileName=LocalProfile1, originalCustomizedName=LocalProfile1 (120%), originalTimeshift=0, originalPercentage=120, originalDuration=0, originalEnd=1798139805924, originalPsId=2, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 11:17:01.774 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-11]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:17:02.396 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-58]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:02.783 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-50]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:17:03.408 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-19]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:03.796 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-61]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:17:04.417 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-12]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:04.807 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-39]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:17:05.428 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-49]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:05.818 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:17:06.434 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:06.819 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-30]: [CommandExecutor.drainOnce():331]: queue empty. disconnect
+12-24 11:17:06.833 E/PUMPBTCOMM(10724): [Thread-111]: [SerialIOThread.run():53]: Read IOException, breaking loop: Socket closed (interrupted)
+12-24 11:17:06.833 D/PUMPBTCOMM(10724): [DefaultDispatcher-worker-30]: [SerialIOThread.disconnect():205]: Disconnected: Queue empty
+12-24 11:17:06.833 D/PUMPBTCOMM(10724): [Thread-111]: [SerialIOThread.run():96]: Reader loop exited. mKeepRunning=false
+12-24 11:17:06.834 D/PUMPBTCOMM(10724): [Thread-111]: [SerialIOThread.disconnect():205]: Disconnected: EndOfLoop
+12-24 11:17:06.842 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-30]: [CommandExecutor.drainOnce():335]: disconnected
+12-24 11:17:06.843 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-30]: [CommandExecutor.drainOnce():351]: drain end
+12-24 11:17:07.445 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-30]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:08.455 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-25]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:09.462 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-10]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:10.469 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-62]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:11.476 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-40]: [CommandExecutor.drainOnce():277]: connect
+12-24 11:17:11.753 D/PUMPQUEUE(10724): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():556]: Holding queue: scenario: test end
+12-24 11:17:11.753 D/CORE    (10724): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():250]: Stopping: DanaRv2
+12-24 11:17:11.756 D/CORE    (10724): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Virtual Pump
+12-24 11:17:11.756 D/PUMP    (10724): [DefaultDispatcher-worker-5]: [VirtualPumpPlugin.refreshConfiguration():424]: Pump in configuration: Generic AAPS, PumpType object: GENERIC_AAPS
+12-24 11:17:11.757 D/PUMP    (10724): [DefaultDispatcher-worker-5]: [VirtualPumpPlugin.refreshConfiguration():426]: New pump configuration found (GENERIC_AAPS), changing from previous (null)
+12-24 11:17:11.757 D/PUMPQUEUE(10724): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():574]: Released queue: scenario: test end
+12-24 11:17:11.769 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-5]: [CommandExecutor.drainOnce():189]: pump not configured - dropping the queue
+12-24 11:17:11.777 D/PUMPQUEUE(10724): [DefaultDispatcher-worker-5]: [CommandExecutor.drainOnce():351]: drain end
+12-24 11:17:11.786 E/TestRunner(10724): failed: aLostProfileWriteIsNotDone(app.aaps.e2e.DanaRv2ScenarioTest)
+12-24 11:17:11.786 E/TestRunner(10724): ----- begin exception -----
+12-24 11:17:11.786 E/TestRunner(10724): alarm FAILED_UPDATE_PROFILE
+12-24 11:17:11.786 E/TestRunner(10724): expected to contain: FAILED_UPDATE_PROFILE
+12-24 11:17:11.786 E/TestRunner(10724): but was            : [PROFILE_SET_OK]
+12-24 11:17:11.786 E/TestRunner(10724): 	at app.aaps.e2e.scenario.PumpScenario.checkAlarm(PumpScenario.kt:524)
+12-24 11:17:11.786 E/TestRunner(10724): 	at app.aaps.e2e.AbstractDanaRScenarioTest.aLostProfileWriteIsNotDone(AbstractDanaRScenarioTest.kt:255)
+12-24 11:17:11.786 E/TestRunner(10724): ----- end exception -----
+12-24 11:17:11.787 I/TestRunner(10724): finished: aLostProfileWriteIsNotDone(app.aaps.e2e.DanaRv2ScenarioTest)
+DanaRv2ScenarioTest-run-1 on emulator-5554: rc=1 in 541 s
+=== emulator-5554 takes run app.aaps.e2e.CarelevoScenarioTest 1 ===
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 360 s
+emulator-5554: CarelevoScenarioTest-run-1 attempt 1 still runs after 420 s
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpSwitchedAwayAndBackKeepsItsTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anOcclusionRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anOcclusionRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Needs two runs with -e killRestart 1 and 2
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.appKilledDuringABolus(AbstractPumpScenarioTest.kt:605)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 451.39
+
+OK (12 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- CarelevoScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+12-24 11:29:25.989 I/System.out(11449): RetryRule: aBolusStartThatIsLostGivesNoRecord(app.aaps.e2e.CarelevoScenarioTest) FAILED attempt 1/2: IllegalStateException: The wizard reported SetBasalFailed. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress, SafetyCheckComplete, CheckNeedleComplete(result=true), SetBasalFailed]
+12-24 11:30:00.662 I/System.out(11449): RetryRule: aBolusStartThatIsLostGivesNoRecord(app.aaps.e2e.CarelevoScenarioTest) PASSED on attempt 2/2
+CarelevoScenarioTest-run-1 attempt 1 coverage: 697914 bytes
+CarelevoScenarioTest-run-1 on emulator-5554: rc=0 in 455 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRSScenarioTest 1 ===
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DanaRSScenarioTest-run-1 attempt 1 still runs after 300 s
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpSwitchedAwayAndBackKeepsItsTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Needs two runs with -e killRestart 1 and 2
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.appKilledDuringABolus(AbstractPumpScenarioTest.kt:605)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRSScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 303.241
+
+OK (14 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRSScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRSScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DanaRSScenarioTest-run-1 attempt 1 coverage: 574456 bytes
+DanaRSScenarioTest-run-1 on emulator-5554: rc=0 in 306 s
+=== emulator-5554 takes restart app.aaps.e2e.DanaRScenarioTest ===
+--- app.aaps.e2e.DanaRScenarioTest app restart, run 1 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 17.604
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+--- app.aaps.e2e.DanaRScenarioTest app restart, run 2 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 22.736
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+DanaRScenarioTest-restart on emulator-5554: rc=0 in 45 s
+emulator-5554: scenario work list done

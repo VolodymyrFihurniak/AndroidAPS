@@ -1,0 +1,783 @@
+tasks:  :pump:omnipod:dash:connectedDebugAndroidTest :pump:omnipod:eros:connectedDebugAndroidTest :database:impl:connectedAndroidDeviceTest :plugins:sync:connectedAndroidDeviceTest
+
+Welcome to Gradle 9.9.2!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :buildSrc:checkKotlinCompilerVersion
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders FROM-CACHE
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins FROM-CACHE
+> Task :buildSrc:compilePluginsBlocks FROM-CACHE
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors FROM-CACHE
+> Task :buildSrc:generateScriptPluginAdapters FROM-CACHE
+> Task :buildSrc:compileKotlin FROM-CACHE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources
+> Task :buildSrc:classes
+> Task :buildSrc:jar
+
+> Configure project :app
+-------------------
+isMaster: false
+gitAvailable: true
+allCommitted: true
+-------------------
+
+> Configure project :appshell
+Using the enum type KotlinNativeBundleArtifactsTypes as an attribute value type has been deprecated. This will fail with an error in Gradle 10. This enum does not implement Named. All Enums used as Attribute values should implement Named. This enum type is used by Kotlin Gradle Plugin 2.0.0 through 2.4.x. Upgrade to KGP 2.5.0 or later, in which the plugin no longer uses a plain enum for this attribute. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_9.html#kgp_native_bundle_attribute_enum
+
+> Configure project :implementation
+The Configuration.setVisible(boolean) method has been deprecated. This is scheduled to be removed in Gradle 11. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_9.html#deprecate-visible-property
+Using type 'org.jetbrains.compose.reload.gradle.HotReloadUsageType' as a value type for attribute 'org.jetbrains.compose.reload.usageType' has been deprecated. This will fail with an error in Gradle 10. Attribute values must be of type String, Boolean, a subtype of Number, or implement org.gradle.api.Named. Using an unsupported type may cause failures during dependency resolution, publishing, or configuration cache serialization. Consult the upgrading guide for further information: https://docs.gradle.org/9.9.2/userguide/upgrading_version_9.html#unsupported_attribute_value_type
+
+> Task :core:data:kmpPartiallyResolvedDependenciesChecker
+> Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:compileKotlinJvm FROM-CACHE
+> Task :core:data:compileJvmMainJava NO-SOURCE
+> Task :core:data:jvmProcessResources NO-SOURCE
+> Task :core:data:processJvmMainResources SKIPPED
+> Task :core:data:jvmMainClasses UP-TO-DATE
+> Task :core:data:jvmJar
+> Task :core:keys:kmpPartiallyResolvedDependenciesChecker
+> Task :core:keys:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:keys:androidPreBuild UP-TO-DATE
+> Task :core:keys:preAndroidMainBuild UP-TO-DATE
+> Task :core:keys:generateAndroidMainEmptyResourceFiles
+> Task :core:keys:packageAndroidMainResources FROM-CACHE
+> Task :core:interfaces:kmpPartiallyResolvedDependenciesChecker
+> Task :core:interfaces:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:interfaces:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:interfaces:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:interfaces:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:interfaces:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :core:interfaces:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:interfaces:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:interfaces:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:interfaces:generateResourceAccessorsForCommonMain SKIPPED
+> Task :core:interfaces:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :core:interfaces:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :core:interfaces:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :core:interfaces:generateResourceAccessorsForJvmSharedMain SKIPPED
+> Task :core:interfaces:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :core:interfaces:androidPreBuild UP-TO-DATE
+> Task :core:interfaces:preAndroidMainBuild UP-TO-DATE
+> Task :core:interfaces:generateAndroidMainEmptyResourceFiles
+> Task :core:interfaces:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :core:interfaces:packageAndroidMainResources FROM-CACHE
+> Task :core:keys:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:keys:generateAndroidMainRFile FROM-CACHE
+> Task :core:interfaces:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:interfaces:generateAndroidMainRFile FROM-CACHE
+> Task :core:interfaces:generateComposeResClass SKIPPED
+> Task :core:interfaces:generateExpectResourceCollectorsForCommonMain SKIPPED
+
+> Task :core:interfaces:generateInterfacesStrings
+generateInterfacesStrings: 31 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/reports/interfacesStrings/translations.txt
+
+> Task :core:keys:generateKeysStrings
+generateKeysStrings: 30 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/core/keys/build/reports/keysStrings/translations.txt
+
+> Task :core:ui:kmpPartiallyResolvedDependenciesChecker
+> Task :core:ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:ui:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:ui:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:ui:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:ui:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :core:ui:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:ui:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:ui:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:ui:generateResourceAccessorsForCommonMain SKIPPED
+> Task :core:ui:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :core:ui:androidPreBuild UP-TO-DATE
+> Task :core:ui:preAndroidMainBuild UP-TO-DATE
+> Task :core:ui:generateAndroidMainEmptyResourceFiles
+> Task :core:ui:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :core:ui:packageAndroidMainResources FROM-CACHE
+> Task :core:ui:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:ui:generateAndroidMainRFile FROM-CACHE
+> Task :core:ui:generateComposeResClass SKIPPED
+
+> Task :core:ui:generateCoreUiStrings
+generateCoreUiStrings: 31 partial and 3 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/core/ui/build/reports/coreUiStrings/translations.txt
+
+> Task :core:ui:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:utils:kmpPartiallyResolvedDependenciesChecker
+> Task :core:utils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:utils:compileAndroidMain FROM-CACHE
+> Task :core:utils:androidPreBuild UP-TO-DATE
+> Task :core:utils:preAndroidMainBuild UP-TO-DATE
+> Task :core:utils:bundleAndroidMainClassesToCompileJar
+> Task :pump:common:preBuild UP-TO-DATE
+> Task :pump:common:preDebugBuild UP-TO-DATE
+> Task :pump:common:dataBindingMergeDependencyArtifactsDebug
+> Task :pump:common:generateDebugResources FROM-CACHE
+> Task :pump:common:packageDebugResources
+> Task :pump:common:processDebugNavigationResources FROM-CACHE
+> Task :pump:common:parseDebugLocalResources FROM-CACHE
+> Task :pump:common:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :pump:common:generateDebugRFile FROM-CACHE
+> Task :pump:common:javaPreCompileDebug FROM-CACHE
+> Task :implementation:kmpPartiallyResolvedDependenciesChecker
+> Task :implementation:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :implementation:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :implementation:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :implementation:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :implementation:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :implementation:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :implementation:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :implementation:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :implementation:generateResourceAccessorsForCommonMain SKIPPED
+> Task :implementation:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :implementation:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :implementation:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :implementation:generateResourceAccessorsForJvmSharedMain SKIPPED
+> Task :implementation:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :implementation:androidPreBuild UP-TO-DATE
+> Task :implementation:preAndroidMainBuild UP-TO-DATE
+> Task :implementation:generateAndroidMainEmptyResourceFiles
+> Task :implementation:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :implementation:packageAndroidMainResources FROM-CACHE
+> Task :implementation:parseAndroidMainLocalResources FROM-CACHE
+> Task :implementation:generateAndroidMainRFile FROM-CACHE
+> Task :implementation:generateComposeResClass SKIPPED
+> Task :implementation:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :implementation:generateImplementationStrings
+> Task :core:objects:kmpPartiallyResolvedDependenciesChecker
+> Task :core:objects:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:objects:androidPreBuild UP-TO-DATE
+> Task :core:objects:preAndroidMainBuild UP-TO-DATE
+> Task :core:objects:generateAndroidMainEmptyResourceFiles
+> Task :core:objects:packageAndroidMainResources FROM-CACHE
+> Task :core:objects:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:objects:generateAndroidMainRFile FROM-CACHE
+> Task :shared:impl:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:impl:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:impl:androidPreBuild UP-TO-DATE
+> Task :shared:impl:preAndroidMainBuild UP-TO-DATE
+> Task :shared:impl:generateAndroidMainEmptyResourceFiles
+> Task :shared:impl:packageAndroidMainResources FROM-CACHE
+> Task :shared:impl:parseAndroidMainLocalResources FROM-CACHE
+> Task :shared:impl:generateAndroidMainRFile FROM-CACHE
+> Task :core:nssdk:kmpPartiallyResolvedDependenciesChecker
+> Task :core:nssdk:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:nssdk:compileKotlinJvm FROM-CACHE
+> Task :core:nssdk:compileJvmMainJava NO-SOURCE
+> Task :core:nssdk:jvmProcessResources NO-SOURCE
+> Task :core:nssdk:processJvmMainResources SKIPPED
+> Task :core:nssdk:jvmMainClasses UP-TO-DATE
+> Task :core:nssdk:jvmJar
+> Task :core:graph:kmpPartiallyResolvedDependenciesChecker
+> Task :core:graph:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:graph:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:graph:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:graph:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :core:graph:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :core:graph:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:graph:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :core:graph:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :core:graph:generateResourceAccessorsForCommonMain SKIPPED
+> Task :core:graph:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :core:graph:androidPreBuild UP-TO-DATE
+> Task :core:graph:preAndroidMainBuild UP-TO-DATE
+> Task :core:graph:generateAndroidMainEmptyResourceFiles
+> Task :core:graph:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :core:graph:packageAndroidMainResources FROM-CACHE
+> Task :core:graph:parseAndroidMainLocalResources FROM-CACHE
+> Task :core:graph:generateAndroidMainRFile FROM-CACHE
+> Task :core:graph:generateComposeResClass SKIPPED
+> Task :core:graph:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :plugins:aps:kmpPartiallyResolvedDependenciesChecker
+> Task :plugins:aps:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :plugins:aps:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :plugins:aps:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :plugins:aps:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :plugins:aps:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :plugins:aps:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :plugins:aps:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :plugins:aps:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :plugins:aps:generateResourceAccessorsForCommonMain SKIPPED
+> Task :plugins:aps:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :plugins:aps:androidPreBuild UP-TO-DATE
+> Task :plugins:aps:preAndroidMainBuild UP-TO-DATE
+> Task :plugins:aps:generateAndroidMainEmptyResourceFiles
+> Task :plugins:aps:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :plugins:aps:packageAndroidMainResources FROM-CACHE
+> Task :plugins:aps:parseAndroidMainLocalResources FROM-CACHE
+> Task :plugins:aps:generateAndroidMainRFile FROM-CACHE
+
+> Task :plugins:aps:generateApsStrings
+generateApsStrings: 31 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/plugins/aps/build/reports/apsStrings/translations.txt
+
+> Task :plugins:aps:generateComposeResClass SKIPPED
+> Task :plugins:aps:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :shared:tests:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:tests:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:tests:androidPreBuild UP-TO-DATE
+> Task :shared:tests:preAndroidMainBuild UP-TO-DATE
+> Task :pump:omnipod:common:preBuild UP-TO-DATE
+> Task :pump:omnipod:common:preDebugBuild UP-TO-DATE
+> Task :pump:omnipod:common:dataBindingMergeDependencyArtifactsDebug
+> Task :pump:omnipod:common:generateDebugResources FROM-CACHE
+> Task :pump:omnipod:common:packageDebugResources
+> Task :pump:omnipod:common:processDebugNavigationResources FROM-CACHE
+> Task :pump:omnipod:common:parseDebugLocalResources FROM-CACHE
+> Task :pump:omnipod:common:dataBindingGenBaseClassesDebug
+> Task :pump:omnipod:common:generateDebugRFile FROM-CACHE
+> Task :pump:omnipod:common:javaPreCompileDebug FROM-CACHE
+> Task :pump:omnipod:dash:preBuild UP-TO-DATE
+> Task :pump:omnipod:dash:preDebugBuild UP-TO-DATE
+> Task :pump:omnipod:dash:dataBindingMergeDependencyArtifactsDebug
+> Task :pump:omnipod:dash:generateDebugResources FROM-CACHE
+> Task :pump:omnipod:dash:packageDebugResources
+> Task :pump:omnipod:dash:processDebugNavigationResources FROM-CACHE
+> Task :pump:omnipod:dash:parseDebugLocalResources FROM-CACHE
+> Task :pump:omnipod:dash:dataBindingGenBaseClassesDebug
+> Task :pump:omnipod:dash:generateDebugRFile FROM-CACHE
+> Task :pump:omnipod:dash:javaPreCompileDebug FROM-CACHE
+> Task :pump:omnipod:dash:preDebugAndroidTestBuild UP-TO-DATE
+> Task :pump:omnipod:dash:dataBindingMergeDependencyArtifactsDebugAndroidTest
+> Task :core:utils:generateAndroidMainEmptyResourceFiles
+> Task :shared:tests:generateAndroidMainEmptyResourceFiles
+> Task :pump:omnipod:dash:generateDebugAndroidTestResources FROM-CACHE
+
+> Task :pump:omnipod:dash:mergeDebugAndroidTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :core:keys:compileAndroidMain
+> Task :pump:omnipod:dash:dataBindingGenBaseClassesDebugAndroidTest
+> Task :pump:omnipod:dash:packageDebugAndroidTestResources
+> Task :pump:omnipod:dash:processDebugAndroidTestNavigationResources FROM-CACHE
+> Task :pump:omnipod:dash:parseDebugAndroidTestLocalResources FROM-CACHE
+> Task :pump:omnipod:dash:generateDebugAndroidTestRFile
+> Task :pump:omnipod:dash:javaPreCompileDebugAndroidTest FROM-CACHE
+> Task :implementation:generateAndroidMainAssets UP-TO-DATE
+> Task :implementation:mergeAndroidMainAssets
+> Task :core:graph:generateAndroidMainAssets UP-TO-DATE
+> Task :core:graph:mergeAndroidMainAssets
+> Task :core:interfaces:generateAndroidMainAssets UP-TO-DATE
+> Task :core:interfaces:mergeAndroidMainAssets
+> Task :core:keys:generateAndroidMainAssets UP-TO-DATE
+> Task :core:keys:mergeAndroidMainAssets
+> Task :core:objects:generateAndroidMainAssets UP-TO-DATE
+> Task :core:objects:mergeAndroidMainAssets
+> Task :core:ui:generateAndroidMainAssets UP-TO-DATE
+> Task :core:ui:mergeAndroidMainAssets
+> Task :plugins:aps:generateAndroidMainAssets UP-TO-DATE
+> Task :plugins:aps:mergeAndroidMainAssets
+> Task :pump:common:generateDebugAssets UP-TO-DATE
+> Task :pump:common:mergeDebugAssets
+> Task :shared:impl:generateAndroidMainAssets UP-TO-DATE
+> Task :shared:impl:mergeAndroidMainAssets
+> Task :pump:omnipod:common:generateDebugAssets UP-TO-DATE
+> Task :pump:omnipod:common:mergeDebugAssets
+> Task :pump:omnipod:dash:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :pump:omnipod:dash:generateDebugAssets UP-TO-DATE
+> Task :pump:omnipod:dash:mergeDebugAssets
+> Task :pump:omnipod:dash:mergeDebugAndroidTestAssets
+> Task :pump:omnipod:dash:compressDebugAndroidTestAssets
+> Task :pump:omnipod:dash:generateDebugAndroidTestGlobalSynthetics
+> Task :core:utils:compressAndroidMainJavaRes FROM-CACHE
+> Task :pump:omnipod:dash:generateDebugAndroidTestJacocoPropertiesFile
+> Task :pump:omnipod:dash:checkDebugAndroidTestDuplicateClasses
+> Task :pump:omnipod:dash:desugarDebugAndroidTestFileDependencies
+> Task :pump:omnipod:dash:mergeExtDexDebugAndroidTest
+> Task :core:keys:bundleAndroidMainClassesToCompileJar
+> Task :core:interfaces:compileAndroidMain
+> Task :core:keys:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:keys:bundleLibRuntimeToDirAndroidMain
+> Task :core:utils:bundleLibRuntimeToDirAndroidMain
+> Task :implementation:mapAndroidMainSourceSetPaths
+> Task :implementation:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:graph:mapAndroidMainSourceSetPaths
+> Task :core:graph:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:interfaces:mapAndroidMainSourceSetPaths
+> Task :core:interfaces:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:keys:mapAndroidMainSourceSetPaths
+> Task :core:keys:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:objects:mapAndroidMainSourceSetPaths
+> Task :core:objects:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:ui:mapAndroidMainSourceSetPaths
+> Task :core:ui:compileAndroidMainLibraryResources FROM-CACHE
+> Task :plugins:aps:mapAndroidMainSourceSetPaths
+> Task :plugins:aps:compileAndroidMainLibraryResources FROM-CACHE
+> Task :pump:common:mapDebugSourceSetPaths
+> Task :pump:common:compileDebugLibraryResources
+> Task :shared:impl:mapAndroidMainSourceSetPaths
+> Task :shared:impl:compileAndroidMainLibraryResources FROM-CACHE
+> Task :pump:omnipod:common:mapDebugSourceSetPaths
+> Task :pump:omnipod:common:compileDebugLibraryResources
+> Task :implementation:writeAndroidMainAarMetadata
+> Task :core:graph:writeAndroidMainAarMetadata
+> Task :core:interfaces:writeAndroidMainAarMetadata
+> Task :core:keys:writeAndroidMainAarMetadata
+> Task :core:objects:writeAndroidMainAarMetadata
+> Task :core:ui:writeAndroidMainAarMetadata
+> Task :core:utils:writeAndroidMainAarMetadata
+> Task :plugins:aps:writeAndroidMainAarMetadata
+> Task :pump:common:writeDebugAarMetadata
+> Task :shared:impl:writeAndroidMainAarMetadata
+> Task :shared:tests:writeAndroidMainAarMetadata
+> Task :pump:omnipod:common:writeDebugAarMetadata
+> Task :pump:omnipod:dash:writeDebugAarMetadata
+> Task :core:interfaces:bundleAndroidMainClassesToCompileJar
+> Task :pump:omnipod:dash:checkDebugAndroidTestAarMetadata
+> Task :core:objects:compileAndroidMain
+> Task :core:objects:bundleAndroidMainClassesToCompileJar
+> Task :shared:impl:compileAndroidMain
+> Task :shared:impl:bundleAndroidMainClassesToCompileJar
+> Task :core:interfaces:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:objects:compressAndroidMainJavaRes FROM-CACHE
+> Task :shared:impl:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:objects:bundleLibRuntimeToDirAndroidMain
+> Task :shared:impl:bundleLibRuntimeToDirAndroidMain
+> Task :core:interfaces:bundleLibRuntimeToDirAndroidMain
+> Task :pump:omnipod:dash:mapDebugAndroidTestSourceSetPaths
+> Task :pump:omnipod:dash:compileDebugAndroidTestNavigationResources FROM-CACHE
+> Task :pump:omnipod:dash:mapDebugSourceSetPaths
+> Task :pump:omnipod:dash:compileDebugLibraryResources
+> Task :implementation:processAndroidMainManifest FROM-CACHE
+> Task :core:graph:processAndroidMainManifest FROM-CACHE
+> Task :core:interfaces:processAndroidMainManifest FROM-CACHE
+> Task :core:keys:processAndroidMainManifest FROM-CACHE
+> Task :core:objects:processAndroidMainManifest FROM-CACHE
+> Task :core:ui:processAndroidMainManifest FROM-CACHE
+> Task :core:utils:processAndroidMainManifest FROM-CACHE
+> Task :plugins:aps:processAndroidMainManifest FROM-CACHE
+> Task :pump:common:extractDeepLinksDebug FROM-CACHE
+> Task :pump:common:processDebugManifest FROM-CACHE
+> Task :shared:impl:processAndroidMainManifest FROM-CACHE
+> Task :shared:tests:processAndroidMainManifest
+> Task :pump:omnipod:common:extractDeepLinksDebug FROM-CACHE
+> Task :pump:omnipod:common:processDebugManifest FROM-CACHE
+> Task :pump:omnipod:dash:extractDeepLinksDebug FROM-CACHE
+> Task :pump:omnipod:dash:processDebugManifest FROM-CACHE
+> Task :pump:omnipod:dash:mergeDebugAndroidTestManifest
+> Task :pump:omnipod:dash:processDebugAndroidTestManifest
+warn: removing resource app.aaps.pump.omnipod.dash.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.omnipod.dash.test:string/cleanup_db_confirm without required default value.
+
+> Task :pump:omnipod:dash:processDebugAndroidTestResources
+> Task :implementation:mergeAndroidMainJniLibFolders
+> Task :implementation:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :implementation:copyAndroidMainJniLibsProjectOnly
+> Task :core:graph:mergeAndroidMainJniLibFolders
+> Task :core:graph:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:graph:copyAndroidMainJniLibsProjectOnly
+> Task :core:interfaces:mergeAndroidMainJniLibFolders
+> Task :core:interfaces:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:interfaces:copyAndroidMainJniLibsProjectOnly
+> Task :core:keys:mergeAndroidMainJniLibFolders
+> Task :core:keys:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:keys:copyAndroidMainJniLibsProjectOnly
+> Task :core:objects:mergeAndroidMainJniLibFolders
+> Task :core:objects:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:objects:copyAndroidMainJniLibsProjectOnly
+> Task :core:ui:mergeAndroidMainJniLibFolders
+> Task :core:ui:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:ui:copyAndroidMainJniLibsProjectOnly
+> Task :core:utils:mergeAndroidMainJniLibFolders
+> Task :core:utils:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :core:utils:copyAndroidMainJniLibsProjectOnly
+> Task :plugins:aps:mergeAndroidMainJniLibFolders
+> Task :plugins:aps:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :plugins:aps:copyAndroidMainJniLibsProjectOnly
+> Task :pump:common:mergeDebugJniLibFolders
+> Task :pump:common:mergeDebugNativeLibs NO-SOURCE
+> Task :pump:common:copyDebugJniLibsProjectOnly
+> Task :shared:impl:mergeAndroidMainJniLibFolders
+> Task :shared:impl:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :shared:impl:copyAndroidMainJniLibsProjectOnly
+> Task :shared:tests:mergeAndroidMainJniLibFolders
+> Task :shared:tests:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :shared:tests:copyAndroidMainJniLibsProjectOnly
+> Task :pump:omnipod:common:mergeDebugJniLibFolders
+> Task :pump:omnipod:common:mergeDebugNativeLibs NO-SOURCE
+> Task :pump:omnipod:common:copyDebugJniLibsProjectOnly
+> Task :pump:omnipod:dash:mergeDebugJniLibFolders
+> Task :pump:omnipod:dash:mergeDebugNativeLibs NO-SOURCE
+> Task :pump:omnipod:dash:copyDebugJniLibsProjectOnly
+> Task :pump:omnipod:dash:mergeDebugAndroidTestJniLibFolders
+> Task :pump:omnipod:dash:mergeDebugAndroidTestNativeLibs
+
+> Task :pump:omnipod:dash:stripDebugAndroidTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libdexmakerjvmtiagent.so. Run with --info option to learn more.
+
+> Task :core:ui:compileAndroidMain
+> Task :pump:omnipod:dash:validateSigningDebugAndroidTest
+> Task :pump:omnipod:dash:writeDebugAndroidTestSigningConfigVersions
+> Task :pump:rileylink:preBuild UP-TO-DATE
+> Task :pump:rileylink:preDebugBuild UP-TO-DATE
+> Task :pump:rileylink:dataBindingMergeDependencyArtifactsDebug
+> Task :pump:rileylink:generateDebugResources FROM-CACHE
+> Task :pump:rileylink:packageDebugResources
+> Task :pump:rileylink:processDebugNavigationResources FROM-CACHE
+> Task :pump:rileylink:parseDebugLocalResources FROM-CACHE
+> Task :pump:rileylink:dataBindingGenBaseClassesDebug FROM-CACHE
+> Task :pump:rileylink:generateDebugRFile FROM-CACHE
+> Task :pump:rileylink:javaPreCompileDebug FROM-CACHE
+> Task :pump:omnipod:eros:preBuild UP-TO-DATE
+> Task :pump:omnipod:eros:preDebugBuild UP-TO-DATE
+> Task :pump:omnipod:eros:dataBindingMergeDependencyArtifactsDebug
+> Task :pump:omnipod:eros:generateDebugResources FROM-CACHE
+> Task :pump:omnipod:eros:packageDebugResources
+> Task :pump:omnipod:eros:processDebugNavigationResources FROM-CACHE
+> Task :pump:omnipod:eros:parseDebugLocalResources FROM-CACHE
+> Task :pump:omnipod:eros:dataBindingGenBaseClassesDebug
+> Task :pump:omnipod:eros:generateDebugRFile FROM-CACHE
+> Task :pump:omnipod:eros:javaPreCompileDebug FROM-CACHE
+> Task :pump:omnipod:eros:preDebugAndroidTestBuild UP-TO-DATE
+> Task :pump:omnipod:eros:dataBindingMergeDependencyArtifactsDebugAndroidTest
+> Task :pump:omnipod:eros:generateDebugAndroidTestResources FROM-CACHE
+
+> Task :pump:omnipod:eros:mergeDebugAndroidTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :pump:omnipod:eros:dataBindingGenBaseClassesDebugAndroidTest
+> Task :pump:omnipod:eros:packageDebugAndroidTestResources
+> Task :pump:omnipod:eros:processDebugAndroidTestNavigationResources FROM-CACHE
+> Task :pump:omnipod:eros:parseDebugAndroidTestLocalResources FROM-CACHE
+> Task :pump:omnipod:eros:generateDebugAndroidTestRFile
+> Task :pump:omnipod:eros:javaPreCompileDebugAndroidTest FROM-CACHE
+> Task :pump:rileylink:generateDebugAssets UP-TO-DATE
+> Task :pump:rileylink:mergeDebugAssets
+> Task :pump:omnipod:eros:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :pump:omnipod:eros:generateDebugAssets UP-TO-DATE
+> Task :pump:omnipod:eros:mergeDebugAssets
+> Task :pump:omnipod:eros:mergeDebugAndroidTestAssets
+> Task :pump:omnipod:eros:compressDebugAndroidTestAssets FROM-CACHE
+> Task :pump:omnipod:eros:generateDebugAndroidTestGlobalSynthetics FROM-CACHE
+> Task :pump:omnipod:eros:generateDebugAndroidTestJacocoPropertiesFile
+> Task :pump:omnipod:eros:checkDebugAndroidTestDuplicateClasses
+> Task :pump:omnipod:eros:desugarDebugAndroidTestFileDependencies FROM-CACHE
+> Task :core:ui:bundleAndroidMainClassesToCompileJar
+> Task :pump:common:compileDebugKotlin
+> Task :pump:common:compileDebugJavaWithJavac NO-SOURCE
+> Task :pump:common:bundleLibCompileToJarDebug
+> Task :pump:omnipod:eros:mergeExtDexDebugAndroidTest
+> Task :core:graph:compileAndroidMain
+> Task :core:graph:bundleAndroidMainClassesToCompileJar
+
+> Task :implementation:compileAndroidMain
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/implementation/src/commonMain/kotlin/app/aaps/implementation/protection/PasswordCheckImpl.kt:44
+
+> Task :implementation:bundleAndroidMainClassesToCompileJar
+
+> Task :plugins:aps:compileAndroidMain
+Problem found: Kotlin compiler: REDUNDANT_CALL_OF_CONVERSION_METHOD (id: REDUNDANT_CALL_OF_CONVERSION_METHOD, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Redundant call of conversion method.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/aps/src/commonMain/kotlin/app/aaps/plugins/aps/openAPSSMB/DetermineBasalSMB.kt:364
+
+> Task :plugins:aps:bundleAndroidMainClassesToCompileJar
+> Task :pump:omnipod:common:compileDebugKotlin
+> Task :pump:omnipod:common:compileDebugJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:common:bundleLibCompileToJarDebug
+> Task :shared:tests:compileAndroidMain
+> Task :shared:tests:bundleAndroidMainClassesToCompileJar
+> Task :implementation:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:graph:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:ui:compressAndroidMainJavaRes
+> Task :plugins:aps:compressAndroidMainJavaRes FROM-CACHE
+> Task :pump:common:compressDebugJavaRes FROM-CACHE
+> Task :shared:tests:compressAndroidMainJavaRes
+> Task :pump:omnipod:common:compressDebugJavaRes FROM-CACHE
+> Task :shared:tests:bundleLibRuntimeToDirAndroidMain
+> Task :implementation:bundleLibRuntimeToDirAndroidMain
+> Task :pump:omnipod:dash:kspDebugKotlin
+> Task :plugins:aps:bundleLibRuntimeToDirAndroidMain
+> Task :pump:omnipod:dash:compileDebugKotlin
+> Task :pump:omnipod:dash:compileDebugJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:dash:bundleLibCompileToJarDebug
+> Task :pump:omnipod:dash:kspDebugAndroidTestKotlin
+> Task :pump:omnipod:dash:compileDebugAndroidTestKotlin
+> Task :pump:omnipod:dash:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:dash:compressDebugAndroidTestJavaRes
+> Task :pump:omnipod:dash:compressDebugJavaRes FROM-CACHE
+> Task :pump:omnipod:dash:mergeDebugAndroidTestJavaResource
+> Task :pump:omnipod:dash:bundleLibRuntimeToDirDebug
+> Task :pump:omnipod:common:bundleLibRuntimeToDirDebug
+> Task :pump:common:bundleLibRuntimeToDirDebug
+> Task :core:graph:bundleLibRuntimeToDirAndroidMain
+> Task :core:ui:bundleLibRuntimeToDirAndroidMain
+> Task :pump:omnipod:dash:dexBuilderDebugAndroidTest
+> Task :pump:omnipod:dash:mergeProjectDexDebugAndroidTest
+
+> Task :pump:rileylink:compileDebugKotlin
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/pump/rileylink/src/main/kotlin/app/aaps/pump/common/hw/rileylink/service/tasks/ServiceTaskExecutor.kt:16
+
+> Task :pump:rileylink:compileDebugJavaWithJavac NO-SOURCE
+> Task :pump:rileylink:bundleLibCompileToJarDebug
+> Task :pump:omnipod:eros:kspDebugKotlin
+> Task :pump:omnipod:dash:mergeLibDexDebugAndroidTest
+> Task :pump:omnipod:dash:packageDebugAndroidTest
+> Task :pump:omnipod:dash:createDebugAndroidTestApkListingFileRedirect
+> Task :pump:omnipod:eros:compileDebugKotlin
+
+> Task :pump:omnipod:dash:connectedDebugAndroidTest
+Running tests on devices: walk(AVD) - 12
+
+> Task :pump:omnipod:eros:compileDebugJavaWithJavac
+> Task :pump:omnipod:eros:bundleLibCompileToJarDebug
+> Task :pump:omnipod:eros:kspDebugAndroidTestKotlin
+> Task :pump:omnipod:eros:compileDebugAndroidTestKotlin
+> Task :pump:omnipod:eros:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :pump:rileylink:compressDebugJavaRes FROM-CACHE
+> Task :pump:omnipod:eros:compressDebugAndroidTestJavaRes
+> Task :pump:omnipod:eros:compressDebugJavaRes FROM-CACHE
+> Task :pump:omnipod:eros:mergeDebugAndroidTestJavaResource
+> Task :pump:omnipod:eros:bundleLibRuntimeToDirDebug
+> Task :pump:rileylink:bundleLibRuntimeToDirDebug
+> Task :pump:omnipod:eros:mergeLibDexDebugAndroidTest
+> Task :pump:rileylink:mapDebugSourceSetPaths
+> Task :pump:rileylink:compileDebugLibraryResources
+> Task :pump:rileylink:writeDebugAarMetadata
+> Task :pump:omnipod:eros:writeDebugAarMetadata
+> Task :pump:omnipod:eros:checkDebugAndroidTestAarMetadata
+> Task :pump:omnipod:eros:mapDebugAndroidTestSourceSetPaths
+> Task :pump:omnipod:eros:compileDebugAndroidTestNavigationResources FROM-CACHE
+> Task :pump:omnipod:eros:mapDebugSourceSetPaths
+> Task :pump:omnipod:eros:compileDebugLibraryResources
+> Task :pump:rileylink:extractDeepLinksDebug FROM-CACHE
+> Task :pump:rileylink:processDebugManifest FROM-CACHE
+> Task :pump:omnipod:eros:extractDeepLinksDebug FROM-CACHE
+> Task :pump:omnipod:eros:processDebugManifest FROM-CACHE
+> Task :pump:omnipod:eros:mergeDebugAndroidTestManifest
+> Task :pump:omnipod:eros:processDebugAndroidTestManifest
+warn: removing resource app.aaps.pump.omnipod.eros.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.omnipod.eros.test:string/cleanup_db_confirm without required default value.
+
+> Task :pump:omnipod:eros:processDebugAndroidTestResources
+> Task :pump:omnipod:eros:dexBuilderDebugAndroidTest
+> Task :pump:omnipod:eros:mergeProjectDexDebugAndroidTest
+> Task :pump:rileylink:mergeDebugJniLibFolders
+> Task :pump:rileylink:mergeDebugNativeLibs NO-SOURCE
+> Task :pump:rileylink:copyDebugJniLibsProjectOnly
+> Task :pump:omnipod:eros:mergeDebugJniLibFolders
+> Task :pump:omnipod:eros:mergeDebugNativeLibs NO-SOURCE
+> Task :pump:omnipod:eros:copyDebugJniLibsProjectOnly
+> Task :pump:omnipod:eros:mergeDebugAndroidTestJniLibFolders
+> Task :pump:omnipod:eros:mergeDebugAndroidTestNativeLibs
+
+> Task :pump:omnipod:eros:stripDebugAndroidTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libdexmakerjvmtiagent.so. Run with --info option to learn more.
+
+> Task :pump:omnipod:eros:validateSigningDebugAndroidTest
+> Task :pump:omnipod:eros:writeDebugAndroidTestSigningConfigVersions
+> Task :pump:omnipod:eros:packageDebugAndroidTest
+> Task :pump:omnipod:eros:createDebugAndroidTestApkListingFileRedirect
+
+> Task :pump:omnipod:eros:connectedDebugAndroidTest
+Running tests on devices: walk(AVD) - 12
+
+> Task :database:impl:androidJar
+> Task :database:impl:kmpPartiallyResolvedDependenciesChecker
+> Task :database:impl:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :database:impl:androidPreBuild UP-TO-DATE
+> Task :database:impl:preAndroidMainBuild UP-TO-DATE
+> Task :database:impl:generateAndroidMainEmptyResourceFiles
+> Task :database:impl:packageAndroidMainResources FROM-CACHE
+> Task :database:impl:parseAndroidMainLocalResources FROM-CACHE
+> Task :database:impl:generateAndroidMainRFile FROM-CACHE
+> Task :database:impl:kspAndroidMain FROM-CACHE
+> Task :database:impl:compileAndroidMain FROM-CACHE
+> Task :database:impl:bundleAndroidMainClassesToCompileJar
+> Task :database:impl:preAndroidDeviceTestBuild UP-TO-DATE
+> Task :database:impl:generateAndroidDeviceTestResources
+> Task :database:impl:packageAndroidDeviceTestResources
+> Task :database:impl:processAndroidDeviceTestNavigationResources
+> Task :database:impl:parseAndroidDeviceTestLocalResources FROM-CACHE
+> Task :database:impl:generateAndroidDeviceTestRFile
+> Task :database:impl:kspAndroidDeviceTest
+> Task :database:impl:compileAndroidDeviceTest
+> Task :database:impl:generateAndroidDeviceTestAssets UP-TO-DATE
+> Task :database:impl:generateAndroidMainAssets UP-TO-DATE
+> Task :database:impl:mergeAndroidMainAssets
+> Task :database:impl:mergeAndroidDeviceTestAssets
+> Task :database:impl:compressAndroidDeviceTestAssets
+> Task :database:impl:compressAndroidDeviceTestJavaRes NO-SOURCE
+> Task :database:impl:compressAndroidMainJavaRes FROM-CACHE
+> Task :database:impl:mergeAndroidDeviceTestJavaResource
+> Task :database:impl:checkAndroidDeviceTestDuplicateClasses
+> Task :database:impl:desugarAndroidDeviceTestFileDependencies
+> Task :plugins:sync:androidJar
+> Task :plugins:sync:kmpPartiallyResolvedDependenciesChecker
+> Task :plugins:sync:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :plugins:sync:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :plugins:sync:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :plugins:sync:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :plugins:sync:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :plugins:sync:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :plugins:sync:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :plugins:sync:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :plugins:sync:generateResourceAccessorsForCommonMain SKIPPED
+> Task :plugins:sync:convertXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :plugins:sync:copyNonXmlValueResourcesForJvmSharedMain NO-SOURCE
+> Task :plugins:sync:prepareComposeResourcesTaskForJvmSharedMain NO-SOURCE
+> Task :plugins:sync:generateResourceAccessorsForJvmSharedMain SKIPPED
+> Task :plugins:sync:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :plugins:sync:androidPreBuild UP-TO-DATE
+> Task :plugins:sync:preAndroidMainBuild UP-TO-DATE
+> Task :plugins:sync:generateAndroidMainEmptyResourceFiles
+> Task :plugins:sync:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :plugins:sync:packageAndroidMainResources FROM-CACHE
+> Task :plugins:sync:parseAndroidMainLocalResources FROM-CACHE
+> Task :plugins:sync:generateAndroidMainRFile FROM-CACHE
+> Task :plugins:sync:generateComposeResClass SKIPPED
+> Task :plugins:sync:generateExpectResourceCollectorsForCommonMain SKIPPED
+
+> Task :plugins:sync:generateSyncStrings
+generateSyncStrings: 26 partial and 2 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/build/reports/syncStrings/translations.txt
+
+> Task :database:impl:mergeExtDexAndroidDeviceTest
+> Task :database:impl:bundleLibRuntimeToDirAndroidMain
+> Task :database:impl:mergeLibDexAndroidDeviceTest
+> Task :database:impl:writeAndroidMainAarMetadata
+> Task :database:impl:checkAndroidDeviceTestAarMetadata
+> Task :database:impl:mapAndroidDeviceTestSourceSetPaths
+> Task :database:impl:compileAndroidDeviceTestNavigationResources FROM-CACHE
+> Task :database:impl:mapAndroidMainSourceSetPaths
+> Task :database:impl:compileAndroidMainLibraryResources FROM-CACHE
+> Task :database:impl:mergeAndroidDeviceTestResources
+> Task :database:impl:processAndroidMainManifest FROM-CACHE
+> Task :database:impl:mergeAndroidDeviceTestManifest
+> Task :database:impl:processAndroidDeviceTestManifest
+> Task :database:impl:processAndroidDeviceTestResources
+> Task :database:impl:dexBuilderAndroidDeviceTest
+> Task :database:impl:mergeProjectDexAndroidDeviceTest
+> Task :database:impl:mergeAndroidMainJniLibFolders
+> Task :database:impl:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :database:impl:copyAndroidMainJniLibsProjectOnly
+> Task :database:impl:mergeAndroidDeviceTestJniLibFolders
+> Task :database:impl:mergeAndroidDeviceTestNativeLibs
+
+> Task :database:impl:stripAndroidDeviceTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libsqliteJni.so. Run with --info option to learn more.
+
+> Task :database:impl:validateSigningAndroidDeviceTest
+> Task :database:impl:writeAndroidDeviceTestSigningConfigVersions
+> Task :database:impl:packageAndroidDeviceTest
+> Task :database:impl:createAndroidDeviceTestApkListingFileRedirect
+
+> Task :database:impl:connectedAndroidDeviceTest
+Running tests on devices: walk(AVD) - 12
+
+> Task :plugins:sync:convertXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :plugins:sync:copyNonXmlValueResourcesForAndroidDeviceTest NO-SOURCE
+> Task :plugins:sync:prepareComposeResourcesTaskForAndroidDeviceTest NO-SOURCE
+> Task :plugins:sync:copyAndroidDeviceTestComposeResourcesToAndroidAssets
+> Task :plugins:sync:preAndroidDeviceTestBuild UP-TO-DATE
+> Task :plugins:sync:generateAndroidDeviceTestResources FROM-CACHE
+> Task :plugins:sync:packageAndroidDeviceTestResources
+> Task :plugins:sync:processAndroidDeviceTestNavigationResources FROM-CACHE
+
+> Task :plugins:sync:compileAndroidMain
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:182
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:183
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:184
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:185
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:186
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:187
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:188
+Problem found: Kotlin compiler: MEMBERS_INJECT_WARNING (id: MEMBERS_INJECT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Non-null injected member property in constructor-injected class should usually be moved to the inject constructor. If this has a default value, use Metro's default values support.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidMain/kotlin/app/aaps/plugins/sync/wear/wearintegration/DataHandlerMobile.kt:189
+
+> Task :plugins:sync:parseAndroidDeviceTestLocalResources FROM-CACHE
+> Task :plugins:sync:generateAndroidDeviceTestRFile
+> Task :plugins:sync:generateResourceAccessorsForAndroidDeviceTest SKIPPED
+> Task :plugins:sync:generateAndroidDeviceTestAssets UP-TO-DATE
+> Task :plugins:sync:generateAndroidMainAssets UP-TO-DATE
+> Task :plugins:sync:mergeAndroidMainAssets
+> Task :plugins:sync:mergeAndroidDeviceTestAssets
+> Task :plugins:sync:bundleAndroidMainClassesToCompileJar
+> Task :plugins:sync:compileAndroidDeviceTest
+> Task :plugins:sync:compressAndroidDeviceTestAssets FROM-CACHE
+> Task :plugins:sync:compressAndroidDeviceTestJavaRes NO-SOURCE
+> Task :plugins:sync:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:sync:mergeAndroidDeviceTestJavaResource
+> Task :plugins:sync:checkAndroidDeviceTestDuplicateClasses
+> Task :plugins:sync:desugarAndroidDeviceTestFileDependencies FROM-CACHE
+> Task :plugins:sync:mergeExtDexAndroidDeviceTest
+> Task :plugins:sync:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:sync:mergeLibDexAndroidDeviceTest
+> Task :plugins:sync:writeAndroidMainAarMetadata
+> Task :plugins:sync:checkAndroidDeviceTestAarMetadata
+> Task :plugins:sync:mapAndroidDeviceTestSourceSetPaths
+> Task :plugins:sync:compileAndroidDeviceTestNavigationResources FROM-CACHE
+> Task :plugins:sync:mapAndroidMainSourceSetPaths
+> Task :plugins:sync:compileAndroidMainLibraryResources FROM-CACHE
+
+> Task :plugins:sync:mergeAndroidDeviceTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+/home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:331:4: Multiple substitutions specified in non-positional format of string resource string/wear_action_tempt_range_error. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:sync:processAndroidMainManifest FROM-CACHE
+> Task :plugins:sync:mergeAndroidDeviceTestManifest
+> Task :plugins:sync:processAndroidDeviceTestManifest
+> Task :plugins:sync:mergeAndroidMainJniLibFolders
+> Task :plugins:sync:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :plugins:sync:copyAndroidMainJniLibsProjectOnly
+> Task :plugins:sync:mergeAndroidDeviceTestJniLibFolders
+> Task :plugins:sync:mergeAndroidDeviceTestNativeLibs
+
+> Task :plugins:sync:stripAndroidDeviceTestDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libdexmakerjvmtiagent.so, libimage_processing_util_jni.so, libsurface_util_jni.so. Run with --info option to learn more.
+
+> Task :plugins:sync:validateSigningAndroidDeviceTest
+> Task :plugins:sync:writeAndroidDeviceTestSigningConfigVersions
+warn: removing resource app.aaps.plugins.sync.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.sync.test:string/cleanup_db_confirm without required default value.
+
+> Task :plugins:sync:processAndroidDeviceTestResources
+> Task :plugins:sync:dexBuilderAndroidDeviceTest
+> Task :plugins:sync:mergeProjectDexAndroidDeviceTest
+> Task :plugins:sync:packageAndroidDeviceTest
+> Task :plugins:sync:createAndroidDeviceTestApkListingFileRedirect
+
+> Task :plugins:sync:connectedAndroidDeviceTest
+Running tests on devices: walk(AVD) - 12
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 9m 55s
+450 actionable tasks: 315 executed, 135 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

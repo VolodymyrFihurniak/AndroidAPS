@@ -1,0 +1,150 @@
+> Task :plugins:source:mapAndroidHostTestSourceSetPaths
+> Task :plugins:source:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:sync:androidJar
+> Task :plugins:sync:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:sync:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:sync:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:sync:mergeAndroidHostTestAssets
+> Task :plugins:sync:checkAndroidHostTestAarMetadata
+> Task :plugins:sync:mapAndroidHostTestSourceSetPaths
+> Task :plugins:sync:generateAndroidHostTestResources FROM-CACHE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :plugins:sync:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+/home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:331:4: Multiple substitutions specified in non-positional format of string resource string/wear_action_tempt_range_error. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:smoothing:testAndroidHostTest
+
+> Task :plugins:source:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:source:mergeAndroidHostTestManifest
+> Task :plugins:source:processAndroidHostTestManifest
+> Task :plugins:source:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:source:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:source:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:source:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:source:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :plugins:source:generateResourceAccessorsForCommonTest SKIPPED
+> Task :plugins:source:extractAndroidHostTestJavaRes
+> Task :plugins:sync:mergeAndroidHostTestManifest
+> Task :plugins:sync:processAndroidHostTestManifest
+> Task :plugins:sync:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:sync:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:sync:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:sync:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:sync:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:sync:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:sync:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :plugins:sync:generateResourceAccessorsForCommonTest SKIPPED
+> Task :plugins:sync:extractAndroidHostTestJavaRes
+> Task :pump:virtual:androidJar
+> Task :pump:virtual:preAndroidHostTestBuild UP-TO-DATE
+> Task :pump:virtual:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :pump:virtual:generateAndroidHostTestAssets UP-TO-DATE
+> Task :pump:virtual:mergeAndroidHostTestAssets
+> Task :pump:virtual:checkAndroidHostTestAarMetadata
+> Task :pump:virtual:mapAndroidHostTestSourceSetPaths
+> Task :pump:virtual:generateAndroidHostTestResources FROM-CACHE
+
+> Task :pump:virtual:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+warn: removing resource app.aaps.plugins.sync.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.sync.test:string/cleanup_db_confirm without required default value.
+
+
+> Task :plugins:sync:processAndroidHostTestResources
+> Task :plugins:sync:packageAndroidHostTestForUnitTest
+> Task :plugins:sync:generateAndroidHostTestConfig
+warn: removing resource app.aaps.plugins.source.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/carbs_and_bolus without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/cleanup_db_confirm without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/delta_minutes without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/nav_home without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/no_temp_basal_running without required default value.
+warn: removing resource app.aaps.plugins.source.test:string/stats_tab_cycle without required default value.
+
+> Task :pump:virtual:mergeAndroidHostTestManifest
+> Task :pump:virtual:processAndroidHostTestManifest
+> Task :plugins:source:processAndroidHostTestResources
+> Task :plugins:source:packageAndroidHostTestForUnitTest
+> Task :plugins:source:generateAndroidHostTestConfig
+warn: removing resource app.aaps.pump.virtual.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.pump.virtual.test:string/cleanup_db_confirm without required default value.
+
+> Task :pump:virtual:processAndroidHostTestResources
+> Task :pump:virtual:packageAndroidHostTestForUnitTest
+> Task :pump:virtual:generateAndroidHostTestConfig
+> Task :pump:virtual:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :pump:virtual:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :pump:virtual:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :pump:virtual:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :pump:virtual:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :pump:virtual:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :pump:virtual:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :pump:virtual:generateResourceAccessorsForCommonTest SKIPPED
+> Task :pump:virtual:compileAndroidHostTest
+> Task :pump:virtual:extractAndroidHostTestJavaRes
+> Task :plugins:source:compileAndroidHostTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:sync:compileAndroidHostTest
+> Task :pump:virtual:testAndroidHostTest
+> Task :shared:impl:androidJar
+> Task :shared:impl:preAndroidHostTestBuild UP-TO-DATE
+> Task :shared:impl:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :shared:impl:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:source:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :shared:impl:mergeAndroidHostTestAssets
+
+> Task :plugins:sync:compileAndroidHostTest
+Problem found: Kotlin compiler: OPT_IN_USAGE (id: OPT_IN_USAGE, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidHostTest/kotlin/app/aaps/plugins/sync/smsCommunicator/SmsCommunicatorPluginTest.kt:1164
+Problem found: Kotlin compiler: OPT_IN_USAGE (id: OPT_IN_USAGE, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/src/androidHostTest/kotlin/app/aaps/plugins/sync/smsCommunicator/SmsCommunicatorPluginTest.kt:1170
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :shared:impl:checkAndroidHostTestAarMetadata
+> Task :plugins:sync:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :shared:impl:mapAndroidHostTestSourceSetPaths
+> Task :shared:impl:generateAndroidHostTestResources FROM-CACHE
+
+> Task :shared:impl:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :shared:impl:mergeAndroidHostTestManifest
+> Task :shared:impl:processAndroidHostTestManifest
+> Task :shared:impl:processAndroidHostTestResources
+> Task :shared:impl:packageAndroidHostTestForUnitTest
+> Task :shared:impl:generateAndroidHostTestConfig
+> Task :shared:impl:extractAndroidHostTestJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :shared:impl:compileAndroidHostTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :shared:impl:testAndroidHostTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 21m 16s
+682 actionable tasks: 657 executed, 25 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

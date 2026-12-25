@@ -1,0 +1,12 @@
+EquilScenarioTest-run-0 on emulator-5554: rc=0 in 541 s
+DanaRScenarioTest-run-0 on emulator-5554: rc=0 in 552 s
+DanaRKoreanScenarioTest-run-0 on emulator-5554: rc=0 in 415 s
+CarelevoScenarioTest-restart on emulator-5554: rc=0 in 61 s
+DanaRv2ScenarioTest-restart on emulator-5554: rc=0 in 50 s
+out-CarelevoScenarioTest-restart-1.txt: OK (1 test)
+out-CarelevoScenarioTest-restart-2.txt: OK (1 test)
+out-DanaRKoreanScenarioTest-run-0-1.txt: OK (18 tests)
+out-DanaRScenarioTest-run-0-1.txt: OK (18 tests)
+out-DanaRv2ScenarioTest-restart-1.txt: OK (1 test)
+out-DanaRv2ScenarioTest-restart-2.txt: OK (1 test)
+out-EquilScenarioTest-run-0-1.txt: OK (13 tests)

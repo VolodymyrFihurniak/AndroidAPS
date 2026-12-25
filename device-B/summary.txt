@@ -1,0 +1,2 @@
+12-25 07:49:47.459 I/E2E_PumpUi( 3254): DanaRv2Plugin: no suspend on its screens
+attempt 1: OK (30 tests) 

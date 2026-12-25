@@ -1,0 +1,43 @@
+BUILD SUCCESSFUL in 6m 32s
+997 actionable tasks: 646 executed, 351 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+> Task :app:mergeFullDebugAndroidTestAssets
+> Task :app:generateFullDebugAndroidTestGlobalSynthetics FROM-CACHE
+> Task :app:generateFullDebugAndroidTestRFile
+> Task :app:desugarFullDebugAndroidTestFileDependencies FROM-CACHE
+> Task :app:checkFullDebugAndroidTestDuplicateClasses
+> Task :app:compressFullDebugAndroidTestAssets
+> Task :shared:tests:mergeAndroidMainJniLibFolders
+> Task :shared:tests:mergeAndroidMainNativeLibs NO-SOURCE
+> Task :app:mergeExtDexFullDebugAndroidTest
+> Task :shared:tests:writeAndroidMainAarMetadata
+> Task :shared:tests:copyAndroidMainJniLibsProjectOnly
+> Task :app:dataBindingGenBaseClassesFullDebugAndroidTest
+> Task :app:checkFullDebugAndroidTestAarMetadata
+> Task :app:mergeLibDexFullDebugAndroidTest
+> Task :app:mapFullDebugAndroidTestSourceSetPaths
+> Task :app:compileFullDebugAndroidTestNavigationResources FROM-CACHE
+> Task :app:mergeFullDebugAndroidTestJniLibFolders
+> Task :app:mergeFullDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripFullDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningFullDebugAndroidTest
+> Task :app:writeFullDebugAndroidTestSigningConfigVersions
+warn: removing resource info.nightscout.androidaps.test:string/autosens_state_off without required default value.
+warn: removing resource info.nightscout.androidaps.test:string/cleanup_db_confirm without required default value.
+
+> Task :app:processFullDebugAndroidTestResources
+> Task :app:compileFullDebugAndroidTestKotlin
+> Task :app:compileFullDebugAndroidTestJavaWithJavac
+> Task :app:compressFullDebugAndroidTestJavaRes
+> Task :app:mergeFullDebugAndroidTestJavaResource
+> Task :app:dexBuilderFullDebugAndroidTest
+> Task :app:mergeProjectDexFullDebugAndroidTest
+> Task :app:packageFullDebugAndroidTest
+> Task :app:createFullDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleFullDebugAndroidTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6m 32s
+997 actionable tasks: 646 executed, 351 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

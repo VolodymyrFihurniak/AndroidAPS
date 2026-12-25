@@ -1,0 +1,1470 @@
+app/build/outputs/apk/full/debug/app-full-debug.apk: Performing Streamed Install
+Success
+app/build/outputs/apk/androidTest/full/debug/app-full-debug-androidTest.apk: Performing Streamed Install
+Success
+scenario work list, 21 items:
+run app.aaps.e2e.DiaconnScenarioTest 0
+run app.aaps.e2e.DiaconnScenarioTest 1
+run app.aaps.e2e.EquilScenarioTest 0
+run app.aaps.e2e.EquilScenarioTest 1
+run app.aaps.e2e.DanaRv2ScenarioTest 0
+run app.aaps.e2e.DanaRv2ScenarioTest 1
+run app.aaps.e2e.DanaRScenarioTest 0
+run app.aaps.e2e.DanaRScenarioTest 1
+run app.aaps.e2e.CarelevoScenarioTest 0
+run app.aaps.e2e.CarelevoScenarioTest 1
+run app.aaps.e2e.DanaRKoreanScenarioTest 0
+run app.aaps.e2e.DanaRKoreanScenarioTest 1
+run app.aaps.e2e.DanaRSScenarioTest 0
+run app.aaps.e2e.DanaRSScenarioTest 1
+restart app.aaps.e2e.CarelevoScenarioTest
+restart app.aaps.e2e.DanaRKoreanScenarioTest
+restart app.aaps.e2e.DanaRSScenarioTest
+restart app.aaps.e2e.DanaRScenarioTest
+restart app.aaps.e2e.DanaRv2ScenarioTest
+restart app.aaps.e2e.DiaconnScenarioTest
+restart app.aaps.e2e.EquilScenarioTest
+=== emulator-5554 takes run app.aaps.e2e.DiaconnScenarioTest 0 ===
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 60 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 120 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 180 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 240 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 300 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 360 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 420 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 480 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 540 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 600 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 660 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 720 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 780 s
+emulator-5554: DiaconnScenarioTest-run-0 attempt 1 still runs after 840 s
+INSTRUMENTATION_STATUS: test=anOcclusionRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Needs two runs with -e killRestart 1 and 2
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.appKilledDuringABolus(AbstractPumpScenarioTest.kt:605)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DiaconnScenarioTest-run-0.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 889.355
+There was 1 failure:
+1) bolusesAfterThePumpLogWrapsAreRecorded(app.aaps.e2e.DiaconnScenarioTest)
+bolus 6
+expected to be true
+	at app.aaps.e2e.DiaconnScenarioTest.bolusesAfterThePumpLogWrapsAreRecorded(DiaconnScenarioTest.kt:41)
+
+FAILURES!!!
+Tests run: 18,  Failures: 1
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DiaconnScenarioTest-run-0.ec
+INSTRUMENTATION_CODE: -1
+--- DiaconnScenarioTest-run-0 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+12-24 14:05:16.348 I/System.out( 4103): RetryRule: bolusesAfterThePumpLogWrapsAreRecorded(app.aaps.e2e.DiaconnScenarioTest) FAILED, not retried (a wrong result): AssertionErrorWithFacts: bolus 6
+DiaconnScenarioTest-run-0 attempt 1 coverage: 717510 bytes
+--- what happened in bolusesAfterThePumpLogWrapsAreRecorded ---
+12-24 14:05:01.674 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():291]: currentBaseHour  > 14
+12-24 14:05:01.674 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():292]: currentBaseTbBeforeAmount > 0.0
+12-24 14:05:01.674 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():293]: currentBaseTbAfterAmount > 0.0
+12-24 14:05:01.674 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():294]: baseAmount1  > 0.5
+12-24 14:05:01.675 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():295]: baseAmount2  > 0.5
+12-24 14:05:01.675 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():296]: baseAmount3  > 0.5
+12-24 14:05:01.676 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():297]: baseAmount4  > 0.5
+12-24 14:05:01.676 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():298]: baseAmount5  > 0.5
+12-24 14:05:01.676 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():299]: baseAmount6  > 0.5
+12-24 14:05:01.676 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():300]: baseAmount7  > 0.5
+12-24 14:05:01.677 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():301]: baseAmount8  > 0.5
+12-24 14:05:01.677 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():302]: baseAmount9  > 0.5
+12-24 14:05:01.677 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():303]: baseAmount10 > 0.5
+12-24 14:05:01.677 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():304]: baseAmount11 > 0.5
+12-24 14:05:01.678 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():305]: baseAmount12 > 0.5
+12-24 14:05:01.678 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():306]: baseAmount13 > 0.5
+12-24 14:05:01.678 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():307]: baseAmount14 > 0.5
+12-24 14:05:01.678 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():308]: baseAmount15 > 0.5
+12-24 14:05:01.678 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():309]: baseAmount16 > 0.5
+12-24 14:05:01.679 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():310]: baseAmount17 > 0.5
+12-24 14:05:01.679 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():311]: baseAmount18 > 0.5
+12-24 14:05:01.679 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():312]: baseAmount19 > 0.5
+12-24 14:05:01.679 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():313]: baseAmount20 > 0.5
+12-24 14:05:01.679 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():314]: baseAmount21 > 0.5
+12-24 14:05:01.680 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():315]: baseAmount22 > 0.5
+12-24 14:05:01.680 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():316]: baseAmount23 > 0.5
+12-24 14:05:01.680 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigMainInfoInquireResponsePacket.handleMessage():317]: baseAmount24 > 0.5
+12-24 14:05:01.687 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-41]: [SoundInquirePacket.<init>():19]: SoundInquirePacket request
+12-24 14:05:01.705 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 22, receivedSeq :: 22
+12-24 14:05:01.706 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -115
+12-24 14:05:01.714 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [SoundInquireResponsePacket.handleMessage():40]: Result --> 0
+12-24 14:05:01.714 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [SoundInquireResponsePacket.handleMessage():41]: beepAndAlarm --> 1
+12-24 14:05:01.714 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [SoundInquireResponsePacket.handleMessage():42]: alarmIntensity --> 1
+12-24 14:05:01.716 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-41]: [DisplayTimeInquirePacket.<init>():19]: DisplayTimeInquirePacket request
+12-24 14:05:01.734 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 23, receivedSeq :: 23
+12-24 14:05:01.734 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -114
+12-24 14:05:01.738 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [DisplayTimeInquireResponsePacket.handleMessage():37]: Result --> 0
+12-24 14:05:01.739 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [DisplayTimeInquireResponsePacket.handleMessage():38]: lcdOnTimeSec --> 1
+12-24 14:05:01.743 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-41]: [LanguageInquirePacket.<init>():19]: LanguageInquirePacket init
+12-24 14:05:01.764 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 24, receivedSeq :: 24
+12-24 14:05:01.764 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -96
+12-24 14:05:01.768 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LanguageInquireResponsePacket.handleMessage():36]: Result --> 0
+12-24 14:05:01.768 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LanguageInquireResponsePacket.handleMessage():37]: selectedLanguage --> 3
+12-24 14:05:01.837 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [TimeInquirePacket.<init>():19]: TimeInquirePacket init
+12-24 14:05:01.871 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 25, receivedSeq :: 25
+12-24 14:05:01.872 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -113
+12-24 14:05:01.888 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [DiaconnG8Service.readPumpStatus():242]: Pump time difference: 0 seconds
+12-24 14:05:01.891 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [LogStatusInquirePacket.<init>():19]: LogStatusInquirePacket INIT
+12-24 14:05:01.911 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 26, receivedSeq :: 26
+12-24 14:05:01.912 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -106
+12-24 14:05:01.922 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():44]: Result --> 16
+12-24 14:05:01.922 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():45]: pumpLastLogNum > 9995
+12-24 14:05:01.923 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():46]: pumpWrappingCount> 0
+12-24 14:05:01.929 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [DiaconnG8Service.loadHistory():341]: diaconnHistoryRecord :: null
+12-24 14:05:01.930 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [DiaconnG8Service.loadHistory():359]: first install app apsWrappingCount : 0, apsLastLogNum : 9993
+12-24 14:05:01.930 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [DiaconnG8Service.loadHistory():375]: apsWrappingCount : 0, apsLastLogNum : 9993
+12-24 14:05:01.931 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [DiaconnG8Service.loadHistory():380]: log ranges to read: [(9994, 9995)]
+12-24 14:05:01.931 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [DiaconnG8Service.loadHistory():389]: pumplog request : 9994 ~ 9995
+12-24 14:05:01.935 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [BigLogInquirePacket.<init>():23]: BigLogInquirePacket init
+12-24 14:05:01.967 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket.<init>():94]: BigLogInquireResponsePacket init
+12-24 14:05:01.979 D/PUMP    ( 4103): [DefaultDispatcher-worker-22]: [DiaconnG8Pump.syncTempBasalFromPump():193]: syncTempBasalFromPump: not running (tbStatus=2), state cleared
+12-24 14:05:01.980 D/PUMP    ( 4103): [DefaultDispatcher-worker-22]: [DiaconnG8Pump.syncExtendedBolusFromPump():257]: syncExtendedBolusFromPump: not running, state cleared
+12-24 14:05:02.001 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-40]: [DiaconnG8Service.readPumpStatus():315]: Pump status loaded
+12-24 14:05:02.014 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-40]: [CommandSetProfile.execute():40]: Result success: true enacted: true profile: PS(value=PS(id=1, version=0, dateCreated=1798139062827, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139062651, utcOffset=-18000000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=100, duration=0, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@62f57f8)
+12-24 14:05:02.072 D/DATABASE( 4103): [DefaultDispatcher-worker-35]: [PersistenceLayerImpl$insertOrUpdateEffectiveProfileSwitch$2.invokeSuspend():1126]: Inserted EffectiveProfileSwitch EffectiveProfileSwitch(id=1, version=0, dateCreated=1798139102064, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139102045, utcOffset=-18000000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, originalProfileName=LocalProfile1, originalCustomizedName=LocalProfile1, originalTimeshift=0, originalPercentage=100, originalDuration=0, originalEnd=1798139062651, originalPsId=1, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:05:02.136 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:05:02.156 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandBolus - BOLUS 0.50 U
+12-24 14:05:03.156 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-5]: [CommandExecutor.drainOnce():299]: performing BOLUS 0.50 U
+12-24 14:05:03.265 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [BolusSpeedInquirePacket.<init>():17]: BolusSpeedInquirePacket init 
+12-24 14:05:03.287 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 28, receivedSeq :: 28
+12-24 14:05:03.287 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -123
+12-24 14:05:03.294 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():43]: Result --> 0
+12-24 14:05:03.294 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():44]: bolusSpeed > 5
+12-24 14:05:03.318 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [InjectionSnackSettingPacket.<init>():20]: InjectionSnackSettingPacket init 
+12-24 14:05:03.359 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 29, receivedSeq :: 29
+12-24 14:05:03.360 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:03.395 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():40]: Result --> 0
+12-24 14:05:03.398 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():41]: otpNumber --> 302738
+12-24 14:05:03.399 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Service.processConfirm():911]: OTP received: 302738 after 0ms
+12-24 14:05:03.402 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [AppConfirmSettingPacket.<init>():22]: AppConfirmSettingPacket init
+12-24 14:05:03.403 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [AppConfirmSettingPacket.encode():31]: reqMsgType -> 7
+12-24 14:05:03.410 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [AppConfirmSettingPacket.encode():32]: otp -> 302738
+12-24 14:05:03.426 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 30, receivedSeq :: 30
+12-24 14:05:03.427 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -73
+12-24 14:05:03.432 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [AppConfirmSettingResponsePacket.handleMessage():32]: Result --> 0
+12-24 14:05:03.435 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Service.processConfirm():922]: Confirm of 0x07: DONE (pump result 0)
+12-24 14:05:04.318 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 30, receivedSeq :: 36
+12-24 14:05:04.318 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -28
+12-24 14:05:04.323 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():57]: Result --> 0
+12-24 14:05:04.323 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():58]: bolusAmountToBeDelivered --> 0.5
+12-24 14:05:04.324 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():59]: lastBolusAmount --> 0.5
+12-24 14:05:04.324 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():60]: lastBolusTime --> 1798139104322
+12-24 14:05:04.326 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():61]: delivered --> 0.5
+12-24 14:05:04.326 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():62]: bolusDone --> true
+12-24 14:05:04.440 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-33]: [CommandQueueImplementation.add():499]: Adding: CommandLoadEvents - LOAD EVENTS
+12-24 14:05:04.441 D/PUMP    ( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Plugin.deliverTreatment():336]: deliverTreatment: OK. Asked: 0.5 Delivered: 0.5
+12-24 14:05:04.441 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-33]: [CommandBolus.execute():30]: Result success: true enacted: true
+12-24 14:05:04.551 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-33]: [CommandExecutor.drainOnce():299]: performing LOAD EVENTS
+12-24 14:05:04.567 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [LogStatusInquirePacket.<init>():19]: LogStatusInquirePacket INIT
+12-24 14:05:04.584 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 31, receivedSeq :: 31
+12-24 14:05:04.585 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -106
+12-24 14:05:04.592 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():44]: Result --> 16
+12-24 14:05:04.592 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():45]: pumpLastLogNum > 9996
+12-24 14:05:04.592 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():46]: pumpWrappingCount> 0
+12-24 14:05:04.596 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Service.loadHistory():341]: diaconnHistoryRecord :: null
+12-24 14:05:04.596 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Service.loadHistory():359]: first install app apsWrappingCount : 0, apsLastLogNum : 9994
+12-24 14:05:04.596 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Service.loadHistory():375]: apsWrappingCount : 0, apsLastLogNum : 9994
+12-24 14:05:04.597 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Service.loadHistory():380]: log ranges to read: [(9995, 9996)]
+12-24 14:05:04.597 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [DiaconnG8Service.loadHistory():389]: pumplog request : 9995 ~ 9996
+12-24 14:05:04.601 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-33]: [BigLogInquirePacket.<init>():23]: BigLogInquirePacket init
+12-24 14:05:04.625 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket.<init>():94]: BigLogInquireResponsePacket init
+12-24 14:05:04.630 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():239]: LOG_INJECT_NORMAL_SUCCESS{LOG_KIND=10, data='90262d6b4a32003200015aff', dttm='2026-12-24 14:05:04', type=1, kind=10, setAmount=50, injectAmount=50, injectTime=1, batteryRemain=90} 
+12-24 14:05:04.637 D/PUMP    ( 4103): [DiaconnEmulatorSender]: [DetailedBolusInfoStorageImpl.findDetailedBolusInfo():49]: Using & removing bolus info for time 1798139098000: app.aaps.core.interfaces.pump.DetailedBolusInfo@9ea6746
+12-24 14:05:04.640 D/PUMP    ( 4103): [DiaconnEmulatorSender]: [PumpSyncImplementation.confirmActivePump():141]: Registering new pump Diaconn G8 11180
+12-24 14:05:04.657 D/DATABASE( 4103): [DiaconnEmulatorSender]: [PumpSyncImplementation.profileForRecord():71]: bolus PumpInsulin(0.5) 12/24/26 02:04:58 PM is just before the first profile. Stored with it.
+12-24 14:05:04.664 D/DATABASE( 4103): [DefaultDispatcher-worker-30]: [PersistenceLayerImpl$syncPumpBolus$2.invokeSuspend():408]: Inserted Bolus Bolus(id=1, version=0, dateCreated=1798139104661, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=DIACONN_G8, pumpSerial=11180, temporaryId=null, pumpId=1798139104000, startId=null, endId=null), timestamp=1798139098000, utcOffset=-18000000, amount=0.5, type=NORMAL, notes=null, isBasalInsulin=false, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:05:04.666 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():254]: **NEW** EVENT BOLUS (10) 12/24/26 02:04 PM (1798139098000, logged 1798139104000) Bolus: 0.5U 
+12-24 14:05:04.677 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-33]: [CommandLoadEvents.execute():31]: Result success: true enacted: false
+12-24 14:05:04.690 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-4]: [InjectionSnackInquirePacket.<init>():17]: InjectionSnackInquirePacket init 
+12-24 14:05:04.708 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 33, receivedSeq :: 33
+12-24 14:05:04.708 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:04.714 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():42]: Result --> 16
+12-24 14:05:04.714 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():43]: snackStatus > 2
+12-24 14:05:04.715 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():44]: snackAmount > 0.0
+12-24 14:05:04.715 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():45]: snackInjAmount > 0.0
+12-24 14:05:04.715 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():46]: snackSpeed > 5
+12-24 14:05:04.753 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandBolus - BOLUS 0.50 U
+12-24 14:05:04.780 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-7]: [CommandExecutor.drainOnce():299]: performing BOLUS 0.50 U
+12-24 14:05:04.879 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [BolusSpeedInquirePacket.<init>():17]: BolusSpeedInquirePacket init 
+12-24 14:05:04.923 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 34, receivedSeq :: 34
+12-24 14:05:04.928 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -123
+12-24 14:05:04.956 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():43]: Result --> 0
+12-24 14:05:04.957 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():44]: bolusSpeed > 5
+12-24 14:05:04.961 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [InjectionSnackSettingPacket.<init>():20]: InjectionSnackSettingPacket init 
+12-24 14:05:04.983 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 35, receivedSeq :: 35
+12-24 14:05:04.985 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:04.990 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():40]: Result --> 0
+12-24 14:05:04.990 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():41]: otpNumber --> 665167
+12-24 14:05:04.992 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [DiaconnG8Service.processConfirm():911]: OTP received: 665167 after 0ms
+12-24 14:05:04.996 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [AppConfirmSettingPacket.<init>():22]: AppConfirmSettingPacket init
+12-24 14:05:04.996 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [AppConfirmSettingPacket.encode():31]: reqMsgType -> 7
+12-24 14:05:04.997 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [AppConfirmSettingPacket.encode():32]: otp -> 665167
+12-24 14:05:05.024 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 36, receivedSeq :: 36
+12-24 14:05:05.025 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -73
+12-24 14:05:05.038 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [AppConfirmSettingResponsePacket.handleMessage():32]: Result --> 0
+12-24 14:05:05.038 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [DiaconnG8Service.processConfirm():922]: Confirm of 0x07: DONE (pump result 0)
+12-24 14:05:05.943 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 36, receivedSeq :: 38
+12-24 14:05:05.957 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -28
+12-24 14:05:05.967 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():57]: Result --> 0
+12-24 14:05:05.968 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():58]: bolusAmountToBeDelivered --> 0.5
+12-24 14:05:05.970 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():59]: lastBolusAmount --> 0.5
+12-24 14:05:05.971 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():60]: lastBolusTime --> 1798139105963
+12-24 14:05:05.971 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():61]: delivered --> 0.5
+12-24 14:05:05.971 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():62]: bolusDone --> true
+12-24 14:05:06.041 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-34]: [CommandQueueImplementation.add():499]: Adding: CommandLoadEvents - LOAD EVENTS
+12-24 14:05:06.042 D/PUMP    ( 4103): [DefaultDispatcher-worker-34]: [DiaconnG8Plugin.deliverTreatment():336]: deliverTreatment: OK. Asked: 0.5 Delivered: 0.5
+12-24 14:05:06.042 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-34]: [CommandBolus.execute():30]: Result success: true enacted: true
+12-24 14:05:06.162 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-34]: [CommandExecutor.drainOnce():299]: performing LOAD EVENTS
+12-24 14:05:06.170 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [LogStatusInquirePacket.<init>():19]: LogStatusInquirePacket INIT
+12-24 14:05:06.219 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 37, receivedSeq :: 37
+12-24 14:05:06.230 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -106
+12-24 14:05:06.267 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():44]: Result --> 16
+12-24 14:05:06.275 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():45]: pumpLastLogNum > 9997
+12-24 14:05:06.283 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():46]: pumpWrappingCount> 0
+12-24 14:05:06.287 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [DiaconnG8Service.loadHistory():341]: diaconnHistoryRecord :: DiaconnHistoryRecord(timestamp=1798139104000, code=1, value=0.5, bolusType=B, stringValue=Success, duration=1, dailyBasal=0.0, dailyBolus=0.0, alarm=, lognum=9995, wrappingCount=0, pumpUid=1-1-20-06-09-001-11180)
+12-24 14:05:06.287 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [DiaconnG8Service.loadHistory():375]: apsWrappingCount : 0, apsLastLogNum : 9995
+12-24 14:05:06.288 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [DiaconnG8Service.loadHistory():380]: log ranges to read: [(9996, 9997)]
+12-24 14:05:06.288 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [DiaconnG8Service.loadHistory():389]: pumplog request : 9996 ~ 9997
+12-24 14:05:06.319 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-34]: [BigLogInquirePacket.<init>():23]: BigLogInquirePacket init
+12-24 14:05:06.403 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket.<init>():94]: BigLogInquireResponsePacket init
+12-24 14:05:06.419 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():239]: LOG_INJECT_NORMAL_SUCCESS{LOG_KIND=10, data='91262d6b4a32003200015aff', dttm='2026-12-24 14:05:05', type=1, kind=10, setAmount=50, injectAmount=50, injectTime=1, batteryRemain=90} 
+12-24 14:05:06.427 D/PUMP    ( 4103): [DiaconnEmulatorSender]: [DetailedBolusInfoStorageImpl.findDetailedBolusInfo():49]: Using & removing bolus info for time 1798139099000: app.aaps.core.interfaces.pump.DetailedBolusInfo@9cb7e7e
+12-24 14:05:06.466 D/DATABASE( 4103): [DiaconnEmulatorSender]: [PumpSyncImplementation.profileForRecord():71]: bolus PumpInsulin(0.5) 12/24/26 02:04:59 PM is just before the first profile. Stored with it.
+12-24 14:05:06.472 D/DATABASE( 4103): [DefaultDispatcher-worker-58]: [PersistenceLayerImpl$syncPumpBolus$2.invokeSuspend():408]: Inserted Bolus Bolus(id=2, version=0, dateCreated=1798139106468, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=DIACONN_G8, pumpSerial=11180, temporaryId=null, pumpId=1798139105000, startId=null, endId=null), timestamp=1798139099000, utcOffset=-18000000, amount=0.5, type=NORMAL, notes=null, isBasalInsulin=false, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:05:06.483 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():254]: **NEW** EVENT BOLUS (10) 12/24/26 02:04 PM (1798139099000, logged 1798139105000) Bolus: 0.5U 
+12-24 14:05:06.527 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-34]: [CommandLoadEvents.execute():31]: Result success: true enacted: false
+12-24 14:05:06.531 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [InjectionSnackInquirePacket.<init>():17]: InjectionSnackInquirePacket init 
+12-24 14:05:06.553 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 39, receivedSeq :: 39
+12-24 14:05:06.554 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:06.557 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandBolus - BOLUS 0.50 U
+12-24 14:05:06.570 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():42]: Result --> 16
+12-24 14:05:06.570 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():43]: snackStatus > 2
+12-24 14:05:06.571 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():44]: snackAmount > 0.0
+12-24 14:05:06.571 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():45]: snackInjAmount > 0.0
+12-24 14:05:06.578 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():46]: snackSpeed > 5
+12-24 14:05:06.642 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-19]: [CommandExecutor.drainOnce():299]: performing BOLUS 0.50 U
+12-24 14:05:06.739 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [BolusSpeedInquirePacket.<init>():17]: BolusSpeedInquirePacket init 
+12-24 14:05:06.789 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 40, receivedSeq :: 40
+12-24 14:05:06.790 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -123
+12-24 14:05:06.804 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():43]: Result --> 0
+12-24 14:05:06.805 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():44]: bolusSpeed > 5
+12-24 14:05:06.815 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [InjectionSnackSettingPacket.<init>():20]: InjectionSnackSettingPacket init 
+12-24 14:05:06.874 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 41, receivedSeq :: 41
+12-24 14:05:06.874 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:06.972 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():40]: Result --> 0
+12-24 14:05:06.975 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():41]: otpNumber --> 995646
+12-24 14:05:07.039 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [DiaconnG8Service.processConfirm():903]: OTP waiting 100ms 0 / 30
+12-24 14:05:07.049 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [DiaconnG8Service.processConfirm():911]: OTP received: 995646 after 100ms
+12-24 14:05:07.068 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [AppConfirmSettingPacket.<init>():22]: AppConfirmSettingPacket init
+12-24 14:05:07.082 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [AppConfirmSettingPacket.encode():31]: reqMsgType -> 7
+12-24 14:05:07.094 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [AppConfirmSettingPacket.encode():32]: otp -> 995646
+12-24 14:05:07.245 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 42, receivedSeq :: 42
+12-24 14:05:07.245 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -73
+12-24 14:05:07.288 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [AppConfirmSettingResponsePacket.handleMessage():32]: Result --> 0
+12-24 14:05:07.295 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-19]: [DiaconnG8Service.processConfirm():922]: Confirm of 0x07: DONE (pump result 0)
+12-24 14:05:08.099 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 42, receivedSeq :: 40
+12-24 14:05:08.099 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -28
+12-24 14:05:08.107 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():57]: Result --> 0
+12-24 14:05:08.108 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():58]: bolusAmountToBeDelivered --> 0.5
+12-24 14:05:08.108 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():59]: lastBolusAmount --> 0.5
+12-24 14:05:08.142 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-19]: [CommandQueueImplementation.add():499]: Adding: CommandLoadEvents - LOAD EVENTS
+12-24 14:05:08.144 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():60]: lastBolusTime --> 1798139108101
+12-24 14:05:08.150 D/PUMP    ( 4103): [DefaultDispatcher-worker-19]: [DiaconnG8Plugin.deliverTreatment():336]: deliverTreatment: OK. Asked: 0.5 Delivered: 0.5
+12-24 14:05:08.160 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-19]: [CommandBolus.execute():30]: Result success: true enacted: true
+12-24 14:05:08.161 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():61]: delivered --> 0.5
+12-24 14:05:08.162 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():62]: bolusDone --> true
+12-24 14:05:08.270 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-20]: [CommandExecutor.drainOnce():299]: performing LOAD EVENTS
+12-24 14:05:08.457 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-20]: [LogStatusInquirePacket.<init>():19]: LogStatusInquirePacket INIT
+12-24 14:05:08.545 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 43, receivedSeq :: 43
+12-24 14:05:08.546 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -106
+12-24 14:05:08.553 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():44]: Result --> 16
+12-24 14:05:08.553 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():45]: pumpLastLogNum > 9998
+12-24 14:05:08.553 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():46]: pumpWrappingCount> 0
+12-24 14:05:08.556 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-20]: [DiaconnG8Service.loadHistory():341]: diaconnHistoryRecord :: DiaconnHistoryRecord(timestamp=1798139105000, code=1, value=0.5, bolusType=B, stringValue=Success, duration=1, dailyBasal=0.0, dailyBolus=0.0, alarm=, lognum=9996, wrappingCount=0, pumpUid=1-1-20-06-09-001-11180)
+12-24 14:05:08.556 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-20]: [DiaconnG8Service.loadHistory():375]: apsWrappingCount : 0, apsLastLogNum : 9996
+12-24 14:05:08.556 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-20]: [DiaconnG8Service.loadHistory():380]: log ranges to read: [(9997, 9998)]
+12-24 14:05:08.558 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-20]: [DiaconnG8Service.loadHistory():389]: pumplog request : 9997 ~ 9998
+12-24 14:05:08.584 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-20]: [BigLogInquirePacket.<init>():23]: BigLogInquirePacket init
+12-24 14:05:08.740 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket.<init>():94]: BigLogInquireResponsePacket init
+12-24 14:05:08.750 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():239]: LOG_INJECT_NORMAL_SUCCESS{LOG_KIND=10, data='93262d6b4a32003200015aff', dttm='2026-12-24 14:05:07', type=1, kind=10, setAmount=50, injectAmount=50, injectTime=1, batteryRemain=90} 
+12-24 14:05:08.754 D/PUMP    ( 4103): [DiaconnEmulatorSender]: [DetailedBolusInfoStorageImpl.findDetailedBolusInfo():49]: Using & removing bolus info for time 1798139101000: app.aaps.core.interfaces.pump.DetailedBolusInfo@f51f718
+12-24 14:05:08.776 D/DATABASE( 4103): [DiaconnEmulatorSender]: [PumpSyncImplementation.profileForRecord():71]: bolus PumpInsulin(0.5) 12/24/26 02:05:01 PM is just before the first profile. Stored with it.
+12-24 14:05:08.779 D/DATABASE( 4103): [DefaultDispatcher-worker-14]: [PersistenceLayerImpl$syncPumpBolus$2.invokeSuspend():408]: Inserted Bolus Bolus(id=3, version=0, dateCreated=1798139108777, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=DIACONN_G8, pumpSerial=11180, temporaryId=null, pumpId=1798139107000, startId=null, endId=null), timestamp=1798139101000, utcOffset=-18000000, amount=0.5, type=NORMAL, notes=null, isBasalInsulin=false, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:05:08.782 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():254]: **NEW** EVENT BOLUS (10) 12/24/26 02:05 PM (1798139101000, logged 1798139107000) Bolus: 0.5U 
+12-24 14:05:08.793 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-20]: [CommandLoadEvents.execute():31]: Result success: true enacted: false
+12-24 14:05:08.798 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [InjectionSnackInquirePacket.<init>():17]: InjectionSnackInquirePacket init 
+12-24 14:05:08.850 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 45, receivedSeq :: 45
+12-24 14:05:08.851 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:08.870 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandBolus - BOLUS 0.50 U
+12-24 14:05:08.877 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():42]: Result --> 16
+12-24 14:05:08.878 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():43]: snackStatus > 2
+12-24 14:05:08.878 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():44]: snackAmount > 0.0
+12-24 14:05:08.879 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():45]: snackInjAmount > 0.0
+12-24 14:05:08.879 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():46]: snackSpeed > 5
+12-24 14:05:08.896 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-53]: [CommandExecutor.drainOnce():299]: performing BOLUS 0.50 U
+12-24 14:05:08.964 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [BolusSpeedInquirePacket.<init>():17]: BolusSpeedInquirePacket init 
+12-24 14:05:09.005 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 46, receivedSeq :: 46
+12-24 14:05:09.006 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -123
+12-24 14:05:09.017 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():43]: Result --> 0
+12-24 14:05:09.018 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():44]: bolusSpeed > 5
+12-24 14:05:09.022 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [InjectionSnackSettingPacket.<init>():20]: InjectionSnackSettingPacket init 
+12-24 14:05:09.069 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 47, receivedSeq :: 47
+12-24 14:05:09.069 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:09.080 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():40]: Result --> 0
+12-24 14:05:09.080 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():41]: otpNumber --> 624584
+12-24 14:05:09.081 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [DiaconnG8Service.processConfirm():911]: OTP received: 624584 after 0ms
+12-24 14:05:09.089 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [AppConfirmSettingPacket.<init>():22]: AppConfirmSettingPacket init
+12-24 14:05:09.091 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [AppConfirmSettingPacket.encode():31]: reqMsgType -> 7
+12-24 14:05:09.091 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [AppConfirmSettingPacket.encode():32]: otp -> 624584
+12-24 14:05:09.147 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 48, receivedSeq :: 48
+12-24 14:05:09.158 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -73
+12-24 14:05:09.195 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [AppConfirmSettingResponsePacket.handleMessage():32]: Result --> 0
+12-24 14:05:09.200 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-53]: [DiaconnG8Service.processConfirm():922]: Confirm of 0x07: DONE (pump result 0)
+12-24 14:05:10.110 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 48, receivedSeq :: 42
+12-24 14:05:10.123 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -28
+12-24 14:05:10.142 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():57]: Result --> 0
+12-24 14:05:10.155 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():58]: bolusAmountToBeDelivered --> 0.5
+12-24 14:05:10.163 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():59]: lastBolusAmount --> 0.5
+12-24 14:05:10.171 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():60]: lastBolusTime --> 1798139110135
+12-24 14:05:10.179 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():61]: delivered --> 0.5
+12-24 14:05:10.187 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():62]: bolusDone --> true
+12-24 14:05:10.207 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-53]: [CommandQueueImplementation.add():499]: Adding: CommandLoadEvents - LOAD EVENTS
+12-24 14:05:10.214 D/PUMP    ( 4103): [DefaultDispatcher-worker-53]: [DiaconnG8Plugin.deliverTreatment():336]: deliverTreatment: OK. Asked: 0.5 Delivered: 0.5
+12-24 14:05:10.215 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-53]: [CommandBolus.execute():30]: Result success: true enacted: true
+12-24 14:05:10.320 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-25]: [CommandExecutor.drainOnce():299]: performing LOAD EVENTS
+12-24 14:05:10.347 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-25]: [LogStatusInquirePacket.<init>():19]: LogStatusInquirePacket INIT
+12-24 14:05:10.383 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 49, receivedSeq :: 49
+12-24 14:05:10.397 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -106
+12-24 14:05:10.450 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():44]: Result --> 16
+12-24 14:05:10.459 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():45]: pumpLastLogNum > 9999
+12-24 14:05:10.474 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():46]: pumpWrappingCount> 0
+12-24 14:05:10.477 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-25]: [DiaconnG8Service.loadHistory():341]: diaconnHistoryRecord :: DiaconnHistoryRecord(timestamp=1798139107000, code=1, value=0.5, bolusType=B, stringValue=Success, duration=1, dailyBasal=0.0, dailyBolus=0.0, alarm=, lognum=9997, wrappingCount=0, pumpUid=1-1-20-06-09-001-11180)
+12-24 14:05:10.477 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-25]: [DiaconnG8Service.loadHistory():375]: apsWrappingCount : 0, apsLastLogNum : 9997
+12-24 14:05:10.477 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-25]: [DiaconnG8Service.loadHistory():380]: log ranges to read: [(9998, 9999)]
+12-24 14:05:10.478 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-25]: [DiaconnG8Service.loadHistory():389]: pumplog request : 9998 ~ 9999
+12-24 14:05:10.480 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-25]: [BigLogInquirePacket.<init>():23]: BigLogInquirePacket init
+12-24 14:05:10.600 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket.<init>():94]: BigLogInquireResponsePacket init
+12-24 14:05:10.635 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():239]: LOG_INJECT_NORMAL_SUCCESS{LOG_KIND=10, data='95262d6b4a32003200015aff', dttm='2026-12-24 14:05:09', type=1, kind=10, setAmount=50, injectAmount=50, injectTime=1, batteryRemain=90} 
+12-24 14:05:10.646 D/PUMP    ( 4103): [DiaconnEmulatorSender]: [DetailedBolusInfoStorageImpl.findDetailedBolusInfo():49]: Using & removing bolus info for time 1798139103000: app.aaps.core.interfaces.pump.DetailedBolusInfo@4719ae2
+12-24 14:05:10.660 D/DATABASE( 4103): [DefaultDispatcher-worker-63]: [PersistenceLayerImpl$syncPumpBolus$2.invokeSuspend():408]: Inserted Bolus Bolus(id=4, version=0, dateCreated=1798139110657, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=DIACONN_G8, pumpSerial=11180, temporaryId=null, pumpId=1798139109000, startId=null, endId=null), timestamp=1798139103000, utcOffset=-18000000, amount=0.5, type=NORMAL, notes=null, isBasalInsulin=false, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:05:10.678 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():254]: **NEW** EVENT BOLUS (10) 12/24/26 02:05 PM (1798139103000, logged 1798139109000) Bolus: 0.5U 
+12-24 14:05:10.708 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-25]: [CommandLoadEvents.execute():31]: Result success: true enacted: false
+12-24 14:05:10.723 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-44]: [InjectionSnackInquirePacket.<init>():17]: InjectionSnackInquirePacket init 
+12-24 14:05:10.751 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandBolus - BOLUS 0.50 U
+12-24 14:05:10.834 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-16]: [CommandExecutor.drainOnce():299]: performing BOLUS 0.50 U
+12-24 14:05:10.896 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 51, receivedSeq :: 51
+12-24 14:05:10.901 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:10.919 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():42]: Result --> 16
+12-24 14:05:10.919 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():43]: snackStatus > 2
+12-24 14:05:10.919 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():44]: snackAmount > 0.0
+12-24 14:05:10.920 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():45]: snackInjAmount > 0.0
+12-24 14:05:10.920 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():46]: snackSpeed > 5
+12-24 14:05:10.943 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [BolusSpeedInquirePacket.<init>():17]: BolusSpeedInquirePacket init 
+12-24 14:05:10.997 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 52, receivedSeq :: 52
+12-24 14:05:10.999 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -123
+12-24 14:05:11.009 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():43]: Result --> 0
+12-24 14:05:11.010 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():44]: bolusSpeed > 5
+12-24 14:05:11.039 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [InjectionSnackSettingPacket.<init>():20]: InjectionSnackSettingPacket init 
+12-24 14:05:11.090 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 53, receivedSeq :: 53
+12-24 14:05:11.090 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:11.099 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():40]: Result --> 0
+12-24 14:05:11.100 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():41]: otpNumber --> 825758
+12-24 14:05:11.100 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [DiaconnG8Service.processConfirm():911]: OTP received: 825758 after 0ms
+12-24 14:05:11.103 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [AppConfirmSettingPacket.<init>():22]: AppConfirmSettingPacket init
+12-24 14:05:11.104 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [AppConfirmSettingPacket.encode():31]: reqMsgType -> 7
+12-24 14:05:11.104 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [AppConfirmSettingPacket.encode():32]: otp -> 825758
+12-24 14:05:11.158 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 54, receivedSeq :: 54
+12-24 14:05:11.158 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -73
+12-24 14:05:11.172 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [AppConfirmSettingResponsePacket.handleMessage():32]: Result --> 0
+12-24 14:05:11.172 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [DiaconnG8Service.processConfirm():922]: Confirm of 0x07: DONE (pump result 0)
+12-24 14:05:12.032 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 54, receivedSeq :: 44
+12-24 14:05:12.033 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -28
+12-24 14:05:12.036 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():57]: Result --> 0
+12-24 14:05:12.036 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():58]: bolusAmountToBeDelivered --> 0.5
+12-24 14:05:12.036 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():59]: lastBolusAmount --> 0.5
+12-24 14:05:12.036 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():60]: lastBolusTime --> 1798139112034
+12-24 14:05:12.036 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():61]: delivered --> 0.5
+12-24 14:05:12.036 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackResultReportPacket.handleMessage():62]: bolusDone --> true
+12-24 14:05:12.177 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-60]: [CommandQueueImplementation.add():499]: Adding: CommandLoadEvents - LOAD EVENTS
+12-24 14:05:12.179 D/PUMP    ( 4103): [DefaultDispatcher-worker-60]: [DiaconnG8Plugin.deliverTreatment():336]: deliverTreatment: OK. Asked: 0.5 Delivered: 0.5
+12-24 14:05:12.189 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-60]: [CommandBolus.execute():30]: Result success: true enacted: true
+12-24 14:05:12.336 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-60]: [CommandExecutor.drainOnce():299]: performing LOAD EVENTS
+12-24 14:05:12.455 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [LogStatusInquirePacket.<init>():19]: LogStatusInquirePacket INIT
+12-24 14:05:12.503 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 55, receivedSeq :: 55
+12-24 14:05:12.503 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -106
+12-24 14:05:12.520 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():44]: Result --> 16
+12-24 14:05:12.524 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():45]: pumpLastLogNum > 0
+12-24 14:05:12.528 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [LogStatusInquireResponsePacket.handleMessage():46]: pumpWrappingCount> 1
+12-24 14:05:12.531 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [DiaconnG8Service.loadHistory():341]: diaconnHistoryRecord :: DiaconnHistoryRecord(timestamp=1798139109000, code=1, value=0.5, bolusType=B, stringValue=Success, duration=1, dailyBasal=0.0, dailyBolus=0.0, alarm=, lognum=9998, wrappingCount=0, pumpUid=1-1-20-06-09-001-11180)
+12-24 14:05:12.535 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [DiaconnG8Service.loadHistory():375]: apsWrappingCount : 0, apsLastLogNum : 9998
+12-24 14:05:12.535 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [DiaconnG8Service.loadHistory():380]: log ranges to read: [(9999, 10000)]
+12-24 14:05:12.536 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [DiaconnG8Service.loadHistory():389]: pumplog request : 9999 ~ 10000
+12-24 14:05:12.547 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-60]: [BigLogInquirePacket.<init>():23]: BigLogInquirePacket init
+12-24 14:05:12.580 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket.<init>():94]: BigLogInquireResponsePacket init
+12-24 14:05:12.583 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():239]: LOG_INJECT_NORMAL_SUCCESS{LOG_KIND=10, data='98262d6b4a32003200015aff', dttm='2026-12-24 14:05:12', type=1, kind=10, setAmount=50, injectAmount=50, injectTime=1, batteryRemain=90} 
+12-24 14:05:12.584 D/PUMP    ( 4103): [DiaconnEmulatorSender]: [DetailedBolusInfoStorageImpl.findDetailedBolusInfo():49]: Using & removing bolus info for time 1798139106000: app.aaps.core.interfaces.pump.DetailedBolusInfo@73d5648
+12-24 14:05:12.640 D/DATABASE( 4103): [DefaultDispatcher-worker-30]: [PersistenceLayerImpl$syncPumpBolus$2.invokeSuspend():408]: Inserted Bolus Bolus(id=5, version=0, dateCreated=1798139112634, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=DIACONN_G8, pumpSerial=11180, temporaryId=null, pumpId=1798139112000, startId=null, endId=null), timestamp=1798139106000, utcOffset=-18000000, amount=0.5, type=NORMAL, notes=null, isBasalInsulin=false, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:05:12.641 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BigLogInquireResponsePacket$handleMessage$1.invokeSuspend():254]: **NEW** EVENT BOLUS (10) 12/24/26 02:05 PM (1798139106000, logged 1798139112000) Bolus: 0.5U 
+12-24 14:05:12.656 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-60]: [CommandLoadEvents.execute():31]: Result success: true enacted: false
+12-24 14:05:12.662 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-10]: [InjectionSnackInquirePacket.<init>():17]: InjectionSnackInquirePacket init 
+12-24 14:05:12.695 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 57, receivedSeq :: 57
+12-24 14:05:12.696 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:12.702 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():42]: Result --> 16
+12-24 14:05:12.702 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():43]: snackStatus > 2
+12-24 14:05:12.703 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():44]: snackAmount > 0.0
+12-24 14:05:12.703 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():45]: snackInjAmount > 0.0
+12-24 14:05:12.703 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackInquireResponsePacket.handleMessage():46]: snackSpeed > 5
+12-24 14:05:12.761 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-63]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:05:12.769 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandBolus - BOLUS 0.50 U
+12-24 14:05:13.764 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-43]: [CommandExecutor.drainOnce():299]: performing BOLUS 0.50 U
+12-24 14:05:13.831 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-43]: [BolusSpeedInquirePacket.<init>():17]: BolusSpeedInquirePacket init 
+12-24 14:05:13.899 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 58, receivedSeq :: 58
+12-24 14:05:13.900 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -123
+12-24 14:05:13.906 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():43]: Result --> 0
+12-24 14:05:13.907 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [BolusSpeedInquireResponsePacket.handleMessage():44]: bolusSpeed > 5
+12-24 14:05:13.910 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-43]: [InjectionSnackSettingPacket.<init>():20]: InjectionSnackSettingPacket init 
+12-24 14:05:13.985 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 59, receivedSeq :: 59
+12-24 14:05:13.985 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -121
+12-24 14:05:14.059 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-43]: [DiaconnG8Service.processConfirm():911]: OTP received: 670416 after 0ms
+12-24 14:05:14.063 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-43]: [AppConfirmSettingPacket.<init>():22]: AppConfirmSettingPacket init
+12-24 14:05:14.063 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-43]: [AppConfirmSettingPacket.encode():31]: reqMsgType -> 7
+12-24 14:05:14.063 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-43]: [AppConfirmSettingPacket.encode():32]: otp -> 670416
+12-24 14:05:14.065 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():40]: Result --> 0
+12-24 14:05:14.085 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [InjectionSnackSettingResponsePacket.handleMessage():41]: otpNumber --> 670416
+12-24 14:05:14.086 D/PUMPCOMM( 4103): [DefaultDispatcher-worker-43]: [DiaconnG8Service.processConfirm():922]: Confirm of 0x07: NOT_DONE (pump result null)
+12-24 14:05:14.086 D/PUMP    ( 4103): [DefaultDispatcher-worker-43]: [DiaconnG8Plugin.deliverTreatment():336]: deliverTreatment: OK. Asked: 0.5 Delivered: 0.0
+12-24 14:05:14.086 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-43]: [CommandBolus.execute():30]: Result success: false enacted: false
+12-24 14:05:14.117 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():259]: originalMessageSeq :: 60, receivedSeq :: 60
+12-24 14:05:14.123 D/PUMPBTCOMM( 4103): [DiaconnEmulatorSender]: [BLECommonService.processResponseMessage():260]: receivedCommand :: -73
+12-24 14:05:14.137 D/PUMPCOMM( 4103): [DiaconnEmulatorSender]: [AppConfirmSettingResponsePacket.handleMessage():32]: Result --> 0
+12-24 14:05:14.224 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-10]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:05:14.239 D/PUMP    ( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [DiaconnG8Plugin.disconnect():205]: Diaconn G8 disconnect from: test end
+12-24 14:05:14.240 D/PUMPBTCOMM( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [BLECommonService.disconnect():146]: disconnect from: test end
+12-24 14:05:15.226 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-43]: [CommandExecutor.drainOnce():228]: queue empty and no link: nothing to do
+12-24 14:05:15.236 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-43]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:05:16.242 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():556]: Holding queue: scenario: test end
+12-24 14:05:16.243 D/CORE    ( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():250]: Stopping: Diaconn G8
+12-24 14:05:16.247 D/CORE    ( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Virtual Pump
+12-24 14:05:16.248 D/PUMP    ( 4103): [DefaultDispatcher-worker-14]: [VirtualPumpPlugin.refreshConfiguration():424]: Pump in configuration: Generic AAPS, PumpType object: GENERIC_AAPS
+12-24 14:05:16.249 D/PUMP    ( 4103): [DefaultDispatcher-worker-14]: [VirtualPumpPlugin.refreshConfiguration():426]: New pump configuration found (GENERIC_AAPS), changing from previous (null)
+12-24 14:05:16.249 D/PUMPQUEUE( 4103): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():574]: Released queue: scenario: test end
+12-24 14:05:16.257 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-31]: [CommandExecutor.drainOnce():228]: queue empty and no link: nothing to do
+12-24 14:05:16.268 D/PUMPQUEUE( 4103): [DefaultDispatcher-worker-31]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:05:16.348 E/TestRunner( 4103): failed: bolusesAfterThePumpLogWrapsAreRecorded(app.aaps.e2e.DiaconnScenarioTest)
+12-24 14:05:16.348 E/TestRunner( 4103): ----- begin exception -----
+12-24 14:05:16.348 E/TestRunner( 4103): bolus 6
+12-24 14:05:16.348 E/TestRunner( 4103): expected to be true
+12-24 14:05:16.348 E/TestRunner( 4103): 	at app.aaps.e2e.DiaconnScenarioTest.bolusesAfterThePumpLogWrapsAreRecorded(DiaconnScenarioTest.kt:41)
+12-24 14:05:16.348 E/TestRunner( 4103): ----- end exception -----
+12-24 14:05:16.349 I/TestRunner( 4103): finished: bolusesAfterThePumpLogWrapsAreRecorded(app.aaps.e2e.DiaconnScenarioTest)
+DiaconnScenarioTest-run-0 on emulator-5554: rc=1 in 897 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRv2ScenarioTest 0 ===
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 60 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 120 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 180 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 240 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 300 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 360 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 420 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 480 s
+emulator-5554: DanaRv2ScenarioTest-run-0 attempt 1 still runs after 540 s
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpSwitchedAwayAndBackKeepsItsTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Needs two runs with -e killRestart 1 and 2
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.appKilledDuringABolus(AbstractPumpScenarioTest.kt:605)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusGivenOnThePumpIsImported
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusStartThatIsLostGivesNoRecord
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopWhoseAnswerIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aTempBasalCancelThatIsLostKeepsTheTempBasal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=20
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aLostTempBasalIsKnownAsThePumpRunsIt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRv2ScenarioTest-run-0.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 587.686
+
+OK (19 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRv2ScenarioTest-run-0.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRv2ScenarioTest-run-0 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DanaRv2ScenarioTest-run-0 attempt 1 coverage: 664847 bytes
+DanaRv2ScenarioTest-run-0 on emulator-5554: rc=0 in 591 s
+=== emulator-5554 takes run app.aaps.e2e.CarelevoScenarioTest 0 ===
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 60 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 120 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 180 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 240 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 300 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 360 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 420 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 480 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 540 s
+emulator-5554: CarelevoScenarioTest-run-0 attempt 1 still runs after 600 s
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aBolusThePumpStopsCountsWhatItGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aBolusThePumpStopsCountsWhatItGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anEmptyReservoirRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anEmptyReservoirRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.CarelevoScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+	at app.aaps.e2e.CarelevoPumpUnderTest.awaitEvent(CarelevoPumpUnderTest.kt:139)
+	at app.aaps.e2e.CarelevoPumpUnderTest.pair(CarelevoPumpUnderTest.kt:79)
+	at app.aaps.e2e.scenario.PumpScenario.pair(PumpScenario.kt:246)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.theAmountsReachThePumpAsAsked(AbstractPumpScenarioTest.kt:114)
+
+INSTRUMENTATION_STATUS: stream=
+Error in theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest):
+java.lang.IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+	at app.aaps.e2e.CarelevoPumpUnderTest.awaitEvent(CarelevoPumpUnderTest.kt:139)
+	at app.aaps.e2e.CarelevoPumpUnderTest.pair(CarelevoPumpUnderTest.kt:79)
+	at app.aaps.e2e.scenario.PumpScenario.pair(PumpScenario.kt:246)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.theAmountsReachThePumpAsAsked(AbstractPumpScenarioTest.kt:114)
+
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-0.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 652.282
+There was 1 failure:
+1) theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest)
+java.lang.IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+	at app.aaps.e2e.CarelevoPumpUnderTest.awaitEvent(CarelevoPumpUnderTest.kt:139)
+	at app.aaps.e2e.CarelevoPumpUnderTest.pair(CarelevoPumpUnderTest.kt:79)
+	at app.aaps.e2e.scenario.PumpScenario.pair(PumpScenario.kt:246)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.theAmountsReachThePumpAsAsked(AbstractPumpScenarioTest.kt:114)
+
+FAILURES!!!
+Tests run: 12,  Failures: 1
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-0.ec
+INSTRUMENTATION_CODE: -1
+--- CarelevoScenarioTest-run-0 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+12-24 14:35:02.523 I/System.out(11358): RetryRule: aBolusThePumpStopsCountsWhatItGave(app.aaps.e2e.CarelevoScenarioTest) FAILED attempt 1/2: IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+12-24 14:35:16.228 I/System.out(11358): RetryRule: aBolusThePumpStopsCountsWhatItGave(app.aaps.e2e.CarelevoScenarioTest) PASSED on attempt 2/2
+12-24 14:37:15.804 I/System.out(11358): RetryRule: anEmptyReservoirRaisesAnAlarm(app.aaps.e2e.CarelevoScenarioTest) FAILED attempt 1/2: IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+12-24 14:37:34.823 I/System.out(11358): RetryRule: anEmptyReservoirRaisesAnAlarm(app.aaps.e2e.CarelevoScenarioTest) PASSED on attempt 2/2
+12-24 14:38:51.149 I/System.out(11358): RetryRule: theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest) FAILED attempt 1/2: IllegalStateException: The wizard reported SetBasalFailed. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress, SafetyCheckComplete, CheckNeedleComplete(result=true), SetBasalFailed]
+12-24 14:39:57.534 I/System.out(11358): RetryRule: theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest) FAILED attempt 2/2: IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+CarelevoScenarioTest-run-0 attempt 1 coverage: 707642 bytes
+--- what happened in theAmountsReachThePumpAsAsked ---
+12-24 14:38:10.965 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_MM640gPlugin:false
+12-24 14:38:10.965 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_GlimpPlugin:false
+12-24 14:38:10.965 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_DexcomPlugin:false
+12-24 14:38:10.965 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_AidexPlugin:false
+12-24 14:38:10.965 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_PoctechPlugin:false
+12-24 14:38:10.965 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_TomatoPlugin:false
+12-24 14:38:10.966 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_GlunovoPlugin:false
+12-24 14:38:10.966 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_IntelligoPlugin:false
+12-24 14:38:10.966 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_SyaiPlugin:false
+12-24 14:38:10.966 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_PatchedSiAppPlugin:false
+12-24 14:38:10.967 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_PatchedSinoAppPlugin:false
+12-24 14:38:10.967 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_NotificationReaderPlugin:false
+12-24 14:38:10.967 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_InstaraPlugin:false
+12-24 14:38:10.968 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_RandomBgPlugin:false
+12-24 14:38:10.968 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_NoSmoothingPlugin:false
+12-24 14:38:10.968 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_ExponentialSmoothingPlugin:false
+12-24 14:38:10.968 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_AvgSmoothingPlugin:false
+12-24 14:38:10.969 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_UnscentedKalmanFilterPlugin:false
+12-24 14:38:10.969 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CALIBRATION_NoCalibrationPlugin:false
+12-24 14:38:10.969 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CALIBRATION_LinearCalibrationPlugin:false
+12-24 14:38:10.969 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Safety
+12-24 14:38:10.972 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_SafetyPlugin:true
+12-24 14:38:10.972 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Version Checker
+12-24 14:38:10.972 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_VersionCheckerPlugin:true
+12-24 14:38:10.973 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Storage constraint
+12-24 14:38:10.973 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_StorageConstraintPlugin:true
+12-24 14:38:10.973 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Signature verifier
+12-24 14:38:10.974 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_SignatureVerifierPlugin:true
+12-24 14:38:10.974 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Objectives
+12-24 14:38:10.975 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_ObjectivesPlugin:true
+12-24 14:38:10.975 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Daylight Saving time
+12-24 14:38:10.975 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_GENERAL_DstHelperPlugin:true
+12-24 14:38:10.975 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: BG Quality
+12-24 14:38:10.976 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_BgQualityCheckPlugin:true
+12-24 14:38:10.977 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_VirtualPumpPlugin:false
+12-24 14:38:10.977 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRPlugin:false
+12-24 14:38:10.977 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRKoreanPlugin:false
+12-24 14:38:10.977 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRv2Plugin:false
+12-24 14:38:10.977 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRSPlugin:false
+12-24 14:38:10.977 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_InsightPlugin:false
+12-24 14:38:10.978 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_ComboV2Plugin:false
+12-24 14:38:10.978 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_OmnipodErosPumpPlugin:false
+12-24 14:38:10.978 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_OmnipodDashPumpPlugin:false
+12-24 14:38:10.978 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_MedtronicPumpPlugin:false
+12-24 14:38:10.979 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DiaconnG8Plugin:false
+12-24 14:38:10.979 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_EopatchPumpPlugin:false
+12-24 14:38:10.982 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_MedtrumPlugin:false
+12-24 14:38:10.982 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_EquilPumpPlugin:false
+12-24 14:38:10.982 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Carelevo
+12-24 14:38:10.982 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_CarelevoPumpPlugin:true
+12-24 14:38:10.983 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: OpenAPS SMB
+12-24 14:38:10.983 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():134]: Defaulting APSInterface
+12-24 14:38:10.983 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Sensitivity Oref1
+12-24 14:38:10.984 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():143]: Defaulting SensitivityInterface
+12-24 14:38:10.984 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: No smoothing
+12-24 14:38:10.984 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():153]: Defaulting SmoothingInterface
+12-24 14:38:10.984 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: No calibration
+12-24 14:38:10.985 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():162]: Defaulting CalibrationInterface
+12-24 14:38:10.985 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoPumpPlugin$initializeOnStart$1.accept():370]: onStart: 1) initPatchOnce waiting
+12-24 14:38:10.989 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoPatch.onBluetoothStateChanged():278]: btState : BleState(isEnabled=DEVICE_STATE_ON, isBonded=BOND_NONE, isServiceDiscovered=DISCOVER_STATE_NONE, isConnected=CONN_STATE_NONE, isNotificationEnabled=NOTIFICATION_NONE)
+12-24 14:38:10.991 D/PUMPCOMM(11358): [RxCachedThreadScheduler-31]: [CarelevoPatch.observeChangeState():180]: observeChangeState called
+12-24 14:38:10.995 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: BYODA
+12-24 14:38:10.995 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:10.995 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():171]: Defaulting BgInterface
+12-24 14:38:10.998 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():186]: result : NotConnectedNotBooting
+12-24 14:38:10.999 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():192]: patch state is no connection
+12-24 14:38:11.046 D/PUMPCOMM(11358): [RxCachedThreadScheduler-46]: [CarelevoPatch$observeChangeState$4.accept():227]: result : NotConnectedNotBooting
+12-24 14:38:11.111 D/PUMPCOMM(11358): [main]: [CarelevoAlarmNotifier.handleAlarmsInternal():96]: handleAlarmsInternal alarms=[]
+12-24 14:38:11.117 D/PUMPCOMM(11358): [main]: [CarelevoAlarmNotifier.handleAlarmsInternal():96]: handleAlarmsInternal alarms=[]
+12-24 14:38:11.117 D/PUMPCOMM(11358): [main]: [CarelevoPatch$observeUserSettingInfo$1.accept():666]: response success result ==> null
+12-24 14:38:11.159 D/PUMPCOMM(11358): [main]: [CarelevoPatch$observeInfusionInfo$1.accept():620]: response success result ==> null
+12-24 14:38:11.417 D/PUMPCOMM(11358): [main]: [CarelevoPatch$observeUserSettingInfo$1.accept():666]: response success result ==> CarelevoUserSettingInfoDomainModel(createdAt=2026-12-24T19:38:11.129Z, updatedAt=2026-12-24T19:38:11.129Z, lowInsulinNoticeAmount=30, maxBasalSpeed=15.0, maxBolusDose=3.0, needLowInsulinNoticeAmountSyncPatch=false, needMaxBasalSpeedSyncPatch=false, needMaxBolusDoseSyncPatch=false)
+12-24 14:38:11.530 D/DATABASE(11358): [DefaultDispatcher-worker-21]: [PersistenceLayerImpl$insertOrUpdateProfileSwitches$2.invokeSuspend():1464]: Inserted ProfileSwitch from Aaps ProfileSwitch(id=1, version=0, dateCreated=1798141091526, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798141091468, utcOffset=-18000000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=100, duration=0, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:38:11.556 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-51]: [CommandQueueImplementation.add():499]: Adding: CommandSetProfile - SET PROFILE
+12-24 14:38:11.638 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-51]: [CommandExecutor.drainOnce():189]: pump not configured - dropping the queue
+12-24 14:38:11.659 D/DATABASE(11358): [DefaultDispatcher-worker-43]: [PersistenceLayerImpl$insertOrUpdateRunningMode$2.invokeSuspend():1270]: Inserted RunningMode from Aaps RunningMode(id=1, version=0, dateCreated=1798141091647, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798141091631, utcOffset=-18000000, mode=OPEN_LOOP, duration=7200000, autoForced=false, reasons=null)
+12-24 14:38:11.751 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-51]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:38:13.338 E/PUMPCOMM(11358): [DefaultDispatcher-worker-28]: [CarelevoActivationExecutor.runSafetyCheck():476]: newBle.safetyCheck FAILED
+12-24 14:38:13.338 E/PUMPCOMM(11358): kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 250000 ms
+12-24 14:38:13.338 E/PUMPCOMM(11358): 	at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:281)
+12-24 14:38:13.338 E/PUMPCOMM(11358): 	at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:243)
+12-24 14:38:13.338 E/PUMPCOMM(11358): 	at kotlinx.coroutines.EventLoopImplBase$DelayedRunnableTask.run(EventLoop.common.kt:498)
+12-24 14:38:13.338 E/PUMPCOMM(11358): 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+12-24 14:38:13.338 E/PUMPCOMM(11358): 	at kotlinx.coroutines.DefaultExecutor.run(DefaultExecutor.kt:105)
+12-24 14:38:13.338 E/PUMPCOMM(11358): 	at java.lang.Thread.run(Thread.java:920)
+12-24 14:38:13.339 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-28]: [CommandCustomCommand.execute():22]: Result success: false enacted: false
+12-24 14:38:13.445 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-21]: [CommandExecutor.drainOnce():299]: performing READSTATUS Pump driver changed.
+12-24 14:38:14.340 D/PUMPCOMM(11358): [DefaultDispatcher-worker-38]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:14.341 D/PUMPCOMM(11358): [DefaultDispatcher-worker-38]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:14.341 D/PUMPCOMM(11358): [DefaultDispatcher-worker-38]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:14.342 D/PUMPCOMM(11358): [DefaultDispatcher-worker-38]: [CarelevoBleSession.transientSession():459]: bleSession: reading infusion info
+12-24 14:38:14.348 I/PUMPCOMM(11358): [DefaultDispatcher-worker-38]: [CarelevoPumpPlugin.readInfusionInfo():637]: newBle.readInfusionInfo OK remains=200.0 basal=0.0 bolus=0.0 pumpState=0 mode=1 running=0
+12-24 14:38:14.351 D/PUMPCOMM(11358): [RxCachedThreadScheduler-15]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:14.351 D/PUMPCOMM(11358): [RxCachedThreadScheduler-15]: [CarelevoPatch$observeChangeState$1.apply():186]: result : ConnectedBooted
+12-24 14:38:14.351 D/PUMPCOMM(11358): [RxCachedThreadScheduler-15]: [CarelevoPatch$observeChangeState$1.apply():199]: patch state is ConnectedBooted
+12-24 14:38:14.361 D/PUMPCOMM(11358): [RxCachedThreadScheduler-25]: [CarelevoPatch$observeChangeState$4.accept():227]: result : ConnectedBooted
+12-24 14:38:14.465 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-30]: [CommandReadStatus.execute():28]: CommandReadStatus executed. Reason: Pump driver changed.
+12-24 14:38:14.570 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():228]: queue empty and no link: nothing to do
+12-24 14:38:14.592 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:38:15.994 D/PUMPCOMM(11358): [RxComputationThreadPool-2]: [CarelevoPumpPlugin.initializeOnStart$lambda$0():371]: onStart: 1) initPatchOnce completed
+12-24 14:38:15.997 D/PUMPCOMM(11358): [RxComputationThreadPool-2]: [CarelevoPumpPlugin.initializeOnStart$lambda$1():379]: onStart: 3) profile not ready, deferring to setNewBasalProfile
+12-24 14:38:15.997 D/PUMPCOMM(11358): [RxComputationThreadPool-2]: [CarelevoPumpPlugin.initializeOnStart$lambda$2():384]: onStart: ALL COMPLETE
+12-24 14:38:16.299 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-42]: [CommandQueueImplementation.add():499]: Adding: CommandReadStatus - READSTATUS Pump driver changed.
+12-24 14:38:16.340 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():277]: connect
+12-24 14:38:16.373 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:16.382 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:16.383 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:16.383 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession.openLink():356]: bleSession: held link up reason=Connection needed
+12-24 14:38:16.685 I/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoPatchConnectViewModel$startScan$1.invokeSuspend():141]: newBle.scan found=CareLevo-CL24000000001 address=94:B2:16:1D:2F:6D
+12-24 14:38:16.728 D/PUMPCOMM(11358): [main]: [CarelevoPatchConnectViewModel.startConnect():219]: startConnect called
+12-24 14:38:17.030 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:17.031 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():508]: bleSession: creating bond
+12-24 14:38:17.031 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():513]: bleSession: bonded
+12-24 14:38:17.031 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:17.031 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:17.031 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession.transientSession():459]: bleSession: reading pairing
+12-24 14:38:17.032 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession$runPairing$2.invokeSuspend():227]: bleSession: pairing MAC=94:b2:16:1d:2f:6d
+12-24 14:38:17.036 I/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoPatchConnectViewModel$startConnect$1.invokeSuspend():273]: newBle.pairing OK serial=CL24000000001 address=94:b2:16:1d:2f:6d
+12-24 14:38:17.036 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:17.036 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():186]: result : ConnectedBooted
+12-24 14:38:17.036 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():199]: patch state is ConnectedBooted
+12-24 14:38:17.044 D/PUMPCOMM(11358): [RxCachedThreadScheduler-46]: [CarelevoPatch$observeChangeState$4.accept():227]: result : ConnectedBooted
+12-24 14:38:17.130 D/PUMPQUEUE(11358): [main]: [CommandQueueImplementation.add():499]: Adding: CommandCustomCommand - SAFETY CHECK
+12-24 14:38:17.136 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-14]: [CommandExecutor.drainOnce():292]: connection time 0s
+12-24 14:38:17.136 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-14]: [CommandExecutor.drainOnce():299]: performing SAFETY CHECK
+12-24 14:38:17.373 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():292]: connection time 1s
+12-24 14:38:17.373 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():299]: performing READSTATUS Pump driver changed.
+12-24 14:38:17.387 D/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoBleSession.withSession():402]: bleSession: infusion info on held link
+12-24 14:38:17.389 I/PUMPCOMM(11358): [DefaultDispatcher-worker-42]: [CarelevoPumpPlugin.readInfusionInfo():637]: newBle.readInfusionInfo OK remains=198.0 basal=0.0 bolus=2.0 pumpState=0 mode=1 running=0
+12-24 14:38:17.390 D/PUMPCOMM(11358): [RxCachedThreadScheduler-41]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:17.390 D/PUMPCOMM(11358): [RxCachedThreadScheduler-41]: [CarelevoPatch$observeChangeState$1.apply():186]: result : ConnectedBooted
+12-24 14:38:17.390 D/PUMPCOMM(11358): [RxCachedThreadScheduler-41]: [CarelevoPatch$observeChangeState$1.apply():199]: patch state is ConnectedBooted
+12-24 14:38:17.397 D/PUMPCOMM(11358): [RxCachedThreadScheduler-44]: [CarelevoPatch$observeChangeState$4.accept():227]: result : ConnectedBooted
+12-24 14:38:17.402 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-63]: [CommandReadStatus.execute():28]: CommandReadStatus executed. Reason: Pump driver changed.
+12-24 14:38:17.517 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-69]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:18.036 D/PUMPCOMM(11358): [DefaultDispatcher-worker-14]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:18.037 D/PUMPCOMM(11358): [DefaultDispatcher-worker-14]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:18.037 D/PUMPCOMM(11358): [DefaultDispatcher-worker-14]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:18.037 D/PUMPCOMM(11358): [DefaultDispatcher-worker-14]: [CarelevoBleSession.transientSession():459]: bleSession: reading safety check
+12-24 14:38:18.040 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:18.040 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():186]: result : ConnectedBooted
+12-24 14:38:18.040 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-14]: [CommandCustomCommand.execute():22]: Result success: true enacted: true
+12-24 14:38:18.041 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():199]: patch state is ConnectedBooted
+12-24 14:38:18.041 D/PUMPCOMM(11358): [RxCachedThreadScheduler-46]: [CarelevoPatch$observeChangeState$4.accept():227]: result : ConnectedBooted
+12-24 14:38:18.044 D/PUMPCOMM(11358): [main]: [CarelevoPatchSafetyCheckViewModel$startSafetyCheck$1.invokeSuspend():148]: safety check success
+12-24 14:38:18.135 D/PUMPQUEUE(11358): [main]: [CommandQueueImplementation.add():499]: Adding: CommandCustomCommand - NEEDLE CHECK
+12-24 14:38:18.167 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-43]: [CommandExecutor.drainOnce():299]: performing NEEDLE CHECK
+12-24 14:38:18.521 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-19]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:19.042 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:19.043 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:19.043 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:19.043 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession.transientSession():459]: bleSession: reading NeedleStatusCommand
+12-24 14:38:19.544 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-24]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:20.045 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:20.046 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:20.046 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:20.046 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession.transientSession():459]: bleSession: reading NeedleAckCommand
+12-24 14:38:20.047 I/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoActivationExecutor.confirmNeedleInsertion():431]: newBle.needleAck result=0
+12-24 14:38:20.049 I/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoActivationExecutor.runNeedleCheck():414]: newBle.needleCheck inserted=true result=0 persisted=true
+12-24 14:38:20.049 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:20.049 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-43]: [CommandCustomCommand.execute():22]: Result success: true enacted: true
+12-24 14:38:20.050 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():186]: result : ConnectedBooted
+12-24 14:38:20.050 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():199]: patch state is ConnectedBooted
+12-24 14:38:20.050 D/PUMPCOMM(11358): [RxCachedThreadScheduler-46]: [CarelevoPatch$observeChangeState$4.accept():227]: result : ConnectedBooted
+12-24 14:38:20.062 D/PUMPQUEUE(11358): [main]: [CommandQueueImplementation.add():499]: Adding: CommandCustomCommand - SET BASAL
+12-24 14:38:20.158 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-43]: [CommandExecutor.drainOnce():299]: performing SET BASAL
+12-24 14:38:20.550 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-61]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:21.049 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:21.050 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:21.050 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:21.050 D/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoBleSession.transientSession():459]: bleSession: reading basal program
+12-24 14:38:21.580 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-7]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:22.583 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-23]: [CommandExecutor.drainOnce():331]: queue empty. disconnect
+12-24 14:38:22.636 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-23]: [CommandExecutor.drainOnce():335]: disconnected
+12-24 14:38:22.642 D/PUMPCOMM(11358): [DefaultDispatcher-worker-36]: [CarelevoBleSession.tearDownHeld():384]: bleSession: held link closed reason=Queue empty
+12-24 14:38:22.642 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-23]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:38:51.052 E/PUMPCOMM(11358): [DefaultDispatcher-worker-43]: [CarelevoActivationExecutor.runSetBasal():140]: newBle.setBasal FAILED
+12-24 14:38:51.052 E/PUMPCOMM(11358): kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 30000 ms
+12-24 14:38:51.052 E/PUMPCOMM(11358): 	at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:281)
+12-24 14:38:51.052 E/PUMPCOMM(11358): 	at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:243)
+12-24 14:38:51.052 E/PUMPCOMM(11358): 	at kotlinx.coroutines.EventLoopImplBase$DelayedRunnableTask.run(EventLoop.common.kt:498)
+12-24 14:38:51.052 E/PUMPCOMM(11358): 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+12-24 14:38:51.052 E/PUMPCOMM(11358): 	at kotlinx.coroutines.DefaultExecutor.run(DefaultExecutor.kt:105)
+12-24 14:38:51.052 E/PUMPCOMM(11358): 	at java.lang.Thread.run(Thread.java:920)
+12-24 14:38:51.052 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-43]: [CommandCustomCommand.execute():22]: Result success: false enacted: false
+12-24 14:38:51.055 D/PUMPCOMM(11358): [main]: [CarelevoPatchNeedleInsertionViewModel$startSetBasal$2.invokeSuspend():216]: set basal failed
+12-24 14:38:51.133 D/PUMPCOMM(11358): [main]: [CarelevoPatchConnectViewModel.onCleared():286]: onCleared
+12-24 14:38:51.136 D/PUMPQUEUE(11358): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():556]: Holding queue: scenario: test end
+12-24 14:38:51.137 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():250]: Stopping: Carelevo
+12-24 14:38:51.137 D/PUMP    (11358): [DefaultDispatcher-worker-41]: [CarelevoPumpPlugin.onStop():210]: onStop called
+12-24 14:38:51.139 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Virtual Pump
+12-24 14:38:51.139 D/PUMP    (11358): [DefaultDispatcher-worker-66]: [VirtualPumpPlugin.refreshConfiguration():424]: Pump in configuration: Generic AAPS, PumpType object: GENERIC_AAPS
+12-24 14:38:51.139 D/PUMP    (11358): [DefaultDispatcher-worker-66]: [VirtualPumpPlugin.refreshConfiguration():426]: New pump configuration found (GENERIC_AAPS), changing from previous (null)
+12-24 14:38:51.140 D/PUMPQUEUE(11358): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():574]: Released queue: scenario: test end
+12-24 14:38:51.157 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-25]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:51.169 I/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [CloudStorageManager.<init>():41]: Initialized with 1 provider(s): google_drive
+12-24 14:38:51.214 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadSettings():208]: Loading stored settings
+12-24 14:38:51.214 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Ongoing Notification
+12-24 14:38:51.215 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_GENERAL_PersistentNotificationPlugin:true
+12-24 14:38:51.215 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: IobCobCalculator
+12-24 14:38:51.215 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_GENERAL_IobCobCalculatorPlugin:true
+12-24 14:38:51.215 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SENSITIVITY_SensitivityAAPSPlugin:false
+12-24 14:38:51.215 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SENSITIVITY_SensitivityWeightedAveragePlugin:false
+12-24 14:38:51.216 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SENSITIVITY_SensitivityOref1Plugin:false
+12-24 14:38:51.216 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Loop
+12-24 14:38:51.216 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_LOOP_LoopPlugin:true
+12-24 14:38:51.216 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_APS_OpenAPSAMAPlugin:false
+12-24 14:38:51.216 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_APS_OpenAPSSMBPlugin:false
+12-24 14:38:51.216 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_APS_OpenAPSAutoISFPlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_GENERAL_AutotunePlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_GENERAL_AutomationStatePlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_EXPERIMENTAL_LearnedPredictionPlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_SmsCommunicatorPlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_NSClientV3Plugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_TidepoolPlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_XdripPlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_OpenHumansUploaderPlugin:false
+12-24 14:38:51.217 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_WearPlugin:false
+12-24 14:38:51.218 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_TizenPlugin:false
+12-24 14:38:51.218 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SYNC_GarminPlugin:false
+12-24 14:38:51.218 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_XdripSourcePlugin:false
+12-24 14:38:51.218 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_NSClientSourcePlugin:false
+12-24 14:38:51.218 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_MM640gPlugin:false
+12-24 14:38:51.218 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_GlimpPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_DexcomPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_AidexPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_PoctechPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_TomatoPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_GlunovoPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_IntelligoPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_SyaiPlugin:false
+12-24 14:38:51.219 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_PatchedSiAppPlugin:false
+12-24 14:38:51.220 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_PatchedSinoAppPlugin:false
+12-24 14:38:51.220 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_NotificationReaderPlugin:false
+12-24 14:38:51.220 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_InstaraPlugin:false
+12-24 14:38:51.220 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_BGSOURCE_RandomBgPlugin:false
+12-24 14:38:51.220 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_NoSmoothingPlugin:false
+12-24 14:38:51.220 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_ExponentialSmoothingPlugin:false
+12-24 14:38:51.221 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_AvgSmoothingPlugin:false
+12-24 14:38:51.221 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_SMOOTHING_UnscentedKalmanFilterPlugin:false
+12-24 14:38:51.221 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CALIBRATION_NoCalibrationPlugin:false
+12-24 14:38:51.221 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CALIBRATION_LinearCalibrationPlugin:false
+12-24 14:38:51.221 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Safety
+12-24 14:38:51.221 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_SafetyPlugin:true
+12-24 14:38:51.221 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Version Checker
+12-24 14:38:51.222 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_VersionCheckerPlugin:true
+12-24 14:38:51.222 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Storage constraint
+12-24 14:38:51.222 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_StorageConstraintPlugin:true
+12-24 14:38:51.222 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Signature verifier
+12-24 14:38:51.222 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_SignatureVerifierPlugin:true
+12-24 14:38:51.222 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Objectives
+12-24 14:38:51.223 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_ObjectivesPlugin:true
+12-24 14:38:51.223 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Daylight Saving time
+12-24 14:38:51.223 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_GENERAL_DstHelperPlugin:true
+12-24 14:38:51.223 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: BG Quality
+12-24 14:38:51.223 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_CONSTRAINTS_BgQualityCheckPlugin:true
+12-24 14:38:51.223 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_VirtualPumpPlugin:false
+12-24 14:38:51.224 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRPlugin:false
+12-24 14:38:51.224 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRKoreanPlugin:false
+12-24 14:38:51.225 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRv2Plugin:false
+12-24 14:38:51.225 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DanaRSPlugin:false
+12-24 14:38:51.225 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_InsightPlugin:false
+12-24 14:38:51.225 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_ComboV2Plugin:false
+12-24 14:38:51.225 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_OmnipodErosPumpPlugin:false
+12-24 14:38:51.226 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_OmnipodDashPumpPlugin:false
+12-24 14:38:51.226 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_MedtronicPumpPlugin:false
+12-24 14:38:51.226 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_DiaconnG8Plugin:false
+12-24 14:38:51.226 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_EopatchPumpPlugin:false
+12-24 14:38:51.226 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_MedtrumPlugin:false
+12-24 14:38:51.226 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_EquilPumpPlugin:false
+12-24 14:38:51.227 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Carelevo
+12-24 14:38:51.227 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [ConfigBuilderImpl.loadPref():223]: Loaded: ConfigBuilder_Enabled_PUMP_CarelevoPumpPlugin:true
+12-24 14:38:51.227 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: OpenAPS SMB
+12-24 14:38:51.227 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():134]: Defaulting APSInterface
+12-24 14:38:51.229 D/PUMPCOMM(11358): [DefaultDispatcher-worker-11]: [CarelevoPumpPlugin$initializeOnStart$1.accept():370]: onStart: 1) initPatchOnce waiting
+12-24 14:38:51.229 D/PUMPCOMM(11358): [DefaultDispatcher-worker-11]: [CarelevoPatch.onBluetoothStateChanged():278]: btState : BleState(isEnabled=DEVICE_STATE_ON, isBonded=BOND_NONE, isServiceDiscovered=DISCOVER_STATE_NONE, isConnected=CONN_STATE_NONE, isNotificationEnabled=NOTIFICATION_NONE)
+12-24 14:38:51.230 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Sensitivity Oref1
+12-24 14:38:51.231 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():143]: Defaulting SensitivityInterface
+12-24 14:38:51.231 D/PUMPCOMM(11358): [main]: [CarelevoAlarmNotifier.handleAlarmsInternal():96]: handleAlarmsInternal alarms=[]
+12-24 14:38:51.231 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: No smoothing
+12-24 14:38:51.232 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():153]: Defaulting SmoothingInterface
+12-24 14:38:51.232 D/PUMPCOMM(11358): [RxCachedThreadScheduler-33]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:51.232 D/PUMPCOMM(11358): [RxCachedThreadScheduler-43]: [CarelevoPatch.observeChangeState():180]: observeChangeState called
+12-24 14:38:51.232 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: No calibration
+12-24 14:38:51.232 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():162]: Defaulting CalibrationInterface
+12-24 14:38:51.233 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: BYODA
+12-24 14:38:51.233 D/CONFIGBUILDER(11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginStore.verifySelectionInCategories():171]: Defaulting BgInterface
+12-24 14:38:51.236 D/PUMPCOMM(11358): [RxCachedThreadScheduler-42]: [CarelevoPatch$observeChangeState$1.apply():186]: result : NotConnectedNotBooting
+12-24 14:38:51.237 D/PUMPCOMM(11358): [RxCachedThreadScheduler-42]: [CarelevoPatch$observeChangeState$1.apply():192]: patch state is no connection
+12-24 14:38:51.317 D/PUMPCOMM(11358): [RxCachedThreadScheduler-48]: [CarelevoPatch$observeChangeState$4.accept():227]: result : NotConnectedNotBooting
+12-24 14:38:51.409 D/PUMPCOMM(11358): [main]: [CarelevoAlarmNotifier.handleAlarmsInternal():96]: handleAlarmsInternal alarms=[]
+12-24 14:38:51.410 D/PUMPCOMM(11358): [main]: [CarelevoPatch$observeUserSettingInfo$1.accept():666]: response success result ==> null
+12-24 14:38:51.417 D/PUMPCOMM(11358): [main]: [CarelevoPatch$observeUserSettingInfo$1.accept():666]: response success result ==> CarelevoUserSettingInfoDomainModel(createdAt=2026-12-24T19:38:51.416Z, updatedAt=2026-12-24T19:38:51.416Z, lowInsulinNoticeAmount=30, maxBasalSpeed=15.0, maxBolusDose=3.0, needLowInsulinNoticeAmountSyncPatch=false, needMaxBasalSpeedSyncPatch=false, needMaxBolusDoseSyncPatch=false)
+12-24 14:38:51.417 D/PUMPCOMM(11358): [main]: [CarelevoPatch$observeInfusionInfo$1.accept():620]: response success result ==> null
+12-24 14:38:51.463 D/DATABASE(11358): [DefaultDispatcher-worker-68]: [PersistenceLayerImpl$insertOrUpdateProfileSwitches$2.invokeSuspend():1464]: Inserted ProfileSwitch from Aaps ProfileSwitch(id=1, version=0, dateCreated=1798141131461, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798141131458, utcOffset=-18000000, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=100, duration=0, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 14:38:51.567 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-68]: [CommandQueueImplementation.add():499]: Adding: CommandSetProfile - SET PROFILE
+12-24 14:38:51.573 D/DATABASE(11358): [DefaultDispatcher-worker-52]: [PersistenceLayerImpl$insertOrUpdateRunningMode$2.invokeSuspend():1270]: Inserted RunningMode from Aaps RunningMode(id=1, version=0, dateCreated=1798141131568, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798141131567, utcOffset=-18000000, mode=OPEN_LOOP, duration=7200000, autoForced=false, reasons=null)
+12-24 14:38:51.579 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-68]: [CommandExecutor.drainOnce():189]: pump not configured - dropping the queue
+12-24 14:38:51.588 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-68]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:38:52.192 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:53.247 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-45]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:54.265 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-31]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:55.269 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-9]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 14:38:56.231 D/PUMPCOMM(11358): [RxComputationThreadPool-2]: [CarelevoPumpPlugin.initializeOnStart$lambda$0():371]: onStart: 1) initPatchOnce completed
+12-24 14:38:56.242 D/PUMPCOMM(11358): [RxComputationThreadPool-2]: [CarelevoPumpPlugin.initializeOnStart$lambda$1():379]: onStart: 3) profile not ready, deferring to setNewBasalProfile
+12-24 14:38:56.242 D/PUMPCOMM(11358): [RxComputationThreadPool-2]: [CarelevoPumpPlugin.initializeOnStart$lambda$2():384]: onStart: ALL COMPLETE
+12-24 14:38:56.275 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-18]: [CommandExecutor.drainOnce():331]: queue empty. disconnect
+12-24 14:38:56.276 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-18]: [CommandExecutor.drainOnce():335]: disconnected
+12-24 14:38:56.292 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-18]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:38:57.017 I/PUMPCOMM(11358): [DefaultDispatcher-worker-56]: [CarelevoPatchConnectViewModel$startScan$1.invokeSuspend():141]: newBle.scan found=CareLevo-CL24000000001 address=94:B2:16:1D:2F:6D
+12-24 14:38:57.083 D/PUMPCOMM(11358): [main]: [CarelevoPatchConnectViewModel.startConnect():219]: startConnect called
+12-24 14:38:57.140 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-56]: [CommandQueueImplementation.add():499]: Adding: CommandReadStatus - READSTATUS Pump driver changed.
+12-24 14:38:57.145 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-56]: [CommandExecutor.drainOnce():292]: connection time 0s
+12-24 14:38:57.146 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-56]: [CommandExecutor.drainOnce():299]: performing READSTATUS Pump driver changed.
+12-24 14:38:57.154 D/PUMPCOMM(11358): [DefaultDispatcher-worker-56]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:57.154 D/PUMPCOMM(11358): [DefaultDispatcher-worker-56]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:57.154 D/PUMPCOMM(11358): [DefaultDispatcher-worker-56]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:57.155 D/PUMPCOMM(11358): [DefaultDispatcher-worker-56]: [CarelevoBleSession.transientSession():459]: bleSession: reading infusion info
+12-24 14:38:57.157 I/PUMPCOMM(11358): [DefaultDispatcher-worker-56]: [CarelevoPumpPlugin.readInfusionInfo():637]: newBle.readInfusionInfo OK remains=200.0 basal=0.0 bolus=0.0 pumpState=0 mode=1 running=0
+12-24 14:38:57.157 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:57.157 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():186]: result : ConnectedBooted
+12-24 14:38:57.158 D/PUMPCOMM(11358): [RxCachedThreadScheduler-38]: [CarelevoPatch$observeChangeState$1.apply():199]: patch state is ConnectedBooted
+12-24 14:38:57.164 D/PUMPCOMM(11358): [RxCachedThreadScheduler-46]: [CarelevoPatch$observeChangeState$4.accept():227]: result : ConnectedBooted
+12-24 14:38:57.177 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-29]: [CommandReadStatus.execute():28]: CommandReadStatus executed. Reason: Pump driver changed.
+12-24 14:38:57.283 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-4]: [CommandExecutor.drainOnce():228]: queue empty and no link: nothing to do
+12-24 14:38:57.289 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-4]: [CommandExecutor.drainOnce():351]: drain end
+12-24 14:38:57.385 D/PUMPCOMM(11358): [DefaultDispatcher-worker-4]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:57.386 D/PUMPCOMM(11358): [DefaultDispatcher-worker-4]: [CarelevoBleSession$open$2.invokeSuspend():508]: bleSession: creating bond
+12-24 14:38:57.386 D/PUMPCOMM(11358): [DefaultDispatcher-worker-4]: [CarelevoBleSession$open$2.invokeSuspend():513]: bleSession: bonded
+12-24 14:38:57.386 D/PUMPCOMM(11358): [DefaultDispatcher-worker-4]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:57.387 D/PUMPCOMM(11358): [DefaultDispatcher-worker-4]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:57.387 D/PUMPCOMM(11358): [DefaultDispatcher-worker-4]: [CarelevoBleSession.transientSession():459]: bleSession: reading pairing
+12-24 14:38:57.388 D/PUMPCOMM(11358): [DefaultDispatcher-worker-13]: [CarelevoBleSession$runPairing$2.invokeSuspend():227]: bleSession: pairing MAC=94:b2:16:1d:2f:6d
+12-24 14:38:57.392 I/PUMPCOMM(11358): [DefaultDispatcher-worker-4]: [CarelevoPatchConnectViewModel$startConnect$1.invokeSuspend():273]: newBle.pairing OK serial=CL24000000001 address=94:b2:16:1d:2f:6d
+12-24 14:38:57.392 D/PUMPCOMM(11358): [RxCachedThreadScheduler-33]: [CarelevoPatch$observePatchInfo$1.accept():643]: response success result ==> null
+12-24 14:38:57.392 D/PUMPCOMM(11358): [RxCachedThreadScheduler-33]: [CarelevoPatch$observeChangeState$1.apply():186]: result : ConnectedBooted
+12-24 14:38:57.393 D/PUMPCOMM(11358): [RxCachedThreadScheduler-33]: [CarelevoPatch$observeChangeState$1.apply():199]: patch state is ConnectedBooted
+12-24 14:38:57.400 D/PUMPCOMM(11358): [RxCachedThreadScheduler-48]: [CarelevoPatch$observeChangeState$4.accept():227]: result : ConnectedBooted
+12-24 14:38:57.486 D/PUMPQUEUE(11358): [main]: [CommandQueueImplementation.add():499]: Adding: CommandCustomCommand - SAFETY CHECK
+12-24 14:38:57.492 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-13]: [CommandExecutor.drainOnce():292]: connection time 0s
+12-24 14:38:57.492 D/PUMPQUEUE(11358): [DefaultDispatcher-worker-13]: [CommandExecutor.drainOnce():299]: performing SAFETY CHECK
+12-24 14:38:58.394 D/PUMPCOMM(11358): [DefaultDispatcher-worker-13]: [CarelevoBleSession$open$2.invokeSuspend():502]: bleSession: connecting to 94:B2:16:1D:2F:6D
+12-24 14:38:58.395 D/PUMPCOMM(11358): [DefaultDispatcher-worker-13]: [CarelevoBleSession$open$2.invokeSuspend():515]: bleSession: connected; discovering services
+12-24 14:38:58.395 D/PUMPCOMM(11358): [DefaultDispatcher-worker-13]: [CarelevoBleSession$open$2.invokeSuspend():518]: bleSession: notifications enabled
+12-24 14:38:58.395 D/PUMPCOMM(11358): [DefaultDispatcher-worker-13]: [CarelevoBleSession.transientSession():459]: bleSession: reading safety check
+12-24 14:39:57.517 D/PUMPCOMM(11358): [main]: [CarelevoPatchConnectViewModel.onCleared():286]: onCleared
+12-24 14:39:57.520 D/PUMPQUEUE(11358): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():556]: Holding queue: scenario: test end
+12-24 14:39:57.520 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():250]: Stopping: Carelevo
+12-24 14:39:57.520 D/PUMP    (11358): [DefaultDispatcher-worker-6]: [CarelevoPumpPlugin.onStop():210]: onStop called
+12-24 14:39:57.522 D/CORE    (11358): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Virtual Pump
+12-24 14:39:57.523 D/PUMP    (11358): [DefaultDispatcher-worker-9]: [VirtualPumpPlugin.refreshConfiguration():424]: Pump in configuration: Generic AAPS, PumpType object: GENERIC_AAPS
+12-24 14:39:57.523 D/PUMP    (11358): [DefaultDispatcher-worker-9]: [VirtualPumpPlugin.refreshConfiguration():426]: New pump configuration found (GENERIC_AAPS), changing from previous (null)
+12-24 14:39:57.523 D/PUMPQUEUE(11358): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():574]: Released queue: scenario: test end
+12-24 14:39:57.534 E/TestRunner(11358): failed: theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest)
+12-24 14:39:57.535 E/TestRunner(11358): ----- begin exception -----
+12-24 14:39:57.535 E/TestRunner(11358): java.lang.IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+12-24 14:39:57.535 E/TestRunner(11358): 	at app.aaps.e2e.CarelevoPumpUnderTest.awaitEvent(CarelevoPumpUnderTest.kt:139)
+12-24 14:39:57.535 E/TestRunner(11358): 	at app.aaps.e2e.CarelevoPumpUnderTest.pair(CarelevoPumpUnderTest.kt:79)
+12-24 14:39:57.535 E/TestRunner(11358): 	at app.aaps.e2e.scenario.PumpScenario.pair(PumpScenario.kt:246)
+12-24 14:39:57.535 E/TestRunner(11358): 	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.theAmountsReachThePumpAsAsked(AbstractPumpScenarioTest.kt:114)
+12-24 14:39:57.535 E/TestRunner(11358): 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-24 14:39:57.535 E/TestRunner(11358): 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-24 14:39:57.535 E/TestRunner(11358): 	at androidx.test.internal.runner.junit4.statement.RunAfters.evaluate(RunAfters.java:61)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.rules.TestWatcher$1.evaluate(TestWatcher.java:61)
+12-24 14:39:57.535 E/TestRunner(11358): 	at app.aaps.e2e.RetryRule$apply$1.evaluate(RetryRule.kt:28)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-24 14:39:57.535 E/TestRunner(11358): 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-24 14:39:57.535 E/TestRunner(11358): 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-24 14:39:57.535 E/TestRunner(11358): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-24 14:39:57.535 E/TestRunner(11358): 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-24 14:39:57.535 E/TestRunner(11358): 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:467)
+12-24 14:39:57.535 E/TestRunner(11358): 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2248)
+12-24 14:39:57.535 E/TestRunner(11358): ----- end exception -----
+12-24 14:39:57.536 I/TestRunner(11358): finished: theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest)
+CarelevoScenarioTest-run-0 on emulator-5554: rc=1 in 656 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRSScenarioTest 0 ===
+emulator-5554: DanaRSScenarioTest-run-0 attempt 1 still runs after 60 s
+emulator-5554: DanaRSScenarioTest-run-0 attempt 1 still runs after 120 s
+emulator-5554: DanaRSScenarioTest-run-0 attempt 1 still runs after 180 s
+emulator-5554: DanaRSScenarioTest-run-0 attempt 1 still runs after 240 s
+emulator-5554: DanaRSScenarioTest-run-0 attempt 1 still runs after 300 s
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRSScenarioTest-run-0.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 312.765
+
+OK (10 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRSScenarioTest-run-0.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRSScenarioTest-run-0 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DanaRSScenarioTest-run-0 attempt 1 coverage: 580970 bytes
+DanaRSScenarioTest-run-0 on emulator-5554: rc=0 in 315 s
+=== emulator-5554 takes restart app.aaps.e2e.DanaRSScenarioTest ===
+--- app.aaps.e2e.DanaRSScenarioTest app restart, run 1 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRSScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 11.311
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+--- app.aaps.e2e.DanaRSScenarioTest app restart, run 2 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRSScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRSScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 18.656
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+DanaRSScenarioTest-restart on emulator-5554: rc=0 in 36 s
+=== emulator-5554 takes restart app.aaps.e2e.EquilScenarioTest ===
+--- app.aaps.e2e.EquilScenarioTest app restart, run 1 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.EquilScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 24.198
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+--- app.aaps.e2e.EquilScenarioTest app restart, run 2 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.EquilScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 13.532
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+EquilScenarioTest-restart on emulator-5554: rc=0 in 40 s
+emulator-5554: scenario work list done

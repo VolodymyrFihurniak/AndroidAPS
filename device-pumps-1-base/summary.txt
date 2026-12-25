@@ -1,0 +1,66 @@
+DiaconnScenarioTest-run-0 on emulator-5554: rc=1 in 897 s
+DanaRv2ScenarioTest-run-0 on emulator-5554: rc=0 in 591 s
+CarelevoScenarioTest-run-0 on emulator-5554: rc=1 in 656 s
+DanaRSScenarioTest-run-0 on emulator-5554: rc=0 in 315 s
+DanaRSScenarioTest-restart on emulator-5554: rc=0 in 36 s
+EquilScenarioTest-restart on emulator-5554: rc=0 in 40 s
+out-CarelevoScenarioTest-run-0-1.txt: Tests run: 12,  Failures: 1
+Error in theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest):
+java.lang.IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+	at app.aaps.e2e.CarelevoPumpUnderTest.awaitEvent(CarelevoPumpUnderTest.kt:139)
+	at app.aaps.e2e.CarelevoPumpUnderTest.pair(CarelevoPumpUnderTest.kt:79)
+	at app.aaps.e2e.scenario.PumpScenario.pair(PumpScenario.kt:246)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.theAmountsReachThePumpAsAsked(AbstractPumpScenarioTest.kt:114)
+
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-0.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 652.282
+--
+1) theAmountsReachThePumpAsAsked(app.aaps.e2e.CarelevoScenarioTest)
+java.lang.IllegalStateException: Timeout waiting for SafetyCheckComplete. Events: [ShowConnectDialog, ConnectComplete, SafetyCheckProgress]
+	at app.aaps.e2e.CarelevoPumpUnderTest.awaitEvent(CarelevoPumpUnderTest.kt:139)
+	at app.aaps.e2e.CarelevoPumpUnderTest.pair(CarelevoPumpUnderTest.kt:79)
+	at app.aaps.e2e.scenario.PumpScenario.pair(PumpScenario.kt:246)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.theAmountsReachThePumpAsAsked(AbstractPumpScenarioTest.kt:114)
+
+FAILURES!!!
+Tests run: 12,  Failures: 1
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-CarelevoScenarioTest-run-0.ec
+INSTRUMENTATION_CODE: -1
+out-DanaRSScenarioTest-restart-1.txt: OK (1 test)
+out-DanaRSScenarioTest-restart-2.txt: OK (1 test)
+out-DanaRSScenarioTest-run-0-1.txt: OK (10 tests)
+out-DanaRv2ScenarioTest-run-0-1.txt: OK (19 tests)
+out-DiaconnScenarioTest-run-0-1.txt: Tests run: 18,  Failures: 1
+Error in bolusesAfterThePumpLogWrapsAreRecorded(app.aaps.e2e.DiaconnScenarioTest):
+bolus 6
+expected to be true
+	at app.aaps.e2e.DiaconnScenarioTest.bolusesAfterThePumpLogWrapsAreRecorded(DiaconnScenarioTest.kt:41)
+
+INSTRUMENTATION_STATUS: test=bolusesAfterThePumpLogWrapsAreRecorded
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=18
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aProfileWriteIsTakenAtTheFirstTry
+--
+1) bolusesAfterThePumpLogWrapsAreRecorded(app.aaps.e2e.DiaconnScenarioTest)
+bolus 6
+expected to be true
+	at app.aaps.e2e.DiaconnScenarioTest.bolusesAfterThePumpLogWrapsAreRecorded(DiaconnScenarioTest.kt:41)
+
+FAILURES!!!
+Tests run: 18,  Failures: 1
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DiaconnScenarioTest-run-0.ec
+INSTRUMENTATION_CODE: -1
+out-EquilScenarioTest-restart-1.txt: OK (1 test)
+out-EquilScenarioTest-restart-2.txt: OK (1 test)

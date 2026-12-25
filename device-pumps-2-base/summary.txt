@@ -1,0 +1,38 @@
+DiaconnScenarioTest-run-1 on emulator-5554: rc=0 in 636 s
+DanaRv2ScenarioTest-run-1 on emulator-5554: rc=1 in 541 s
+CarelevoScenarioTest-run-1 on emulator-5554: rc=0 in 455 s
+DanaRSScenarioTest-run-1 on emulator-5554: rc=0 in 306 s
+DanaRScenarioTest-restart on emulator-5554: rc=0 in 45 s
+out-CarelevoScenarioTest-run-1-1.txt: OK (12 tests)
+out-DanaRSScenarioTest-run-1-1.txt: OK (14 tests)
+out-DanaRScenarioTest-restart-1.txt: OK (1 test)
+out-DanaRScenarioTest-restart-2.txt: OK (1 test)
+out-DanaRv2ScenarioTest-run-1-1.txt: Tests run: 14,  Failures: 1
+Error in aLostProfileWriteIsNotDone(app.aaps.e2e.DanaRv2ScenarioTest):
+alarm FAILED_UPDATE_PROFILE
+expected to contain: FAILED_UPDATE_PROFILE
+but was            : [PROFILE_SET_OK]
+	at app.aaps.e2e.scenario.PumpScenario.checkAlarm(PumpScenario.kt:524)
+	at app.aaps.e2e.AbstractDanaRScenarioTest.aLostProfileWriteIsNotDone(AbstractDanaRScenarioTest.kt:255)
+
+INSTRUMENTATION_STATUS: test=aLostProfileWriteIsNotDone
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRv2ScenarioTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+--
+1) aLostProfileWriteIsNotDone(app.aaps.e2e.DanaRv2ScenarioTest)
+alarm FAILED_UPDATE_PROFILE
+expected to contain: FAILED_UPDATE_PROFILE
+but was            : [PROFILE_SET_OK]
+	at app.aaps.e2e.scenario.PumpScenario.checkAlarm(PumpScenario.kt:524)
+	at app.aaps.e2e.AbstractDanaRScenarioTest.aLostProfileWriteIsNotDone(AbstractDanaRScenarioTest.kt:255)
+
+FAILURES!!!
+Tests run: 14,  Failures: 1
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRv2ScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+out-DiaconnScenarioTest-run-1-1.txt: OK (12 tests)

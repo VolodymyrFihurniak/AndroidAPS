@@ -1,0 +1,31 @@
+[   21s] Performing Streamed Install
+Success
+[   34s] shot 001_wizard-welcome
+[   54s] shot 002_wizard-permissions
+[  172s] shot 003_wizard-test-sensor-picked
+[  242s] shot 004_wizard-profile
+[  286s] shot 005_wizard-test-pump-picked
+[  313s] setup finished, main screen: True
+[  315s] root: restarting adbd as root
+[  618s] the app was not seen, on screen: [('info.nightscout.androidaps.test', 'Маркер переміщення'), ('info.nightscout.androidaps.test', 'Потрібні дозволи'), ('info.nightscout.androidaps.test', 'Для правильної роботи застосунку потрібні деякі дозволи'), ('info.nightscout.androidaps.test', 'Оптимізація батареї'), ('info.nightscout.androidaps.test', 'Застосунок потрібно виключити з оптимізації батареї, щоб він надійно працював у фоновому режимі'), ('info.nightscout.androidaps.test', 'Каталог AAPS'), ('info.nightscout.androidaps.test', 'Виберіть каталог для налаштувань застосунку та файлів журналів'), ('info.nightscout.androidaps.test', 'Надати'), ('info.nightscout.androidaps.test', 'Сповіщення'), ('info.nightscout.androidaps.test', 'Потрібно для показу попереджень, тривог та оновлень стану помпи')]
+[  618s] language of the app: uk | phone: uk-UA uk-UA
+[  655s] main screen texts: ['Глюкоза: 7,5, зростає, дельта +0,7, 2 хв тому', '7,5', 'зростає', '2 хв тому', 'за 5 хв +0,7', 'Ціль', '5,5 - 6,0', 'із профілю', 'Болюс', '—', 'Немає даних петлі', 'IOB', '0,00 Од', 'болюс 0,00 Од', 'Базал', '0,80 Од/год', 'За профілем', 'Вуглеводи', '0 г', 'активні', 'Активність', 'Вимкнено', 'ціль не змінює ISF', 'Петля', 'Вимкнена', 'Помпа', '60 Од', 'мало інсуліну', 'Сенсор', '-', 'Профіль', 'LocalProfile1', '100 %', '4.0.1-aisf3.2.1 (e243)', 'AAPS Test', 'Пошук', 'Сповіщення: 2', 'Простий режим', 'Журнал', 'Статистика', 'Додати', 'Дозволи', 'Керувати']
+[  655s] == explore плитка
+[  668s] shot 006_плитка
+[  688s] shot 007_плитка-Глюкоза-7-5-зростає-дельта-0-7-3-хв-тому-7-5-зростає
+[  718s] shot 008_плитка-Ціль-5-5-6-0-із-профілю
+[  749s] shot 009_плитка-Болюс-Немає-даних-петлі
+[  779s] shot 010_плитка-IOB-0-00-Од-болюс-0-00-Од
+[  810s] shot 011_плитка-Базал-0-80-Од-год-За-профілем
+[  820s] shot 012_плитка-Базал-0-80-Од-год-За-профілем-p2
+[  859s] shot 013_плитка-Вуглеводи-0-г-активні
+[  870s] shot 014_плитка-Вуглеводи-0-г-активні-p2
+[  908s] shot 015_плитка-Активність-Вимкнено-ціль-не-змінює-ISF
+[  939s] shot 016_плитка-Петля-Вимкнена
+[  949s] shot 017_плитка-Петля-Вимкнена-p2
+[  988s] shot 018_плитка-Помпа-59-Од-мало-інсуліну
+[ 1018s] shot 019_плитка-Сенсор
+[ 1049s] shot 020_плитка-Профіль-LocalProfile1-100
+[ 1068s] skip Пошук
+[ 1085s] shot 021_плитка-Сповіщення-2
+[ 1106s] crash buffer lines: 0 pictures: 21

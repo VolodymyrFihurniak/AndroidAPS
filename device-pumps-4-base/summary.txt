@@ -1,0 +1,39 @@
+EquilScenarioTest-run-1 on emulator-5554: rc=1 in 521 s
+DanaRScenarioTest-run-1 on emulator-5554: rc=0 in 416 s
+DanaRKoreanScenarioTest-run-1 on emulator-5554: rc=0 in 356 s
+DanaRKoreanScenarioTest-restart on emulator-5554: rc=0 in 45 s
+DiaconnScenarioTest-restart on emulator-5554: rc=0 in 75 s
+out-DanaRKoreanScenarioTest-restart-1.txt: OK (1 test)
+out-DanaRKoreanScenarioTest-restart-2.txt: OK (1 test)
+out-DanaRKoreanScenarioTest-run-1-1.txt: OK (14 tests)
+out-DanaRScenarioTest-run-1-1.txt: OK (14 tests)
+out-DiaconnScenarioTest-restart-1.txt: OK (1 test)
+out-DiaconnScenarioTest-restart-2.txt: OK (1 test)
+out-EquilScenarioTest-run-1-1.txt: Tests run: 11,  Failures: 1
+Error in aBolusWhoseAnswerIsLostIsCounted(app.aaps.e2e.EquilScenarioTest):
+bolus records in AAPS against the boluses the pump gave, AAPS may count up to 0.45 U more
+missing (1): 50
+---
+expected   : [50]
+but was    : []
+	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords(PumpScenario.kt:505)
+	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords$default(PumpScenario.kt:501)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.aBolusWhoseAnswerIsLostIsCounted(AbstractPumpScenarioTest.kt:203)
+
+INSTRUMENTATION_STATUS: test=aBolusWhoseAnswerIsLostIsCounted
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+--
+1) aBolusWhoseAnswerIsLostIsCounted(app.aaps.e2e.EquilScenarioTest)
+bolus records in AAPS against the boluses the pump gave, AAPS may count up to 0.45 U more
+missing (1): 50
+---
+expected   : [50]
+but was    : []
+	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords(PumpScenario.kt:505)
+	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords$default(PumpScenario.kt:501)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.aBolusWhoseAnswerIsLostIsCounted(AbstractPumpScenarioTest.kt:203)
+
+FAILURES!!!
+Tests run: 11,  Failures: 1
+

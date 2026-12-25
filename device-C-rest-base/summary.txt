@@ -1,0 +1,18 @@
+12-24 14:41:15.624 I/System.out( 3483): RetryRule: loopTest(app.aaps.LoopTest) FAILED, not retried (a wrong result): AssertionErrorWithFacts: expected to contain: Loop disabled by user
+12-24 14:42:56.887 I/E2E_PumpUi( 3483): CarelevoPumpPlugin: no history screen
+12-24 14:43:29.077 I/E2E_PumpUi( 3483): DanaRSPlugin: no suspend on its screens
+12-24 14:43:59.305 I/E2E_PumpUi( 3483): DiaconnG8Plugin: no suspend on its screens
+attempt 1: Tests run: 8,  Failures: 1 
+1) loopTest(app.aaps.LoopTest)
+expected to contain: Loop disabled by user
+but was            : NO PROFILE SET
+	at app.aaps.LoopTest$loopTest$1.invokeSuspend(LoopTest.kt:112)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.test.TestDispatcher.processEvent$kotlinx_coroutines_test(TestDispatcher.kt:24)
+	at kotlinx.coroutines.test.TestCoroutineScheduler.tryRunNextTaskUnless$kotlinx_coroutines_test(TestCoroutineScheduler.kt:98)
+	at kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt$runTest$2$1$workRunner$1.invokeSuspend(TestBuilders.kt:326)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)

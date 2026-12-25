@@ -1,0 +1,920 @@
+app/build/outputs/apk/full/debug/app-full-debug.apk: Performing Streamed Install
+Success
+app/build/outputs/apk/androidTest/full/debug/app-full-debug-androidTest.apk: Performing Streamed Install
+Success
+scenario work list, 21 items:
+run app.aaps.e2e.DiaconnScenarioTest 0
+run app.aaps.e2e.DiaconnScenarioTest 1
+run app.aaps.e2e.EquilScenarioTest 0
+run app.aaps.e2e.EquilScenarioTest 1
+run app.aaps.e2e.DanaRv2ScenarioTest 0
+run app.aaps.e2e.DanaRv2ScenarioTest 1
+run app.aaps.e2e.DanaRScenarioTest 0
+run app.aaps.e2e.DanaRScenarioTest 1
+run app.aaps.e2e.CarelevoScenarioTest 0
+run app.aaps.e2e.CarelevoScenarioTest 1
+run app.aaps.e2e.DanaRKoreanScenarioTest 0
+run app.aaps.e2e.DanaRKoreanScenarioTest 1
+run app.aaps.e2e.DanaRSScenarioTest 0
+run app.aaps.e2e.DanaRSScenarioTest 1
+restart app.aaps.e2e.CarelevoScenarioTest
+restart app.aaps.e2e.DanaRKoreanScenarioTest
+restart app.aaps.e2e.DanaRSScenarioTest
+restart app.aaps.e2e.DanaRScenarioTest
+restart app.aaps.e2e.DanaRv2ScenarioTest
+restart app.aaps.e2e.DiaconnScenarioTest
+restart app.aaps.e2e.EquilScenarioTest
+=== emulator-5554 takes run app.aaps.e2e.EquilScenarioTest 1 ===
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 360 s
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 420 s
+emulator-5554: EquilScenarioTest-run-1 attempt 1 still runs after 480 s
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anEmptyReservoirRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anEmptyReservoirRaisesAnAlarm
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.EquilScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=12
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-EquilScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 515.06
+There was 1 failure:
+1) aBolusWhoseAnswerIsLostIsCounted(app.aaps.e2e.EquilScenarioTest)
+bolus records in AAPS against the boluses the pump gave, AAPS may count up to 0.45 U more
+missing (1): 50
+---
+expected   : [50]
+but was    : []
+	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords(PumpScenario.kt:505)
+	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords$default(PumpScenario.kt:501)
+	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.aBolusWhoseAnswerIsLostIsCounted(AbstractPumpScenarioTest.kt:203)
+
+FAILURES!!!
+Tests run: 11,  Failures: 1
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-EquilScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- EquilScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+12-24 11:05:41.721 I/System.out( 3962): RetryRule: aBolusWhoseAnswerIsLostIsCounted(app.aaps.e2e.EquilScenarioTest) FAILED, not retried (a wrong result): AssertionErrorWithFacts: bolus records in AAPS against the boluses the pump gave, AAPS may count up to 0.45 U more
+EquilScenarioTest-run-1 attempt 1 coverage: 632782 bytes
+--- what happened in aBolusWhoseAnswerIsLostIsCounted ---
+12-24 11:05:12.799 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 8==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.799 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 9==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.799 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 10==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.799 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 11==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.799 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 12==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.799 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 13==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 14==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 15==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 16==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 17==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 18==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 19==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 20==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.800 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 21==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.801 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 22==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.801 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [CmdBasalSet.getFirstData():32]: 23==CmdBasalSet==0.25====0.5===40===40.0
+12-24 11:05:12.801 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:12.802 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilBLE.nextCmd2():186]: nextCmd===== app.aaps.pump.equil.manager.command.CmdBasalSet@b53d6f9===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=12 lim=12 cap=12]]
+12-24 11:05:12.802 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilBLE.writeData():349]: write: 000010001BF7040445A081A26A0B5D9F
+12-24 11:05:12.859 D/PUMPBTCOMM( 3962): [Thread-253]: [EquilBLE.writeData():349]: write: 0000100A1B1055176E77D6401C6E2FEE
+12-24 11:05:12.907 D/PUMPBTCOMM( 3962): [Thread-254]: [EquilBLE.writeData():349]: write: 000010141B20044D570B671FBFDE5C0C
+12-24 11:05:12.954 D/PUMPBTCOMM( 3962): [Thread-255]: [EquilBLE.writeData():349]: write: 0000101E1BC7008B074FB6EA9A19F1CF
+12-24 11:05:13.025 D/PUMPBTCOMM( 3962): [Thread-256]: [EquilBLE.writeData():349]: write: 000010281B40892746996C74BFF687CF
+12-24 11:05:13.075 D/PUMPBTCOMM( 3962): [Thread-257]: [EquilBLE.writeData():349]: write: 000010321B4BDCAAF692523ADE580817
+12-24 11:05:13.121 D/PUMPBTCOMM( 3962): [Thread-258]: [EquilBLE.writeData():349]: write: 0000103C1B9703C02B701D9E0FC3480A
+12-24 11:05:13.168 D/PUMPBTCOMM( 3962): [Thread-259]: [EquilBLE.writeData():349]: write: 000010461BC61C8B00BE3EDDBECA6FDA
+12-24 11:05:13.224 D/PUMPBTCOMM( 3962): [Thread-260]: [EquilBLE.writeData():349]: write: 000010501B80A9B343A4BEB2235EFFB7
+12-24 11:05:13.279 D/PUMPBTCOMM( 3962): [Thread-261]: [EquilBLE.writeData():349]: write: 0000105A1B67DC158ACF0B56A0C54674
+12-24 11:05:13.330 D/PUMPBTCOMM( 3962): [Thread-262]: [EquilBLE.writeData():349]: write: 000010641B96AB7E8103D6956E185981
+12-24 11:05:13.380 D/PUMPBTCOMM( 3962): [Thread-263]: [EquilBLE.writeData():349]: write: 0000106E1B71681C003BC052699CE205
+12-24 11:05:13.433 D/PUMPBTCOMM( 3962): [Thread-264]: [EquilBLE.writeData():349]: write: 000010781B37BD84E8C4696D42F7581D
+12-24 11:05:13.483 D/PUMPBTCOMM( 3962): [Thread-265]: [EquilBLE.writeData():349]: write: 00000C829B34CD317DC7A3FB
+12-24 11:05:13.498 D/PUMPBTCOMM( 3962): [Thread-267]: [EquilBLE.decode():362]: decode=====00001000126B0404A1B26A0D63ABAC95
+12-24 11:05:13.498 D/PUMPBTCOMM( 3962): [Thread-267]: [EquilBLE.decode():362]: decode=====0000100A128CA27157D7237FE57A943C
+12-24 11:05:13.502 D/PUMPBTCOMM( 3962): [Thread-267]: [EquilBLE.decode():362]: decode=====0000101412BC1BF6D30DE5A032382CA0
+12-24 11:05:13.505 D/PUMPBTCOMM( 3962): [Thread-267]: [EquilBLE.decode():362]: decode=====0000101E125BBFDB260166F75BE64E13
+12-24 11:05:13.505 D/PUMPBTCOMM( 3962): [Thread-267]: [EquilBLE.decode():362]: decode=====0000102812DC60AAFE380FE49E2574ED
+12-24 11:05:13.506 D/PUMPBTCOMM( 3962): [Thread-267]: [EquilBLE.decode():362]: decode=====00000E3292E50B7DA5FF23312AEA
+12-24 11:05:13.508 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilManager.updateHistory():681]: equilHistoryRecord2 is 1798139110491 SUCCESS
+12-24 11:05:13.509 D/PUMPBTCOMM( 3962): [Thread-267]: [EquilBLE.writeData():349]: write: 000010001C7404046A0D6674C8263BA1
+12-24 11:05:13.516 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilManager.updateHistory():685]: equilHistoryRecord3== is 1798139110491 SUCCESS status 1
+12-24 11:05:13.516 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilManager.executeCmd():750]: executeCmd result SUCCESS
+12-24 11:05:13.534 D/PUMPBTCOMM( 3962): [Thread-266]: [EquilBLE.writeData():349]: write: 0000100A1C93B7C105E43671CC872C92
+12-24 11:05:13.560 I/AndroidRuntime( 6074): VM exiting with result code 0, cleanup skipped.
+12-24 11:05:13.568 D/PUMPBTCOMM( 3962): [Thread-268]: [EquilBLE.writeData():349]: write: 000010141CA3B751C405CF719BFA887A
+12-24 11:05:13.581 D/PUMPBTCOMM( 3962): [Thread-269]: [EquilBLE.writeData():349]: write: 0000101E1C44CD1FBBD971B39E5B341A
+12-24 11:05:13.615 D/PUMPBTCOMM( 3962): [Thread-270]: [EquilBLE.writeData():349]: write: 000007289C7FEE
+12-24 11:05:13.627 D/PUMPBTCOMM( 3962): [Thread-273]: [EquilBLE.decode():362]: decode=====00001000126B0404A1B22F7F7CDCAF17
+12-24 11:05:13.627 D/PUMPBTCOMM( 3962): [Thread-273]: [EquilBLE.decode():362]: decode=====0000100A128CFCFEB354482117848C9A
+12-24 11:05:13.627 D/PUMPBTCOMM( 3962): [Thread-273]: [EquilBLE.decode():362]: decode=====0000101412BCE94570DCA364C4641741
+12-24 11:05:13.627 D/PUMPBTCOMM( 3962): [Thread-273]: [EquilBLE.decode():362]: decode=====0000101E125B2D62CB50E5E63E7A1D09
+12-24 11:05:13.628 D/PUMPBTCOMM( 3962): [Thread-273]: [EquilBLE.decode():362]: decode=====0000102812DCF5CA5F3B3CD48E0DE978
+12-24 11:05:13.628 D/PUMPBTCOMM( 3962): [Thread-273]: [EquilBLE.decode():362]: decode=====00000E3292E5FA3936C09DCEF766
+12-24 11:05:14.018 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilBLE.writeCmd():275]: writeCmd app.aaps.pump.equil.manager.command.CmdBasalGet@4230c9f
+12-24 11:05:14.019 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilBLE.nextCmd2():183]: nextCmd===== false====
+12-24 11:05:14.019 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [BaseSetting.getNextEquilResponse():109]: getNextEquilResponse=== start11 
+12-24 11:05:14.019 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:14.020 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilBLE.nextCmd2():186]: nextCmd===== app.aaps.pump.equil.manager.command.CmdBasalGet@4230c9f===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16]]
+12-24 11:05:14.020 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilBLE.writeData():349]: write: 000010001D2A04046A0DBB29AED27D95
+12-24 11:05:14.067 D/PUMPBTCOMM( 3962): [Thread-274]: [EquilBLE.writeData():349]: write: 0000100A1DCDD393F5F146DF5760BDF3
+12-24 11:05:14.121 D/PUMPBTCOMM( 3962): [Thread-275]: [EquilBLE.writeData():349]: write: 000010141DFD3D905B5FEBDA045D12B0
+12-24 11:05:14.172 D/PUMPBTCOMM( 3962): [Thread-276]: [EquilBLE.writeData():349]: write: 0000101E9D96A4677D9B8527F3A60924
+12-24 11:05:14.182 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000100013350404A1B210B3DAB5BE4D
+12-24 11:05:14.183 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000100A13D2702889C6BFA9EB40B1F5
+12-24 11:05:14.183 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000101413E2173953DC685B3644F49C
+12-24 11:05:14.183 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000101E1305C43163AD557D98F37E81
+12-24 11:05:14.183 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====000010281382D5FAD0FF1B8BD18BBA95
+12-24 11:05:14.183 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====000010321389D9A337DC51E18C9CB8D5
+12-24 11:05:14.183 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000103C13558E511294524F13351E9D
+12-24 11:05:14.184 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====00001046130457B42E6CCE91EC55E69B
+12-24 11:05:14.184 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000105013420F4E910B56435F0D23C2
+12-24 11:05:14.184 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000105A13A51BF7C0522BEB0AF9C0DF
+12-24 11:05:14.184 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====000010641354C18974995C11875B5EAB
+12-24 11:05:14.184 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000106E13B333771D074582EE478387
+12-24 11:05:14.184 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====0000107813F5E5008AA281424993AB2B
+12-24 11:05:14.185 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.decode():362]: decode=====00000C8293F6E1EE3F305E9B
+12-24 11:05:14.186 D/PUMPCOMM( 3962): [Thread-278]: [CmdBasalGet.decodeConfirmData():48]: CmdBasalGet==240000000000280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800280028002800
+12-24 11:05:14.187 D/PUMPCOMM( 3962): [Thread-278]: [CmdBasalGet.decodeConfirmData():53]: CmdBasalGet hourly rates: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+12-24 11:05:14.187 D/PUMPBTCOMM( 3962): [Thread-278]: [EquilBLE.writeData():349]: write: 000010001EC8040410B3FB863A256BFA
+12-24 11:05:14.188 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilManager.updateHistory():681]: equilHistoryRecord2 is 0 SUCCESS
+12-24 11:05:14.189 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilManager.updateHistory():685]: equilHistoryRecord3== is 0 SUCCESS status 0
+12-24 11:05:14.190 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-18]: [EquilManager.executeCmd():750]: executeCmd result SUCCESS
+12-24 11:05:14.192 D/PUMP    ( 3962): [DefaultDispatcher-worker-18]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"bluetoothConnectionState":"CONNECTED","currentInsulin":149,"firmwareVersion":"5.5","historyIndex":0,"lastDataTime":1798139111172,"rate":0.0,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:14.198 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-18]: [CommandSetProfile.execute():40]: Result success: true enacted: true profile: PS(value=PS(id=2, version=0, dateCreated=1798139110945, isValid=true, referenceId=null, ids=IDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139110659, utcOffset=0, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, profileName=LocalProfile1, timeshift=0, percentage=100, duration=0, iCfg=ICfg(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0)), activePlugin=app.aaps.implementation.plugin.PluginStore@75b8599)
+12-24 11:05:14.220 D/PUMPBTCOMM( 3962): [Thread-277]: [EquilBLE.writeData():349]: write: 0000100A1E2F77DFAA39731A6C86582D
+12-24 11:05:14.269 D/PUMPBTCOMM( 3962): [Thread-279]: [EquilBLE.writeData():349]: write: 000010141E1F1CF948EDAAD7F2D4CDEE
+12-24 11:05:14.306 D/DATABASE( 3962): [DefaultDispatcher-worker-12]: [PersistenceLayerImpl$insertOrUpdateEffectiveProfileSwitch$2.invokeSuspend():1126]: Inserted EffectiveProfileSwitch EffectiveProfileSwitch(id=1, version=0, dateCreated=1798139114261, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=null, pumpSerial=null, temporaryId=null, pumpId=null, startId=null, endId=null), timestamp=1798139114257, utcOffset=0, basalBlocks=[Block(duration=86400000, amount=0.5)], isfBlocks=[Block(duration=86400000, amount=50.0)], icBlocks=[Block(duration=86400000, amount=10.0)], targetBlocks=[TargetBlock(duration=86400000, lowTarget=100.0, highTarget=110.0)], glucoseUnit=MGDL, originalProfileName=LocalProfile1, originalCustomizedName=LocalProfile1, originalTimeshift=0, originalPercentage=100, originalDuration=0, originalEnd=1798139110659, originalPsId=2, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 11:05:14.316 D/PUMPBTCOMM( 3962): [Thread-280]: [EquilBLE.writeData():349]: write: 0000101E1EF8D4B47858824E4B890AD6
+12-24 11:05:14.383 D/PUMPBTCOMM( 3962): [Thread-281]: [EquilBLE.writeData():349]: write: 000007289EC346
+12-24 11:05:14.393 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-42]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:05:14.400 D/PUMPQUEUE( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandBolus - BOLUS 0.50 U
+12-24 11:05:14.404 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000100013350404A1B237611399892C
+12-24 11:05:14.405 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000100A13D240BF0FA2545B4CAB6A86
+12-24 11:05:14.405 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000101413E28909535CEDB6231ECB47
+12-24 11:05:14.405 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000101E13055922E18860023670DB2D
+12-24 11:05:14.405 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====00001028138207BBF4DE06FC06587340
+12-24 11:05:14.405 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000103213899551B6C6F40FE7873EDA
+12-24 11:05:14.405 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000103C1355185E79AD412E97111B52
+12-24 11:05:14.405 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000104613048B6EB24A496B4F5BF2C7
+12-24 11:05:14.406 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====000010501342AB98B01394464068165D
+12-24 11:05:14.406 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000105A13A576270CDD607CCAF962B3
+12-24 11:05:14.406 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====000010641354D803747C46FE20ABE79F
+12-24 11:05:14.406 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000106E13B33892CDE72AE4DEF257BF
+12-24 11:05:14.406 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====0000107813F576987BB18B3FE0CB9978
+12-24 11:05:14.406 D/PUMPBTCOMM( 3962): [Thread-284]: [EquilBLE.decode():362]: decode=====00000C8293F69649CF0961FD
+12-24 11:05:15.432 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-45]: [CommandExecutor.drainOnce():299]: performing BOLUS 0.50 U
+12-24 11:05:15.453 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilPumpPlugin.deliverBolus():469]: deliverBolus
+12-24 11:05:15.475 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilManager.addHistory():675]: equilHistoryRecord is 1798139110492
+12-24 11:05:15.475 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.writeCmd():275]: writeCmd app.aaps.pump.equil.manager.command.CmdLargeBasalSet@4ee9598
+12-24 11:05:15.475 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.nextCmd2():183]: nextCmd===== false====
+12-24 11:05:15.475 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [BaseSetting.getNextEquilResponse():109]: getNextEquilResponse=== start11 
+12-24 11:05:15.475 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [CmdLargeBasalSet.getFirstData():38]: step===80=====3
+12-24 11:05:15.475 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:15.476 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.nextCmd2():186]: nextCmd===== app.aaps.pump.equil.manager.command.CmdLargeBasalSet@4ee9598===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=12 lim=12 cap=12]]
+12-24 11:05:15.477 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.writeData():349]: write: 000010001F96040410B3B718A247B23E
+12-24 11:05:15.524 D/PUMPBTCOMM( 3962): [Thread-290]: [EquilBLE.writeData():349]: write: 0000100A1F71D8ECA7DAD78904C64397
+12-24 11:05:15.576 D/PUMPBTCOMM( 3962): [Thread-291]: [EquilBLE.writeData():349]: write: 000010141F41811A74C47C87C5E6D46E
+12-24 11:05:15.624 D/PUMPBTCOMM( 3962): [Thread-292]: [EquilBLE.writeData():349]: write: 0000101E1FA67C0736E7EB60F1EE6775
+12-24 11:05:15.701 D/PUMPBTCOMM( 3962): [Thread-293]: [EquilBLE.writeData():349]: write: 000010281F21486B7556167F429F560F
+12-24 11:05:15.748 D/PUMPBTCOMM( 3962): [Thread-294]: [EquilBLE.writeData():349]: write: 00000C329F579040F7002857
+12-24 11:05:19.952 I/AndroidRuntime( 6104): VM exiting with result code 0, cleanup skipped.
+12-24 11:05:25.249 D/PUMPBTCOMM( 3962): [EquilEmulatorPumpTimer]: [EquilBLE.onConnectionStateChanged():80]: onConnectionStateChanged connected=false
+12-24 11:05:25.250 D/PUMPBTCOMM( 3962): [EquilEmulatorPumpTimer]: [EquilBLE.disconnect():206]: Closing GATT connection
+12-24 11:05:25.252 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilManager.bolus():429]: sleep===0.5===66.666664
+12-24 11:05:25.270 D/DATABASE( 3962): [DefaultDispatcher-worker-62]: [PersistenceLayerImpl$syncPumpBolus$2.invokeSuspend():408]: Inserted Bolus Bolus(id=1, version=0, dateCreated=1798139125264, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=EQUIL, pumpSerial=Equil - A68199, temporaryId=null, pumpId=1798139114384, startId=null, endId=null), timestamp=1798139115476, utcOffset=-28800000, amount=0.5, type=NORMAL, notes=null, isBasalInsulin=false, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 11:05:25.271 D/PUMP    ( 3962): [DefaultDispatcher-worker-62]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"bluetoothConnectionState":"DISCONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":0,"lastDataTime":1798139111172,"rate":0.0,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:25.272 W/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.bolus():468]: The bolus command went out and got no answer: the pump may give it
+12-24 11:05:25.277 D/PUMP    ( 3962): [DefaultDispatcher-worker-62]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"bluetoothConnectionState":"DISCONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":0,"lastDataTime":1798139111172,"rate":0.0,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:25.277 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.bolus():489]: Bolus outcome not known: decided from the pump log after the bolus
+12-24 11:05:25.278 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.updateHistory():681]: equilHistoryRecord2 is 1798139110492 NONE
+12-24 11:05:25.287 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.updateHistory():685]: equilHistoryRecord3== is 1798139110492 NONE status 1
+12-24 11:05:25.288 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.writeCmd():275]: writeCmd app.aaps.pump.equil.manager.command.CmdRunningModeGet@b83f16b
+12-24 11:05:25.288 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.startScan():386]: startScan====false====00:00:00:00:00:00===
+12-24 11:05:25.318 D/PUMPCOMM( 3962): [EquilBLEHandler]: [EquilManager.decodeData():1240]: decodeData historyIndex 3 newest event port:4 type:0 level:0
+12-24 11:05:25.320 D/PUMP    ( 3962): [EquilBLEHandler]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"bluetoothConnectionState":"CONNECTING","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139111172,"rate":0.0,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:25.322 D/PUMP    ( 3962): [EquilBLEHandler]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"bluetoothConnectionState":"CONNECTING","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139125320,"rate":0.0,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:25.327 D/PUMP    ( 3962): [EquilBLEHandler]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"bluetoothConnectionState":"CONNECTING","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139125320,"rate":0.0,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:25.329 D/PUMP    ( 3962): [EquilBLEHandler]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTING","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139125320,"rate":0.0,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:25.330 D/PUMP    ( 3962): [EquilBLEHandler]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTING","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139125320,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:25.819 D/PUMPCOMM( 3962): [EquilBLEMessageHandler]: [EquilBLE.connectEquil$lambda$0():241]: connectEquil======
+12-24 11:05:25.820 D/PUMPBTCOMM( 3962): [EquilBLEMessageHandler]: [EquilBLE.onConnectionStateChanged():80]: onConnectionStateChanged connected=true
+12-24 11:05:25.821 D/PUMPBTCOMM( 3962): [EquilBLEMessageHandler]: [EquilBLE.onDescriptorWritten():113]: onDescriptorWritten: Wrote GATT Descriptor successfully.
+12-24 11:05:25.821 D/PUMPBTCOMM( 3962): [EquilBLEMessageHandler]: [EquilBLE.ready():172]: ready: ===app.aaps.pump.equil.manager.command.CmdRunningModeGet@b83f16b
+12-24 11:05:25.823 D/PUMPBTCOMM( 3962): [EquilBLEMessageHandler]: [EquilBLE.writeData():349]: write: 0000100020690F0F0000E3AE0D047005
+12-24 11:05:25.870 D/PUMPBTCOMM( 3962): [Thread-296]: [EquilBLE.writeData():349]: write: 0000100A208E3D82C23D8B65F643415C
+12-24 11:05:25.917 D/PUMPBTCOMM( 3962): [Thread-297]: [EquilBLE.writeData():349]: write: 0000101420BE3FF57CAE755962623E38
+12-24 11:05:25.963 D/PUMPBTCOMM( 3962): [Thread-298]: [EquilBLE.writeData():349]: write: 0000101E20591E385969706E7F0AC973
+12-24 11:05:26.009 D/PUMPBTCOMM( 3962): [Thread-299]: [EquilBLE.writeData():349]: write: 0000102820DE3924036B50D9EFA4F640
+12-24 11:05:26.056 D/PUMPBTCOMM( 3962): [Thread-300]: [EquilBLE.writeData():349]: write: 0000103220D5293F06425E34A32DB1ED
+12-24 11:05:26.102 D/PUMPBTCOMM( 3962): [Thread-301]: [EquilBLE.writeData():349]: write: 0000103CA085712C8E8B780BD4F8994D
+12-24 11:05:26.109 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.decode():362]: decode=====00001000004A0404A1B2D3C4E33EF576
+12-24 11:05:26.109 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.decode():362]: decode=====0000100A00ADCA5572AA5FEE9C7FB1A0
+12-24 11:05:26.109 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.decode():362]: decode=====00001014009D0A7AF8EE1E222BF971EF
+12-24 11:05:26.109 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.decode():362]: decode=====0000101E007AC9A037B87D198ED770AE
+12-24 11:05:26.109 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.decode():362]: decode=====0000102800FD764C711C93DDA1A22CA6
+12-24 11:05:26.110 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.decode():362]: decode=====0000103200F6DE6E597E0010AD84D7FA
+12-24 11:05:26.110 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.decode():362]: decode=====0000103C80A6C7C91081FDF49CAFD6FA
+12-24 11:05:26.111 D/PUMPBTCOMM( 3962): [Thread-303]: [EquilBLE.writeData():349]: write: 0000100021370404D3C4406B8E315B48
+12-24 11:05:26.148 D/PUMPBTCOMM( 3962): [Thread-302]: [EquilBLE.writeData():349]: write: 0000100A21D09012C7B051B8CAAE872E
+12-24 11:05:26.157 D/PUMPBTCOMM( 3962): [Thread-304]: [EquilBLE.writeData():349]: write: 0000101421E0CB763B9190B5CE36D912
+12-24 11:05:26.194 D/PUMPBTCOMM( 3962): [Thread-305]: [EquilBLE.writeData():349]: write: 0000101EA18B6A172DF25B27696770D3
+12-24 11:05:26.201 D/PUMPBTCOMM( 3962): [Thread-308]: [EquilBLE.decode():362]: decode=====0000100001140404A1B210C092C44B88
+12-24 11:05:26.201 D/PUMPBTCOMM( 3962): [Thread-308]: [EquilBLE.decode():362]: decode=====0000100A01F33153A3346F229F838A1F
+12-24 11:05:26.202 D/PUMPBTCOMM( 3962): [Thread-308]: [EquilBLE.decode():362]: decode=====0000101401C3DEF3565F1BF36DBC4A6C
+12-24 11:05:26.202 D/PUMPBTCOMM( 3962): [Thread-308]: [EquilBLE.decode():362]: decode=====0000101E01244C61ED00E0820916FD58
+12-24 11:05:26.202 D/PUMPBTCOMM( 3962): [Thread-308]: [EquilBLE.decode():362]: decode=====0000102801A3B2B5C7CA634218C8DDC2
+12-24 11:05:26.202 D/PUMPBTCOMM( 3962): [Thread-308]: [EquilBLE.decode():362]: decode=====00000E32819A122EE781B41F7553
+12-24 11:05:26.203 D/PUMPCOMM( 3962): [Thread-308]: [CmdRunningModeGet.decodeConfirmData():35]: CmdRunningModeGet====1
+12-24 11:05:26.204 D/PUMP    ( 3962): [Thread-308]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139125320,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:26.210 D/PUMP    ( 3962): [Thread-308]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139126209,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:26.211 D/PUMPBTCOMM( 3962): [Thread-308]: [EquilBLE.writeData():349]: write: 0000100022D5040410C0987F81499041
+12-24 11:05:26.211 D/PUMPBTCOMM( 3962): [Thread-306]: [EquilBLE.writeData():349]: write: 0000100A2232A9DED606A6B91CD0E27D
+12-24 11:05:26.240 D/PUMPBTCOMM( 3962): [Thread-307]: [EquilBLE.writeData():349]: write: 00001014220227C163AAF100DB99E583
+12-24 11:05:26.257 D/PUMPBTCOMM( 3962): [Thread-309]: [EquilBLE.writeData():349]: write: 0000101E22E532E264FC6EDBDD1FF869
+12-24 11:05:26.258 D/PUMPBTCOMM( 3962): [Thread-310]: [EquilBLE.writeData():349]: write: 00000728A2DEAE
+12-24 11:05:26.267 D/PUMPBTCOMM( 3962): [Thread-314]: [EquilBLE.decode():362]: decode=====0000100001140404A1B24B90CD8D0EDA
+12-24 11:05:26.267 D/PUMPBTCOMM( 3962): [Thread-314]: [EquilBLE.decode():362]: decode=====0000100A01F38ECA92C7F14F3E8EFF61
+12-24 11:05:26.267 D/PUMPBTCOMM( 3962): [Thread-314]: [EquilBLE.decode():362]: decode=====0000101401C308748B0E1AD473A1D398
+12-24 11:05:26.267 D/PUMPBTCOMM( 3962): [Thread-314]: [EquilBLE.decode():362]: decode=====0000101E0124926CF05FCAE7124BFB68
+12-24 11:05:26.267 D/PUMPBTCOMM( 3962): [Thread-314]: [EquilBLE.decode():362]: decode=====0000102801A3CC623CE32CA9B9423314
+12-24 11:05:26.267 D/PUMPBTCOMM( 3962): [Thread-314]: [EquilBLE.decode():362]: decode=====00000E32819AA79678DB7C5F0996
+12-24 11:05:27.211 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():713]: return ===3====0
+12-24 11:05:27.712 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():623]: loadHistory start: 
+12-24 11:05:27.713 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.nextCmd2():183]: nextCmd===== false====
+12-24 11:05:27.713 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [BaseSetting.getNextEquilResponse():109]: getNextEquilResponse=== start11 
+12-24 11:05:27.713 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [CmdHistoryGet.getFirstData():44]: getReqData2===2D000000020101000000
+12-24 11:05:27.714 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:27.714 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.nextCmd2():186]: nextCmd===== CmdHistoryGet{battery=0, medicine=0, rate=0, largeRate=, date=, index=0, port=0505, type=0, level=0, parm=0}===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=10 lim=10 cap=10]]
+12-24 11:05:27.715 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.writeData():349]: write: 00001000238B050510C0827F7FFB6863
+12-24 11:05:27.761 D/PUMPBTCOMM( 3962): [Thread-315]: [EquilBLE.writeData():349]: write: 0000100A236C7B3D4AE5B78AABBC1B76
+12-24 11:05:27.807 D/PUMPBTCOMM( 3962): [Thread-316]: [EquilBLE.writeData():349]: write: 00001014235C6280C352611142CE7C2C
+12-24 11:05:27.854 D/PUMPBTCOMM( 3962): [Thread-317]: [EquilBLE.writeData():349]: write: 0000101E23BB2605299B370458FFD116
+12-24 11:05:27.900 D/PUMPBTCOMM( 3962): [Thread-318]: [EquilBLE.writeData():349]: write: 00000A28A3901F7172C1
+12-24 11:05:27.907 D/PUMPBTCOMM( 3962): [Thread-320]: [EquilBLE.decode():362]: decode=====0000100002F60404A1B217D490F70B19
+12-24 11:05:27.907 D/PUMPBTCOMM( 3962): [Thread-320]: [EquilBLE.decode():362]: decode=====0000100A0211FDCFA1D9162A9C764332
+12-24 11:05:27.908 D/PUMPBTCOMM( 3962): [Thread-320]: [EquilBLE.decode():362]: decode=====0000101402212C16B82AE420C9E091CF
+12-24 11:05:27.908 D/PUMPBTCOMM( 3962): [Thread-320]: [EquilBLE.decode():362]: decode=====0000101E02C658959184978979EAA707
+12-24 11:05:27.908 D/PUMPBTCOMM( 3962): [Thread-320]: [EquilBLE.decode():362]: decode=====00001028024163C1E44631AC22ADA2D9
+12-24 11:05:27.908 D/PUMPBTCOMM( 3962): [Thread-320]: [EquilBLE.decode():362]: decode=====00000E3282781ACC8CF8769A34F4
+12-24 11:05:27.911 D/PUMPCOMM( 3962): [Thread-320]: [EquilManager.decodeHistory():1126]: decodeHistory insert id 1
+12-24 11:05:27.915 D/PUMP    ( 3962): [Thread-320]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139127914,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":0,"startInsulin":149}
+12-24 11:05:27.917 D/PUMPCOMM( 3962): [Thread-320]: [CmdHistoryGet.decodeConfirmData():93]: CmdHistoryGet{battery=80, medicine=149, rate=0, largeRate=0000, date=12/22/26 07:04:58 PM, index=1, port=0505, type=7, level=0, parm=0}
+12-24 11:05:27.917 D/PUMPBTCOMM( 3962): [Thread-320]: [CmdHistoryGet.getNextData():51]: currentIndex===1
+12-24 11:05:27.917 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():628]: loadHistory end: 
+12-24 11:05:27.917 D/PUMPBTCOMM( 3962): [Thread-320]: [EquilBLE.writeData():349]: write: 000010002408050517D42F7ED3460A96
+12-24 11:05:27.917 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():725]: while index===1===3===1
+12-24 11:05:27.919 D/PUMP    ( 3962): [DefaultDispatcher-worker-62]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139127914,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":1,"startInsulin":149}
+12-24 11:05:27.946 D/PUMPBTCOMM( 3962): [Thread-319]: [EquilBLE.writeData():349]: write: 0000100A24EFAFBF8C3502E36211FFA9
+12-24 11:05:27.964 D/PUMPBTCOMM( 3962): [Thread-321]: [EquilBLE.writeData():349]: write: 0000101424DF351D0B23B867E8C2C7D3
+12-24 11:05:27.993 D/PUMPBTCOMM( 3962): [Thread-322]: [EquilBLE.writeData():349]: write: 0000101E2438BB7E3C8F99D46796E876
+12-24 11:05:28.010 D/PUMPBTCOMM( 3962): [Thread-323]: [EquilBLE.writeData():349]: write: 00000728A40313
+12-24 11:05:28.017 D/PUMPBTCOMM( 3962): [Thread-326]: [EquilBLE.decode():362]: decode=====0000100002F60404A1B2C4DD8C88A7F0
+12-24 11:05:28.017 D/PUMPBTCOMM( 3962): [Thread-326]: [EquilBLE.decode():362]: decode=====0000100A02115ACF6B41B025EDE2C209
+12-24 11:05:28.017 D/PUMPBTCOMM( 3962): [Thread-326]: [EquilBLE.decode():362]: decode=====000010140221D66B7DBC3861B70B2417
+12-24 11:05:28.017 D/PUMPBTCOMM( 3962): [Thread-326]: [EquilBLE.decode():362]: decode=====0000101E02C634208A70579AFD6E0C62
+12-24 11:05:28.017 D/PUMPBTCOMM( 3962): [Thread-326]: [EquilBLE.decode():362]: decode=====0000102802415469A580CF3D0843E840
+12-24 11:05:28.017 D/PUMPBTCOMM( 3962): [Thread-326]: [EquilBLE.decode():362]: decode=====00000E328278E067200978637F8B
+12-24 11:05:28.420 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():623]: loadHistory start: 
+12-24 11:05:28.420 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.nextCmd2():183]: nextCmd===== false====
+12-24 11:05:28.420 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [BaseSetting.getNextEquilResponse():109]: getNextEquilResponse=== start11 
+12-24 11:05:28.420 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [CmdHistoryGet.getFirstData():44]: getReqData2===2F000000020102000000
+12-24 11:05:28.421 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:28.421 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.nextCmd2():186]: nextCmd===== CmdHistoryGet{battery=0, medicine=0, rate=0, largeRate=, date=, index=0, port=0505, type=0, level=0, parm=0}===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=10 lim=10 cap=10]]
+12-24 11:05:28.421 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.writeData():349]: write: 000010002556050517D41DA8C5805B56
+12-24 11:05:28.468 D/PUMPBTCOMM( 3962): [Thread-327]: [EquilBLE.writeData():349]: write: 0000100A25B1AE720125703F8E066BEE
+12-24 11:05:28.514 D/PUMPBTCOMM( 3962): [Thread-328]: [EquilBLE.writeData():349]: write: 000010142581DFB05FE7682308A46F30
+12-24 11:05:28.560 D/PUMPBTCOMM( 3962): [Thread-329]: [EquilBLE.writeData():349]: write: 0000101E2566A1080EADDD0409CC79B4
+12-24 11:05:28.607 D/PUMPBTCOMM( 3962): [Thread-330]: [EquilBLE.writeData():349]: write: 00000A28A54DF3A03596
+12-24 11:05:28.614 D/PUMPBTCOMM( 3962): [Thread-332]: [EquilBLE.decode():362]: decode=====0000100003A80404A1B20379344BA48D
+12-24 11:05:28.614 D/PUMPBTCOMM( 3962): [Thread-332]: [EquilBLE.decode():362]: decode=====0000100A034F280DEC2CD66579342F11
+12-24 11:05:28.614 D/PUMPBTCOMM( 3962): [Thread-332]: [EquilBLE.decode():362]: decode=====00001014037FDEC03594B20A5C56E852
+12-24 11:05:28.614 D/PUMPBTCOMM( 3962): [Thread-332]: [EquilBLE.decode():362]: decode=====0000101E03980D9F1D5C47552DE781AE
+12-24 11:05:28.614 D/PUMPBTCOMM( 3962): [Thread-332]: [EquilBLE.decode():362]: decode=====00001028031FA60558A0C96AB4CA45CF
+12-24 11:05:28.614 D/PUMPBTCOMM( 3962): [Thread-332]: [EquilBLE.decode():362]: decode=====00000E3283261850CA56135229DD
+12-24 11:05:28.616 D/PUMPCOMM( 3962): [Thread-332]: [EquilManager.decodeHistory():1126]: decodeHistory insert id 2
+12-24 11:05:28.621 D/PUMP    ( 3962): [Thread-332]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139128620,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":1,"startInsulin":149}
+12-24 11:05:28.622 D/PUMPCOMM( 3962): [Thread-332]: [CmdHistoryGet.decodeConfirmData():93]: CmdHistoryGet{battery=80, medicine=149, rate=40, largeRate=0077, date=12/22/26 07:05:14 PM, index=2, port=0505, type=0, level=0, parm=0}
+12-24 11:05:28.622 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():628]: loadHistory end: 
+12-24 11:05:28.622 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():725]: while index===2===3===2
+12-24 11:05:28.623 D/PUMP    ( 3962): [DefaultDispatcher-worker-62]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139128620,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":2,"startInsulin":149}
+12-24 11:05:28.623 D/PUMPBTCOMM( 3962): [Thread-332]: [CmdHistoryGet.getNextData():51]: currentIndex===2
+12-24 11:05:28.624 D/PUMPBTCOMM( 3962): [Thread-332]: [EquilBLE.writeData():349]: write: 0000100026B40505037960B76A66E6B1
+12-24 11:05:28.654 D/PUMPBTCOMM( 3962): [Thread-331]: [EquilBLE.writeData():349]: write: 0000100A2653946BD42A701EC7BBD978
+12-24 11:05:28.671 D/PUMPBTCOMM( 3962): [Thread-333]: [EquilBLE.writeData():349]: write: 0000101426637806F198C6C68CB0D61B
+12-24 11:05:28.701 D/PUMPBTCOMM( 3962): [Thread-334]: [EquilBLE.writeData():349]: write: 0000101E2684ED7F245292CED87413C4
+12-24 11:05:28.719 D/PUMPBTCOMM( 3962): [Thread-335]: [EquilBLE.writeData():349]: write: 00000728A6BF9D
+12-24 11:05:28.726 D/PUMPBTCOMM( 3962): [Thread-338]: [EquilBLE.decode():362]: decode=====0000100003A80404A1B2962964207D89
+12-24 11:05:28.726 D/PUMPBTCOMM( 3962): [Thread-338]: [EquilBLE.decode():362]: decode=====0000100A034F79ECA3D06888B92A9CE0
+12-24 11:05:28.726 D/PUMPBTCOMM( 3962): [Thread-338]: [EquilBLE.decode():362]: decode=====00001014037FDB35D6322543772802A5
+12-24 11:05:28.726 D/PUMPBTCOMM( 3962): [Thread-338]: [EquilBLE.decode():362]: decode=====0000101E039806E9F2E49D2827A3B43A
+12-24 11:05:28.726 D/PUMPBTCOMM( 3962): [Thread-338]: [EquilBLE.decode():362]: decode=====00001028031F87A679DC713D2C224804
+12-24 11:05:28.726 D/PUMPBTCOMM( 3962): [Thread-338]: [EquilBLE.decode():362]: decode=====00000E328326FEE9F56326C2B30A
+12-24 11:05:29.126 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():623]: loadHistory start: 
+12-24 11:05:29.126 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.nextCmd2():183]: nextCmd===== false====
+12-24 11:05:29.126 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [BaseSetting.getNextEquilResponse():109]: getNextEquilResponse=== start11 
+12-24 11:05:29.128 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [CmdHistoryGet.getFirstData():44]: getReqData2===31000000020103000000
+12-24 11:05:29.128 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:29.132 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.nextCmd2():186]: nextCmd===== CmdHistoryGet{battery=0, medicine=0, rate=0, largeRate=, date=, index=0, port=0505, type=0, level=0, parm=0}===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=10 lim=10 cap=10]]
+12-24 11:05:29.132 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilBLE.writeData():349]: write: 0000100027EA0505037958CA21C11DE1
+12-24 11:05:29.179 D/PUMPBTCOMM( 3962): [Thread-339]: [EquilBLE.writeData():349]: write: 0000100A270D0A01F356994F64EFD63D
+12-24 11:05:29.226 D/PUMPBTCOMM( 3962): [Thread-340]: [EquilBLE.writeData():349]: write: 00001014273DCCB1D2C21F73715A04AF
+12-24 11:05:29.284 D/PUMPBTCOMM( 3962): [Thread-341]: [EquilBLE.writeData():349]: write: 0000101E27DAFB3126357C01683B66D5
+12-24 11:05:29.331 D/PUMPBTCOMM( 3962): [Thread-342]: [EquilBLE.writeData():349]: write: 00000A28A7F12C1B47BD
+12-24 11:05:29.338 D/PUMPBTCOMM( 3962): [Thread-344]: [EquilBLE.decode():362]: decode=====00001000042B0404A1B2C4A6B6F15A1F
+12-24 11:05:29.338 D/PUMPBTCOMM( 3962): [Thread-344]: [EquilBLE.decode():362]: decode=====0000100A04CC358569EE60A0758B8E42
+12-24 11:05:29.338 D/PUMPBTCOMM( 3962): [Thread-344]: [EquilBLE.decode():362]: decode=====0000101404FCFD52FC0D22AE2A020E78
+12-24 11:05:29.339 D/PUMPBTCOMM( 3962): [Thread-344]: [EquilBLE.decode():362]: decode=====0000101E041BFF42745D85CB01B4C010
+12-24 11:05:29.339 D/PUMPBTCOMM( 3962): [Thread-344]: [EquilBLE.decode():362]: decode=====00001028049CBB33F3A3B822E888A8FA
+12-24 11:05:29.339 D/PUMPBTCOMM( 3962): [Thread-344]: [EquilBLE.decode():362]: decode=====00000E3284A52C9125871508EC2E
+12-24 11:05:29.349 D/PUMPCOMM( 3962): [Thread-344]: [EquilManager.decodeHistory():1126]: decodeHistory insert id 3
+12-24 11:05:29.360 D/PUMP    ( 3962): [Thread-344]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139129358,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":2,"startInsulin":149}
+12-24 11:05:29.361 D/PUMPCOMM( 3962): [Thread-344]: [CmdHistoryGet.decodeConfirmData():93]: CmdHistoryGet{battery=80, medicine=149, rate=40, largeRate=0000, date=12/22/26 11:05:17 AM, index=3, port=0505, type=0, level=0, parm=0}
+12-24 11:05:29.361 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():628]: loadHistory end: 
+12-24 11:05:29.361 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.loadEquilHistory():725]: while index===3===3===3
+12-24 11:05:29.362 D/PUMP    ( 3962): [DefaultDispatcher-worker-62]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":0.5,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139129358,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":3,"startInsulin":149}
+12-24 11:05:29.363 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-62]: [EquilManager.decideUncertainBolus$equil():582]: Bolus outcome from the pump log: -0.0 of 0.5 U
+12-24 11:05:29.365 D/PUMP    ( 3962): [DefaultDispatcher-worker-62]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":-0.0,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139129358,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":3,"startInsulin":149}
+12-24 11:05:29.369 D/DATABASE( 3962): [DefaultDispatcher-worker-36]: [PersistenceLayerImpl$syncPumpBolus$2.invokeSuspend():412]: Updated Bolus Bolus(id=1, version=1, dateCreated=1798139129367, isValid=true, referenceId=null, interfaceIDs_backing=InterfaceIDs(nightscoutSystemId=null, nightscoutId=null, pumpType=EQUIL, pumpSerial=Equil - A68199, temporaryId=null, pumpId=1798139114384, startId=null, endId=null), timestamp=1798139115476, utcOffset=-28800000, amount=-0.0, type=NORMAL, notes=null, isBasalInsulin=false, insulinConfiguration=InsulinConfiguration(insulinLabel=Novorapid 75m 8h U100, insulinEndTime=28800000, insulinPeakTime=4500000, concentration=1.0))
+12-24 11:05:29.374 D/PUMPBTCOMM( 3962): [Thread-344]: [CmdHistoryGet.getNextData():51]: currentIndex===3
+12-24 11:05:29.374 D/PUMPBTCOMM( 3962): [Thread-344]: [EquilBLE.writeData():349]: write: 0000100028AB0505C4A6308125E12E8C
+12-24 11:05:29.375 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-62]: [CommandBolus.execute():30]: Result success: false enacted: true
+12-24 11:05:29.378 D/PUMPBTCOMM( 3962): [Thread-343]: [EquilBLE.writeData():349]: write: 0000100A284CADB99567353B54528230
+12-24 11:05:29.379 D/PUMPQUEUE( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.add():499]: Adding: CommandReadStatus - READSTATUS scenario
+12-24 11:05:29.380 I/PUMPCOMM( 3962): [DefaultDispatcher-worker-40]: [EquilPumpPlugin$onStart$4.invokeSuspend():164]: eventEquilError.tips====The pump log shows that the bolus of 0.50 U was not given. AAPS does not count it. sound=false
+12-24 11:05:29.421 D/PUMPBTCOMM( 3962): [Thread-345]: [EquilBLE.writeData():349]: write: 00001014287C6A9F121D43CD4FD689F8
+12-24 11:05:29.425 D/PUMPBTCOMM( 3962): [Thread-346]: [EquilBLE.writeData():349]: write: 0000101E289BB99E1F4AA82DC3A848FA
+12-24 11:05:29.469 D/PUMPBTCOMM( 3962): [Thread-347]: [EquilBLE.writeData():349]: write: 00000728A8A05B
+12-24 11:05:29.485 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-40]: [CommandExecutor.drainOnce():299]: performing READSTATUS scenario
+12-24 11:05:29.527 D/PUMPBTCOMM( 3962): [Thread-350]: [EquilBLE.decode():362]: decode=====00001000042B0404A1B22CC5945F765F
+12-24 11:05:29.569 D/PUMPBTCOMM( 3962): [Thread-350]: [EquilBLE.decode():362]: decode=====0000100A04CC783596BF4CA7E2981D60
+12-24 11:05:29.569 D/PUMPBTCOMM( 3962): [Thread-350]: [EquilBLE.decode():362]: decode=====0000101404FC8FD57E8FD8506319E043
+12-24 11:05:29.569 D/PUMPBTCOMM( 3962): [Thread-350]: [EquilBLE.decode():362]: decode=====0000101E041B190ACF46E238B7F289A2
+12-24 11:05:29.569 D/PUMPBTCOMM( 3962): [Thread-350]: [EquilBLE.decode():362]: decode=====00001028049CF3836DCDA28AB864170B
+12-24 11:05:29.569 D/PUMPBTCOMM( 3962): [Thread-350]: [EquilBLE.decode():362]: decode=====00000E3284A542CC8C934240B19D
+12-24 11:05:29.624 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-40]: [CommandQueueImplementation.add():499]: Adding: CommandCustomCommand - CmdRunningModeGet
+12-24 11:05:29.625 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-40]: [CommandQueueImplementation.add():499]: Adding: CommandCustomCommand - CmdDevicesGet
+12-24 11:05:29.635 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-40]: [CommandReadStatus.execute():28]: CommandReadStatus executed. Reason: scenario
+12-24 11:05:29.754 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-40]: [CommandExecutor.drainOnce():299]: performing CmdRunningModeGet
+12-24 11:05:29.802 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-40]: [EquilPumpPlugin.executeCustomCommand():401]: executeCustomCommand app.aaps.pump.equil.manager.customCommands.CmdModeAndHistoryGet@219012f
+12-24 11:05:29.802 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-40]: [EquilBLE.writeCmd():275]: writeCmd app.aaps.pump.equil.manager.command.CmdRunningModeGet@c5c033c
+12-24 11:05:29.802 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-40]: [EquilBLE.nextCmd2():183]: nextCmd===== false====
+12-24 11:05:29.803 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-40]: [BaseSetting.getNextEquilResponse():109]: getNextEquilResponse=== start11 
+12-24 11:05:29.804 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-40]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:29.805 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-40]: [EquilBLE.nextCmd2():186]: nextCmd===== app.aaps.pump.equil.manager.command.CmdRunningModeGet@c5c033c===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16]]
+12-24 11:05:29.805 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-40]: [EquilBLE.writeData():349]: write: 0000100029F50404C4A608E9F468902A
+12-24 11:05:29.888 D/PUMPBTCOMM( 3962): [Thread-351]: [EquilBLE.writeData():349]: write: 0000100A2912F50238DE5E8DA2577F54
+12-24 11:05:30.023 D/PUMPBTCOMM( 3962): [Thread-352]: [EquilBLE.writeData():349]: write: 0000101429228E48E8AE9BAE05FC8911
+12-24 11:05:30.075 D/PUMPBTCOMM( 3962): [Thread-353]: [EquilBLE.writeData():349]: write: 0000101EA949B722F8DF83BA4394E867
+12-24 11:05:30.088 D/PUMPBTCOMM( 3962): [Thread-355]: [EquilBLE.decode():362]: decode=====0000100005750404A1B2F1950914B8C8
+12-24 11:05:30.089 D/PUMPBTCOMM( 3962): [Thread-355]: [EquilBLE.decode():362]: decode=====0000100A059288991A1BCE00DA32A24B
+12-24 11:05:30.094 D/PUMPBTCOMM( 3962): [Thread-355]: [EquilBLE.decode():362]: decode=====0000101405A262E4D1B181AF770FC416
+12-24 11:05:30.095 D/PUMPBTCOMM( 3962): [Thread-355]: [EquilBLE.decode():362]: decode=====0000101E054531C48E45D3710C77193A
+12-24 11:05:30.095 D/PUMPBTCOMM( 3962): [Thread-355]: [EquilBLE.decode():362]: decode=====0000102805C26AB5E2A0B1C5DDA86F8C
+12-24 11:05:30.095 D/PUMPBTCOMM( 3962): [Thread-355]: [EquilBLE.decode():362]: decode=====00000E3285FB6B6AF62D6D0B58D5
+12-24 11:05:30.095 D/PUMPCOMM( 3962): [Thread-355]: [CmdRunningModeGet.decodeConfirmData():35]: CmdRunningModeGet====1
+12-24 11:05:30.097 D/PUMP    ( 3962): [Thread-355]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":-0.0,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139129358,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":3,"startInsulin":149}
+12-24 11:05:30.112 D/PUMP    ( 3962): [Thread-355]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":-0.0,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139130105,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":3,"startInsulin":149}
+12-24 11:05:30.127 D/PUMPBTCOMM( 3962): [Thread-355]: [EquilBLE.writeData():349]: write: 000010002A170404F1959D052CEF1DD1
+12-24 11:05:30.131 D/PUMPBTCOMM( 3962): [Thread-354]: [EquilBLE.writeData():349]: write: 0000100A2AF014681085A3CECB107291
+12-24 11:05:30.175 D/PUMPBTCOMM( 3962): [Thread-356]: [EquilBLE.writeData():349]: write: 000010142AC08B0BFBC6929FDB71A4FD
+12-24 11:05:30.181 D/PUMPBTCOMM( 3962): [Thread-357]: [EquilBLE.writeData():349]: write: 0000101E2A271D5E40EFA280C632FA7E
+12-24 11:05:30.221 D/PUMPBTCOMM( 3962): [Thread-358]: [EquilBLE.writeData():349]: write: 00000728AA1CDD
+12-24 11:05:30.231 D/PUMPBTCOMM( 3962): [Thread-361]: [EquilBLE.decode():362]: decode=====0000100005750404A1B2027CFBC72D62
+12-24 11:05:30.232 D/PUMPBTCOMM( 3962): [Thread-361]: [EquilBLE.decode():362]: decode=====0000100A05925E97A6A9D7568C0557FE
+12-24 11:05:30.232 D/PUMPBTCOMM( 3962): [Thread-361]: [EquilBLE.decode():362]: decode=====0000101405A2918BF972B9C21D759D07
+12-24 11:05:30.232 D/PUMPBTCOMM( 3962): [Thread-361]: [EquilBLE.decode():362]: decode=====0000101E0545C5EA0B3DC5CBBB241DDA
+12-24 11:05:30.233 D/PUMPBTCOMM( 3962): [Thread-361]: [EquilBLE.decode():362]: decode=====0000102805C2F08488B661D6A1707C1B
+12-24 11:05:30.233 D/PUMPBTCOMM( 3962): [Thread-361]: [EquilBLE.decode():362]: decode=====00000E3285FB39DA8CAC0F363C0F
+12-24 11:05:31.127 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-40]: [EquilManager.loadEquilHistory():713]: return ===3====3
+12-24 11:05:31.127 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-40]: [CommandCustomCommand.execute():22]: Result success: true enacted: false
+12-24 11:05:31.246 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-49]: [CommandExecutor.drainOnce():299]: performing CmdDevicesGet
+12-24 11:05:31.280 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilPumpPlugin.executeCustomCommand():401]: executeCustomCommand app.aaps.pump.equil.manager.command.CmdDevicesGet@9841728
+12-24 11:05:31.282 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilManager.addHistory():675]: equilHistoryRecord is 1798139110493
+12-24 11:05:31.282 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.writeCmd():275]: writeCmd app.aaps.pump.equil.manager.command.CmdDevicesGet@9841728
+12-24 11:05:31.282 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.nextCmd2():183]: nextCmd===== false====
+12-24 11:05:31.282 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [BaseSetting.getNextEquilResponse():109]: getNextEquilResponse=== start11 
+12-24 11:05:31.282 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [BaseSetting.getNextEquilResponse():115]: getNextEquilResponse=== start 
+12-24 11:05:31.312 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.nextCmd2():186]: nextCmd===== app.aaps.pump.equil.manager.command.CmdDevicesGet@9841728===[java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16], java.nio.HeapByteBuffer[pos=16 lim=16 cap=16]]
+12-24 11:05:31.312 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilBLE.writeData():349]: write: 000010002B490000F195E0A077551E3A
+12-24 11:05:31.361 D/PUMPBTCOMM( 3962): [Thread-362]: [EquilBLE.writeData():349]: write: 0000100A2BAE86A619938E1524DBBA38
+12-24 11:05:31.420 D/PUMPBTCOMM( 3962): [Thread-363]: [EquilBLE.writeData():349]: write: 000010142B9E1CC9493131204E521C53
+12-24 11:05:31.467 D/PUMPBTCOMM( 3962): [Thread-364]: [EquilBLE.writeData():349]: write: 0000101EABF5A810E3DBA1B8248577FE
+12-24 11:05:31.474 D/PUMPBTCOMM( 3962): [Thread-366]: [EquilBLE.decode():362]: decode=====0000100006970404A1B29029CC668A43
+12-24 11:05:31.475 D/PUMPBTCOMM( 3962): [Thread-366]: [EquilBLE.decode():362]: decode=====0000100A06702AF0E05E09BAE663AB06
+12-24 11:05:31.475 D/PUMPBTCOMM( 3962): [Thread-366]: [EquilBLE.decode():362]: decode=====000010140640D1748905FAAC2A16D6DA
+12-24 11:05:31.475 D/PUMPBTCOMM( 3962): [Thread-366]: [EquilBLE.decode():362]: decode=====0000101E06A7DCD6F89F9926D6227481
+12-24 11:05:31.475 D/PUMPBTCOMM( 3962): [Thread-366]: [EquilBLE.decode():362]: decode=====00001028062068097684B76E64DDAFBD
+12-24 11:05:31.475 D/PUMPBTCOMM( 3962): [Thread-366]: [EquilBLE.decode():362]: decode=====00000E32861916741E8AF148C236
+12-24 11:05:31.476 D/PUMPCOMM( 3962): [Thread-366]: [CmdDevicesGet.decodeConfirmData():41]: CmdGetDevices====150000000000010000000000000000000000050500000000=====1===5.5
+12-24 11:05:31.477 D/PUMP    ( 3962): [Thread-366]: [EquilManager.storePodState():809]: storePodState: storing podState: {"activationProgress":"COMPLETED","address":"00:00:00:00:00:00","basalSchedule":{"entries":[{"rate":0.5,"startTime":{"iMillis":0}},{"rate":0.5,"startTime":{"iMillis":3600000}},{"rate":0.5,"startTime":{"iMillis":7200000}},{"rate":0.5,"startTime":{"iMillis":10800000}},{"rate":0.5,"startTime":{"iMillis":14400000}},{"rate":0.5,"startTime":{"iMillis":18000000}},{"rate":0.5,"startTime":{"iMillis":21600000}},{"rate":0.5,"startTime":{"iMillis":25200000}},{"rate":0.5,"startTime":{"iMillis":28800000}},{"rate":0.5,"startTime":{"iMillis":32400000}},{"rate":0.5,"startTime":{"iMillis":36000000}},{"rate":0.5,"startTime":{"iMillis":39600000}},{"rate":0.5,"startTime":{"iMillis":43200000}},{"rate":0.5,"startTime":{"iMillis":46800000}},{"rate":0.5,"startTime":{"iMillis":50400000}},{"rate":0.5,"startTime":{"iMillis":54000000}},{"rate":0.5,"startTime":{"iMillis":57600000}},{"rate":0.5,"startTime":{"iMillis":61200000}},{"rate":0.5,"startTime":{"iMillis":64800000}},{"rate":0.5,"startTime":{"iMillis":68400000}},{"rate":0.5,"startTime":{"iMillis":72000000}},{"rate":0.5,"startTime":{"iMillis":75600000}},{"rate":0.5,"startTime":{"iMillis":79200000}},{"rate":0.5,"startTime":{"iMillis":82800000}}]},"battery":80,"bluetoothConnectionState":"CONNECTED","bolusRecord":{"amount":-0.0,"bolusType":"SMB","startTime":1798139115476},"currentInsulin":149,"firmwareVersion":"5.5","historyIndex":3,"lastDataTime":1798139130105,"rate":0.25,"reportedBasal":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"runMode":"RUN","serialNumber":"Equil - A68199","startHistoryIndex":3,"startInsulin":149}
+12-24 11:05:31.478 D/PUMPBTCOMM( 3962): [Thread-366]: [EquilBLE.writeData():349]: write: 000010002CCA00009029017FE8A5B3BA
+12-24 11:05:31.478 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilManager.updateHistory():681]: equilHistoryRecord2 is 1798139110493 SUCCESS
+12-24 11:05:31.480 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilManager.updateHistory():685]: equilHistoryRecord3== is 1798139110493 SUCCESS status 1
+12-24 11:05:31.480 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-49]: [EquilManager.executeCmd():750]: executeCmd result SUCCESS
+12-24 11:05:31.480 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-49]: [CommandCustomCommand.execute():22]: Result success: true enacted: true
+12-24 11:05:31.524 D/PUMPBTCOMM( 3962): [Thread-367]: [EquilBLE.writeData():349]: write: 0000100A2C2D98A86F932097FB0E73D1
+12-24 11:05:31.547 D/PUMPBTCOMM( 3962): [Thread-365]: [EquilBLE.writeData():349]: write: 000010142C1D5950095826AC47A18EC3
+12-24 11:05:31.572 D/PUMPBTCOMM( 3962): [Thread-368]: [EquilBLE.writeData():349]: write: 0000101E2CFAD7DAFD85656FBD0DDA4D
+12-24 11:05:31.591 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-12]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:05:31.594 D/PUMPBTCOMM( 3962): [Thread-369]: [EquilBLE.writeData():349]: write: 00000728ACC172
+12-24 11:05:31.620 D/PUMPBTCOMM( 3962): [Thread-372]: [EquilBLE.decode():362]: decode=====0000100006970404A1B2A780DE5B9A58
+12-24 11:05:31.623 D/PUMPBTCOMM( 3962): [Thread-372]: [EquilBLE.decode():362]: decode=====0000100A06705F998C1A355531F16C88
+12-24 11:05:31.625 D/PUMPBTCOMM( 3962): [Thread-372]: [EquilBLE.decode():362]: decode=====000010140640965CA83D8DE40ED2D052
+12-24 11:05:31.627 D/PUMPBTCOMM( 3962): [Thread-372]: [EquilBLE.decode():362]: decode=====0000101E06A7787D5E3A7D983C75969A
+12-24 11:05:31.630 D/PUMPBTCOMM( 3962): [Thread-372]: [EquilBLE.decode():362]: decode=====0000102806200BD62E472E3A3BA5CAEA
+12-24 11:05:31.633 D/PUMPBTCOMM( 3962): [Thread-372]: [EquilBLE.decode():362]: decode=====00000E328619A13D8CDA318CCE7E
+12-24 11:05:32.599 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-49]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:05:33.606 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-24]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:05:34.618 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-48]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:05:35.624 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-57]: [CommandExecutor.drainOnce():339]: waiting for disconnect
+12-24 11:05:36.625 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-36]: [CommandExecutor.drainOnce():331]: queue empty. disconnect
+12-24 11:05:36.630 I/PUMPCOMM( 3962): [DefaultDispatcher-worker-36]: [EquilPumpPlugin.disconnect():435]: disconnect reason=Queue empty
+12-24 11:05:36.630 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-36]: [EquilBLE.disconnect():206]: Closing GATT connection
+12-24 11:05:36.641 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-36]: [CommandExecutor.drainOnce():335]: disconnected
+12-24 11:05:36.642 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-36]: [CommandExecutor.drainOnce():351]: drain end
+12-24 11:05:41.656 I/PUMPCOMM( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [EquilPumpPlugin.disconnect():435]: disconnect reason=test end
+12-24 11:05:41.656 D/PUMPBTCOMM( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [EquilBLE.disconnect():206]: Closing GATT connection
+12-24 11:05:41.668 D/PUMPQUEUE( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():556]: Holding queue: scenario: test end
+12-24 11:05:41.669 D/CORE    ( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():250]: Stopping: Equil
+12-24 11:05:41.671 D/PUMPCOMM( 3962): [DefaultDispatcher-worker-36]: [EquilPumpPlugin.onStop():211]: EquilPumpPlugin.onStop()
+12-24 11:05:41.675 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-36]: [EquilBLE.stop():149]: Driver stopped: link closed, no new one
+12-24 11:05:41.675 D/PUMPBTCOMM( 3962): [DefaultDispatcher-worker-36]: [EquilBLE.disconnect():206]: Closing GATT connection
+12-24 11:05:41.681 D/CORE    ( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [PluginBase.setPluginEnabled():243]: Starting: Virtual Pump
+12-24 11:05:41.684 D/PUMP    ( 3962): [DefaultDispatcher-worker-63]: [VirtualPumpPlugin.refreshConfiguration():424]: Pump in configuration: Generic AAPS, PumpType object: GENERIC_AAPS
+12-24 11:05:41.684 D/PUMP    ( 3962): [DefaultDispatcher-worker-63]: [VirtualPumpPlugin.refreshConfiguration():426]: New pump configuration found (GENERIC_AAPS), changing from previous (null)
+12-24 11:05:41.684 D/PUMPQUEUE( 3962): [Instr: app.aaps.runners.AapsTestRunner]: [CommandQueueImplementation.withHold-dWUq8MI$suspendImpl():574]: Released queue: scenario: test end
+12-24 11:05:41.703 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-63]: [CommandExecutor.drainOnce():228]: queue empty and no link: nothing to do
+12-24 11:05:41.717 D/PUMPQUEUE( 3962): [DefaultDispatcher-worker-63]: [CommandExecutor.drainOnce():351]: drain end
+12-24 11:05:41.721 E/TestRunner( 3962): failed: aBolusWhoseAnswerIsLostIsCounted(app.aaps.e2e.EquilScenarioTest)
+12-24 11:05:41.722 E/TestRunner( 3962): ----- begin exception -----
+12-24 11:05:41.722 E/TestRunner( 3962): bolus records in AAPS against the boluses the pump gave, AAPS may count up to 0.45 U more
+12-24 11:05:41.722 E/TestRunner( 3962): missing (1): 50
+12-24 11:05:41.722 E/TestRunner( 3962): ---
+12-24 11:05:41.722 E/TestRunner( 3962): expected   : [50]
+12-24 11:05:41.722 E/TestRunner( 3962): but was    : []
+12-24 11:05:41.722 E/TestRunner( 3962): 	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords(PumpScenario.kt:505)
+12-24 11:05:41.722 E/TestRunner( 3962): 	at app.aaps.e2e.scenario.PumpScenario.checkBolusRecords$default(PumpScenario.kt:501)
+12-24 11:05:41.722 E/TestRunner( 3962): 	at app.aaps.e2e.scenario.AbstractPumpScenarioTest.aBolusWhoseAnswerIsLostIsCounted(AbstractPumpScenarioTest.kt:203)
+12-24 11:05:41.722 E/TestRunner( 3962): ----- end exception -----
+12-24 11:05:41.723 I/TestRunner( 3962): finished: aBolusWhoseAnswerIsLostIsCounted(app.aaps.e2e.EquilScenarioTest)
+EquilScenarioTest-run-1 on emulator-5554: rc=1 in 521 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRScenarioTest 1 ===
+emulator-5554: DanaRScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DanaRScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DanaRScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DanaRScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DanaRScenarioTest-run-1 attempt 1 still runs after 300 s
+emulator-5554: DanaRScenarioTest-run-1 attempt 1 still runs after 360 s
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 410.606
+
+OK (14 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DanaRScenarioTest-run-1 attempt 1 coverage: 622725 bytes
+DanaRScenarioTest-run-1 on emulator-5554: rc=0 in 416 s
+=== emulator-5554 takes run app.aaps.e2e.DanaRKoreanScenarioTest 1 ===
+emulator-5554: DanaRKoreanScenarioTest-run-1 attempt 1 still runs after 60 s
+emulator-5554: DanaRKoreanScenarioTest-run-1 attempt 1 still runs after 120 s
+emulator-5554: DanaRKoreanScenarioTest-run-1 attempt 1 still runs after 180 s
+emulator-5554: DanaRKoreanScenarioTest-run-1 attempt 1 still runs after 240 s
+emulator-5554: DanaRKoreanScenarioTest-run-1 attempt 1 still runs after 300 s
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aDeadPumpCanBeRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullRun
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aPumpOutOfRangeFailsCleanly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theLoopsTempBasalsReachThePump
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=anExtendedBolusCancelWhoseAnswerIsLostIsKnown
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aStopThatIsLostCountsWhatThePumpGave
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=16
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=theAmountsReachThePumpAsAsked
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/info.nightscout.androidaps/cov-DanaRKoreanScenarioTest-run-1.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 352.226
+
+OK (14 tests)
+
+
+Generated code coverage data to /data/data/info.nightscout.androidaps/cov-DanaRKoreanScenarioTest-run-1.ec
+INSTRUMENTATION_CODE: -1
+--- DanaRKoreanScenarioTest-run-1 attempt 1 on emulator-5554: retries and failure dumps from logcat ---
+DanaRKoreanScenarioTest-run-1 attempt 1 coverage: 580803 bytes
+DanaRKoreanScenarioTest-run-1 on emulator-5554: rc=0 in 356 s
+=== emulator-5554 takes restart app.aaps.e2e.DanaRKoreanScenarioTest ===
+--- app.aaps.e2e.DanaRKoreanScenarioTest app restart, run 1 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRKoreanScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 17.106
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+--- app.aaps.e2e.DanaRKoreanScenarioTest app restart, run 2 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DanaRKoreanScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DanaRKoreanScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 21.345
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+DanaRKoreanScenarioTest-restart on emulator-5554: rc=0 in 45 s
+=== emulator-5554 takes restart app.aaps.e2e.DiaconnScenarioTest ===
+--- app.aaps.e2e.DiaconnScenarioTest app restart, run 1 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DiaconnScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 46.991
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+--- app.aaps.e2e.DiaconnScenarioTest app restart, run 2 on emulator-5554 ---
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+app.aaps.e2e.DiaconnScenarioTest:
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=app.aaps.e2e.DiaconnScenarioTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=appKilledDuringABolus
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 21.782
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+DiaconnScenarioTest-restart on emulator-5554: rc=0 in 75 s
+emulator-5554: scenario work list done

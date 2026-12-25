@@ -1,0 +1,22 @@
+gradle exit: 0
+BUILD SUCCESSFUL in 5m 10s
+TOTAL {'passed': 1427, 'skipped': 3}
+:core:data {'passed': 142}
+:core:interfaces {'passed': 69}
+:core:nssdk {'passed': 227}
+:core:objects {'passed': 37}
+:core:ui {'passed': 5}
+:core:utils {'passed': 43}
+:database:impl {'passed': 48}
+:database:persistence {'passed': 59}
+:desktop:shell {'passed': 73, 'skipped': 3}
+:implementation {'passed': 219}
+:plugins:aps {'passed': 162}
+:plugins:sync {'passed': 35}
+:shared:clientbindings {'passed': 3}
+:shared:impl {'passed': 55}
+:ui {'passed': 196}
+:workflow {'passed': 54}
+
+FAILED TESTS 0
+

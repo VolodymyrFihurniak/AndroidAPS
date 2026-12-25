@@ -1,0 +1,63 @@
+BUILD SUCCESSFUL in 7m 4s
+1052 actionable tasks: 640 executed, 412 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+> Task :plugins:calibration:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:configuration:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:constraints:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:main:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:sensitivity:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:smoothing:compressAndroidMainJavaRes FROM-CACHE
+> Task :pump:carelevo:compressReleaseJavaRes FROM-CACHE
+> Task :pump:combov2:compressReleaseJavaRes FROM-CACHE
+> Task :pump:common:compressReleaseJavaRes FROM-CACHE
+> Task :pump:diaconn:compressReleaseJavaRes FROM-CACHE
+> Task :pump:eopatch:compressReleaseJavaRes FROM-CACHE
+> Task :pump:equil:compressReleaseJavaRes FROM-CACHE
+> Task :pump:insight:compressReleaseJavaRes FROM-CACHE
+> Task :pump:medtronic:compressReleaseJavaRes FROM-CACHE
+> Task :pump:medtrum:compressReleaseJavaRes FROM-CACHE
+> Task :pump:rileylink:compressReleaseJavaRes FROM-CACHE
+> Task :pump:virtual:compressAndroidMainJavaRes FROM-CACHE
+> Task :pump:dana:common:compressReleaseJavaRes FROM-CACHE
+> Task :pump:dana:danar:compressReleaseJavaRes FROM-CACHE
+> Task :pump:dana:danars:compressReleaseJavaRes FROM-CACHE
+> Task :pump:omnipod:common:compressReleaseJavaRes FROM-CACHE
+> Task :pump:omnipod:dash:compressReleaseJavaRes FROM-CACHE
+> Task :pump:omnipod:eros:compressReleaseJavaRes FROM-CACHE
+> Task :pump:dana:danar:emulator:compressReleaseJavaRes FROM-CACHE
+> Task :pump:dana:danars:emulator:compressReleaseJavaRes FROM-CACHE
+> Task :ui:bundleAndroidMainClassesToCompileJar
+> Task :ui:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:sync:bundleAndroidMainClassesToCompileJar
+> Task :plugins:sync:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:sync:bundleAndroidMainClassesToRuntimeJar
+> Task :ui:bundleAndroidMainClassesToRuntimeJar
+> Task :ui:compressAndroidMainJavaRes
+> Task :plugins:sync:compressAndroidMainJavaRes FROM-CACHE
+> Task :plugins:source:compileAndroidMain
+> Task :plugins:source:bundleAndroidMainClassesToCompileJar
+> Task :plugins:source:bundleLibRuntimeToDirAndroidMain
+> Task :plugins:source:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:source:compressAndroidMainJavaRes FROM-CACHE
+> Task :appshell:compileAndroidMain
+> Task :appshell:bundleAndroidMainClassesToCompileJar
+> Task :appshell:bundleLibRuntimeToDirAndroidMain
+> Task :appshell:bundleAndroidMainClassesToRuntimeJar
+> Task :appshell:compressAndroidMainJavaRes FROM-CACHE
+> Task :app:compileFullReleaseKotlin
+> Task :app:compileFullReleaseJavaWithJavac
+> Task :app:dexBuilderFullRelease
+> Task :app:mergeFullReleaseGlobalSynthetics FROM-CACHE
+> Task :app:compressFullReleaseJavaRes FROM-CACHE
+> Task :app:mergeFullReleaseJavaResource
+> Task :app:mergeDexFullRelease
+> Task :app:compileFullReleaseArtProfile
+> Task :app:packageFullRelease
+> Task :app:createFullReleaseApkListingFileRedirect
+> Task :app:assembleFullRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 7m 4s
+1052 actionable tasks: 640 executed, 412 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
