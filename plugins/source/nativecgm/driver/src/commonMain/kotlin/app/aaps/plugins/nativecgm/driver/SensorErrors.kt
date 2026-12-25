@@ -46,6 +46,10 @@ enum class SensorErrorKind {
 
     /** AAPS could not store a value. */
     NOT_STORED,
+    NEEDS_CALIBRATION,
+
+    /** The sensor did not take the calibration of the user. */
+    CALIBRATION_REFUSED,
 
     // The sensor itself
     ENDED,

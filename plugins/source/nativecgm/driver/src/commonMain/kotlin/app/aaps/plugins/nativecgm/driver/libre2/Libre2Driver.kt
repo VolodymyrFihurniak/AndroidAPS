@@ -476,6 +476,8 @@ class Libre2Driver(
             SensorProblem.TOO_WARM    -> errors?.add(SensorErrorKind.TOO_WARM, code)
             SensorProblem.UNSTABLE    -> errors?.add(SensorErrorKind.UNSTABLE, code)
             SensorProblem.PHONE_CLOCK -> errors?.add(SensorErrorKind.PHONE_CLOCK)
+            // Calibrated in the factory
+            SensorProblem.NEEDS_CALIBRATION,
             null                      -> Unit
         }
         if (now == null) problemSinceMs = null

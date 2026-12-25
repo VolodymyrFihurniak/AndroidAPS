@@ -3,7 +3,7 @@ package app.aaps.plugins.nativecgm.driver
 import kotlinx.coroutines.flow.StateFlow
 
 /** The sensors this module talks to by itself. One entry is added with each driver. */
-enum class SensorFamily { LIBRE_2, DEXCOM_G7 }
+enum class SensorFamily { LIBRE_2, DEXCOM_G7, MEDTRUM_NANO, CARESENS_AIR, ACCU_CHEK_SMARTGUIDE, SINOCARE_ICAN, SIBIONICS, AIDEX, ANYTIME }
 
 /** One glucose value of a sensor. */
 data class SensorReading(
@@ -55,7 +55,10 @@ enum class SensorProblem {
     UNSTABLE,
 
     /** The time on the phone does not fit the sensor. */
-    PHONE_CLOCK
+    PHONE_CLOCK,
+
+    /** It gives no value until the user calibrates it with a fingerstick. */
+    NEEDS_CALIBRATION
 }
 
 /** All a screen needs to show the sensor. */
@@ -93,6 +96,12 @@ interface SensorDriver {
 
     /** Ends the link and forgets the sensor. */
     suspend fun forget()
+
+    /** Whether the sensor itself can be calibrated with a fingerstick. */
+    val takesCalibration: Boolean get() = false
+
+    /** Gives the sensor a fingerstick of [mgdl]. It takes it with its next message; when it refuses, that is an error. */
+    suspend fun calibrate(mgdl: Double) = Unit
 }
 
 /** Where a driver keeps its sensor. The keys of the sensor are in it, so it must not be exported or logged. */
