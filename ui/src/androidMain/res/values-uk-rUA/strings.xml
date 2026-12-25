@@ -443,7 +443,7 @@
     <string name="bolus_rec_card_no_data">Немає даних петлі</string>
     <string name="bolus_rec_title">Порада петлі</string>
     <string name="bolus_rec_suggest">Корекція %1$s за останнім розрахунком петлі. Перевірте перед подачею.</string>
-    <string name="bolus_rec_loop_gives">Петля сама дасть близько %1$s як SMB у наступних циклах. Ручний болюс не потрібен.</string>
+    <string name="bolus_rec_loop_gives">Петля сама дасть близько %1$s як SMB у наступних розрахунках. Ручний болюс не потрібен.</string>
     <string name="bolus_rec_none">Болюс не потрібен: прогноз закінчується в межах цілі.</string>
     <string name="bolus_rec_carbs">Не давайте болюс. Петля просить %1$s протягом %2$s.</string>
     <string name="bolus_rec_low_now">Не давайте болюс: глюкоза нижче нижньої межі.</string>
@@ -561,7 +561,7 @@
     <string name="sheet_last">останній %1$s</string>
     <string name="sheet_bolus_reason">ГК %1$s, IOB %2$s, COB %3$s</string>
     <string name="sheet_advice">Порада петлі: %1$s</string>
-    <string name="sheet_advice_loop">Петля дасть це сама SMB-ами. Вручну не треба.</string>
+    <string name="sheet_advice_loop">Петля дасть це сама через SMB. Вручну не треба.</string>
     <string name="sheet_give">Ввести %1$s</string>
     <string name="sheet_record">Записати %1$s</string>
     <string name="sheet_other_dose">Інша доза</string>

@@ -304,6 +304,7 @@ last_processed_glunovo_timestamp|GlunovoLongKey|false
 last_processed_intelligo_timestamp|IntelligoLongKey|false
 last_revoked_certs_check|SignatureVerifierLongKey|true
 last_successful_version_check_timestamp|VersionCheckerLongKey|true
+last_test_bg_time|LongNonKey|false
 last_vacuum_run|LongNonKey|true
 last_versionchecker_plugin_warning_timestamp|VersionCheckerLongKey|true
 last_versionchecker_warning|VersionCheckerLongKey|true
@@ -524,6 +525,7 @@ synced_pref_modified_%s|LongComposedKey|false
 synced_sequence_number|MedtrumIntNonKey|true
 tdd_cycle_offset|IntNonKey|true
 temp_target_presets|StringNonKey|true
+test_sensor_scenario|TestSensorStringKey|true
 tidepool_allow_roaming|TidepoolBooleanKey|true
 tidepool_auth_state|TidepoolStringNonKey|true
 tidepool_battery|TidepoolBooleanKey|true

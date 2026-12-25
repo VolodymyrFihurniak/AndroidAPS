@@ -8,6 +8,11 @@
     <string name="description_pump_virtual">Pump integration for pumps which don\'t have any driver yet (Open Loop)</string>
     <string name="virtualpump_settings">Virtual pump settings</string>
 
+    <!-- autoISF build: test pump -->
+    <string name="test_pump">Test pump</string>
+    <string name="description_test_pump">Made up pump for testing the app. It gives no insulin. The reservoir and the battery go down as on a real pump and fill up again on their own.</string>
+    <string name="test_pump_settings">Test pump settings</string>
+
     <!--    PumpType-->
     <string name="def_extended_note">* Only discrete values no ranges are supported as granularity for basal/bolus in virtual pump.</string>
 

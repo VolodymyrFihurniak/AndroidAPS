@@ -48,5 +48,8 @@ enum class LongNonKey(
     // State of this phone, not a setting → not exportable.
     FslSmoothLastTimeRaw("fsl_last_time_raw", -1L, exportable = false),
     FslCalibrationStart("fsl_cal_start_time", -1L, exportable = false),
+    // autoISF build: time of the last made up reading (Random BG or the test sensor). TestDataGuardPlugin keeps
+    // the loop off on a real pump while such readings still count. State of this phone → not exportable.
+    LastTestBgTime("last_test_bg_time", 0L, exportable = false),
 }
 

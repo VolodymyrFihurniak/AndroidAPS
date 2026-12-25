@@ -8,6 +8,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.UiObjectNotFoundException
 import androidx.test.uiautomator.UiSelector
@@ -297,7 +298,9 @@ abstract class AbstractDanaEmulatorUiTest {
         val end = SystemClock.uptimeMillis() + INIT_TIMEOUT
         while (SystemClock.uptimeMillis() < end) {
             dismissBlockingSheetIfPresent()
-            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return // autoISF build
+            // autoISF build: the overview is the bottom bar with no Back arrow of the app over it. A phone bar with
+            // three buttons has a "Back" of its own.
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back").pkg(PKG)) == null) return
             device.waitForIdle(IDLE_MS)
         }
         error("Overview never appeared within ${INIT_TIMEOUT}ms — UI stuck on splash or behind a sheet")
@@ -314,7 +317,13 @@ abstract class AbstractDanaEmulatorUiTest {
         // The sheet animates in/out, so the node can invalidate between find and press — swallow the
         // stale hit and let waitForOverview's loop retry rather than fail the whole test on it. (Seen
         // only under package-run load; harmless in isolation.)
-        runCatching { if (device.findObject(byDesc("Close sheet")) != null) device.pressBack() }
+        runCatching {
+            if (device.findObject(byDesc("Close sheet")) != null) {
+                device.pressBack()
+                // autoISF build: the sheet is still found while it slides out, and a second Back then left the app
+                device.wait(Until.gone(byDesc("Close sheet")), SHEET_GONE_TIMEOUT)
+            }
+        }
     }
 
     /**
@@ -520,6 +529,9 @@ abstract class AbstractDanaEmulatorUiTest {
     companion object {
 
         const val PKG = "info.nightscout.androidaps"
+
+        /** How long a sheet may take to slide out after Back. */
+        private const val SHEET_GONE_TIMEOUT = 3_000L
 
         /** How long the test end waits for a command in flight before it gives the virtual pump the category. */
         private val VIRTUAL_PUMP_HOLD = 30.seconds

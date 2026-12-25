@@ -1,5 +1,6 @@
 package app.aaps.plugins.sync.xdrip
 
+import app.aaps.core.data.model.isTestData
 import app.aaps.core.data.time.T
 import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.interfaces.logging.AAPSLogger
@@ -161,7 +162,8 @@ class DataSyncSelectorXdripImpl(
             persistenceLayer.getNextSyncElementGlucoseValue(startId)?.let { gv ->
                 aapsLogger.debug(LTag.XDRIP_SYNC, "Loading GlucoseValue data Start: $startId ${gv.first} forID: ${gv.second.id}")
                 lastId = gv.second.id
-                if (!isOld(gv.first.timestamp)) {
+                // autoISF build: a made up reading is not sent, xDrip+ could upload it further
+                if (!isOld(gv.first.timestamp) && !gv.first.sourceSensor.isTestData()) {
                     preparedEntries.add(DataSyncSelector.PairGlucoseValue(gv.first, gv.second.id))
                     sent++
                 } else skipped++

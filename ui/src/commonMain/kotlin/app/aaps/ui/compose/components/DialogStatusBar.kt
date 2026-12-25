@@ -1,7 +1,9 @@
 package app.aaps.ui.compose.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -54,12 +56,14 @@ fun DialogStatusBar(
             .fillMaxWidth()
             .semantics(mergeDescendants = true) { }
     ) {
-        Row(
+        // autoISF build: the parts go onto a second line when they do not fit. In one row the COB was cut off on a narrow
+        // screen with a big font, and these numbers are what the dose is decided on.
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
+            itemVerticalAlignment = Alignment.CenterVertically
         ) {
             // BG section
             val bg = bgInfo.bgInfo
@@ -77,79 +81,91 @@ fun DialogStatusBar(
                     timeAgo = bgInfo.timeAgoText,
                     isOutdated = bg.isOutdated
                 )
-                Text(
-                    text = bg.bgText,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = bgColor,
-                    textDecoration = bgDecoration,
-                    maxLines = 1,
-                    modifier = Modifier.clearAndSetSemantics { contentDescription = bgSpoken }
-                )
-                // Trend arrow. Draw the icon, not TrendArrow.symbol. That field has no glyph for
-                // NONE or for the triple arrows - it holds the placeholders "??" and "X", which
-                // users used to see here. The icon has a picture for every value and a spoken
-                // name, which a bare arrow character does not.
-                bg.trendArrow?.let { arrow ->
-                    Icon(
-                        imageVector = arrow.directionToIcon(),
-                        // Spoken as part of the glucose value above.
-                        contentDescription = null,
-                        tint = bgColor,
-                        // Scale with the text beside it, as the Text this replaced did.
-                        modifier = Modifier.size(AapsSpacing.trendArrowSize * LocalAapsScale.current)
-                    )
-                }
-                // Delta
-                bg.deltaText?.let { delta ->
+                Part {
                     Text(
-                        text = delta,
-                        // Left to right also in a right-to-left language, or "+0.4" shows as "0.4+"
-                        style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                        text = bg.bgText,
+                        style = MaterialTheme.typography.titleMedium,
                         color = bgColor,
+                        textDecoration = bgDecoration,
                         maxLines = 1,
-                        // Spoken as part of the glucose value above.
-                        modifier = Modifier.clearAndSetSemantics { }
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = bgSpoken }
                     )
+                    // Trend arrow. Draw the icon, not TrendArrow.symbol. That field has no glyph for
+                    // NONE or for the triple arrows - it holds the placeholders "??" and "X", which
+                    // users used to see here. The icon has a picture for every value and a spoken
+                    // name, which a bare arrow character does not.
+                    bg.trendArrow?.let { arrow ->
+                        Icon(
+                            imageVector = arrow.directionToIcon(),
+                            // Spoken as part of the glucose value above.
+                            contentDescription = null,
+                            tint = bgColor,
+                            // Scale with the text beside it, as the Text this replaced did.
+                            modifier = Modifier.size(AapsSpacing.trendArrowSize * LocalAapsScale.current)
+                        )
+                    }
+                    // Delta
+                    bg.deltaText?.let { delta ->
+                        Text(
+                            text = delta,
+                            // Left to right also in a right-to-left language, or "+0.4" shows as "0.4+"
+                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                            color = bgColor,
+                            maxLines = 1,
+                            // Spoken as part of the glucose value above.
+                            modifier = Modifier.clearAndSetSemantics { }
+                        )
+                    }
+                    Separator()
                 }
-                Separator()
             }
 
             // IOB section
             if (iob.text.isNotEmpty()) {
-                Text(
-                    text = stringResource(CoreUiStrings.iob),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1
-                )
-                Text(
-                    text = iob.text,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = ElementType.INSULIN.color(),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Separator()
+                Part {
+                    Text(
+                        text = stringResource(CoreUiStrings.iob),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                    Text(
+                        text = iob.text,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = ElementType.INSULIN.color(),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Separator()
+                }
             }
 
             // COB section
             if (cob.text.isNotEmpty()) {
-                Text(
-                    text = stringResource(CoreUiStrings.cob),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1
-                )
-                Text(
-                    text = cob.text,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = ElementType.CARBS.color(),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Part {
+                    Text(
+                        text = stringResource(CoreUiStrings.cob),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                    Text(
+                        text = cob.text,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = ElementType.CARBS.color(),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
+}
+
+/** One part of the bar. It stays on one line. */
+@Composable
+private fun Part(content: @Composable RowScope.() -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically, content = content)
 }
 
 @Composable

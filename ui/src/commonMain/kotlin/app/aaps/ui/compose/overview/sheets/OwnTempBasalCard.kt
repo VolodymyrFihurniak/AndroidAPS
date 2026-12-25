@@ -177,7 +177,7 @@ private fun UnitSwitch(asRate: Boolean, enabled: Boolean, onChange: (Boolean) ->
         SegmentedButton(
             selected = asRate, onClick = { onChange(true) }, enabled = enabled,
             shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2), icon = {}
-        ) { Text(stringResource(CoreUiStrings.units_insulin_rate)) }
+        ) { Text(stringResource(CoreUiStrings.units_insulin_rate), maxLines = 1, softWrap = false) }
     }
 }
 

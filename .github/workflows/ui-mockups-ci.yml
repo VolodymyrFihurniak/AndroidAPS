@@ -1,0 +1,266 @@
+name: Mock devices CI
+
+# Build, full unit suite and a walk through the screens on an emulator, for the branch claude/mock-devices.
+# The results go to the branch claude/mock-devices-ci, because the cloud chat cannot read the artifact store.
+# A push runs everything, or only the parts named in its commit message, for example [parts: apk walk].
+# Parts: apk, unit, walk (needs an APK of this or an older run), device (the instrumented tests, as in .circleci/config.yml),
+# side (next to another AAPS), reuse (device with the APKs of the last build).
+# For the review only. Drop this file and .github/mock-devices before a merge.
+# The file has the name of an older review workflow, because GitHub starts by hand only a workflow it already knows.
+on:
+  push:
+    branches:
+      - claude/mock-devices
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'What to run: all, or some of apk unit walk device side'
+        default: all
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+      shards: ${{ steps.p.outputs.shards }}
+      walks: ${{ steps.p.outputs.walks }}
+      base: ${{ steps.p.outputs.base }}
+    steps:
+      - id: p
+        env:
+          INPUT: ${{ inputs.parts }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        # [shards: A C] in the commit message runs only these shards of the part device
+        run: |
+          P="$INPUT"
+          [ -n "$P" ] || P=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[parts: \([a-z ]*\)\].*/\1/p' | head -1)
+          case "$P" in ''|all) P="apk unit walk device side" ;; esac
+          P=$(printf '%s' "$P" | tr -cd 'a-z ')
+          echo "parts= $P " >> "$GITHUB_OUTPUT"
+          S=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[shards: \([A-Za-z0-9 -]*\)\].*/\1/p' | head -1)
+          [ -n "$S" ] || S="A B C modules pumps-1 pumps-2 pumps-3 pumps-4"
+          # [base: commit] runs the part device on that older commit, to compare. The results get the ending -base.
+          echo "base=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[base: \([0-9a-f]*\)\].*/\1/p' | head -1)" >> "$GITHUB_OUTPUT"
+          echo "shards=$(printf '%s\n' $S | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+          # [walks: menu-light tiles-small] runs only these sections of the part walk
+          W=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[walks: \([a-z -]*\)\].*/\1/p' | head -1)
+          [ -n "$W" ] || W="menu-light manage-light treatments-light tiles-light settings-light config-light guard-light loop-light sizes-light tiles-small manage-small treatments-small"
+          echo "walks=$(printf '%s\n' $W | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+
+  apk:
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.parts, ' apk ') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { java-version: 21, distribution: temurin, cache: gradle }
+      # The same debug key every time, so that a newer test APK installs over an older one
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: mock-devices-debug-keystore
+      - name: Build the test APK
+        run: |
+          mkdir -p ~/.gradle ~/.android out
+          printf 'org.gradle.jvmargs=-Xmx5g -XX:+UseParallelGC -Xss4m\norg.gradle.workers.max=4\nkotlin.daemon.jvm.options=-Xmx5g\n' > ~/.gradle/gradle.properties
+          [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          set +e
+          bash .github/mock-devices/gradle.sh :app:assembleFullRelease -PaapsTestApp \
+            -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
+          RC=$?
+          grep -E "^e: |BUILD (SUCCESSFUL|FAILED)|What went wrong" -A3 build.log | head -200 > out/build.txt; tail -60 build.log >> out/build.txt
+          if [ $RC = 0 ]; then
+            cp app/build/outputs/apk/full/release/*.apk aaps-test.apk
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            { ls -l aaps-test.apk; sha256sum aaps-test.apk; "$BT/aapt2" dump badging aaps-test.apk | head -5; "$BT/apksigner" verify --print-certs aaps-test.apk | head -4;
+              unzip -l aaps-test.apk | grep "lib/" | awk '{print $1,$4}'; } > out/apk.txt 2>&1
+            split -b 45m -d aaps-test.apk out/aaps-test.apk.
+          fi
+          bash .github/mock-devices/push.sh apk
+          exit $RC
+      - uses: actions/upload-artifact@v4
+        with: { name: aaps-test-apk, path: aaps-test.apk, retention-days: 30 }
+
+  unit:
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.parts, ' unit ') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: unit-android, tasks: "testFullDebugUnitTest testDebugUnitTest" }
+          - { name: unit-kmp, tasks: "testAndroidHostTest" }
+          - { name: unit-jvm, tasks: "jvmTest :desktop:shell:test" }
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { java-version: 21, distribution: temurin }
+      # The loaded libraries are kept also after a failed run, so that the next one asks Maven Central for less
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: libs-${{ matrix.name }}-${{ github.run_id }}
+          restore-keys: |
+            libs-${{ matrix.name }}-
+            setup-java-Linux-x64-gradle-
+      - name: Run the tests
+        run: |
+          mkdir -p ~/.gradle out/screenshots
+          printf 'org.gradle.jvmargs=-Xmx4g -XX:+UseParallelGC -Xss4m\norg.gradle.workers.max=4\nkotlin.daemon.jvm.options=-Xmx4g\n' > ~/.gradle/gradle.properties
+          set +e
+          bash .github/mock-devices/gradle.sh --continue ${{ matrix.tasks }}
+          RC=$?
+          { echo "gradle exit: $RC"; grep -E "BUILD (SUCCESSFUL|FAILED)" build.log | tail -1; grep -E "^e: |^> Task .* FAILED" build.log | head -100;
+            python3 -I .github/mock-devices/summary.py; } > out/summary.txt
+          tail -150 build.log > out/build-tail.log
+          cp ui/build/screenshots/*.png out/screenshots/ 2>/dev/null
+          cat out/summary.txt | head -150
+          bash .github/mock-devices/push.sh ${{ matrix.name }}
+          exit $RC
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: libs-${{ matrix.name }}-${{ github.run_id }}
+
+  walk:
+    needs: [plan, apk]
+    if: ${{ always() && contains(needs.plan.outputs.parts, ' walk ') && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(needs.plan.outputs.walks) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the APK of this run or of the last build
+        run: |
+          RUN=${{ github.run_id }}
+          if [ "${{ needs.apk.result }}" = "skipped" ]; then
+            RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=aaps-test-apk&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          fi
+          gh run download "$RUN" -n aaps-test-apk -R "$GITHUB_REPOSITORY"
+          ls -l aaps-test.apk
+      - name: Start the emulator
+        run: bash .github/mock-devices/emulator.sh "system-images;android-35;google_apis;x86_64"
+      - name: Walk through the screens
+        run: timeout 75m python3 .github/mock-devices/walk.py aaps-test.apk out ${{ matrix.variant }}
+      - name: Push the pictures
+        if: always()
+        run: |
+          mkdir -p out; tail -50 emulator.log > out/emulator-tail.txt || true
+          bash .github/mock-devices/push.sh walk-${{ matrix.variant }}
+
+  # The instrumented tests of the app and of the modules, split as in .circleci/config.yml, one emulator per machine
+  device-apk:
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.parts, ' device ') && !contains(needs.plan.outputs.parts, ' reuse ') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: "${{ needs.plan.outputs.base && '0' || '1' }}" }
+      - name: Go to the older commit
+        if: ${{ needs.plan.outputs.base }}
+        run: git checkout -q ${{ needs.plan.outputs.base }} && git checkout -q $GITHUB_SHA -- .github
+      - uses: actions/setup-java@v5
+        with: { java-version: 21, distribution: temurin, cache: gradle }
+      - name: Build the debug APK and its tests
+        run: |
+          mkdir -p ~/.gradle out
+          printf 'org.gradle.jvmargs=-Xmx5g -XX:+UseParallelGC -Xss4m\norg.gradle.workers.max=4\nkotlin.daemon.jvm.options=-Xmx5g\n' > ~/.gradle/gradle.properties
+          set +e
+          bash .github/mock-devices/gradle.sh :app:assembleFullDebug :app:assembleFullDebugAndroidTest
+          RC=$?
+          { grep -E "^e: |BUILD (SUCCESSFUL|FAILED)|What went wrong" -A3 build.log | head -200; tail -40 build.log; } > out/build.txt
+          bash .github/mock-devices/push.sh device-apk${{ needs.plan.outputs.base && '-base' || '' }}
+          exit $RC
+      - uses: actions/upload-artifact@v4
+        with:
+          name: device-apks${{ needs.plan.outputs.base && '-base' || '' }}
+          retention-days: 3
+          path: |
+            app/build/outputs/apk/full/debug/app-full-debug.apk
+            app/build/outputs/apk/androidTest/full/debug/app-full-debug-androidTest.apk
+
+  device:
+    needs: [plan, device-apk]
+    if: ${{ always() && contains(needs.plan.outputs.parts, ' device ') && (needs.device-apk.result == 'success' || needs.device-apk.result == 'skipped') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: "${{ needs.plan.outputs.base && '0' || '1' }}" }
+      - name: Go to the older commit
+        if: ${{ needs.plan.outputs.base }}
+        run: git checkout -q ${{ needs.plan.outputs.base }} && git checkout -q $GITHUB_SHA -- .github
+      - uses: actions/setup-java@v5
+        if: ${{ matrix.shard == 'modules' }}
+        with: { java-version: 21, distribution: temurin, cache: gradle }
+      - name: Get the APKs of this run or of the last build
+        run: |
+          RUN=${{ github.run_id }}
+          [ "${{ needs.device-apk.result }}" = "success" ] || RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=device-apks${{ needs.plan.outputs.base && '-base' || '' }}&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$RUN" -n device-apks${{ needs.plan.outputs.base && '-base' || '' }} -D app/build/outputs/apk -R "$GITHUB_REPOSITORY"
+      - name: Start the emulator
+        run: bash .github/mock-devices/emulator.sh "system-images;android-31;google_apis_playstore;x86_64"
+      - name: Run the tests
+        run: |
+          mkdir -p out
+          set +e
+          timeout 100m bash .github/mock-devices/device.sh ${{ matrix.shard }} > out/run.log 2>&1
+          RC=$?
+          tail -c 300000 out/run.log > out/run-tail.log; rm out/run.log
+          cat out/summary.txt
+          bash .github/mock-devices/push.sh device-${{ matrix.shard }}${{ needs.plan.outputs.base && '-base' || '' }}
+          exit $RC
+
+  # The test app next to an app with the id of the real AAPS and another signature, as on the phone of the user
+  side:
+    needs: [plan, apk]
+    if: ${{ always() && contains(needs.plan.outputs.parts, ' side ') && (needs.apk.result == 'success' || needs.apk.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the APKs
+        run: |
+          RUN=${{ github.run_id }}
+          [ "${{ needs.apk.result }}" = "success" ] || RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=aaps-test-apk&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$RUN" -n aaps-test-apk -R "$GITHUB_REPOSITORY"
+          RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=device-apks&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          gh run download "$RUN" -n device-apks -D real -R "$GITHUB_REPOSITORY"
+      - name: Start the emulator
+        run: bash .github/mock-devices/emulator.sh "system-images;android-35;google_apis;x86_64"
+      - name: Install both
+        run: |
+          mkdir -p out
+          set +e
+          bash .github/mock-devices/side.sh real/full/debug/app-full-debug.apk aaps-test.apk > out/summary.txt 2>&1; RC=$?
+          cat out/summary.txt
+          bash .github/mock-devices/push.sh side
+          exit $RC

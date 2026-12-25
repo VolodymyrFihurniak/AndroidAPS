@@ -2,9 +2,12 @@ package app.aaps.plugins.sync.nsclientV3
 
 import app.aaps.core.data.model.BS
 import app.aaps.core.data.model.CA
+import app.aaps.core.data.model.GV
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.IDs
+import app.aaps.core.data.model.SourceSensor
 import app.aaps.core.data.model.TE
+import app.aaps.core.data.model.TrendArrow
 import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.interfaces.nsclient.NSClientRepository
 import app.aaps.core.interfaces.nsclient.StoreDataForDb
@@ -558,6 +561,24 @@ class DataSyncSelectorV3Test : TestBaseWithProfile() {
 
         verify(preferences, Times(1)).put(NsclientLongKey.GlucoseValueLastSyncedId, 0)
         verify(nsClientV3Plugin, Times(0)).nsAdd(any(), any(), any(), anyOrNull())
+    }
+
+    /** autoISF build: the readings of the test sensor and of Random BG are made up. */
+    @Test
+    fun processChangedGlucoseValuesNeverUploadsTestDataTest() = runTest {
+        whenever(preferences.get(BooleanKey.BgSourceUploadToNs)).thenReturn(true)
+        whenever(persistenceLayer.getLastGlucoseValueId()).thenReturn(10L)
+        // firstId, startId, the confirm check, then the next startId
+        whenever(preferences.get(NsclientLongKey.GlucoseValueLastSyncedId)).thenReturn(5L, 5L, 5L, 6L)
+        val reading = GV(id = 6, timestamp = 1000L, raw = null, value = 100.0, trendArrow = TrendArrow.FLAT, noise = null, sourceSensor = SourceSensor.RANDOM)
+        whenever(persistenceLayer.getNextSyncElementGlucoseValue(5L)).thenReturn(Pair(reading, reading))
+        whenever(persistenceLayer.getNextSyncElementGlucoseValue(6L)).thenReturn(null)
+
+        assertThat(sut.bgUploadEnabled).isTrue()
+        sut.processChangedGlucoseValues()
+
+        verify(nsClientV3Plugin, Times(0)).nsAdd(any(), any(), any(), anyOrNull())
+        verify(preferences, Times(1)).put(NsclientLongKey.GlucoseValueLastSyncedId, 6)
     }
 
     // Tests for processChangedTherapyEvents

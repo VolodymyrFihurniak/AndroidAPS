@@ -43,6 +43,8 @@ class ContributedPluginsTest {
             260,
             // 405: the sensors AAPS reads by itself
             400, 405, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550,
+            // autoISF build: the test sensor
+            560,
             // sync - the every-build part of the 300 block. SmsCommunicator 300 and Tidepool 320 are
             // @NotNSClient; 340 (OpenHumans) comes from its own graph extension.
             310, 330, 350, 360, 370,
@@ -52,7 +54,8 @@ class ContributedPluginsTest {
             700, 710,
             // constraints, every-build bucket only
             800, 850, 860,
-            1000
+            // the virtual pump, and the test pump of the autoISF build
+            1000, 1005
         )
     }
 
@@ -112,8 +115,12 @@ class ContributedPluginsTest {
     }
 
     @Test
-    fun `only a looping build gets storage, signature verifier and objectives`() {
-        assertThat(testRoot().contributedApsPlugins.keys).containsExactly(820, 830, 840)
+    fun `only a looping build gets storage, signature verifier, objectives and the test data guard`() {
+        assertThat(testRoot().contributedApsPlugins.keys).containsExactly(
+            820, 830, 840,
+            // autoISF build: the guard that keeps made up glucose away from a real pump
+            870
+        )
     }
 
     @Test

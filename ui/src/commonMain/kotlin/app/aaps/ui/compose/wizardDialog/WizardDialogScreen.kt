@@ -113,6 +113,7 @@ import app.aaps.ui.compose.components.ChoiceChips
 import app.aaps.ui.compose.components.DialogBlock
 import app.aaps.ui.compose.components.RecordOnlyBanner
 import app.aaps.ui.compose.components.SmbBeingDeliveredBanner
+import app.aaps.ui.compose.components.labelRef
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
@@ -205,7 +206,7 @@ fun WizardDialogScreen(
     WizardDialogContent(
         uiState = uiState,
         decimalFormatter = viewModel.decimalFormatter,
-        unitsLabel = uiState.units.displayLabel,
+        unitsLabel = stringResource(uiState.units.labelRef),
         onBgChange = { viewModel.updateBg(it) },
         onCarbsChange = { viewModel.updateCarbs(it.toInt()) },
         onAddCarbs = viewModel::addCarbs,

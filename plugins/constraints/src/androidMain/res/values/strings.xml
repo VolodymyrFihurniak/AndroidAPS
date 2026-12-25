@@ -51,9 +51,13 @@
     <string name="closedmodeenabled">Closed mode enabled</string>
     <string name="description_objectives">Learning program</string>
     <string name="doyouwantresetstart">Do you want to reset objective start? You may lose your progress.</string>
+    <string name="objectives_enable_fake" comment="Switch of the debug controls: the objectives count the time and the tasks as done">Enable fake time and progress</string>
     <string name="objectives_button_unfinish">Reset finished state</string>
     <string name="objectives_button_unstart">Reset started state</string>
     <string name="bg_doubled_lgs">LGS mode due to doubled values in BG source</string>
 
 
+    <string name="test_data_guard" translatable="false">Test data guard</string>
+    <string name="test_data_loop_disabled" comment="Reason why the loop is off. Test sensor = the made up glucose source for testing the app.">The loop is off on a real pump: the last 24 hours have made up readings of the test sensor.</string>
+    <string name="test_data_bolus_disabled" comment="Reason why a bolus is limited to 0. Test sensor = the made up glucose source for testing the app.">No bolus on a real pump: the current reading is made up by the test sensor.</string>
 </resources>

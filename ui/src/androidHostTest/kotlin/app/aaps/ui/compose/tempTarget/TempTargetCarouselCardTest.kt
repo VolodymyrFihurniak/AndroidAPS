@@ -3,11 +3,15 @@ package app.aaps.ui.compose.tempTarget
 import android.content.Context
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.text.TextLayoutResult
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.TT
 import app.aaps.core.data.model.TTPreset
@@ -131,6 +135,21 @@ class TempTargetCarouselCardTest {
         compose.onNodeWithText("Eating soon preset").assertIsDisplayed()
         compose.onNodeWithText("6.7 mmol/L").assertIsDisplayed()
         compose.onNodeWithText(ctx.getString(R.string.format_mins, 45)).assertIsDisplayed()
+    }
+
+    /** autoISF build: the icon was in the corner of the card, and a long name lay over it. */
+    @Test
+    fun aLongNameStandsBesideTheIconAndIsNotCut() {
+        val name = "Before a long training"
+        setCard(preset = preset(displayName = name), activeTT = null)
+
+        val card = compose.onRoot().getUnclippedBoundsInRoot()
+        val text = compose.onNodeWithText(name).getUnclippedBoundsInRoot()
+        // The icon, 28 dp, and its gap, 8 dp, stand before the name
+        assertThat(text.left.value).isAtLeast(card.left.value + 36f)
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText(name).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
+        assertThat(layouts.single().isLineEllipsized(0)).isFalse()
     }
 
     @Test

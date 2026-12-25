@@ -1,9 +1,14 @@
 package app.aaps.ui.compose.manageSheet
 
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import app.aaps.core.data.plugin.PluginType
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.interfaces.plugin.PluginBase
@@ -44,7 +49,8 @@ class ManagePageContentTest {
     private fun page(
         showMutatingActions: Boolean = true,
         showExit: Boolean = true,
-        bgSourcePlugin: PluginBase? = null
+        bgSourcePlugin: PluginBase? = null,
+        header: Dp = 0.dp
     ) {
         val state = ManageUiState(
             showTempTarget = true, showMutatingActions = showMutatingActions, pumpPlugin = plugin("Virtual Pump")
@@ -52,7 +58,8 @@ class ManagePageContentTest {
         compose.setAapsContent(AapsScreenFixture()) {
             ManageContent(
                 state = state, profileName = "Test profile", versionName = "4.0.1-aisf3.2.1", showExit = showExit,
-                bgSourcePlugin = bgSourcePlugin, onNavigate = { navigated += it }
+                bgSourcePlugin = bgSourcePlugin, onNavigate = { navigated += it },
+                contentPadding = PaddingValues(top = header)
             )
         }
     }
@@ -135,5 +142,17 @@ class ManagePageContentTest {
         page()
 
         assertEquals(emptyList<String>(), compose.brokenWords())
+    }
+
+    /** The header has no background: cards that move under it lay over the name of the page. */
+    @Test
+    @Config(qualifiers = "w393dp-h500dp")
+    fun `the cards do not move under the header`() {
+        page(header = 64.dp)
+
+        compose.onNodeWithText("Exit").performScrollTo()
+
+        val page = compose.onNode(hasScrollAction()).getUnclippedBoundsInRoot()
+        assertEquals(64f, page.top.value, 1f)
     }
 }

@@ -1,6 +1,7 @@
 package app.aaps.plugins.sync.nsclientV3
 
 import androidx.annotation.OpenForTesting
+import app.aaps.core.data.model.isTestData
 import app.aaps.core.interfaces.configuration.Config
 import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.interfaces.logging.AAPSLogger
@@ -466,6 +467,11 @@ class DataSyncSelectorV3(
                 lastId = gv.second.id
                 if (bgUploadEnabled) {
                     when {
+                        // autoISF build: a made up reading never goes to Nightscout
+                        gv.first.sourceSensor.isTestData()                               -> {
+                            aapsLogger.debug(LTag.NSCLIENT_SYNC, "Ignoring GlucoseValue. Test data: ${gv.second.id}")
+                            ignored++
+                        }
                         // new record with existing NS id => must be coming from NS => ignore
                         gv.first.id == gv.second.id && gv.first.ids.nightscoutId != null -> {
                             aapsLogger.debug(LTag.NSCLIENT_SYNC, "Ignoring GlucoseValue. Loaded from NS: ${gv.second.id}")

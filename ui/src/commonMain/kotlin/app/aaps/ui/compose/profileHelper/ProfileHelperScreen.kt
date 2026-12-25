@@ -27,6 +27,7 @@ import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.PrimaryTabRow
@@ -46,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.model.GlucoseUnit
@@ -60,21 +62,28 @@ import app.aaps.core.objects.profile.ProfileSealed
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.NumberInputRow
+import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.bottomBarSafeArea
 import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.labelRef
+import app.aaps.ui.compose.profileHelper.defaultProfile.DefaultProfile
 import app.aaps.ui.compose.profileManagement.viewmodels.ProfileHelperViewModel
 import app.aaps.ui.compose.stats.TddStatsCompose
 
 /**
  * Enumeration of available profile calculation/source types.
+ *
+ * @property takesWeight its tab asks for the weight as the other choice to the TDD, because the profile can work out
+ *   the TDD from it. Only Motol can. DPV takes the basal as a share of the TDD and never reads the weight, so with only
+ *   a weight entered it made a profile with no basal at all.
  */
-enum class ProfileType {
+enum class ProfileType(val takesWeight: Boolean = false) {
 
-    MOTOL_DEFAULT,
+    MOTOL_DEFAULT(takesWeight = true),
     DPV_DEFAULT,
     CURRENT,
     AVAILABLE_PROFILE,
@@ -175,7 +184,7 @@ fun ProfileHelperScreen(
                     basalsRows = buildBasalRows(sealed1, sealed2, viewModel.dateUtil),
                     basalUnits = stringResource(InterfacesStrings.profile_ins_units_per_hour),
                     targetsRows = buildTargetRows(sealed1, sealed2, viewModel.dateUtil, viewModel.profileUtil),
-                    targetUnits = viewModel.getUnits().displayLabel,
+                    targetUnits = stringResource(viewModel.getUnits().labelRef),
                     profileName1 = name0,
                     profileName2 = name1
                 )
@@ -203,6 +212,8 @@ fun ProfileHelperScreen(
             ) {
                 when (profileTypes[tabIndex]) {
                     ProfileType.MOTOL_DEFAULT, ProfileType.DPV_DEFAULT -> {
+                        // Not above 18 years: the TDD is not estimated from the weight for adults
+                        val weightAsked = profileTypes[tabIndex].takesWeight && DefaultProfile.estimatesTddFromWeight(ages[tabIndex])
                         DefaultProfileContent(
                             age = ages[tabIndex],
                             onAgeChange = { ages[tabIndex] = it },
@@ -213,8 +224,9 @@ fun ProfileHelperScreen(
                             pct = pcts[tabIndex],
                             onPctChange = { pcts[tabIndex] = it },
                             showPct = profileTypes[tabIndex] == ProfileType.DPV_DEFAULT,
-                            showWeight = tdds[tabIndex] == 0.0,
-                            showTdd = weights[tabIndex] == 0.0,
+                            showWeight = weightAsked && tdds[tabIndex] == 0.0,
+                            // A TDD that is set is always shown, also when an age or type change brought back the weight
+                            showTdd = !weightAsked || weights[tabIndex] == 0.0 || tdds[tabIndex] > 0.0,
                             modifier = Modifier.padding(16.dp)
                         )
                     }
@@ -372,8 +384,9 @@ internal fun ProfileHelperContent(
                             onClick = { onTabSelected(index) },
                             enabled = index != 2 || isCompareTabValid,
                             text = {
-                                Text(
+                                WordsText(
                                     text = title,
+                                    style = LocalTextStyle.current.copy(textAlign = TextAlign.Center),
                                     color = if (index == 2 && !isCompareTabValid) MaterialTheme.colorScheme.error else LocalContentColor.current
                                 )
                             }

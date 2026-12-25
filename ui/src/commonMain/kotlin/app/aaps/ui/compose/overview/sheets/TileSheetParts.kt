@@ -28,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.WordsText
 import kotlin.math.roundToInt
 
 /*
@@ -66,7 +68,7 @@ internal fun TileSheet(
     onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         TileSheetBody(icon, iconColor, title, status, content)
     }
 }
@@ -88,9 +90,13 @@ internal fun TileSheetBody(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
             Icon(imageVector = icon, contentDescription = null, tint = iconColor)
-            Text(text = title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            if (status.isNotEmpty())
-                Text(text = status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
+            // The status goes under the title when both do not fit in one line. In a plain row it squeezed a long pump
+            // name into four lines.
+            FlowRow(horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                Text(text = title, style = MaterialTheme.typography.titleLarge)
+                if (status.isNotEmpty())
+                    Text(text = status, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         content()
     }
@@ -114,7 +120,7 @@ internal fun SheetCard(color: Color = MaterialTheme.colorScheme.surfaceContainer
 @Composable
 internal fun SheetTitle(title: String, subtitle: String = "", modifier: Modifier = Modifier, titleColor: Color = Color.Unspecified, subtitleColor: Color? = null) {
     Column(modifier = modifier) {
-        Text(text = title, style = MaterialTheme.typography.titleSmall, color = titleColor)
+        WordsText(text = title, style = MaterialTheme.typography.titleSmall, color = titleColor)
         if (subtitle.isNotEmpty())
             Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = subtitleColor ?: MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -180,7 +186,7 @@ internal fun SheetSegments(options: List<String>, selected: Int, enabled: Boolea
                 enabled = enabled,
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
                 icon = {}
-            ) { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(text, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center) }
         }
     }
 }

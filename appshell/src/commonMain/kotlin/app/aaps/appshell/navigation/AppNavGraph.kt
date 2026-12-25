@@ -9,8 +9,9 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +59,7 @@ import app.aaps.core.ui.compose.AapsTopAppBar
 import app.aaps.core.ui.compose.ComposablePluginContent
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.ToolbarConfig
+import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.navigation.LocalPluginNavigationRequest
 import app.aaps.core.ui.compose.navigation.NavigationRequest
@@ -879,7 +881,7 @@ private fun PluginContentRoute(
     Scaffold(
         topBar = {
             AapsTopAppBar(
-                title = { Text(toolbarConfig.title) },
+                title = { WordsText(toolbarConfig.title, LocalTextStyle.current, LocalContentColor.current) },
                 navigationIcon = { toolbarConfig.navigationIcon() },
                 actions = { toolbarConfig.actions(this) }
             )
@@ -975,7 +977,7 @@ private fun AutomationContentRoute(
     Scaffold(
         topBar = {
             AapsTopAppBar(
-                title = { Text(toolbarConfig.title) },
+                title = { WordsText(toolbarConfig.title, LocalTextStyle.current, LocalContentColor.current) },
                 navigationIcon = { toolbarConfig.navigationIcon() },
                 actions = { toolbarConfig.actions(this) }
             )

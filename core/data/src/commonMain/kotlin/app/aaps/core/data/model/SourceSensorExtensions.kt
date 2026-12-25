@@ -14,6 +14,12 @@ fun SourceSensor.advancedFilteringSupported(): Boolean = this in ADVANCED_FILTER
  */
 fun SourceSensor.needsFlatBgCheck(): Boolean = this in FLAT_BG_CHECK_SENSORS
 
+/**
+ * autoISF build: true for a reading that a test source made up (Random BG and the test sensor).
+ * Such a reading never leaves the phone (Nightscout, xDrip+, Tidepool) and never drives a real pump.
+ */
+fun SourceSensor.isTestData(): Boolean = this == SourceSensor.RANDOM
+
 private val ADVANCED_FILTERING_SENSORS = setOf(
     // Every Dexcom sensor still sold filters internally. This covers the Share link too, where the
     // model is not known but the vendor is.

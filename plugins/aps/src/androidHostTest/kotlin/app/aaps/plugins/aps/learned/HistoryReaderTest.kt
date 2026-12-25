@@ -42,7 +42,7 @@ class HistoryReaderTest {
         targetBlocks = listOf(TargetBlock(24 * hour, 90.0, 110.0)),
         glucoseUnit = GlucoseUnit.MGDL,
         originalProfileName = "", originalCustomizedName = "", originalTimeshift = 0, originalPercentage = 100,
-        originalDuration = 0, originalEnd = 0, iCfg = iCfg
+        iCfg = iCfg
     )
 
     private fun persistence(

@@ -69,9 +69,10 @@ internal fun ManageContent(
     Column(
         modifier = modifier
             .fillMaxSize()
+            // Outside the scroll: the header has no background, and the cards moved under its texts
+            .padding(contentPadding)
             .consumeOverscroll()
             .verticalScroll(rememberScrollState())
-            .padding(contentPadding)
             .padding(bottom = AapsSpacing.xxLarge)
     ) {
         // Explains offline vs. control-disabled; renders nothing when editing is enabled.

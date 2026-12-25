@@ -2,6 +2,8 @@ package app.aaps.e2e
 
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Until
 import app.aaps.ComposeMainActivity
 import app.aaps.core.data.model.ICfg
 import app.aaps.core.data.plugin.PluginType
@@ -372,7 +374,7 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         openVia("enter a dose", expect = BOLUS_CHIP) // autoISF build: the Bolus card; the home screen has "Bolus" too
         click(BOLUS_CHIP)
         // The confirm button is labelled "OK" only while no dose is set; picking one relabels it to
-        // the dose itself (InsulinDialogScreen), which doubles as proof the chip registered.
+        // what it will do with that dose (autoISF build), which doubles as proof the chip registered.
         click(BOLUS_CONFIRM)
         click("OK")               // confirmation dialog → deliver
         checkBolusGivenAndRecorded(startedAt)
@@ -401,6 +403,8 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         assertThat(isExtendedBolusRunning()).isFalse()
         waitForQueueIdle()
         openAddAction("Extended bolus")
+        // autoISF build: a release version may loop closed, so AAPS says first that an extended bolus stops the closed loop
+        if (device.wait(Until.hasObject(By.textContains("stop closed loop")), LOOP_WARNING_TIMEOUT)) click("OK")
         openViaDescContains("Extended bolus", expect = DECREMENT)
         // First plus stepper is the insulin amount; raise it above 0 to enable the confirm.
         repeat(EXTENDED_INCREASE_TAPS) { withStaleRetry { device.findObjects(byDescContains(INCREMENT)).first().click() } }
@@ -600,10 +604,11 @@ class DanaRsEmulatorUiTest : AbstractDanaEmulatorUiTest() {
         private const val BOLUS_UNITS = 1.0
         /** The insulin dialog's quick-add chip and confirm button for `BOLUS_UNITS` at the Dana-i bolus step. */
         private const val BOLUS_CHIP = "+1.00"
-        private const val BOLUS_CONFIRM = "1.00 U"
+        private const val BOLUS_CONFIRM = "Give 1.00 U with the pump"
         private const val BOLUS_TIMEOUT = 60_000L
         private const val COMMAND_TIMEOUT = 60_000L
         private const val TBR_INCREASE_TAPS = 3
+        private const val LOOP_WARNING_TIMEOUT = 5_000L
         private const val EXTENDED_INCREASE_TAPS = 3
         private const val QUEUE_TEMP_BASAL_PERCENT = 150
         private const val QUEUE_TEMP_BASAL_MINUTES = 60

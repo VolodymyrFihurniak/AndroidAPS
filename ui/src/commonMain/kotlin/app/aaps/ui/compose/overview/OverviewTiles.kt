@@ -35,10 +35,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -62,7 +61,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -85,6 +83,7 @@ import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.StatusLevel
+import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.icons.IcActivity
 import app.aaps.core.ui.compose.icons.IcCgmInsert
@@ -389,41 +388,6 @@ private fun TileValue(text: String, color: Color? = null) {
 private fun TileLine(text: String, color: Color? = null, modifier: Modifier = Modifier) {
     if (text.isEmpty()) return
     WordsText(text = text, style = MaterialTheme.typography.labelSmall, color = color ?: MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
-}
-
-/**
- * autoISF build: a line of words that goes onto a second line when it does not fit. Where a single word is wider than
- * the tile (a narrow tile and a big system font) the letters get smaller until it fits: a word is not broken.
- */
-@Composable
-private fun WordsText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
-    // The share of the full size, and the width it was found for
-    var share by remember(text, style) { mutableFloatStateOf(1f) }
-    var width by remember(text, style) { mutableIntStateOf(0) }
-    Text(
-        text = text,
-        color = color,
-        style = style.copy(fontSize = style.fontSize * share, lineHeight = style.lineHeight * share),
-        modifier = modifier,
-        onTextLayout = { result ->
-            val given = result.layoutInput.constraints.maxWidth
-            when {
-                // Another width: start again from the full size
-                given != width && share != 1f                 -> share = 1f
-                share > FIT_MIN_SHARE && result.breaksAWord() -> share -= FIT_STEP
-            }
-            width = given
-        }
-    )
-}
-
-/** A line ends between two letters or digits of one word. */
-private fun TextLayoutResult.breaksAWord(): Boolean {
-    val text = layoutInput.text
-    return (0 until lineCount - 1).any { line ->
-        val end = getLineEnd(line)
-        end in 1 until text.length && text[end - 1].isLetterOrDigit() && text[end].isLetterOrDigit()
-    }
 }
 
 /**
@@ -763,6 +727,9 @@ private fun statusColor(level: StatusLevel): Color? = if (level.isAlarm()) statu
 /**
  * A text that always stays on one line and gets smaller when it does not fit, down to half of its size. With a big
  * system font on a narrow screen (Samsung "font size" and "display size") texts broke into several lines before.
+ *
+ * The box keeps the height of the full size. A row of tiles asks its texts how high they want to be, and a text that
+ * was small a moment ago answers with that size: after a change of the system font the captions were cut off.
  */
 @Composable
 internal fun FitText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
@@ -777,7 +744,12 @@ internal fun FitText(text: String, style: TextStyle, color: Color, modifier: Mod
         softWrap = false,
         // Past the smallest size the end is marked with "…", it is never cut in the middle of a letter
         overflow = TextOverflow.Ellipsis,
-        autoSize = TextAutoSize.StepBased(minFontSize = style.fontSize * FIT_MIN_SHARE, maxFontSize = style.fontSize, stepSize = 1.sp),
+        // The smallest size does not grow with the system font. With a big font it did, and the text did not fit any more.
+        autoSize = TextAutoSize.StepBased(
+            minFontSize = style.fontSize * FIT_MIN_SHARE / LocalDensity.current.fontScale.coerceAtLeast(1f),
+            maxFontSize = style.fontSize,
+            stepSize = 1.sp
+        ),
         // autoISF build: always as high as at the full size, see [fullSize]
         modifier = modifier
             .heightIn(min = full.height)
@@ -850,7 +822,7 @@ private fun ActivitySheet(
     onOpenTargets: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         ActivitySheetContent(state, commandsAllowed, onToggleMode, onStart, onCancelTarget, onOpenTargets)
     }
 }
@@ -943,7 +915,7 @@ private fun SheetBox(color: Color, content: @Composable ColumnScope.() -> Unit) 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StatusLightsSheet(statusLightsDef: PreferenceSubScreenDef, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(modifier = Modifier.padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)) {
             StatusLightsSettingsContent(statusLightsDef)
         }
@@ -973,11 +945,8 @@ private const val TILE_TINT_ALPHA = 0.18f
 /** The percentage of a profile that runs as it is stored. */
 private const val PERCENT_UNCHANGED = 100
 
-/** How small a [FitText] or a [WordsText] may get, as a share of its normal size. */
+/** How small a [FitText] may get, as a share of its normal size. */
 private const val FIT_MIN_SHARE = 0.5f
-
-/** The share a [WordsText] loses at a time while a word does not fit. */
-private const val FIT_STEP = 0.1f
 
 private val BG_MIN_SIZE = 24.sp
 private val TITLE_ICON_SIZE = AapsSpacing.chipIconSize * 0.75f

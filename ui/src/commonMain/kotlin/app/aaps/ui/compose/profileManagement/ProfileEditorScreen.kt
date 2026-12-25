@@ -176,7 +176,7 @@ fun ProfileEditorScreen(
             ProfileNameHeader(
                 profileName = state.currentProfile?.name ?: "",
                 onProfileNameChange = { viewModel.updateProfileName(it) },
-                units = state.units
+                units = state.currentProfile?.let { stringResource(if (it.mgdl) CoreUiStrings.mgdl else CoreUiStrings.mmol) } ?: state.units
             )
 
             Spacer(Modifier.height(12.dp))
@@ -623,7 +623,7 @@ private fun TargetContent(
                 highRange = state.targetHighRange,
                 step = if (profile.mgdl) 1.0 else 0.1,
                 valueFormat = if (profile.mgdl) NumberFormat.INTEGER else NumberFormat.DECIMAL_1,
-                unitLabel = state.units,
+                unitLabel = stringResource(if (profile.mgdl) CoreUiStrings.mgdl else CoreUiStrings.mmol),
                 modifier = Modifier.padding(16.dp)
             )
         }

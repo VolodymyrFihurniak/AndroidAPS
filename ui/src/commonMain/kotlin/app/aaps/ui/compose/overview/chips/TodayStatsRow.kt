@@ -3,6 +3,7 @@ package app.aaps.ui.compose.overview.chips
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +28,7 @@ import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.navigation.icon
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.overview.FitText
 
 /**
  * autoISF build: the statistics of today on the overview, from the user's concept: time in range, CV and the average.
@@ -92,15 +94,15 @@ private fun StatCard(title: String, value: String, fraction: Float, color: Color
             verticalArrangement = Arrangement.spacedBy(AapsSpacing.small),
             modifier = Modifier.padding(AapsSpacing.large)
         ) {
-            Text(text = title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-            Row(verticalAlignment = Alignment.Bottom) {
+            FitText(text = title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // The unit goes on its own line when there is no room for it. In a row it was cut to "mm" with a big font.
+            FlowRow(itemVerticalAlignment = Alignment.Bottom) {
                 Text(text = value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
                 if (unit.isNotEmpty())
-                    Text(
+                    FitText(
                         text = unit,
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
                         modifier = Modifier.padding(start = AapsSpacing.small, bottom = AapsSpacing.extraSmall)
                     )
             }

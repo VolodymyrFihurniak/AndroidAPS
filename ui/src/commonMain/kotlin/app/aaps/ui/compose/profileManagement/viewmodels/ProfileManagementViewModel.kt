@@ -48,6 +48,7 @@ import app.aaps.core.ui.clientcontrol.failText
 import app.aaps.core.ui.compose.ScreenMode
 import app.aaps.core.ui.compose.icons.IcProfile
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.labelRef
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -68,6 +69,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -206,7 +208,11 @@ class ProfileManagementViewModel(
     val uiState: StateFlow<ProfileManagementUiState> = combine(
         profileRepository.profiles,
         _selectedIndex,
-        persistenceLayer.observeChanges(EPS::class).compensateForClockSkew(config, dateUtil).onStart { emit(emptyList()) },
+        merge(
+            persistenceLayer.observeChanges(EPS::class).compensateForClockSkew(config, dateUtil),
+            // A switch made longer or shorter writes no EPS, and its end is shown here
+            persistenceLayer.observeChanges(PS::class).compensateForClockSkew(config, dateUtil)
+        ).onStart { emit(emptyList()) },
         _screenMode,
         // An input, not a snapshot: pairing/unpairing, a new role or the master going away while this
         // screen is open has to move it between editable and read-only right away.
@@ -239,19 +245,9 @@ class ProfileManagementViewModel(
 
         val currentIndex = requestedIdx.coerceIn(0, (profiles.size - 1).coerceAtLeast(0))
 
-        val remainingTime = activeEps?.let { eps ->
-            if (eps.originalDuration > 0) {
-                val endTime = eps.timestamp + eps.originalDuration
-                if (endTime > now) endTime - now else 0L
-            } else null
-        }
-
-        val nextProfileName = activeEps?.let { eps ->
-            if (eps.originalDuration > 0) {
-                val afterEnd = eps.timestamp + eps.originalDuration + 1
-                persistenceLayer.getProfileSwitchActiveAt(afterEnd)?.profileName
-            } else null
-        }
+        // The EPS has no duration: a temporary switch is the requested one, and so is its end
+        val temporarySwitch = activeEps?.let { persistenceLayer.getProfileSwitchActiveAt(now) }?.takeIf { it.duration > 0 }
+        val nextProfileName = temporarySwitch?.let { persistenceLayer.getProfileSwitchActiveAt(it.end + 1)?.profileName }
 
         val profileNames = profiles.map { it.name }
 
@@ -286,8 +282,8 @@ class ProfileManagementViewModel(
             currentProfileIndex = currentIndex,
             activeProfileName = activeProfileName,
             activeProfileSwitch = activeEps,
+            temporarySwitch = temporarySwitch,
             nextProfileName = nextProfileName,
-            remainingTimeMs = remainingTime,
             basalSums = basalSums,
             profileErrors = profileErrors,
             pumpWarnings = pumpWarnings,
@@ -567,7 +563,9 @@ class ProfileManagementViewModel(
     fun getIcList(profile: Profile): String = profile.getIcList(rh, dateUtil)
     fun getIsfList(profile: Profile): String = profile.getIsfList(rh, dateUtil)
     fun getBasalList(profile: Profile): String = profile.getBasalList(rh, dateUtil)
-    fun getTargetList(profile: Profile): String = profile.getTargetList(rh, dateUtil)
+    /** autoISF build: the profile names the unit in English only, here it is in the language of the app like the ISF above it. */
+    fun getTargetList(profile: Profile): String =
+        profile.getTargetList(rh, dateUtil).replace(profile.units.displayLabel, rh.gs(profile.units.labelRef))
     fun formatBasalSum(basalSum: Double): String = rh.gs(InterfacesStrings.format_insulin_units, basalSum)
 
     /**
@@ -771,8 +769,9 @@ data class ProfileManagementUiState(
     val currentProfileIndex: Int = 0,
     val activeProfileName: String? = null,
     val activeProfileSwitch: EPS? = null,
+    /** The switch in force when it has a duration: its start and end give the progress. Null when permanent. */
+    val temporarySwitch: PS? = null,
     val nextProfileName: String? = null,
-    val remainingTimeMs: Long? = null,
     val basalSums: List<Double> = emptyList(),
     val profileErrors: List<List<ProfileValidationError>> = emptyList(),
     /** Per-profile flag: basal not deliverable by the current pump (non-blocking warning). */

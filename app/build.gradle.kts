@@ -58,9 +58,11 @@ androidComponents {
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateAppStringOwners, GenerateStringOwnerRegistryTask::outputDir)
     }
 }
-// autoISF build: `-PaapsSensorTest` builds the full app under its own id and name, so that it installs next to the real
-// AAPS and cannot replace it or touch its data. For the first days with a sensor that AAPS reads itself.
+// autoISF build: `-PaapsTestApp` builds the full app under its own id and name, so that it installs next to the real
+// AAPS and cannot replace it or touch its data. For testing with the test pump and the test sensor.
+// `-PaapsSensorTest` does the same under another id, for the sensors that AAPS reads itself.
 val sensorTestApp = providers.gradleProperty("aapsSensorTest").isPresent
+val testApp = sensorTestApp || providers.gradleProperty("aapsTestApp").isPresent
 
 android {
 
@@ -84,9 +86,13 @@ android {
     productFlavors {
         create("full") {
             isDefault = true
-            applicationId = if (sensorTestApp) "info.nightscout.androidaps.sensortest" else "info.nightscout.androidaps"
+            applicationId = when {
+                sensorTestApp -> "info.nightscout.androidaps.sensortest"
+                testApp       -> "info.nightscout.androidaps.test"
+                else          -> "info.nightscout.androidaps"
+            }
             dimension = "standard"
-            resValue("string", "app_name", if (sensorTestApp) "AAPS Sensor" else "AAPS")
+            resValue("string", "app_name", if (sensorTestApp) "AAPS Sensor" else if (testApp) "AAPS Test" else "AAPS")
             versionName = Versions.appVersion
             manifestPlaceholders["appIcon"] = "@mipmap/ic_launcher"
             manifestPlaceholders["appIconRound"] = "@mipmap/ic_launcher_round"
@@ -136,7 +142,7 @@ android {
 
     sourceSets {
         // autoISF build: the test app gives up the permission that the real AAPS on the phone owns
-        if (sensorTestApp) getByName("release") { manifest.srcFile("src/testApp/AndroidManifest.xml") }
+        if (testApp) getByName("release") { manifest.srcFile("src/testApp/AndroidManifest.xml") }
 
         getByName("aapsclient2") { kotlin.directories.add("src/aapsclient/kotlin") }
         getByName("aapsclient3") { kotlin.directories.add("src/aapsclient/kotlin") }

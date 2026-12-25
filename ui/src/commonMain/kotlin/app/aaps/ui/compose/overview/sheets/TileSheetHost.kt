@@ -2,6 +2,7 @@ package app.aaps.ui.compose.overview.sheets
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.aaps.core.data.model.RM
@@ -115,7 +116,7 @@ internal fun TileSheetHost(
             // The same buttons the status row had, each only where it applies
             fun change(element: ElementType, applies: Boolean): (() -> Unit)? =
                 if (applies && commandsAllowed(element)) go(element) else null
-            ModalBottomSheet(onDismissRequest = onDismiss) {
+            ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
                 SuppliesSheetBody(
                     statusState,
                     onSensor = change(ElementType.SENSOR_INSERT, true),

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,8 +19,10 @@ import app.aaps.core.data.aps.AverageTDD
 import app.aaps.core.data.model.TDD
 import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalDecimalFormatter
+import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.stringResource
 
 /**
@@ -124,6 +127,9 @@ fun TddStatsCompose(
     }
 }
 
+/** autoISF build: a wider last column, the Ukrainian word for carbs broke in its middle. The header and the rows share it. */
+private const val CARBS_WEIGHT = 1.3f
+
 /**
  * Composable that displays the header row of the TDD statistics table.
  * Shows column labels for Date, Basal rate, Bolus, Total, and Carbs.
@@ -138,40 +144,35 @@ fun TddTableHeaderRow() {
             .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(
+        WordsText(
             text = stringResource(CoreUiStrings.date),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1.5f),
-            textAlign = TextAlign.Start
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Start),
+            color = LocalContentColor.current,
+            modifier = Modifier.weight(1.5f)
         )
-        Text(
+        WordsText(
             text = stringResource(CoreUiStrings.basalrate),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+            color = LocalContentColor.current,
+            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
         )
-        Text(
+        WordsText(
             text = stringResource(InterfacesStrings.bolus),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+            color = LocalContentColor.current,
+            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
         )
-        Text(
+        WordsText(
             text = stringResource(CoreUiStrings.tdd_total),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+            color = LocalContentColor.current,
+            modifier = Modifier.weight(1f).padding(horizontal = AapsSpacing.extraSmall)
         )
-        Text(
+        WordsText(
             text = stringResource(InterfacesStrings.carbs),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.weight(1f),
-            textAlign = TextAlign.Center
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center),
+            color = LocalContentColor.current,
+            modifier = Modifier.weight(CARBS_WEIGHT).padding(horizontal = AapsSpacing.extraSmall)
         )
     }
 }
@@ -234,7 +235,7 @@ fun TddTableDataRow(
             text = carbs,
             style = MaterialTheme.typography.bodySmall,
             fontWeight = if (isBold) FontWeight.Bold else FontWeight.Normal,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(CARBS_WEIGHT),
             textAlign = TextAlign.Center
         )
     }

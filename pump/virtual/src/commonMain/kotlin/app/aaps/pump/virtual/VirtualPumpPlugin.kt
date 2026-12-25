@@ -137,10 +137,11 @@ open class VirtualPumpPlugin(
 
     private var scope: CoroutineScope? = null
 
-    private val _batteryPercentFlow = MutableStateFlow(50)
+    // autoISF build: protected, the test pump changes both levels
+    protected val _batteryPercentFlow = MutableStateFlow(50)
     val batteryPercentFlow: StateFlow<Int> = _batteryPercentFlow.asStateFlow()
 
-    private val _reservoirInUnitsFlow = MutableStateFlow(50)
+    protected val _reservoirInUnitsFlow = MutableStateFlow(50)
     val reservoirInUnitsFlow: StateFlow<Int> = _reservoirInUnitsFlow.asStateFlow()
 
     private val _pumpTypeFlow = MutableStateFlow<PumpType?>(null)

@@ -3,10 +3,14 @@ package app.aaps.ui.compose.overview.sheets
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
@@ -22,6 +26,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -47,6 +52,7 @@ import app.aaps.core.interfaces.overview.graph.BgInfoData
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.ButtonLabel
 import app.aaps.core.ui.compose.StatusLevel
 import app.aaps.core.ui.compose.icons.IcCannulaChange
 import app.aaps.core.ui.compose.icons.IcCgmInsert
@@ -115,7 +121,8 @@ internal fun <T> LoadingSheet(load: suspend () -> T, onDismiss: () -> Unit, body
     val read = loaded(load)
     val state = read.state
     if (state == null && !read.failed) return
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    // In full height: opened to the half, the button at its end was under the edge of the screen
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         if (state != null) body(state)
         else Text(
             text = stringResource(UiStrings.sheet_load_failed),
@@ -202,9 +209,9 @@ internal fun BgSheetBody(
                 onPlus = { value = (value + state.step).roundTo(state.step) }
             )
             SheetButtons {
-                Button(onClick = { onSave(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_save)) }
+                Button(onClick = { onSave(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_save)) }
                 if (state.canCalibrate)
-                    OutlinedButton(onClick = { onCalibrate(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(CoreUiStrings.calibration)) }
+                    OutlinedButton(onClick = { onCalibrate(value) }, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(CoreUiStrings.calibration)) }
             }
         }
         SheetLink(stringResource(UiStrings.sheet_bg_history), onHistory)
@@ -238,7 +245,7 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
                 Row(horizontalArrangement = Arrangement.spacedBy(AapsSpacing.small), modifier = Modifier.fillMaxWidth()) {
                     pair.forEachIndexed { col, (name, text, action) ->
                         val selected = row * 2 + col == running
-                        OutlinedButton(onClick = action, enabled = commandsAllowed, modifier = Modifier.weight(1f)) {
+                        OutlinedButton(onClick = action, enabled = commandsAllowed, shape = PRESET_SHAPE, contentPadding = PRESET_PADDING, modifier = Modifier.weight(1f)) {
                             SheetTitle(
                                 name, text, Modifier.fillMaxWidth(),
                                 titleColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
@@ -260,6 +267,12 @@ internal fun TargetSheetBody(state: TargetSheetState, commandsAllowed: Boolean, 
 }
 
 private const val PRESET_CARDS = 3
+
+/** The card of a preset. Less than the padding of a button, so its name has room on a narrow screen. */
+private val PRESET_PADDING = PaddingValues(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
+
+/** Not the round ends of a button: on a card of four lines they cut the first letters of the name and of the time. */
+private val PRESET_SHAPE = RoundedCornerShape(AapsSpacing.extraLarge)
 
 // ----- Bolus
 
@@ -338,7 +351,7 @@ internal fun BolusSheetBody(
             ) { recordOnly = it == 1 }
         }
         SheetButtons {
-            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
+            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_calculator)) }
             val label = stringResource(if (recordOnly) UiStrings.sheet_record else UiStrings.sheet_give, stringResource(InterfacesStrings.format_insulin_units, amount))
             if (recordOnly)
                 OutlinedButton(
@@ -347,9 +360,9 @@ internal fun BolusSheetBody(
                     border = BorderStroke(2.dp, if (commandsAllowed && amount > 0.0) warning else MaterialTheme.colorScheme.outline),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = warning),
                     modifier = Modifier.weight(1f)
-                ) { Text(label) }
+                ) { ButtonLabel(label) }
             else
-                Button(onClick = { onGive(amount, false) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) { Text(label) }
+                Button(onClick = { onGive(amount, false) }, enabled = commandsAllowed && amount > 0.0, modifier = Modifier.weight(1f)) { ButtonLabel(label) }
         }
         SheetLink(stringResource(UiStrings.sheet_full_dialog), onFullDialog)
     }
@@ -422,9 +435,9 @@ internal fun CarbsSheetBody(
         }
         SheetButtons {
             Button(onClick = { onEnter(grams, offset, CARB_TARGETS[target]) }, enabled = commandsAllowed && grams > 0, modifier = Modifier.weight(1f)) {
-                Text(stringResource(UiStrings.sheet_carbs_save, stringResource(InterfacesStrings.format_carbs, grams)))
+                ButtonLabel(stringResource(UiStrings.sheet_carbs_save, stringResource(InterfacesStrings.format_carbs, grams)))
             }
-            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_calculator)) }
+            OutlinedButton(onClick = onCalculator, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_calculator)) }
         }
         SheetLink(stringResource(UiStrings.sheet_meal_calculator), onMealCalculator)
     }
@@ -466,6 +479,7 @@ internal fun IobSheetBody(state: IobSheetState, onDetails: () -> Unit) {
 
 // ----- Basal
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsAllowed: Boolean, onStart: (Int, Int) -> Unit, onCancel: () -> Unit, onProfile: () -> Unit) {
     val basalColor = AapsTheme.elementColors.tempBasal
@@ -501,9 +515,11 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
         if (state.chart.profile.size > 1 || state.changes.isNotEmpty()) {
             var open by rememberSaveable { mutableStateOf(false) }
             SheetCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
-                    BasalSum(stringResource(UiStrings.sheet_basal_today), state.todayGivenText, basalColor, Modifier.weight(1f))
-                    BasalSum(stringResource(UiStrings.sheet_basal_today_profile), state.todayProfileText, null, Modifier.weight(1f))
+                // With a big system font the button goes to its own line. In one row it left so little place that the
+                // amounts were broken in the middle ("16.8" and "7 U").
+                FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                    BasalSum(stringResource(UiStrings.sheet_basal_today), state.todayGivenText, basalColor, Modifier.padding(end = AapsSpacing.medium))
+                    BasalSum(stringResource(UiStrings.sheet_basal_today_profile), state.todayProfileText, null, Modifier.padding(end = AapsSpacing.medium))
                     TextButton(onClick = { open = !open }) {
                         Text(stringResource(UiStrings.sheet_basal_chart_and_changes))
                         Icon(
@@ -539,7 +555,7 @@ internal fun BasalSheetBody(icon: ImageVector, state: BasalSheetState, commandsA
 private fun BasalSum(label: String, value: String, color: Color?, modifier: Modifier) {
     Column(modifier = modifier) {
         SheetCaption(label)
-        Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = color ?: MaterialTheme.colorScheme.onSurface)
+        Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = color ?: MaterialTheme.colorScheme.onSurface, maxLines = 1, softWrap = false)
     }
 }
 
@@ -643,8 +659,8 @@ internal fun ProfileSheetBody(state: ProfileSheetState, commandsAllowed: Boolean
                 onClick = { onSwitch(name, percents[percent], PROFILE_MINUTES[minutes]) },
                 enabled = commandsAllowed && name.isNotEmpty(),
                 modifier = Modifier.weight(1f)
-            ) { Text(stringResource(UiStrings.sheet_switch)) }
-            OutlinedButton(onClick = onView, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_profile_view)) }
+            ) { ButtonLabel(stringResource(UiStrings.sheet_switch)) }
+            OutlinedButton(onClick = onView, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_profile_view)) }
         }
     }
 }
@@ -684,8 +700,8 @@ internal fun PumpSheetBody(
             if (state.lastBolusText.isNotEmpty()) SheetValue(stringResource(UiStrings.sheet_pump_last_bolus), state.lastBolusText)
         }
         SheetButtons {
-            if (state.canRefresh) OutlinedButton(onClick = onRefresh, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_pump_refresh)) }
-            OutlinedButton(onClick = onHistory, modifier = Modifier.weight(1f)) { Text(stringResource(UiStrings.sheet_pump_history)) }
+            if (state.canRefresh) OutlinedButton(onClick = onRefresh, enabled = commandsAllowed, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_pump_refresh)) }
+            OutlinedButton(onClick = onHistory, modifier = Modifier.weight(1f)) { ButtonLabel(stringResource(UiStrings.sheet_pump_history)) }
         }
         if (state.disconnected != null)
             InEffectCard(RM.Mode.DISCONNECTED_PUMP, state.disconnected, canResume = true, commandsAllowed = commandsAllowed, onResume = onReconnect)

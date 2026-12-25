@@ -3,6 +3,7 @@ package app.aaps.plugins.sync.tidepool.comm
 import app.aaps.core.data.model.EPS
 import app.aaps.core.data.model.TB
 import app.aaps.core.data.model.TE
+import app.aaps.core.data.model.isTestData
 import app.aaps.core.data.time.T
 import app.aaps.core.interfaces.configuration.Config
 import app.aaps.core.interfaces.db.PersistenceLayer
@@ -235,7 +236,8 @@ class UploadChunk(
     }
 
     private suspend fun getBgReadings(start: Long, end: Long): List<SensorGlucoseElement> {
-        val readings = persistenceLayer.getBgReadingsDataFromTimeToTime(start, end, true)
+        // autoISF build: without the made up readings of the test sources
+        val readings = persistenceLayer.getBgReadingsDataFromTimeToTime(start, end, true).filterNot { it.sourceSensor.isTestData() }
         val selection = SensorGlucoseElement.fromBgReadings(readings, dateUtil)
         if (selection.isNotEmpty())
             tidepoolRepository.addLog("${selection.size} CGMs selected for upload")

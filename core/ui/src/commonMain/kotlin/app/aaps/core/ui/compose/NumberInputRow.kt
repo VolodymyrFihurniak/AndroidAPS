@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -260,7 +262,7 @@ fun NumberInputRow(
                         }
                     }
                 },
-                label = if (label.isNotEmpty() && !big) ({ Text(label) }) else null,
+                label = if (label.isNotEmpty() && !big) ({ WordsText(label, LocalTextStyle.current, LocalContentColor.current) }) else null,
                 singleLine = true,
                 textStyle = if (big) MaterialTheme.typography.displaySmall.copy(textAlign = TextAlign.Center) else LocalTextStyle.current,
                 enabled = enabled,
@@ -268,7 +270,8 @@ fun NumberInputRow(
                 // Use trailingIcon (not suffix) so the unit remains visible even when the field is
                 // empty and unfocused — suffix is hidden by M3 while the label is in its large state.
                 trailingIcon = if (resolvedUnitLabel.isNotEmpty()) {
-                    { Text(resolvedUnitLabel) }
+                    // autoISF build: a long unit ("mmol/L") stood right at the edge of the field
+                    { Text(resolvedUnitLabel, modifier = Modifier.padding(horizontal = AapsSpacing.medium)) }
                 } else null,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = if (step != step.roundToInt().toDouble())

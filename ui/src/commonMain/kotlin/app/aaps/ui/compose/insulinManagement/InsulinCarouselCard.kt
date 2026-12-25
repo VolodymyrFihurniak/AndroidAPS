@@ -135,7 +135,8 @@ fun InsulinCarouselCard(
                 Text(
                     text = stringResource(CoreUiStrings.active).uppercase(),
                     style = MaterialTheme.typography.labelMedium,
-                    color = AapsTheme.generalColors.activeInsulinText,
+                    // autoISF build: the fixed blue of the lists could not be read on the coloured card of a brand
+                    color = contentColor,
                     fontWeight = FontWeight.Bold
                 )
             }

@@ -436,6 +436,42 @@ on a phone yet; the screenshot tests draw them.
   COB), and so do the carb types (Normal, Some fat, Fatty). The calculation is not changed.
 - **Profile editor (П25, part).** The reset button next to save asks before it drops the unsaved changes.
 
+### Layout fixes of 2026-12-24 (seen on an emulator, not tested on a phone)
+Found on pictures of every menu with the test devices, in Ukrainian, light and dark, with a big font and a small screen.
+- **Tile sheets** open in full height. Before, the button at the end of a long sheet was under the edge of the screen.
+- **Units** in the calculator and in the care, temp target and calibration dialogs are in the language of the app.
+- **Maintenance.** The chips *Local* and *Cloud* are under the text and not beside it.
+- **Other cut texts.** The basal sums, the title of the *Activity* tile, the carbs column of the daily doses, the unit
+  in the *Average* card, the word *Active* on the insulin card.
+- **Version label.** It stands inside the header and keeps its size with a big font. Before, the tiles moved under it.
+- **Temp target cards.** The icon stands before the name. Before, a long name lay over it.
+- **Names of rows, fields and buttons** in the calculator, the entry dialogs and the tile sheets: a word wider than its
+  place gets smaller letters, it is not broken.
+- **BG, IOB and COB** at the top of the insulin and carbs dialogs go onto a second line. Before, the COB was cut off on
+  a narrow screen with a big font.
+- **Glucose tile.** The change over 5 minutes was not visible on a small screen with a big font.
+- **Presets** of the target sheet are cards, so their round ends do not cut the text.
+- **Bell.** The number on it is not cut with a big font.
+- A glucose value older than 9 minutes is always struck out. Before, the mark could stay off when the signal was lost.
+- **Manage** page: the cards stay under the header when the page scrolls. Before, they moved under the name of the page.
+- **mmol/L** in the statistics, the history, the profile and the settings summary is in the language of the app.
+- **Objectives.** The texts of the test controls are translated.
+
+### Test devices (not tested on a phone)
+For trying the app on a phone without a sensor and a pump. They are temporary.
+* **Test pump** in Configuration > Pump: a virtual pump whose reservoir and battery go down and fill up
+  again on their own.
+* **Test sensor (made up data)** in Configuration > BG Source: a reading every 5 minutes and, on the first start, the
+  24 hours before. Its settings choose what it shows: a day with meals, stable, high, low or signal lost. The curve does
+  not react to insulin or carbs.
+* The test sensor is in the list only while the test pump or the virtual pump is selected. With a real pump it is off.
+  After a switch to a real pump the loop stays off for 24 hours after the last made up reading, and a bolus is not
+  possible for 15 minutes.
+* Made up readings are not sent to Nightscout, xDrip+ and Tidepool. Boluses, carbs and temp basals of the test pump are
+  sent like those of the virtual pump, so do not connect the test app to your real Nightscout site.
+* `./gradlew :app:assembleFullRelease -PaapsTestApp` builds the app as "AAPS Test" with its own id
+  `info.nightscout.androidaps.test`. It installs next to the real AAPS and does not touch its data.
+
 ### Redesign, part 1: fixes (not tested on a phone)
 
 Findings of a visual check of 2026-12-24. They change the screens only: no dose calculation, limit, PIN or

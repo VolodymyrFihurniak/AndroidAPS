@@ -40,6 +40,7 @@ import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.LocalProfileUtil
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
+import app.aaps.ui.compose.components.labelRef
 
 @Composable
 fun AGPStats(
@@ -127,7 +128,7 @@ private fun AgpChart(data: AgpStatsData) {
 
     Text(stringResource(UiStrings.agp_title), style = MaterialTheme.typography.titleSmall)
     Text(
-        text = profileUtil.units.displayLabel,
+        text = stringResource(profileUtil.units.labelRef),
         modifier = Modifier.fillMaxWidth(),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant
