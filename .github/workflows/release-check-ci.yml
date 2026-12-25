@@ -49,7 +49,7 @@ jobs:
           echo "walks=$(printf '%s\n' $W | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
           # [cwalks: menu-light control-light] the same for the client
           C=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[cwalks: \([a-z -]*\)\].*/\1/p' | head -1)
-          [ -n "$C" ] || C="menu-light manage-light treatments-light tiles-light settings-light config-light sizes-light control-light manage-small treatments-small tiles-small"
+          [ -n "$C" ] || C="plain-light menu-light manage-light treatments-light tiles-light settings-light config-light sizes-light control-light manage-small treatments-small tiles-small"
           echo "cwalks=$(printf '%s\n' $C | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
   apk:
@@ -260,7 +260,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Get the APKs of this run or of the last build
         run: |
-          for n in test client; do
+          for n in test client full; do
             RUN=${{ github.run_id }}
             if [ "${{ needs.apk.result }}" = "skipped" ]; then
               RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=rc-$n-apk&per_page=1" --jq '.artifacts[0].workflow_run.id')
@@ -273,7 +273,11 @@ jobs:
       - name: Start the emulator
         run: bash .github/mock-devices/emulator.sh "system-images;android-35;google_apis;x86_64"
       - name: Walk through the client
-        run: timeout 85m python3 .github/release-check/client.py aaps-test.apk aaps-client.apk out ${{ matrix.variant }}
+        run: |
+          case "${{ matrix.variant }}" in
+            plain-*) timeout 60m python3 .github/release-check/plain.py aaps-full.apk out ;;
+            *) timeout 85m python3 .github/release-check/client.py aaps-test.apk aaps-client.apk out ${{ matrix.variant }} ;;
+          esac
       - name: Push the pictures
         if: always()
         run: |
