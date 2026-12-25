@@ -90,6 +90,12 @@ jobs:
             ~/.gradle/wrapper
             ~/.m2/repository
           key: libs-${{ matrix.name }}-${{ github.run_id }}
+      # GitHub drops what was used longest ago when the libraries above fill its space. This keeps the key of the test APK
+      - uses: actions/cache/restore@v4
+        if: ${{ always() && contains(needs.plan.outputs.parts, format(' {0} ', matrix.part)) }}
+        with:
+          path: ~/.android/debug.keystore
+          key: native-cgm-debug-keystore
 
   apk:
     needs: plan
