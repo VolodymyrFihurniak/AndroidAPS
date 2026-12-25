@@ -1,0 +1,24 @@
+plugins {
+    id("kmp-android-library")
+    id("kotlinx-serialization")
+}
+
+// The drivers of the sensors AAPS reads by itself, and their emulators: protocol and calculation only, all in
+// commonMain. No screens, no database, no dependency injection: :plugins:source:nativecgm has those.
+kotlin {
+    android {
+        namespace = "app.aaps.plugins.nativecgm.driver"
+        withHostTest { isReturnDefaultValues = true }
+    }
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core:interfaces"))
+            api(project.dependencies.platform(libs.kotlinx.serialization.bom))
+            api(libs.kotlinx.serialization.json)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotlinx.coroutines.test)
+        }
+    }
+}

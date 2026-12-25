@@ -1,0 +1,27 @@
+Sensor drivers of AndroidAPS that read a CGM sensor with no other app
+=====================================================================
+
+AndroidAPS is licensed under the GNU Affero General Public License v3. The files named here come from programs under the
+GNU General Public License v3 or later, and stay under it. Section 13 of both licenses allows the combination.
+
+Libre 2 and Libre 2 Plus (src/commonMain/.../driver/libre2)
+-----------------------------------------------------------
+
+Glucy 1.3.4-Alpha, https://github.com/ctqvva/Glucy, commit 9e422adf, GPL-3.0-or-later
+    crypto/     moved from drivers/libre2 (Kotlin) to shared Kotlin. The memory encryption was added from
+                libre2_imp/processing/eu_crypto.hpp.
+    Libre2Driver, Libre2Scan
+                written new for the Bluetooth layer of AndroidAPS. The protocol, its order and its time limits are those
+                of Libre2GattCallback, AlgNfcV and ScanNfcV.
+    algorithm/  the corrections in Libre2Rules.glucyCorrections, and the rules GLUCY, which only the tests use.
+
+Juggluco, https://github.com/j-kaltes/Juggluco, commit 81f59687
+Copyright (C) 2021 Jaap Korthals Altes <jaapkorthalsaltes@gmail.com>, GPL-3.0-or-later
+    algorithm/  translated from libre2_imp/processing (C++) to Kotlin. Changes against the original: Kotlin and its types;
+                the rules can be chosen (Libre2Rules); the state is kept by the caller.
+    The facts about the encryption in crypto/ come from the same program, which names ivalkou/LibreTools and gui-dos/DiaBLE
+    as earlier public implementations.
+
+The emulator (libre2/emulator) and the tests are new, but Libre2CryptoTest, which comes from Glucy.
+
+No program, library or key file of a sensor maker is part of this module.
