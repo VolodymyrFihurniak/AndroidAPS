@@ -434,7 +434,8 @@ class SetupWizardE2ETest {
 
     /** Bottom bar → Statistics (StatsScreen/ViewModel). */
     private fun visitStatistics() {
-        openVia("Statistics", expect = "Back")                // → statistics screen
+        click("Statistics")                                   // → statistics screen
+        check(device.wait(Until.hasObject(byDesc("Back").pkg(PKG)), STEP_TIMEOUT)) { "The statistics did not open" }
         returnToOverview()
     }
 
@@ -701,12 +702,13 @@ class SetupWizardE2ETest {
 
     /**
      * autoISF build: the overview is the bottom bar with no Back arrow over it (screens and the Manage page have one).
+     * Only the arrow of the app: the bar of the phone with three buttons has a "Back" of its own.
      * Don't match on "LocalProfile1" — the profile/insulin management screens display it too.
      */
     private fun waitForOverview(timeout: Long): Boolean {
         val end = SystemClock.uptimeMillis() + timeout
         do {
-            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return true
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back").pkg(PKG)) == null) return true
             device.waitForIdle(IDLE_MS)
         } while (SystemClock.uptimeMillis() < end)
         return false
