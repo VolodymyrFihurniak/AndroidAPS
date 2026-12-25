@@ -285,9 +285,9 @@ private fun ValueRow(state: GlucoseBoardUiState) {
                     else Icon(imageVector = Icons.Default.Schedule, contentDescription = null, modifier = Modifier.size(TREND_ICON))
                     Text(text = word, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 }
-                // An old trend says nothing about now
+                // An old trend says nothing about now, and with one reading there is none yet
                 if (live) Text(
-                    text = listOfNotNull(bg.trendDescription.takeIf { it.isNotBlank() }, bg.deltaText).joinToString(", "),
+                    text = listOfNotNull(bg.trendDescription.takeIf { it.isNotBlank() && bg.trendArrow != null }, bg.deltaText).joinToString(", "),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(text = age, style = MaterialTheme.typography.bodyMedium)
