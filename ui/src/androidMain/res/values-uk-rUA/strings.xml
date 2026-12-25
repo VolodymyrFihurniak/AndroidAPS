@@ -808,6 +808,12 @@
     <string name="notifications_action">Потрібна дія</string>
     <string name="notifications_info">До відома</string>
     <string name="notifications_none">Сповіщень немає.</string>
+    <string name="manage_none">ще немає</string>
+    <string name="manage_scenes">%1$d, жодна не діє</string>
+    <string name="manage_scene_active">діє «%1$s»</string>
+    <string name="manage_automation">увімкнено правил: %1$d з %2$d</string>
+    <string name="manage_targets">шаблонів: %1$d</string>
+    <string name="manage_foods">у списку: %1$d</string>
     <string name="wizard_food_type">Тип їжі</string>
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>

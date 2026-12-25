@@ -843,6 +843,12 @@
     <string name="notifications_action" comment="Heading over the notifications that need an act of the user">Something to do</string>
     <string name="notifications_info" comment="Heading over the routine notifications">Good to know</string>
     <string name="notifications_none">There are no notifications.</string>
+    <string name="manage_none" comment="Under a row of the Manage page: there is no quick bolus, scene, rule or food yet">none yet</string>
+    <string name="manage_scenes" comment="Under Scenes. %1$d=how many there are">%1$d, none is running</string>
+    <string name="manage_scene_active" comment="Under Scenes. %1$s=name of the scene">%1$s is running</string>
+    <string name="manage_automation" comment="Under Automation. %1$d=rules that are on, %2$d=all rules">%1$d of %2$d rules are on</string>
+    <string name="manage_targets" comment="Under temporary targets. %1$d=how many presets there are">%1$d presets</string>
+    <string name="manage_foods" comment="Under Food. %1$d=how many foods there are">%1$d in the list</string>
     <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>

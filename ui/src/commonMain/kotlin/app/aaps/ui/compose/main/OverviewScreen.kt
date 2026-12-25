@@ -129,18 +129,9 @@ fun OverviewScreen(
         pumpPlugin != null && pumpPlugin.hasComposeContent()
     val pumpSetupPlugin = if (showPumpSetup) pumpPlugin else null
 
-    // Objectives progress badge (visible while objectives not all completed, in APS mode)
-    val objectivesPlugin = objectives as? PluginBase
-    val objectivesTotal = objectives.size
-    val objectivesDone = objectives.accomplishedCount
-    val showObjectivesSetup = config.APS && objectivesPlugin != null && objectivesTotal > 0 &&
-        objectivesDone < objectivesTotal && objectivesPlugin.isEnabled() && objectivesPlugin.hasComposeContent()
-    val objectivesSetupPlugin = if (showObjectivesSetup) objectivesPlugin else null
-    val objectivesProgressText = if (showObjectivesSetup) "$objectivesDone/$objectivesTotal" else null
-    // The same progress in words. The badge glyph above is unreadable to a screen reader, because
-    // Material3 clears the semantics of a navigation item's whole icon slot when it has a label.
-    val objectivesProgressDescription =
-        if (showObjectivesSetup) stringResource(UiStrings.a11y_objectives_progress, objectivesDone, objectivesTotal) else null
+    // autoISF build: the objectives are a row of "Manage", with how many are done. They changed the bottom bar before.
+    val objectivesPlugin = (objectives as? PluginBase)?.takeIf { config.APS && objectives.size > 0 && it.isEnabled() && it.hasComposeContent() }
+    val objectivesText = if (objectivesPlugin != null) stringResource(UiStrings.a11y_objectives_progress, objectives.accomplishedCount, objectives.size) else null
 
     // BG source shortcut: shown when BG quality check reports FLAT or DOUBLED
     val bgQualityState by bgQualityCheck.stateFlow.collectAsStateWithLifecycle()
@@ -220,9 +211,8 @@ fun OverviewScreen(
         bgQualityBadgeIcon = bgQualityBadgeIcon,
         bgQualityBadgeTint = bgQualityBadgeTint,
         bgQualityBadgeDescription = bgQualityBadgeDescription,
-        objectivesSetupPlugin = objectivesSetupPlugin,
-        objectivesProgressText = objectivesProgressText,
-        objectivesProgressDescription = objectivesProgressDescription,
+        objectivesPlugin = objectivesPlugin,
+        objectivesText = objectivesText,
         permissionsMissing = permState.hasAnyMissing,
         onPermissionsClick = { permissionsViewModel.showSheet() },
         bgSourcePlugin = bgSourcePlugin?.takeIf { it.hasComposeContent() },
