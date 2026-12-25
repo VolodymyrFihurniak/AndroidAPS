@@ -8,6 +8,7 @@ import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import androidx.test.uiautomator.UiObject2
 import java.util.regex.Pattern
 
@@ -137,7 +138,13 @@ class ScreenDriver(private val device: UiDevice) {
         while (SystemClock.uptimeMillis() < end) {
             // Back, not a scrim tap: the tap goes to the scrim node centre, which is ON the sheet once it is
             // tall enough (see AbstractDanaEmulatorUiTest). The find guards it, so Back needs a sheet to be up.
-            runCatching { if (device.findObject(byDesc("Close sheet")) != null) device.pressBack() }
+            // autoISF build: wait until the sheet is gone. It is still found while it slides out, and a second Back leaves the app.
+            runCatching {
+                if (device.findObject(byDesc("Close sheet")) != null) {
+                    device.pressBack()
+                    device.wait(Until.gone(byDesc("Close sheet")), SHEET_GONE_TIMEOUT)
+                }
+            }
             // autoISF build: the overview is the bottom bar with no Back arrow over it. Only the arrow of the app:
             // the bar of the phone with three buttons has a "Back" of its own.
             if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back").pkg(packageName)) == null) return
@@ -203,6 +210,7 @@ class ScreenDriver(private val device: UiDevice) {
         /** A move that runs pump commands. */
         const val COMMAND_TIMEOUT = 60_000L
 
+        private const val SHEET_GONE_TIMEOUT = 5_000L
         private const val IDLE_MS = 300L
         private const val STALE_RETRIES = 10
         private const val STALE_SETTLE_MS = 700L

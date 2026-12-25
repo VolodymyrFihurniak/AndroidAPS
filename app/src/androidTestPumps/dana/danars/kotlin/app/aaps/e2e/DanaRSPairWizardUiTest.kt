@@ -9,6 +9,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import androidx.test.uiautomator.UiObject2
 import androidx.work.WorkManager
 import app.aaps.ComposeMainActivity
@@ -258,8 +259,15 @@ class DanaRSPairWizardUiTest {
         while (SystemClock.uptimeMillis() < end) {
             // Back, not a scrim tap: the tap goes to the scrim node centre, which is ON the sheet once it is
             // tall enough (see AbstractDanaEmulatorUiTest). The find guards it, so Back needs a sheet to be up.
-            runCatching { if (device.findObject(byDesc("Close sheet")) != null) device.pressBack() }
-            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back")) == null) return // autoISF build
+            // autoISF build: wait until the sheet is gone. It is still found while it slides out, and a second Back leaves the app.
+            runCatching {
+                if (device.findObject(byDesc("Close sheet")) != null) {
+                    device.pressBack()
+                    device.wait(Until.gone(byDesc("Close sheet")), SHEET_GONE_TIMEOUT)
+                }
+            }
+            // autoISF build: only the Back arrow of the app: a phone bar with three buttons has a "Back" of its own
+            if (device.findObject(byText("Statistics")) != null && device.findObject(byDesc("Back").pkg(PKG)) == null) return
             device.waitForIdle(IDLE_MS)
         }
         error("Overview never appeared within ${INIT_TIMEOUT}ms")
@@ -311,6 +319,7 @@ class DanaRSPairWizardUiTest {
 
         private const val INIT_TIMEOUT = 60_000L
         private const val STEP_TIMEOUT = 30_000L
+        private const val SHEET_GONE_TIMEOUT = 5_000L
         private const val IDLE_MS = 300L
         private const val STALE_RETRIES = 10
         private const val STALE_SETTLE_MS = 700L
