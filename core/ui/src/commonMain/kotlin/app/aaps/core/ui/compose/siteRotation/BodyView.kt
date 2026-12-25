@@ -18,7 +18,17 @@ import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
 import app.aaps.core.data.model.TE
+import kotlin.time.Clock
+
+/** The size of the number of days on a site */
+private val DAYS_SIZE = 10.dp
 
 @Composable
 fun BodyView(
@@ -39,6 +49,14 @@ fun BodyView(
     val zoneColors = remember(filteredLocationColor, showPumpSites, showCgmSites) {
         computeZoneColors(filteredLocationColor, showPumpSites, showCgmSites)
     }
+
+    // autoISF build: the days a site has rested stand on it. The colour alone does not say it, and red and green look alike to some.
+    val restDays = remember(filteredLocationColor, showPumpSites, showCgmSites) {
+        siteRestDays(filteredLocationColor, showPumpSites, showCgmSites, Clock.System.now().toEpochMilliseconds())
+    }
+    val textMeasurer = rememberTextMeasurer()
+    // The size follows the drawing and not the font of the phone, or the number would leave its site
+    val daysStyle = with(LocalDensity.current) { TextStyle(color = Color.Black, fontSize = DAYS_SIZE.toSp(), fontWeight = FontWeight.Bold) }
 
     fun showLocation(location: TE.Location): Boolean =
         location != TE.Location.NONE && (
@@ -102,6 +120,11 @@ fun BodyView(
                         color = Color.Black,
                         style = Stroke(width = 0.2835f * scaleX)
                     )
+                    restDays[location]?.let { days ->
+                        val text = textMeasurer.measure(days.toString(), daysStyle)
+                        val center = transformedPath.getBounds().center
+                        drawText(text, topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f))
+                    }
                 }
             }
         }

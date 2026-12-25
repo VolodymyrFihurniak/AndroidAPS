@@ -949,4 +949,6 @@
     <string name="extended_bolus_stops_loop_text">For the whole time of the extended bolus</string>
     <string name="insulin_turn_on" comment="Button under the chosen insulin. %1$s=its name. Example: Turn on Fiasp">Turn on %1$s</string>
     <string name="insulin_save_first" comment="Text of the same button while the changes are not saved">Save the changes first</string>
+    <string name="site_rests_longest" comment="Under the drawing of the body. %1$s=name of the site, %2$s=days. Example: Rests longest: left upper arm, 12 days">Rests longest: %1$s, %2$s</string>
+    <string name="site_rest_days" comment="Explains the numbers on the drawing of the body">The number on a site: days since it was last used</string>
 </resources>

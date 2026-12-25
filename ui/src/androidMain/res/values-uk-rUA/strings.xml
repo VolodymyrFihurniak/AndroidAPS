@@ -912,4 +912,6 @@
     <string name="extended_bolus_stops_loop_text">На весь час подовженого болюсу</string>
     <string name="insulin_turn_on">Увімкнути %1$s</string>
     <string name="insulin_save_first">Спершу збережіть зміни</string>
+    <string name="site_rests_longest">Найдовше відпочиває: %1$s, %2$s</string>
+    <string name="site_rest_days">Число на місці: скільки днів минуло від останнього разу</string>
 </resources>

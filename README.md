@@ -590,6 +590,14 @@ limit or PIN is changed, and every confirmation stays.
 - **Manage** is a list. Each row says its state now, so most pages do not have to be opened to look.
 - **Automation** reads each rule as a sentence, "If ... then ...", with a switch on it. The order is changed in its own mode.
 - **Objectives** have names. The current one stands on top, the finished ones are folded.
+- **The loop modes in words.** Each mode in the *Loop* sheet has a line on what it does; LGS is called *Only guards against
+  lows*. The own temp basal has the advice on top and no numbered steps.
+- **No button floats over a list** of temp targets, insulins, quick boluses, rules, scenes, food or paired phones. The plus is
+  in the top bar, and the main button under the page says what it does, for example *5.0 for 45 min* or *Turn on Fiasp*.
+- **Extended bolus:** the warning that the closed loop stops stands on the page and in the confirmation. It no longer pops up
+  before the page.
+- **Site rotation:** each site on the body has the number of days since it was last used, and a line names the one that has
+  rested longest.
 - **Statistics** say first how many days of the period have data. **Journal** folds the decisions of the loop into one row.
 - **First run** has five stages, and its first page says what to have at hand. The order of the pages is changed: the master
   password and the units come before the sensor. What is asked is the same.

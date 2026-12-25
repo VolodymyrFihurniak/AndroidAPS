@@ -285,9 +285,9 @@ private fun GlucoseValueItem(
                 maxLines = 1
             )
 
-            // Age at receive (dateCreated - timestamp)
+            // Age at receive (dateCreated - timestamp). autoISF build: only when the value came late, not "+1 s" in every row
             val ageMs = glucoseValue.dateCreated - glucoseValue.timestamp
-            if (ageMs > 0) {
+            if (ageMs >= LATE_MS) {
                 Text(
                     text = dateUtil.minOrSec(rh, ageMs),
                     modifier = Modifier.padding(start = AapsSpacing.small),
@@ -334,3 +334,6 @@ private fun GlucoseValueItem(
         }
     }
 }
+
+/** A value that came this long after it was measured is late */
+private const val LATE_MS = 60_000L

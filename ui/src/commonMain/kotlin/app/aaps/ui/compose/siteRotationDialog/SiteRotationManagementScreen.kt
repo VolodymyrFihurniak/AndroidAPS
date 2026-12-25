@@ -1,5 +1,6 @@
 package app.aaps.ui.compose.siteRotationDialog
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,10 +62,14 @@ import app.aaps.core.ui.compose.siteRotation.SiteEntryDisplayData
 import app.aaps.core.ui.compose.siteRotation.SiteEntryList
 import app.aaps.core.ui.compose.siteRotation.ZoomableBodyDiagram
 import app.aaps.core.ui.compose.siteRotation.directionToComposeIcon
+import app.aaps.core.ui.compose.siteRotation.longestRest
+import app.aaps.core.ui.compose.siteRotation.siteRestDays
+import app.aaps.core.ui.compose.siteRotation.textRef
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.siteRotationDialog.viewModels.SiteRotationManagementViewModel
 import app.aaps.ui.compose.siteRotationDialog.viewModels.SiteRotationUiState
+import kotlin.time.Clock
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -260,11 +265,11 @@ internal fun SiteRotationManagementContent(
                             shape = SegmentedButtonDefaults.itemShape(0, 2),
                             icon = {}
                         ) {
-                            Icon(
-                                imageVector = IcCannulaChange,
-                                contentDescription = stringResource(CoreUiStrings.careportal_pump_site_management),
-                                modifier = Modifier.size(24.dp)
-                            )
+                            // autoISF build: the icon alone did not say which sites it shows
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                                Icon(imageVector = IcCannulaChange, contentDescription = stringResource(CoreUiStrings.careportal_pump_site_management), modifier = Modifier.size(20.dp))
+                                Text(stringResource(CoreUiStrings.cannula))
+                            }
                         }
                         val isEditingCgm = isEditing && uiState.editedTe.type == TE.Type.SENSOR_CHANGE
                         SegmentedButton(
@@ -275,11 +280,11 @@ internal fun SiteRotationManagementContent(
                             shape = SegmentedButtonDefaults.itemShape(1, 2),
                             icon = {}
                         ) {
-                            Icon(
-                                imageVector = IcCgmInsert,
-                                contentDescription = stringResource(CoreUiStrings.careportal_cgm_site_management),
-                                modifier = Modifier.size(24.dp)
-                            )
+                            // autoISF build: the icon alone did not say which sites it shows
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+                                Icon(imageVector = IcCgmInsert, contentDescription = stringResource(CoreUiStrings.careportal_cgm_site_management), modifier = Modifier.size(20.dp))
+                                Text(stringResource(CoreUiStrings.sensor_label))
+                            }
                         }
                     }
 
@@ -326,6 +331,11 @@ internal fun SiteRotationManagementContent(
                     )
                 }
 
+                val restDays = remember(uiState.filteredLocationColor, uiState.showPumpSites, uiState.showCgmSites) {
+                    siteRestDays(uiState.filteredLocationColor, uiState.showPumpSites, uiState.showCgmSites, Clock.System.now().toEpochMilliseconds())
+                }
+                if (restDays.isNotEmpty()) SiteRestNote(longestRest(restDays))
+
                 SiteEntryList(
                     entries = displayEntries,
                     showEditButton = true,
@@ -347,6 +357,18 @@ internal fun SiteRotationManagementContent(
                 )
             }
         }
+    }
+}
+
+/** autoISF build: what the numbers on the body are, and the site that has rested longest */
+@Composable
+private fun SiteRestNote(longest: Pair<TE.Location, Int>?) {
+    Column(modifier = Modifier.padding(horizontal = AapsSpacing.extraLarge, vertical = AapsSpacing.small)) {
+        if (longest != null) Text(
+            stringResource(UiStrings.site_rests_longest, stringResource(longest.first.textRef()), stringResource(CoreUiStrings.units_format_days, longest.second)),
+            style = MaterialTheme.typography.titleSmall
+        )
+        Text(stringResource(UiStrings.site_rest_days), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
