@@ -21,7 +21,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** autoISF build: the top of the graph card: the ranges and one "Layers" button with the switches in its menu. */
+/** autoISF build: the top of the graph card: the ranges and one "Layers" button with the switches in its sheet. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h900dp")
@@ -57,7 +57,7 @@ class GraphCardHeaderTest {
     }
 
     @Test
-    fun `the menu of Layers switches a layer and stays open`() {
+    fun `the sheet of Layers switches a layer and stays open`() {
         header()
 
         compose.onNodeWithText("Layers").performClick()

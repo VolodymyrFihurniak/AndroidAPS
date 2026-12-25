@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -17,10 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,11 +36,19 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Switch
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.ExperimentalMaterial3Api
+import app.aaps.core.ui.compose.ListGroup
+import app.aaps.core.ui.compose.ListHeading
 import app.aaps.core.interfaces.overview.graph.SeriesType
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
@@ -62,9 +66,9 @@ internal val GRAPH_CARD_LAYERS = listOf(
 )
 
 /**
- * autoISF build: the top of the graph card on a phone: the buttons for the time range and one button "Layers". Its menu
- * has a switch for every layer. A switch is the legend of its layer too: it has the colour and the line of the layer.
- * The menu stays open, so several layers can be switched one after another. The history browser is in the bottom bar.
+ * autoISF build: the top of the graph card on a phone: the buttons for the time range and one button "Layers". It opens
+ * a sheet with a switch for every layer. A switch is the legend of its layer too: it has the colour and the line of the layer.
+ * The sheet stays open, so several layers can be switched one after another. The history browser is in the bottom bar.
  */
 @Composable
 internal fun GraphCardHeader(
@@ -107,6 +111,7 @@ internal fun GraphCardHeader(
 /** The narrowest card, at the normal font size, where the Layers button still has its word. */
 private val LAYERS_LABEL_MIN_CARD_WIDTH = 260.dp
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LayersButton(
     showLabel: Boolean,
@@ -125,7 +130,7 @@ private fun LayersButton(
             border = BorderStroke(1.dp, colors.outlineVariant),
             modifier = Modifier
                 .heightIn(min = FilterChipDefaults.Height)
-                .semantics { role = Role.DropdownList }
+                .semantics { role = Role.Button }
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -141,15 +146,24 @@ private fun LayersButton(
                 if (showLabel) Text(text = label, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant, maxLines = 1)
             }
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            for (layer in GRAPH_CARD_LAYERS) {
-                if (layer in LEARNED_LAYERS && !learnedAvailable) continue
-                LayerSwitch(
-                    style = layerStyle(layer),
-                    label = layerLabel(layer),
-                    selected = layer in bgOverlays,
-                    onClick = onToggleLayer?.let { toggle -> { toggle(layer) } }
-                )
+        if (open) ModalBottomSheet(onDismissRequest = { open = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = AapsSpacing.large)
+            ) {
+                ListHeading(stringResource(UiStrings.graph_layers_title))
+                ListGroup {
+                    for (layer in GRAPH_CARD_LAYERS) {
+                        if (layer in LEARNED_LAYERS && !learnedAvailable) continue
+                        LayerSwitch(
+                            style = layerStyle(layer),
+                            label = layerLabel(layer),
+                            selected = layer in bgOverlays,
+                            onClick = onToggleLayer?.let { toggle -> { toggle(layer) } }
+                        )
+                    }
+                }
             }
         }
     }
@@ -185,24 +199,26 @@ private fun layerLabel(layer: SeriesType): String = when (layer) {
     else                          -> layer.name
 }
 
-/** autoISF build: one switch of a layer. Off, its mark is faded, so the menu still reads as the legend of what is drawn. */
+/** autoISF build: one switch of a layer. Off, its mark is faded, so the sheet still reads as the legend of what is drawn. */
 @Composable
 private fun LayerSwitch(style: LayerStyle, label: String, selected: Boolean, onClick: (() -> Unit)?) {
-    DropdownMenuItem(
-        text = { Text(label) },
-        leadingIcon = { LegendMarkIcon(if (selected) style.color else style.color.copy(alpha = FADED_MARK_ALPHA), style.mark) },
-        trailingIcon = {
-            if (selected) Icon(imageVector = Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(AapsSpacing.chipIconSize))
-            else Spacer(Modifier.size(AapsSpacing.chipIconSize))
-        },
-        onClick = { onClick?.invoke() },
-        enabled = onClick != null,
-        modifier = Modifier.semantics {
-            role = Role.Checkbox
-            toggleableState = if (selected) ToggleableState.On else ToggleableState.Off
-        }
-    )
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large),
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = selected, enabled = onClick != null, role = Role.Switch) { onClick?.invoke() }
+            .heightIn(min = LAYER_MIN_HEIGHT)
+            .padding(horizontal = AapsSpacing.large)
+    ) {
+        LegendMarkIcon(if (selected) style.color else style.color.copy(alpha = FADED_MARK_ALPHA), style.mark)
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        // The press is on the row
+        Switch(checked = selected, onCheckedChange = null, enabled = onClick != null)
+    }
 }
+
+private val LAYER_MIN_HEIGHT = 52.dp
 
 /** How strong the mark of a layer that is off stays. */
 private const val FADED_MARK_ALPHA = 0.35f

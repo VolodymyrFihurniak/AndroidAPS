@@ -200,7 +200,7 @@ state exists, AutoISF uses it instead of the overnight hours to stop the inactiv
   advice. The
   graphs sit in one card: the ranges 3 h, 6 h, 12 h and 24 h and the button *Layers* (the labels stay on one line and
   get smaller with a big system font on a narrow screen, as on Samsung phones; a very narrow screen shows *Layers* as
-  its icon), the BG graph and a strip under it. The menu of *Layers* has a switch for each layer (*Predictions*,
+  its icon), the BG graph and a strip under it. The sheet of *Layers* has a switch for each layer (*Predictions*,
   *Parabola*, *GRU*, *Linear*, *IOB*, *COB*, *Basal*, *Activity*) with the colour and the line of the layer, so it is
   the legend too. It stays open while you switch (in simple mode the switches only show what is drawn). The history
   browser is in the bottom menu and in *Manage*. The predictions of the loop are dashed lines in the
@@ -510,7 +510,7 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed.
 - **Tiles** have the same three lines and are grouped: insulin; food, activity and the loop; pump, sensor and profile.
   What left the tiles is in their sheets: the autosens ratio (Loop sheet), the pump model and the age of the insulin
   (pump sheet), the changes over 15 and 40 minutes (BG sheet).
-- **Graph card.** The ranges and *Layers* are in one row, the layer switches are in its menu. The calendar button is
+- **Graph card.** The ranges and *Layers* are in one row, the layer switches are in its sheet. The calendar button is
   gone: the history browser is in the bottom menu, and in *Manage* when another item takes its place there.
 
 ### Redesign, part 3: "Add" and "Manage" (not tested on a phone)
