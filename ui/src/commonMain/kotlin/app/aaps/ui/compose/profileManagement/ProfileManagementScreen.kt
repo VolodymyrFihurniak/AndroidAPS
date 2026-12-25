@@ -1,15 +1,13 @@
 package app.aaps.ui.compose.profileManagement
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -18,11 +16,13 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -31,17 +31,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
@@ -51,38 +47,28 @@ import app.aaps.core.graph.profile.ProfileCompareContent
 import app.aaps.core.graph.profile.ProfileSingleContent
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsFab
-import app.aaps.core.ui.compose.AapsFloatingToolbar
-import app.aaps.core.ui.compose.AapsFloatingToolbarDeleteButton
-import app.aaps.core.ui.compose.AapsFloatingToolbarRow
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.AapsTopAppBar
+import app.aaps.core.ui.compose.ListGroup
 import app.aaps.core.ui.compose.ScreenMode
+import app.aaps.core.ui.compose.bottomBarSafeArea
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
-import app.aaps.ui.compose.components.CarouselReorderConfig
 import app.aaps.ui.compose.components.ContentContainer
-import app.aaps.ui.compose.components.ManagementCarousel
+import app.aaps.ui.compose.components.ListItemState
+import app.aaps.ui.compose.components.ListReorderConfig
+import app.aaps.ui.compose.components.ManagementList
+import app.aaps.ui.compose.components.rememberListSelection
 import app.aaps.ui.compose.profileManagement.viewmodels.ProfileManagementViewModel
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
- * Profile cards carry less content than the other management screens, so they sit lower than
- * the shared `CarouselDefaults.CardHeight`.
- */
-private val PROFILE_CARD_HEIGHT = 140.dp
-
-/** Grows with the font, so a large font still has room for the name and the lines under it. */
-internal fun profileCardHeight(fontScale: Float): Dp = PROFILE_CARD_HEIGHT * fontScale.coerceAtLeast(1f)
-
-/**
  * Screen for managing local profiles.
- * Displays profiles in a carousel with profile viewer below and action buttons.
+ * autoISF build: a list of all profiles, and a page for each with its curves and what can be done with it.
  *
  * @param viewModel ViewModel managing profile state and operations
  * @param onNavigateBack Callback to navigate back
@@ -129,6 +115,15 @@ fun ProfileManagementScreen(
         viewModel.setScreenMode(initialMode)
     }
 
+    // The page of one profile is open. Only while there is one to show.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    val showsProfile = opened && !isReorderMode && uiState.selectedProfile != null
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = showsProfile,
+        onBackCompleted = { opened = false }
+    )
+
     // Dialog states
     var showDeleteDialog by remember { mutableStateOf(false) }
     var profileToDelete by remember { mutableStateOf<Int?>(null) }
@@ -143,6 +138,7 @@ fun ProfileManagementScreen(
             message = stringResource(UiStrings.confirm_remove_profile, profileName),
             onConfirm = {
                 profileToDelete?.let { viewModel.removeProfile(it) }
+                opened = false
                 showDeleteDialog = false
                 profileToDelete = null
             },
@@ -171,8 +167,9 @@ fun ProfileManagementScreen(
         )
     }
 
-    // Track current page for floating toolbar actions
-    var currentPage by remember { mutableStateOf(uiState.currentProfileIndex) }
+    val currentIndex = uiState.currentProfileIndex
+    val currentName = uiState.profileNames.getOrNull(currentIndex) ?: ""
+    val isCurrentActive = currentName == uiState.activeProfileName
 
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(Unit) {
@@ -207,9 +204,9 @@ fun ProfileManagementScreen(
                     )
                 } else {
                     AapsTopAppBar(
-                        title = { Text((stringResourceOrNull(ElementType.PROFILE_MANAGEMENT.label()) ?: "")) },
+                        title = { Text(if (showsProfile) currentName else stringResourceOrNull(ElementType.PROFILE_MANAGEMENT.label()) ?: "") },
                         navigationIcon = {
-                            IconButton(onClick = onNavigateBack) {
+                            IconButton(onClick = { if (showsProfile) opened = false else onNavigateBack() }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                     contentDescription = stringResource(CoreUiStrings.back)
@@ -230,6 +227,28 @@ fun ProfileManagementScreen(
                                         )
                                     }
                                 }
+                            } else if (showsProfile) {
+                                IconButton(onClick = {
+                                    profileToClone = currentIndex
+                                    showCloneDialog = true
+                                }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.ContentCopy,
+                                        contentDescription = stringResource(UiStrings.clone_label)
+                                    )
+                                }
+                                IconButton(
+                                    onClick = {
+                                        profileToDelete = currentIndex
+                                        showDeleteDialog = true
+                                    },
+                                    enabled = uiState.profileNames.size > 1 && !isCurrentActive
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Delete,
+                                        contentDescription = stringResource(UiStrings.remove_label)
+                                    )
+                                }
                             } else {
                                 // A button as well as the long-press: the long-press is undiscoverable
                                 // on its own, and this is the only route a screen reader can take.
@@ -239,246 +258,137 @@ fun ProfileManagementScreen(
                                         contentDescription = stringResource(CoreUiStrings.reorder)
                                     )
                                 }
+                                IconButton(onClick = onAddProfile) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Add,
+                                        contentDescription = stringResource(UiStrings.add_new_profile)
+                                    )
+                                }
                             }
                         }
                     )
                 }
+            },
+            bottomBar = {
+                // Under the page and not over its curves. An unpaired client gets no "turn on": that is a command the
+                // master has to run, and there is no master to send it to.
+                if (showsProfile && (!isPlayMode || uiState.commandsAllowed)) FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+                    verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .bottomBarSafeArea()
+                        .padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
+                ) {
+                    if (!isPlayMode) OutlinedButton(
+                        onClick = { onEditProfile(currentIndex) },
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                    ) { Text(stringResource(UiStrings.edit_label), textAlign = TextAlign.Center) }
+                    if (uiState.commandsAllowed) Button(
+                        onClick = { onActivateProfile(currentIndex) },
+                        modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                    ) { Text(stringResource(if (isCurrentActive) UiStrings.profile_change_percent else UiStrings.profile_turn_on), textAlign = TextAlign.Center) }
+                }
             }
         ) { paddingValues ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
+            ContentContainer(
+                isLoading = uiState.isLoading,
+                isEmpty = uiState.profileNames.isEmpty(),
+                modifier = Modifier.padding(paddingValues)
             ) {
-                ContentContainer(
-                    isLoading = uiState.isLoading,
-                    isEmpty = uiState.profileNames.isEmpty()
-                ) {
-                    // Calculate initial page based on active profile - store stable value once computed
-                    var stableInitialPage by remember { mutableIntStateOf(-1) }
-                    // Never latch it during a sort: changing the key below would dispose the pager
-                    // and its effects mid-session, jumping the carousel to an unrelated card while
-                    // the working order lives on in the view model.
-                    if (stableInitialPage == -1 && !isReorderMode && uiState.activeProfileName != null && uiState.profileNames.isNotEmpty()) {
-                        val index = uiState.profileNames.indexOfFirst { it == uiState.activeProfileName }
-                        stableInitialPage = if (index >= 0) index else 0
-                    }
-                    val initialPage = if (stableInitialPage >= 0) stableInitialPage else 0
-
-                    // Use key to force pager recreation when we first get valid initial page
-                    key(stableInitialPage) {
-                        val pagerState = rememberPagerState(
-                            initialPage = initialPage,
-                            pageCount = { uiState.profileNames.size }
-                        )
-
-                        // Sync pager with selected profile (for programmatic selection).
-                        //
-                        // isReorderMode is deliberately NOT a key: toggling the mode would restart
-                        // this effect, cancelling any in-flight scroll and — on the way out —
-                        // animating back to the pre-sort index. It is the sole writer of the
-                        // programmatic page, and commitReorder settles the selection itself, so a
-                        // committed reorder arrives here as an ordinary index change.
-                        LaunchedEffect(uiState.currentProfileIndex) {
-                            if (isReorderMode) return@LaunchedEffect
-                            if (pagerState.currentPage == uiState.currentProfileIndex) return@LaunchedEffect
-                            // animateScrollToPage takes the last page the pager has laid out. There is
-                            // none while the user has no profile left, and none on the first frame: this
-                            // effect runs after the composition, the pager is measured after that. Both
-                            // threw "List is empty" and killed the screen. Wait for the first measure
-                            // instead; with no page at all this waits, and goes with the screen.
-                            snapshotFlow { pagerState.layoutInfo.visiblePagesInfo.isNotEmpty() }.first { it }
-                            pagerState.animateScrollToPage(uiState.currentProfileIndex)
-                        }
-
-                        // Update selected profile when pager changes
-                        LaunchedEffect(pagerState.currentPage, pagerState.isScrollInProgress) {
-                            // Tracked even while sorting so the toolbar acts on the right card the
-                            // moment the mode is left.
-                            currentPage = pagerState.currentPage
-                            // A reorder step moves the carousel too; treating that as a selection
-                            // would fight the working order.
-                            if (isReorderMode) return@LaunchedEffect
-                            if (!pagerState.isScrollInProgress && pagerState.currentPage != uiState.currentProfileIndex) {
-                                viewModel.selectProfile(pagerState.currentPage)
+                val row: @Composable (Int, ListItemState?) -> Unit = { index, itemState ->
+                    val name = uiState.profileNames.getOrNull(index) ?: ""
+                    val isActive = name == uiState.activeProfileName
+                    ProfileRow(
+                        profileName = name,
+                        basalSum = uiState.basalSums.getOrNull(index) ?: 0.0,
+                        isActive = isActive,
+                        hasErrors = uiState.profileErrors.getOrNull(index)?.isNotEmpty() == true,
+                        pumpIncompatible = uiState.pumpWarnings.getOrNull(index) == true,
+                        activeProfileSwitch = if (isActive) uiState.activeProfileSwitch else null,
+                        nextProfileName = if (isActive) uiState.nextProfileName else null,
+                        temporarySwitch = if (isActive) uiState.temporarySwitch else null,
+                        formatBasalSum = viewModel::formatBasalSum,
+                        orderButtons = itemState?.orderButtons,
+                        onLongClick = if (canReorder) {
+                            {
+                                viewModel.selectProfile(index)
+                                viewModel.enterReorderMode()
+                            }
+                        } else null,
+                        onClick = if (itemState == null || itemState.isReordering) null else {
+                            {
+                                viewModel.selectProfile(index)
+                                opened = true
                             }
                         }
-
-                        Column(
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            // Profile Carousel
-                            val moveEarlierLabel = stringResource(CoreUiStrings.carousel_move_earlier)
-                            val moveLaterLabel = stringResource(CoreUiStrings.carousel_move_later)
-                            val reorderLabel = stringResource(CoreUiStrings.reorder)
-                            val selectLabel = stringResource(CoreUiStrings.carousel_show_card)
-                            val workingOrder = reorderOrder
-
-                            ManagementCarousel(
-                                state = pagerState,
-                                cardHeight = profileCardHeight(LocalDensity.current.fontScale),
-                                reorder = workingOrder?.let { order ->
-                                    CarouselReorderConfig(
-                                        isActive = true,
-                                        // The working order, not the live list: a profile arriving
-                                        // mid-sort must not enable a move past its end.
-                                        itemCount = order.size,
-                                        onMove = viewModel::moveReorderItem,
-                                        moveEarlierLabel = moveEarlierLabel,
-                                        moveLaterLabel = moveLaterLabel,
-                                        // rh rather than stringResource: these are read inside a
-                                        // non-composable lambda, per position.
-                                        positionLabel = { page ->
-                                            viewModel.rh.gs(CoreUiStrings.carousel_position, page + 1, order.size)
-                                        },
-                                        positionDescription = { page ->
-                                            viewModel.rh.gs(CoreUiStrings.carousel_position_description, page + 1, order.size)
-                                        }
-                                    )
-                                }
-                            ) { itemState ->
-                                // While sorting, the card at a position shows the profile the working
-                                // order puts there — not the one at that index in the stored list.
-                                val dataIndex = workingOrder?.getOrNull(itemState.page) ?: itemState.page
-                                val name = uiState.profileNames.getOrNull(dataIndex) ?: ""
-                                val basalSum = uiState.basalSums.getOrNull(dataIndex) ?: 0.0
-                                val isActive = name == uiState.activeProfileName
-                                val hasErrors = uiState.profileErrors.getOrNull(dataIndex)?.isNotEmpty() == true
-                                val pumpIncompatible = uiState.pumpWarnings.getOrNull(dataIndex) == true
-
-                                ProfileCarouselCard(
-                                    profileName = name,
-                                    basalSum = basalSum,
-                                    isActive = isActive,
-                                    hasErrors = hasErrors,
-                                    pumpIncompatible = pumpIncompatible,
-                                    activeProfileSwitch = if (isActive) uiState.activeProfileSwitch else null,
-                                    nextProfileName = if (isActive) uiState.nextProfileName else null,
-                                    temporarySwitch = if (isActive) uiState.temporarySwitch else null,
-                                    formatBasalSum = viewModel::formatBasalSum,
-                                    // While sorting, the card carries the move buttons instead: a tap
-                                    // that re-centres and a long-press that re-enters the mode would
-                                    // both be noise, and they sit under the same fingers.
-                                    modifier = if (itemState.isReordering) Modifier else Modifier.combinedClickable(
-                                        // Tapping a peeking neighbour centres it, which also gives
-                                        // the long-press something honest to hang off.
-                                        onClickLabel = selectLabel,
-                                        onClick = { scope.launch { pagerState.animateScrollToPage(itemState.page) } },
-                                        onLongClickLabel = reorderLabel,
-                                        onLongClick = if (canReorder) {
-                                            {
-                                                // A long press does not fire onClick, so a peeking
-                                                // card would otherwise open the mode centred on —
-                                                // and acting on — a different profile. Snap without
-                                                // animating: an in-progress scroll would arrive with
-                                                // the move buttons already disabled.
-                                                pagerState.requestScrollToPage(itemState.page)
-                                                viewModel.selectProfile(itemState.page)
-                                                viewModel.enterReorderMode()
-                                            }
-                                        } else null
-                                    )
-                                )
-                            }
-
-                            // Profile Viewer
-                            uiState.selectedProfile?.let { profile ->
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .weight(1f)
-                                        .verticalScroll(rememberScrollState())
-                                ) {
-                                    val compareData = uiState.compareData
-                                    if (compareData != null) {
-                                        ProfileCompareContent(
-                                            profile1 = compareData.baseProfile,
-                                            profile2 = compareData.effectiveProfile,
-                                            icsRows = compareData.icRows,
-                                            icUnits = compareData.icUnits,
-                                            isfsRows = compareData.isfRows,
-                                            isfUnits = compareData.isfUnits,
-                                            basalsRows = compareData.basalRows,
-                                            basalUnits = compareData.basalUnits,
-                                            targetsRows = compareData.targetRows,
-                                            targetUnits = compareData.targetUnits,
-                                            profileName1 = compareData.baseName,
-                                            profileName2 = compareData.effectiveName
-                                        )
-                                    } else {
-                                        ProfileSingleContent(
-                                            profile = profile,
-                                            getIcList = viewModel::getIcList,
-                                            getIsfList = viewModel::getIsfList,
-                                            getBasalList = viewModel::getBasalList,
-                                            getTargetList = viewModel::getTargetList,
-                                            formatBasalSum = viewModel::formatBasalSum,
-                                            onInsulinManager = onInsulinManager
-                                        )
-                                    }
-                                    // Extra space for floating toolbar
-                                    Spacer(modifier = Modifier.height(AapsSpacing.fabClearance))
-                                }
-                            }
-                        }
-                    } // end key
+                    )
                 }
-
-                // Floating Toolbar with FAB (M3 style) — both are absolutely positioned over the
-                // cards, so they are hidden while sorting rather than left floating over the sort controls.
-                if (!isReorderMode) AapsFloatingToolbarRow(modifier = Modifier.align(Alignment.BottomCenter)) {
-                    // Floating Toolbar — hidden in PLAY mode
-                    if (!isPlayMode) {
-                        AapsFloatingToolbar {
-                            IconButton(onClick = onAddProfile) {
-                                Icon(
-                                    imageVector = Icons.Filled.Add,
-                                    contentDescription = stringResource(UiStrings.add_new_profile)
+                if (!showsProfile) {
+                    val selection = rememberListSelection(currentIndex) { uiState.profileNames.size }
+                    val moveEarlierLabel = stringResource(CoreUiStrings.carousel_move_earlier)
+                    val moveLaterLabel = stringResource(CoreUiStrings.carousel_move_later)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(vertical = AapsSpacing.medium)
+                    ) {
+                        ManagementList(
+                            selection = selection,
+                            itemCount = uiState.profileNames.size,
+                            reorder = reorderOrder?.let { order ->
+                                ListReorderConfig(
+                                    // The working order, not the live list: a profile arriving mid-sort must not
+                                    // enable a move past its end.
+                                    itemCount = order.size,
+                                    itemKey = { page -> order[page] },
+                                    onMove = viewModel::moveReorderItem,
+                                    moveEarlierLabel = moveEarlierLabel,
+                                    moveLaterLabel = moveLaterLabel,
+                                    positionDescription = { page -> viewModel.rh.gs(CoreUiStrings.carousel_position_description, page + 1, order.size) }
                                 )
                             }
-                            IconButton(onClick = { onEditProfile(currentPage) }) {
-                                Icon(
-                                    imageVector = Icons.Filled.Edit,
-                                    contentDescription = stringResource(UiStrings.edit_label)
-                                )
-                            }
-                            IconButton(onClick = {
-                                profileToClone = currentPage
-                                showCloneDialog = true
-                            }) {
-                                Icon(
-                                    imageVector = Icons.Filled.ContentCopy,
-                                    contentDescription = stringResource(UiStrings.clone_label)
-                                )
-                            }
-                            AapsFloatingToolbarDeleteButton(
-                                onClick = {
-                                    profileToDelete = currentPage
-                                    showDeleteDialog = true
-                                },
-                                enabled = uiState.profileNames.size > 1
-                                    && uiState.profileNames.getOrNull(currentPage) != uiState.activeProfileName,
-                                contentDescription = stringResource(UiStrings.remove_label)
-                            )
-                        }
+                        ) { itemState -> row(reorderOrder?.getOrNull(itemState.page) ?: itemState.page, itemState) }
                     }
-
-                    // FAB for primary action (Activate). Hidden on an unpaired client — activating is a
-                    // command the master has to run, and there is no master to send it to.
-                    if (uiState.commandsAllowed) {
-                        AapsFab(
-                            onClick = { onActivateProfile(currentPage) }
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.PlayArrow,
-                                contentDescription = stringResource(UiStrings.activate_label)
+                } else uiState.selectedProfile?.let { profile ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(vertical = AapsSpacing.medium)
+                    ) {
+                        ListGroup { row(currentIndex, null) }
+                        val compareData = uiState.compareData
+                        if (compareData != null) {
+                            ProfileCompareContent(
+                                profile1 = compareData.baseProfile,
+                                profile2 = compareData.effectiveProfile,
+                                icsRows = compareData.icRows,
+                                icUnits = compareData.icUnits,
+                                isfsRows = compareData.isfRows,
+                                isfUnits = compareData.isfUnits,
+                                basalsRows = compareData.basalRows,
+                                basalUnits = compareData.basalUnits,
+                                targetsRows = compareData.targetRows,
+                                targetUnits = compareData.targetUnits,
+                                profileName1 = compareData.baseName,
+                                profileName2 = compareData.effectiveName
+                            )
+                        } else {
+                            ProfileSingleContent(
+                                profile = profile,
+                                getIcList = viewModel::getIcList,
+                                getIsfList = viewModel::getIsfList,
+                                getBasalList = viewModel::getBasalList,
+                                getTargetList = viewModel::getTargetList,
+                                formatBasalSum = viewModel::formatBasalSum,
+                                onInsulinManager = onInsulinManager
                             )
                         }
                     }
                 }
-
             }
         }
     }
 }
-

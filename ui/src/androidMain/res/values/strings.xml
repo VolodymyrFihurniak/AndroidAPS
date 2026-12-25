@@ -813,6 +813,25 @@
     <string name="settings_glucose_alarm_off" comment="Warning at the top of the settings">The alarm for lost glucose is off</string>
     <string name="settings_glucose_alarm_off_text">You will not hear it when the sensor goes silent.</string>
     <string name="settings_turn_on" comment="Button that switches the alarm on">Turn on</string>
+    <string name="row_in_use" comment="At the end of a row of a list: this profile, insulin or target is the one in force now">in use</string>
+    <string name="profile_row_basal" comment="Under the name of a profile. %1$s=all basal of a day with unit. Example: 19.2 U per day">%1$s per day</string>
+    <string name="profile_row_then" comment="Which profile follows the temporary one. %1$s=name">then %1$s</string>
+    <string name="insulin_row" comment="Under the name of an insulin. %1$s=minutes to the peak, %2$s=hours it acts, %3$s=concentration. Example: peak 75 min, lasts 8 h, U100">peak %1$s, lasts %2$s, %3$s</string>
+    <string name="insulin_active_locked" comment="Title of a note under the insulin that is in use">The insulin in use cannot be changed</string>
+    <string name="insulin_active_locked_text">Make a copy, change it, and turn the copy on.</string>
+    <string name="insulin_make_copy" comment="Button">Make a copy</string>
+    <string name="insulin_how_it_acts" comment="Heading over the curve of an insulin. %1$s=name of the insulin">How %1$s acts</string>
+    <string name="tt_row_for" comment="A temporary target. %1$s=target, %2$s=duration. Example: 5.0 for 45 min">%1$s for %2$s</string>
+    <string name="tt_row_left" comment="A running temporary target. %1$s=target, %2$s=time left. Example: 5.0, 12 min left">%1$s, %2$s left</string>
+    <string name="quick_row_calculated" comment="How a quick bolus finds its dose, at the end of its row">the dose is calculated</string>
+    <string name="quick_row_fixed" comment="How a quick bolus finds its dose, at the end of its row">a fixed dose</string>
+    <string name="quick_row_carbs_only" comment="How a quick bolus finds its dose, at the end of its row">only carbs</string>
+    <string name="quick_intro" comment="At the top of the list of quick boluses">A button for food you eat often. The dose is calculated anew every time.</string>
+    <string name="quick_empty_title" comment="Title when there is no quick bolus">Nothing here yet</string>
+    <string name="quick_empty_text">Save the breakfast you usually eat, and it will stand under the plus button.</string>
+    <string name="quick_create" comment="Button">Create a quick bolus</string>
+    <string name="profile_turn_on" comment="Button on the page of a profile that is not in use">Turn on</string>
+    <string name="profile_change_percent" comment="Button on the page of the profile in use: run it with another percentage or for some hours">Other percentage</string>
     <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>

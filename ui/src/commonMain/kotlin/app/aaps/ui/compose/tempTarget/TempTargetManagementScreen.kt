@@ -1,7 +1,6 @@
 package app.aaps.ui.compose.tempTarget
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -52,6 +50,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.aaps.core.interfaces.navigation.ElementType
+import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsFab
 import app.aaps.core.ui.compose.AapsFloatingToolbar
@@ -60,7 +59,6 @@ import app.aaps.core.ui.compose.AapsFloatingToolbarRow
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
 import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.keys.interfaces.ClientRole
 import app.aaps.core.ui.compose.LocalClientRole
 import app.aaps.core.ui.compose.MasterOfflineBanner
 import app.aaps.core.ui.compose.ScreenMode
@@ -73,13 +71,14 @@ import app.aaps.core.ui.compose.navigation.label
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.core.ui.compose.stringResourceOrNull
 import app.aaps.ui.UiStrings
-import app.aaps.ui.compose.components.CarouselReorderConfig
 import app.aaps.ui.compose.components.ContentContainer
-import app.aaps.ui.compose.components.ManagementCarousel
+import app.aaps.ui.compose.components.ListReorderConfig
+import app.aaps.ui.compose.components.ManagementList
+import app.aaps.ui.compose.components.rememberListSelection
+import kotlin.time.Instant
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Instant
 
 /**
  * Screen for managing temporary target presets and activating TTs.
@@ -329,7 +328,7 @@ fun TempTargetManagementScreen(
                         }
 
                         // Use saved card index from ViewModel (survives rotation via @Singleton)
-                        val pagerState = rememberPagerState(
+                        val selection = rememberListSelection(
                             initialPage = uiState.currentCardIndex.coerceIn(0, (cardCount - 1).coerceAtLeast(0)),
                             pageCount = { cardCount }
                         )
@@ -339,7 +338,7 @@ fun TempTargetManagementScreen(
                         LaunchedEffect(scrollToPage, cardCount) {
                             scrollToPage?.let { page ->
                                 if (page < cardCount && !isReorderMode) {
-                                    pagerState.animateScrollToPage(page)
+                                    selection.select(page)
                                     scrollToPage = null
                                 }
                             }
@@ -349,115 +348,85 @@ fun TempTargetManagementScreen(
                         // index rather than the mode, so toggling the mode never starts or cancels a
                         // scroll of its own.
                         LaunchedEffect(uiState.currentCardIndex) {
-                            if (!isReorderMode && pagerState.currentPage != uiState.currentCardIndex) {
-                                pagerState.animateScrollToPage(uiState.currentCardIndex.coerceIn(0, (cardCount - 1).coerceAtLeast(0)))
+                            if (!isReorderMode && selection.currentPage != uiState.currentCardIndex) {
+                                selection.select(uiState.currentCardIndex.coerceIn(0, (cardCount - 1).coerceAtLeast(0)))
                             }
                         }
 
                         // Update selected preset when pager changes
-                        LaunchedEffect(pagerState.currentPage, pagerState.isScrollInProgress) {
-                            currentPage = pagerState.currentPage
+                        LaunchedEffect(selection.currentPage) {
+                            currentPage = selection.currentPage
                             // A reorder step moves the carousel too; treating that as a selection
                             // would reload the editor from whichever preset slid past.
                             if (isReorderMode) return@LaunchedEffect
-                            if (!pagerState.isScrollInProgress) {
-                                viewModel.updateCurrentCardIndex(pagerState.currentPage)
-                                val presetIndex = if (hasStandaloneActiveTT && pagerState.currentPage > 0) {
-                                    pagerState.currentPage - 1
-                                } else if (!hasStandaloneActiveTT) {
-                                    pagerState.currentPage
-                                } else {
-                                    null // Standalone active TT card selected
-                                }
-
-                                if (presetIndex != null) viewModel.selectPreset(presetIndex)
-                                else viewModel.selectActiveTT()
+                            viewModel.updateCurrentCardIndex(selection.currentPage)
+                            val presetIndex = if (hasStandaloneActiveTT && selection.currentPage > 0) {
+                                selection.currentPage - 1
+                            } else if (!hasStandaloneActiveTT) {
+                                selection.currentPage
+                            } else {
+                                null // Standalone active TT card selected
                             }
+
+                            if (presetIndex != null) viewModel.selectPreset(presetIndex)
+                            else viewModel.selectActiveTT()
                         }
 
+                        // The list and the editor scroll together: a long list would leave no room for the editor
                         Column(
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(top = AapsSpacing.medium)
                         ) {
-                            // TT Preset Carousel
-                            //
-                            // Carousel pages are not preset indices: page 0 is the standalone
-                            // active-TT card when there is one, and that card is not a preset, so it
-                            // can never be moved or displaced.
+                            // Rows are not preset indices: row 0 is the running target when it is not from a preset, and
+                            // that one can never be moved or displaced.
                             val presetOffset = if (hasStandaloneActiveTT) 1 else 0
                             val workingOrder = reorderOrder
                             val moveEarlierLabel = stringResource(CoreUiStrings.carousel_move_earlier)
                             val moveLaterLabel = stringResource(CoreUiStrings.carousel_move_later)
-                            val reorderLabel = stringResource(CoreUiStrings.reorder)
-                            val selectLabel = stringResource(CoreUiStrings.carousel_show_card)
 
-                            ManagementCarousel(
-                                state = pagerState,
+                            ManagementList(
+                                selection = selection,
+                                itemCount = cardCount,
                                 reorder = workingOrder?.let { order ->
-                                    CarouselReorderConfig(
-                                        isActive = true,
+                                    ListReorderConfig(
                                         itemCount = order.size + presetOffset,
-                                        canMove = { page ->
-                                            viewModel.isReorderPositionMovable(page - presetOffset)
-                                        },
-                                        onMove = { fromPage, toPage ->
-                                            viewModel.moveReorderItem(fromPage - presetOffset, toPage - presetOffset)
-                                        },
+                                        itemKey = { page -> order.getOrNull(page - presetOffset) ?: -1 },
+                                        canMove = { page -> viewModel.isReorderPositionMovable(page - presetOffset) },
+                                        onMove = { fromPage, toPage -> viewModel.moveReorderItem(fromPage - presetOffset, toPage - presetOffset) },
                                         moveEarlierLabel = moveEarlierLabel,
                                         moveLaterLabel = moveLaterLabel,
-                                        positionLabel = { page ->
-                                            viewModel.rh.gs(
-                                                CoreUiStrings.carousel_position,
-                                                page + 1,
-                                                order.size + presetOffset
-                                            )
-                                        },
                                         positionDescription = { page ->
-                                            viewModel.rh.gs(
-                                                CoreUiStrings.carousel_position_description,
-                                                page + 1,
-                                                order.size + presetOffset
-                                            )
+                                            viewModel.rh.gs(CoreUiStrings.carousel_position_description, page + 1, order.size + presetOffset)
                                         }
                                     )
                                 }
                             ) { itemState ->
                                 val page = itemState.page
-                                val isStandaloneActiveCard = hasStandaloneActiveTT && page == 0
-                                // While sorting, the card at a position shows the preset the working
-                                // order puts there — not the one at that index in the stored list.
-                                val presetIndex = when {
-                                    isStandaloneActiveCard -> null
-                                    else                   -> (page - presetOffset).let { position ->
-                                        workingOrder?.getOrNull(position) ?: position
-                                    }
-                                }
-                                val preset = presetIndex?.let { uiState.presets.getOrNull(it) }
+                                val isStandaloneActive = hasStandaloneActiveTT && page == 0
+                                // While sorting, the row shows the preset the working order puts there, not the one at
+                                // that index in the stored list.
+                                val presetIndex = if (isStandaloneActive) null else (page - presetOffset).let { workingOrder?.getOrNull(it) ?: it }
                                 val isActivePreset = presetIndex != null && presetIndex == uiState.activePresetIndex
 
-                                TempTargetCarouselCard(
-                                    preset = preset,
-                                    activeTT = if (isStandaloneActiveCard || isActivePreset) uiState.activeTT else null,
+                                TempTargetRow(
+                                    preset = presetIndex?.let { uiState.presets.getOrNull(it) },
+                                    activeTT = if (isStandaloneActive || isActivePreset) uiState.activeTT else null,
                                     isSelected = itemState.isSelected,
-                                    units = viewModel.units,
                                     onExpired = { viewModel.refreshData() },
-                                    // While sorting the card carries no gestures: the move buttons sit
-                                    // below the row and a tap or long-press here would only compete.
-                                    modifier = if (itemState.isReordering) Modifier else Modifier.combinedClickable(
-                                        onClickLabel = selectLabel,
-                                        onClick = { scope.launch { pagerState.animateScrollToPage(page) } },
-                                        onLongClickLabel = reorderLabel,
-                                        onLongClick = if (canEnterReorder) {
-                                            {
-                                                // A long press does not fire onClick, so without this
-                                                // a peeking card would open the mode centred on — and
-                                                // acting on — a different preset.
-                                                pagerState.requestScrollToPage(page)
-                                                viewModel.updateCurrentCardIndex(page)
-                                                presetIndex?.let { viewModel.selectPreset(it) }
-                                                viewModel.enterReorderMode()
-                                            }
-                                        } else null
-                                    )
+                                    orderButtons = itemState.orderButtons,
+                                    onLongClick = if (canEnterReorder) {
+                                        {
+                                            selection.select(page)
+                                            viewModel.updateCurrentCardIndex(page)
+                                            presetIndex?.let { viewModel.selectPreset(it) }
+                                            viewModel.enterReorderMode()
+                                        }
+                                    } else null,
+                                    onClick = if (itemState.isReordering) null else {
+                                        { selection.select(page) }
+                                    }
                                 )
                             }
 
@@ -470,8 +439,6 @@ fun TempTargetManagementScreen(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .weight(1f)
-                                        .verticalScroll(rememberScrollState())
                                 ) {
                                     TempTargetEditor(
                                         selectedPreset = uiState.selectedPreset,

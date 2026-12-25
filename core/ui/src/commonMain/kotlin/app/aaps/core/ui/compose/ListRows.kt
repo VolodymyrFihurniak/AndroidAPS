@@ -1,6 +1,6 @@
 package app.aaps.core.ui.compose
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -87,6 +87,14 @@ fun ListRow(
     textColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     maxTextLines: Int = Int.MAX_VALUE,
     trailing: (@Composable () -> Unit)? = null,
+    /** In place of [icon], for example a radio button */
+    leading: (@Composable () -> Unit)? = null,
+    /** Under the text, for example how much of the time is over */
+    below: (@Composable () -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
+    /** The row leads to a page. False when a press only chooses it. */
+    opensPage: Boolean = true,
     onClick: (() -> Unit)? = null
 ) {
     val valueBelow = LocalDensity.current.fontScale >= VALUE_BELOW_FROM
@@ -95,20 +103,22 @@ fun ListRow(
         horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large),
         modifier = modifier
             .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.combinedClickable(role = Role.Button, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel, onClick = onClick) else Modifier)
             .heightIn(min = 56.dp)
             .padding(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
     ) {
-        if (icon != null) Icon(imageVector = icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(24.dp))
+        if (leading != null) leading()
+        else if (icon != null) Icon(imageVector = icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(24.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
             if (!text.isNullOrEmpty())
                 Text(text = text, style = MaterialTheme.typography.bodyMedium, color = textColor, maxLines = maxTextLines, overflow = TextOverflow.Ellipsis)
             if (valueBelow && !value.isNullOrEmpty()) Value(value)
+            below?.invoke()
         }
         if (!valueBelow && !value.isNullOrEmpty()) Value(value)
         trailing?.invoke()
-        if (onClick != null && trailing == null)
+        if (onClick != null && opensPage && trailing == null)
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
     }
 }

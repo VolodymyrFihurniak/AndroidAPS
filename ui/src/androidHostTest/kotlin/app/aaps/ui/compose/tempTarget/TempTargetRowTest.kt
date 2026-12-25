@@ -3,15 +3,9 @@ package app.aaps.ui.compose.tempTarget
 import android.content.Context
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.text.TextLayoutResult
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.TT
 import app.aaps.core.data.model.TTPreset
@@ -34,12 +28,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Robolectric composable test for [TempTargetCarouselCard].
+ * Robolectric composable test for [TempTargetRow].
  *
- * Pins the four things the card tells the user: which name it shows (preset name, or the temp
- * target reason for the standalone active card), the target value, the duration text, and the
- * reason badge. Also pins that only the active card carries the ACTIVE label, and that an already
- * expired active target reports back through `onExpired`.
+ * Pins what the row tells the user: its name (the preset, or the reason for a running target without a
+ * preset), the target, and how long it lasts or how much is left. Also pins that only the running target
+ * says that it is in use, and that one that is over reports back through `onExpired`.
  *
  * Reason labels and duration formats are read from the real `:core:ui` resources rather than
  * hard coded, so a translation change cannot make this test lie.
@@ -47,7 +40,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35])
-class TempTargetCarouselCardTest {
+class TempTargetRowTest {
 
     @get:Rule
     val compose = createComposeRule()
@@ -56,7 +49,6 @@ class TempTargetCarouselCardTest {
     private val profileUtil: ProfileUtil = mock()
 
     private lateinit var ctx: Context
-    private lateinit var eatingSoonLabel: String
     private lateinit var hypoLabel: String
     private lateinit var customLabel: String
     private lateinit var activeLabel: String
@@ -66,10 +58,9 @@ class TempTargetCarouselCardTest {
     @Before
     fun setUp() {
         ctx = RuntimeEnvironment.getApplication()
-        eatingSoonLabel = ctx.getString(R.string.eatingsoon)
         hypoLabel = ctx.getString(R.string.hypo)
         customLabel = ctx.getString(R.string.custom)
-        activeLabel = ctx.getString(R.string.active)
+        activeLabel = ctx.getString(app.aaps.ui.R.string.row_in_use)
         whenever(dateUtil.now()).thenReturn(now)
         // Two matchers: the second parameter has a default value, so the call the screen makes is
         // still the two argument form and mixing a matcher with a raw value is not allowed.
@@ -116,11 +107,10 @@ class TempTargetCarouselCardTest {
                 LocalProfileUtil provides profileUtil
             ) {
                 MaterialTheme {
-                    TempTargetCarouselCard(
+                    TempTargetRow(
                         preset = preset,
                         activeTT = activeTT,
                         isSelected = isSelected,
-                        units = GlucoseUnit.MMOL,
                         onExpired = onExpired
                     )
                 }
@@ -133,23 +123,8 @@ class TempTargetCarouselCardTest {
         setCard(preset = preset(displayName = "Eating soon preset"), activeTT = null)
 
         compose.onNodeWithText("Eating soon preset").assertIsDisplayed()
-        compose.onNodeWithText("6.7 mmol/L").assertIsDisplayed()
-        compose.onNodeWithText(ctx.getString(R.string.format_mins, 45)).assertIsDisplayed()
-    }
-
-    /** autoISF build: the icon was in the corner of the card, and a long name lay over it. */
-    @Test
-    fun aLongNameStandsBesideTheIconAndIsNotCut() {
-        val name = "Before a long training"
-        setCard(preset = preset(displayName = name), activeTT = null)
-
-        val card = compose.onRoot().getUnclippedBoundsInRoot()
-        val text = compose.onNodeWithText(name).getUnclippedBoundsInRoot()
-        // The icon, 28 dp, and its gap, 8 dp, stand before the name
-        assertThat(text.left.value).isAtLeast(card.left.value + 36f)
-        val layouts = mutableListOf<TextLayoutResult>()
-        compose.onNodeWithText(name).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
-        assertThat(layouts.single().isLineEllipsized(0)).isFalse()
+        compose.onNodeWithText("6.7 mmol/L", substring = true).assertIsDisplayed()
+        compose.onNodeWithText(ctx.getString(R.string.format_mins, 45), substring = true).assertIsDisplayed()
     }
 
     @Test
@@ -160,47 +135,38 @@ class TempTargetCarouselCardTest {
     }
 
     @Test
-    fun presetCardShowsReasonBadge() {
-        setCard(preset = preset(displayName = "Eating soon preset"), activeTT = null)
-
-        compose.onNodeWithText(eatingSoonLabel).assertIsDisplayed()
-    }
-
-    @Test
     fun durationOverAnHourIsShownAsHoursAndMinutes() {
         setCard(preset = preset(displayName = "Long", durationMs = 90 * 60_000L), activeTT = null)
 
-        compose.onNodeWithText(ctx.getString(R.string.format_hour_minute, 1, 30)).assertIsDisplayed()
+        compose.onNodeWithText(ctx.getString(R.string.format_hour_minute, 1, 30), substring = true).assertIsDisplayed()
     }
 
     @Test
     fun wholeHourDurationDropsTheMinutes() {
         setCard(preset = preset(displayName = "Long", durationMs = 120 * 60_000L), activeTT = null)
 
-        compose.onNodeWithText(ctx.getString(R.string.format_hours_only, 2)).assertIsDisplayed()
+        compose.onNodeWithText(ctx.getString(R.string.format_hours_only, 2), substring = true).assertIsDisplayed()
     }
 
     @Test
     fun presetCardDoesNotShowTheActiveLabel() {
         setCard(preset = preset(displayName = "Eating soon preset"), activeTT = null)
 
-        compose.onNodeWithText(activeLabel.uppercase()).assertDoesNotExist()
+        compose.onNodeWithText(activeLabel).assertDoesNotExist()
     }
 
     @Test
     fun standaloneActiveCardUsesTheReasonAsItsName() {
-        // No preset: the name line falls back to the temp target reason, so "Hypo" appears twice —
-        // once as the title and once in the badge.
         setCard(preset = null, activeTT = activeTt(reason = TT.Reason.HYPOGLYCEMIA))
 
-        compose.onAllNodesWithText(hypoLabel).assertCountEquals(2)
+        compose.onNodeWithText(hypoLabel).assertIsDisplayed()
     }
 
     @Test
     fun activeCardShowsTheActiveLabelInUpperCase() {
         setCard(preset = null, activeTT = activeTt())
 
-        compose.onNodeWithText(activeLabel.uppercase()).assertIsDisplayed()
+        compose.onNodeWithText(activeLabel).assertIsDisplayed()
     }
 
     @Test
@@ -208,7 +174,7 @@ class TempTargetCarouselCardTest {
         setCard(preset = null, activeTT = activeTt())
 
         // lowTarget 140.0 mg/dL is what gets handed to ProfileUtil for formatting.
-        compose.onNodeWithText("6.7 mmol/L").assertIsDisplayed()
+        compose.onNodeWithText("6.7 mmol/L", substring = true).assertIsDisplayed()
     }
 
     @Test
@@ -231,6 +197,14 @@ class TempTargetCarouselCardTest {
         compose.waitForIdle()
 
         assertThat(expired).isTrue()
+    }
+
+    @Test
+    fun aRunningTargetSaysHowLongIsLeft() {
+        whenever(dateUtil.now()).thenReturn(now + 10 * 60_000L)
+        setCard(preset = null, activeTT = activeTt(timestamp = now, durationMs = 30 * 60_000L))
+
+        compose.onNodeWithText(ctx.getString(app.aaps.ui.R.string.tt_row_left, "6.7 mmol/L", ctx.getString(R.string.format_mins, 20))).assertIsDisplayed()
     }
 
     @Test

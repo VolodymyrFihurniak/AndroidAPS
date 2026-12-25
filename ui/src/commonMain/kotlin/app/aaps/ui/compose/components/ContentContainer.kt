@@ -28,6 +28,8 @@ fun ContentContainer(
     isLoading: Boolean,
     isEmpty: Boolean,
     modifier: Modifier = Modifier,
+    /** autoISF build: an empty page of its own, which says what the page is for and how to begin */
+    emptyContent: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val state = when {
@@ -50,7 +52,7 @@ fun ContentContainer(
                 }
             }
 
-            ContentState.Empty   -> {
+            ContentState.Empty   -> if (emptyContent != null) emptyContent() else {
                 Box(modifier = Modifier.fillMaxSize()) {
                     Column(
                         modifier = Modifier.align(Alignment.Center),
