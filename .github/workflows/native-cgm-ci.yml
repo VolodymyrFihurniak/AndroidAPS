@@ -1,0 +1,126 @@
+name: Native CGM CI
+
+# Build, unit tests and pictures of the sensor screens for the branch claude/native-cgm.
+# The results go to the branch claude/native-cgm-ci, because the cloud chat cannot read the artifact store.
+# A push runs the parts named in its commit message, for example [parts: quick apk]. Without a list: quick.
+# Parts: quick (the modules of this work), unit (everything), apk, walk (needs an APK of this or an older run).
+# For the review only. Drop this file and .github/native-cgm before a merge.
+on:
+  push:
+    branches:
+      - claude/native-cgm
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - id: p
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          P=$(printf '%s' "$MESSAGE" | sed -n 's/.*\[parts: \([a-z ]*\)\].*/\1/p' | head -1)
+          [ -n "$P" ] || P="quick"
+          P=$(printf '%s' "$P" | tr -cd 'a-z ')
+          echo "parts= $P " >> "$GITHUB_OUTPUT"
+
+  tests:
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.parts, ' quick ') || contains(needs.plan.outputs.parts, ' unit ') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: quick, name: quick, tasks: ":plugins:source:nativecgm:driver:testAndroidHostTest :plugins:source:nativecgm:testAndroidHostTest :plugins:source:testAndroidHostTest :core:interfaces:testAndroidHostTest :implementation:compileAndroidMain :app:compileFullReleaseKotlin :app:testFullDebugUnitTest --tests *ContributedPluginsTest*" }
+          - { part: unit, name: unit-android, tasks: "testFullDebugUnitTest testDebugUnitTest" }
+          - { part: unit, name: unit-kmp, tasks: "testAndroidHostTest" }
+          - { part: unit, name: unit-jvm, tasks: "jvmTest :desktop:shell:test" }
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        if: ${{ contains(needs.plan.outputs.parts, format(' {0} ', matrix.part)) }}
+      - uses: actions/setup-java@v5
+        if: ${{ contains(needs.plan.outputs.parts, format(' {0} ', matrix.part)) }}
+        with: { java-version: 21, distribution: temurin }
+      # The loaded libraries are kept also after a failed run, so that the next one asks Maven Central for less
+      - uses: actions/cache/restore@v4
+        if: ${{ contains(needs.plan.outputs.parts, format(' {0} ', matrix.part)) }}
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: libs-${{ matrix.name }}-${{ github.run_id }}
+          restore-keys: |
+            libs-${{ matrix.name }}-
+            libs-
+      - name: Run the tests
+        if: ${{ contains(needs.plan.outputs.parts, format(' {0} ', matrix.part)) }}
+        run: |
+          mkdir -p ~/.gradle out/screenshots
+          printf 'org.gradle.jvmargs=-Xmx4g -XX:+UseParallelGC -Xss4m\norg.gradle.workers.max=4\nkotlin.daemon.jvm.options=-Xmx4g\n' > ~/.gradle/gradle.properties
+          set +e
+          bash .github/native-cgm/gradle.sh --continue --build-cache ${{ matrix.tasks }}
+          RC=$?
+          { echo "gradle exit: $RC"; grep -E "BUILD (SUCCESSFUL|FAILED)" build.log | tail -1; grep -E "^e: |^> Task .* FAILED" build.log | head -100;
+            python3 -I .github/native-cgm/summary.py; } > out/summary.txt
+          grep -A12 "What went wrong" build.log | head -200 > out/wrong.txt
+          tail -150 build.log > out/build-tail.log
+          cp -r plugins/source/nativecgm/build/screenshots/. ui/build/screenshots/. out/screenshots/ 2>/dev/null
+          head -150 out/summary.txt
+          bash .github/native-cgm/push.sh ${{ matrix.name }}
+          exit $RC
+      - uses: actions/cache/save@v4
+        if: ${{ always() && contains(needs.plan.outputs.parts, format(' {0} ', matrix.part)) }}
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: libs-${{ matrix.name }}-${{ github.run_id }}
+
+  apk:
+    needs: plan
+    if: ${{ contains(needs.plan.outputs.parts, ' apk ') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { java-version: 21, distribution: temurin, cache: gradle }
+      # The same debug key every time, so that a newer test APK installs over an older one
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: native-cgm-debug-keystore
+      - name: Build the test APK
+        run: |
+          mkdir -p ~/.gradle ~/.android out
+          printf 'org.gradle.jvmargs=-Xmx5g -XX:+UseParallelGC -Xss4m\norg.gradle.workers.max=4\nkotlin.daemon.jvm.options=-Xmx5g\n' > ~/.gradle/gradle.properties
+          [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          set +e
+          bash .github/native-cgm/gradle.sh :app:assembleFullRelease -PaapsSensorTest \
+            -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android \
+            -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
+          RC=$?
+          grep -E "^e: |BUILD (SUCCESSFUL|FAILED)|What went wrong" -A3 build.log | head -200 > out/build.txt; tail -60 build.log >> out/build.txt
+          if [ $RC = 0 ]; then
+            cp app/build/outputs/apk/full/release/*.apk aaps-sensor.apk
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            { ls -l aaps-sensor.apk; sha256sum aaps-sensor.apk; "$BT/aapt2" dump badging aaps-sensor.apk | head -5; "$BT/apksigner" verify --print-certs aaps-sensor.apk | head -4; } > out/apk.txt 2>&1
+            split -b 45m -d aaps-sensor.apk out/aaps-sensor.apk.
+          fi
+          bash .github/native-cgm/push.sh apk
+          exit $RC
+      - uses: actions/upload-artifact@v4
+        with: { name: aaps-sensor-apk, path: aaps-sensor.apk, retention-days: 30 }
