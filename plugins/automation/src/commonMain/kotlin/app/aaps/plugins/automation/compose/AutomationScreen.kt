@@ -47,6 +47,7 @@ import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsFab
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.MasterOfflineBanner
+import app.aaps.core.ui.compose.WordsText
 import app.aaps.core.ui.compose.icons.IcAutomation
 import app.aaps.core.ui.compose.navigation.color
 import app.aaps.core.ui.compose.reorderActions
@@ -239,7 +240,7 @@ private fun AutomationEventCard(
                 modifier = Modifier.semantics { contentDescription = event.title }
             )
             Column(modifier = Modifier.weight(1f)) {
-                Text(
+                WordsText(
                     text = event.title,
                     style = MaterialTheme.typography.titleSmall,
                     color = nameColor
