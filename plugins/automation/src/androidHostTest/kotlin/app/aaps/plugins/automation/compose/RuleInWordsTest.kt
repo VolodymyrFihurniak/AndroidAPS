@@ -32,24 +32,24 @@ class RuleInWordsTest : TriggerTestBase() {
     private fun group(type: TriggerConnector.Type, vararg children: Trigger) = TriggerConnector(triggerDeps, type).apply { list.addAll(children) }
 
     @Test fun `one condition is said as it is`() {
-        assertThat(group(TriggerConnector.Type.AND, low).inWords(rh)).isEqualTo(low.friendlyDescription())
+        assertThat(group(TriggerConnector.Type.AND, low).inWords(text)).isEqualTo(low.friendlyDescription())
     }
 
     @Test fun `conditions are joined by the word of their group`() {
-        assertThat(group(TriggerConnector.Type.AND, low, iob).inWords(rh)).contains(" and ")
-        assertThat(group(TriggerConnector.Type.OR, low, iob).inWords(rh)).contains(" or ")
-        assertThat(group(TriggerConnector.Type.XOR, low, iob).inWords(rh)).contains(" or only ")
+        assertThat(group(TriggerConnector.Type.AND, low, iob).inWords(text)).contains(" and ")
+        assertThat(group(TriggerConnector.Type.OR, low, iob).inWords(text)).contains(" or ")
+        assertThat(group(TriggerConnector.Type.XOR, low, iob).inWords(text)).contains(" or only ")
     }
 
     @Test fun `a group inside a group stands in brackets`() {
-        val words = group(TriggerConnector.Type.AND, low, group(TriggerConnector.Type.OR, low, iob)).inWords(rh)
+        val words = group(TriggerConnector.Type.AND, low, group(TriggerConnector.Type.OR, low, iob)).inWords(text)
 
         assertThat(words).contains(" and (")
         assertThat(words).endsWith(")")
     }
 
     @Test fun `an empty group is left out`() {
-        val words = group(TriggerConnector.Type.AND, low, group(TriggerConnector.Type.OR)).inWords(rh)
+        val words = group(TriggerConnector.Type.AND, low, group(TriggerConnector.Type.OR)).inWords(text)
 
         assertThat(words).isEqualTo(low.friendlyDescription())
     }

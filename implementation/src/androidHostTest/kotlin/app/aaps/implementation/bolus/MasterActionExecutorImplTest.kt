@@ -18,6 +18,7 @@ import app.aaps.core.data.ui.ConfirmationRole
 import app.aaps.core.data.ue.Action
 import app.aaps.core.data.ue.Sources
 import app.aaps.core.data.ue.ValueWithUnit
+import app.aaps.core.interfaces.InterfacesStrings
 import app.aaps.core.interfaces.alerts.EatReminder
 import app.aaps.core.interfaces.aps.AutosensDataStore
 import app.aaps.core.interfaces.aps.Loop
@@ -851,6 +852,7 @@ class MasterActionExecutorImplTest : TestBaseWithProfile() {
             call.getArgument<Constraint<Double>>(0).also { it.setIfSmaller(10.0, "limit", this) }
         }
         testPumpPlugin.pumpDescription = PumpDescription().fillFor(PumpType.DANA_RS).also { it.bolusStep = 0.05 }
+        whenever(rh.gs(InterfacesStrings.format_insulin_units)).thenReturn("%1$.2f U")
         val executor = create()
         val asked = listOf(0.05, 0.85, 3.45, 9.95, 10.0, 10.05, 12.4, 25.0)
 
