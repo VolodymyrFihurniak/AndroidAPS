@@ -6,7 +6,7 @@ object Versions {
 
     // On change edit aaps-ci.yml
 
-    const val appVersion = "4.0.1-aisf3.2.1"
+    const val appVersion = "4.0.1-aisf3.2.1-b2"
     const val versionCode = 1500
 
     const val compileSdk = 37

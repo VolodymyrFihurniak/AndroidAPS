@@ -3,6 +3,7 @@ package app.aaps.pump.virtual.test
 import app.aaps.core.data.time.T
 import app.aaps.core.interfaces.configuration.Config
 import app.aaps.core.interfaces.db.PersistenceLayer
+import app.aaps.core.interfaces.di.TestDevices
 import app.aaps.core.interfaces.insulin.ConcentrationHelper
 import app.aaps.core.interfaces.logging.AAPSLogger
 import app.aaps.core.interfaces.notifications.NotificationManager
@@ -41,6 +42,7 @@ import kotlinx.coroutines.launch
  * reservoir and battery change (see [TestPumpLevels]), on the virtual pump both are always 50.
  */
 @ContributesIntoMap(AppScope::class, binding = binding<PluginBase>())
+@TestDevices
 @IntKey(1005)
 @SingleIn(AppScope::class)
 @Inject

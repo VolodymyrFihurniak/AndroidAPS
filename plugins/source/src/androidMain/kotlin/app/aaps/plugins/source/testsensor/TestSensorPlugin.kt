@@ -11,6 +11,7 @@ import app.aaps.core.data.time.T
 import app.aaps.core.data.ue.Sources
 import app.aaps.core.interfaces.configuration.Config
 import app.aaps.core.interfaces.db.PersistenceLayer
+import app.aaps.core.interfaces.di.TestDevices
 import app.aaps.core.interfaces.logging.AAPSLogger
 import app.aaps.core.interfaces.logging.LTag
 import app.aaps.core.interfaces.notifications.NotificationManager
@@ -55,6 +56,7 @@ import kotlinx.coroutines.launch
  * readings can still do after the user picks a real pump is the job of `TestDataGuardPlugin`.
  */
 @ContributesIntoMap(AppScope::class, binding = binding<PluginBase>())
+@TestDevices
 @IntKey(560)
 @SingleIn(AppScope::class)
 @Inject

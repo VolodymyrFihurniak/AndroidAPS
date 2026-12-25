@@ -1,6 +1,7 @@
 package app.aaps.di.metro
 
 import android.content.Context
+import app.aaps.BuildConfig
 import app.aaps.core.interfaces.alerts.EatReminder
 import app.aaps.core.interfaces.alerts.LocalAlertUtils
 import app.aaps.core.interfaces.aps.Loop
@@ -196,6 +197,8 @@ class MetroGraphs(
             if (config.APS) add(PluginSource("Metro @APS", apsPlugins()))
             if (config.PUMPDRIVERS) add(PluginSource("Metro @PumpDriver", pumpDriverPlugins()))
             if (!config.AAPSCLIENT) add(PluginSource("Metro @NotNSClient", notNsClientPlugins()))
+            // autoISF build: never in the app a person loops with
+            if (BuildConfig.TEST_DEVICES) add(PluginSource("Metro @TestDevices", testDevicePlugins()))
         }
 
         val (plugins, problems) = mergePlugins(sources)
@@ -224,6 +227,9 @@ class MetroGraphs(
      * verifier and the storage constraint have no meaning in a build that never makes a decision.
      */
     fun apsPlugins(): Map<Int, PluginBase> = root.contributedApsPlugins
+
+    /** autoISF build: the test sensor and the test pump, only for the separate test apps. */
+    fun testDevicePlugins(): Map<Int, PluginBase> = root.contributedTestDevicePlugins
 
     /**
      * Pump drivers, merged only by a build that has them.

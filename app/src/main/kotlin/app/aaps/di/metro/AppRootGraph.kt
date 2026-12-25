@@ -26,6 +26,7 @@ import app.aaps.core.interfaces.di.FeatureMemberInjectors
 import app.aaps.core.interfaces.di.MetroMemberInjector
 import app.aaps.core.interfaces.di.NotNSClient
 import app.aaps.core.interfaces.di.PumpDriver
+import app.aaps.core.interfaces.di.TestDevices
 import app.aaps.core.interfaces.dst.DstHelper
 import app.aaps.core.interfaces.insulin.ConcentrationHelper
 import app.aaps.core.interfaces.insulin.InsulinManager
@@ -260,6 +261,10 @@ interface AppRootGraph : MetroViewModelMultibindings {
     /** Contributed plugins that must NOT appear in a follower build. */
     @NotNSClient
     val contributedNotNsClientPlugins: Map<Int, PluginBase>
+
+    /** autoISF build: the test sensor and the test pump, merged only by the separate test apps. */
+    @TestDevices
+    val contributedTestDevicePlugins: Map<Int, PluginBase>
 
     /**
      * Pump drivers, which only a build with pump support merges.

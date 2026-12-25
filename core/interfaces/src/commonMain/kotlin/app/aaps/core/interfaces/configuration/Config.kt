@@ -57,7 +57,11 @@ data class InitProgress(
     fun leavingReconfigure(): InitProgress = copy(reconfiguringDepth = maxOf(0, reconfiguringDepth - 1))
 }
 
-enum class ExternalOptions(val filename: String) {
+/**
+ * @param madeUpGlucose autoISF build: the option puts invented glucose in place of a real sensor. Only the separate test
+ *   apps obey it: its file can be in a folder that the test app and the real app share.
+ */
+enum class ExternalOptions(val filename: String, val madeUpGlucose: Boolean = false) {
     ENGINEERING_MODE("engineering_mode"),
     UNFINISHED_MODE("unfinished_mode"),
     SHOW_USER_ACTIONS_ON_WATCH_ONLY("show_user_actions_on_watch_only"),
@@ -83,7 +87,7 @@ enum class ExternalOptions(val filename: String) {
     EMULATE_CARELEVO_LOW_BATTERY_ALERT("emulate_carelevo_low_battery_alert"),
     EMULATE_CARELEVO_INVALID_TEMPERATURE("emulate_carelevo_invalid_temperature"),
     // Made up Dexcom G7 sensors in place of the ones near the phone. Under the same name in AAPS 4.1.
-    EMULATE_DEXCOM_G7("emulate_dexcom_g7"),
+    EMULATE_DEXCOM_G7("emulate_dexcom_g7", madeUpGlucose = true),
 }
 
 @Suppress("PropertyName")

@@ -77,6 +77,8 @@ android {
         buildConfigField("String", "REMOTE", "\"${providers.gitRemoteUrl()}\"")
         buildConfigField("String", "HEAD", "\"$gitBuild\"")
         buildConfigField("String", "COMMITTED", "\"$gitAllCommitted\"")
+        // autoISF build: the test sensor and the test pump exist only in the separate test apps
+        buildConfigField("boolean", "TEST_DEVICES", "$testApp")
 
         // Runner for instrumentation tests in this module.
         testInstrumentationRunner = "app.aaps.runners.AapsTestRunner"

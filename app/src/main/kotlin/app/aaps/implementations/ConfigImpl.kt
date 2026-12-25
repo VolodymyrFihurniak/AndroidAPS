@@ -119,5 +119,7 @@ class ConfigImpl(
     // want between tests, so a cached answer from the first one would stick for the whole run. The file
     // lookup below stays cached - that really is fixed for the life of the process.
     override fun isEnabled(option: ExternalOptions): Boolean =
-        option in externalOptionsOverride.enabled() || option.filename in markerFiles()
+        option in externalOptionsOverride.enabled() ||
+            // autoISF build: made up glucose never gets into the app a person loops with, whatever file is in the folder
+            (BuildConfig.TEST_DEVICES || !option.madeUpGlucose) && option.filename in markerFiles()
 }

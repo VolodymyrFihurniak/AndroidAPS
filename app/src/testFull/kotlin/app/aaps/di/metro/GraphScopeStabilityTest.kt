@@ -251,6 +251,7 @@ class GraphScopeStabilityTest {
             "bolusWizard",
             "cloudStorageProviders",
             "contributedApsPlugins",
+            "contributedTestDevicePlugins",
             "contributedMemberInjectors",
             "contributedNotNsClientPlugins",
             "contributedPlugins",

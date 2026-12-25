@@ -1,5 +1,6 @@
 package app.aaps.di.metro
 
+import app.aaps.BuildConfig
 import app.aaps.plugins.calibration.LinearCalibrationPlugin
 import app.aaps.plugins.calibration.NoCalibrationPlugin
 import app.aaps.plugins.sensitivity.SensitivityAAPSPlugin
@@ -43,8 +44,6 @@ class ContributedPluginsTest {
             260,
             // 405: the sensors AAPS reads by itself
             400, 405, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550,
-            // autoISF build: the test sensor
-            560,
             // sync - the every-build part of the 300 block. SmsCommunicator 300 and Tidepool 320 are
             // @NotNSClient; 340 (OpenHumans) comes from its own graph extension.
             310, 330, 350, 360, 370,
@@ -54,8 +53,8 @@ class ContributedPluginsTest {
             700, 710,
             // constraints, every-build bucket only
             800, 850, 860,
-            // the virtual pump, and the test pump of the autoISF build
-            1000, 1005
+            // the virtual pump
+            1000
         )
     }
 
@@ -128,6 +127,13 @@ class ContributedPluginsTest {
         // 340 (OpenHumans) is also @NotNSClient but comes from its own graph extension, so it joins
         // this bucket in MetroGraphs.notNsClientPlugins() rather than appearing here.
         assertThat(testRoot().contributedNotNsClientPlugins.keys).containsExactly(300, 320, 810)
+    }
+
+    @Test
+    fun `the test sensor and the test pump are in a bucket of their own`() {
+        // autoISF build: only the separate test apps merge it, so made up glucose is not offered next to a real pump
+        assertThat(testRoot().contributedTestDevicePlugins.keys).containsExactly(560, 1005)
+        assertThat(BuildConfig.TEST_DEVICES).isFalse()
     }
 
     @Test
