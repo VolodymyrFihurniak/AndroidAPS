@@ -393,7 +393,8 @@ def setup():
     tap("Select Insulin")
     tap("Novorapid", contains=True)
     tap("Activate", lowest=True)
-    tap("OK")
+    wait("Confirm")
+    confirm()
     time.sleep(3)
     for _ in range(4):
         if wait("Next", 3):
@@ -643,7 +644,7 @@ def by_english(text):
 
 def ok_if_asked():
     settle(4)
-    hits = match(tree(), "OK")
+    hits = match(tree(), "OK") or match(tree(), L("confirm"))
     if hits:
         tap_node(hits[0])
         time.sleep(1)
