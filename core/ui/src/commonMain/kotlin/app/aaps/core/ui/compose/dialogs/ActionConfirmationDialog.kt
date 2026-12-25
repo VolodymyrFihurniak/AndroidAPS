@@ -3,7 +3,7 @@ package app.aaps.core.ui.compose.dialogs
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -26,10 +26,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -198,16 +200,37 @@ fun ActionConfirmationContent(
     }
 }
 
-/** Cancel and the action, as wide as the dialog. Side by side while both texts fit, else under each other. */
+/** Cancel and the action, as wide as the dialog. Side by side while each text fits on its line, else under each other. */
 @Composable
 internal fun DialogButtons(confirmText: String, onConfirm: () -> Unit, onDismiss: () -> Unit, cancelText: String = stringResource(CoreUiStrings.cancel)) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
-        verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+    val padding = PaddingValues(horizontal = AapsSpacing.large, vertical = AapsSpacing.medium)
+    Layout(
+        content = {
+            OutlinedButton(onClick = onDismiss, contentPadding = padding, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(cancelText, textAlign = TextAlign.Center) }
+            Button(onClick = onConfirm, contentPadding = padding, modifier = Modifier.heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
+        },
         modifier = Modifier.fillMaxWidth()
-    ) {
-        OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = BUTTON_HEIGHT)) { Text(cancelText, textAlign = TextAlign.Center) }
-        Button(onClick = onConfirm, modifier = Modifier.weight(1.3f).heightIn(min = BUTTON_HEIGHT)) { Text(confirmText, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) }
+    ) { buttons, constraints ->
+        val gap = AapsSpacing.medium.roundToPx()
+        val width = constraints.maxWidth
+        val wanted = buttons.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val free = width - gap - wanted.sum()
+        val half = (width - gap) / 2
+        // A share by weight gave "Cancel" less than its word needs, and the word broke
+        val widths = when {
+            free < 0                  -> List(buttons.size) { width }
+            wanted.all { it <= half } -> List(buttons.size) { half }
+            else                      -> wanted.map { it + free / 2 }
+        }
+        val placed = buttons.mapIndexed { i, button -> button.measure(Constraints.fixedWidth(widths[i])) }
+        if (free < 0) layout(width, placed.sumOf { it.height } + gap) {
+            placed[0].placeRelative(0, 0)
+            placed[1].placeRelative(0, placed[0].height + gap)
+        }
+        else layout(width, placed.maxOf { it.height }) {
+            placed[0].placeRelative(0, 0)
+            placed[1].placeRelative(width - placed[1].width, 0)
+        }
     }
 }
 
