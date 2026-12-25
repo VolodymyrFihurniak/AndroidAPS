@@ -150,7 +150,7 @@ private fun RenderPreferenceItems(
  * Used in inline rendering context (AllPreferencesScreen).
  */
 @Composable
-private fun shouldShowSubScreenInline(
+internal fun shouldShowSubScreenInline(
     subScreen: PreferenceSubScreenDef,
     visibilityContext: VisibilityContext?
 ): Boolean {
@@ -197,7 +197,7 @@ private const val HIGHLIGHT_DURATION_MS = 5000L
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun HighlightablePreference(
+internal fun HighlightablePreference(
     preferenceKey: String,
     content: @Composable () -> Unit
 ) {

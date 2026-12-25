@@ -977,7 +977,7 @@
     <string name="quick_launch_configure">Налаштувати швидкий запуск</string>
     <string name="quick_launch_configure_desc">Налаштуйте кнопки швидких дій на екрані огляду</string>
     <!-- Alerts -->
-    <string name="localalertsettings_title">Локальні сповіщення</string>
+    <string name="localalertsettings_title">Сигнали</string>
     <!-- Actions Screen -->
     <string name="add">Додати</string>
     <string name="remove">Видалити</string>
@@ -1076,6 +1076,9 @@
     <string name="search_plugin_disabled">Плагін %1$s вимкнено</string>
     <string name="search_recent">Нещодавні пошуки</string>
     <string name="search_history_remove">Видалити з нещодавніх пошуків</string>
+    <string name="value_from_to">від %1$s до %2$s</string>
+    <string name="value_on">увімкнено</string>
+    <string name="value_off">вимкнено</string>
     <!--    Food Management -->
     <string name="food_management">Їжа</string>
     <string name="food_deleted">Їжу видалено</string>

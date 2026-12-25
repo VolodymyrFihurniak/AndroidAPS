@@ -771,6 +771,13 @@
     <string name="settings_value_pump_alarm">Тривога без помпи через %1$s</string>
     <string name="settings_value_pump_alarm_off">Без тривоги помпи</string>
     <string name="settings_value_bolus_protection">Болюс: %1$s</string>
+    <string name="settings_value_glucose_alarm">Сигнал без глюкози через %1$s</string>
+    <string name="settings_value_glucose_alarm_off">Немає сигналу про втрату глюкози</string>
+    <string name="settings_search_hint">Знайти налаштування</string>
+    <string name="settings_nothing_found">Немає налаштування з такими словами. Спробуйте коротше слово.</string>
+    <string name="settings_glucose_alarm_off">Сигнал про втрату глюкози вимкнено</string>
+    <string name="settings_glucose_alarm_off_text">Ви не почуєте, якщо датчик замовкне.</string>
+    <string name="settings_turn_on">Увімкнути</string>
     <string name="wizard_food_type">Тип їжі</string>
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>

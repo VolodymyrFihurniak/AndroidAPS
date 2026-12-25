@@ -806,6 +806,13 @@
     <string name="settings_value_pump_alarm" comment="Under the Alerts heading in settings. %1$s = minutes. Example: Pump alarm after 30 min">Pump alarm after %1$s</string>
     <string name="settings_value_pump_alarm_off">No pump alarm</string>
     <string name="settings_value_bolus_protection" comment="Under the Protection heading in settings. %1$s = the kind of protection, for example: PIN">Bolus: %1$s</string>
+    <string name="settings_value_glucose_alarm" comment="Under the Alerts heading in settings of a client. %1$s = minutes">Alarm without glucose after %1$s</string>
+    <string name="settings_value_glucose_alarm_off">No alarm for lost glucose</string>
+    <string name="settings_search_hint" comment="Hint in the search field of the settings">Find a setting</string>
+    <string name="settings_nothing_found">No setting has these words. Try a shorter word.</string>
+    <string name="settings_glucose_alarm_off" comment="Warning at the top of the settings">The alarm for lost glucose is off</string>
+    <string name="settings_glucose_alarm_off_text">You will not hear it when the sensor goes silent.</string>
+    <string name="settings_turn_on" comment="Button that switches the alarm on">Turn on</string>
     <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>

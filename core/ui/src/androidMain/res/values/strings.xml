@@ -1136,6 +1136,9 @@
     <string name="search_plugin_disabled">Plugin %1$s disabled</string>
     <string name="search_recent">Recent searches</string>
     <string name="search_history_remove">Remove from recent searches</string>
+    <string name="value_from_to" comment="The lowest and the highest value of a setting, with units. Example: 0.1 U to 25 U">%1$s to %2$s</string>
+    <string name="value_on" comment="The state of a switch in a list of settings">on</string>
+    <string name="value_off" comment="The state of a switch in a list of settings">off</string>
 
     <!--    Food Management -->
     <string name="food_management">Food</string>
