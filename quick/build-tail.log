@@ -1,0 +1,150 @@
+> Task :ui:mapAndroidHostTestSourceSetPaths
+> Task :ui:generateAndroidHostTestResources FROM-CACHE
+> Task :core:interfaces:processAndroidMainManifest FROM-CACHE
+> Task :core:keys:processAndroidMainManifest FROM-CACHE
+> Task :core:interfaces:bundleAndroidMainClassesToCompileJar
+> Task :core:objects:processAndroidMainManifest FROM-CACHE
+
+> Task :core:ui:generateCoreUiStrings
+generateCoreUiStrings: 31 partial and 3 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/core/ui/build/reports/coreUiStrings/translations.txt
+
+> Task :core:ui:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:objects:compileAndroidMain FROM-CACHE
+> Task :shared:impl:compileAndroidMain FROM-CACHE
+> Task :core:objects:bundleAndroidMainClassesToCompileJar
+> Task :shared:impl:bundleAndroidMainClassesToCompileJar
+> Task :core:utils:processAndroidMainManifest FROM-CACHE
+> Task :shared:impl:processAndroidMainManifest FROM-CACHE
+> Task :plugins:aps:processAndroidMainManifest FROM-CACHE
+> Task :core:graph:mapAndroidMainSourceSetPaths
+> Task :core:graph:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:interfaces:mapAndroidMainSourceSetPaths
+> Task :shared:tests:processAndroidMainManifest FROM-CACHE
+> Task :core:interfaces:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:keys:mapAndroidMainSourceSetPaths
+> Task :core:objects:mapAndroidMainSourceSetPaths
+> Task :core:objects:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:keys:compileAndroidMainLibraryResources FROM-CACHE
+> Task :plugins:aps:generateAndroidMainEmptyResourceFiles
+> Task :shared:impl:mapAndroidMainSourceSetPaths
+> Task :plugins:aps:mapAndroidMainSourceSetPaths
+> Task :shared:impl:compileAndroidMainLibraryResources FROM-CACHE
+> Task :plugins:aps:compileAndroidMainLibraryResources FROM-CACHE
+> Task :plugins:aps:parseAndroidMainLocalResources FROM-CACHE
+> Task :plugins:aps:generateAndroidMainRFile FROM-CACHE
+> Task :shared:tests:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:tests:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :plugins:aps:kmpPartiallyResolvedDependenciesChecker
+> Task :plugins:aps:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :plugins:aps:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :plugins:aps:generateResourceAccessorsForCommonMain SKIPPED
+> Task :plugins:aps:generateActualResourceCollectorsForAndroidMain SKIPPED
+
+> Task :plugins:aps:generateApsStrings
+generateApsStrings: 31 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/plugins/aps/build/reports/apsStrings/translations.txt
+
+> Task :plugins:aps:generateComposeResClass SKIPPED
+> Task :plugins:aps:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :core:interfaces:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:keys:bundleAndroidMainClassesToRuntimeJar
+> Task :core:keys:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:objects:bundleAndroidMainClassesToRuntimeJar
+> Task :core:objects:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:utils:bundleAndroidMainClassesToRuntimeJar
+> Task :core:utils:compressAndroidMainJavaRes FROM-CACHE
+> Task :shared:impl:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:impl:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:interfaces:bundleAndroidMainClassesToRuntimeJar
+> Task :core:ui:compileAndroidMain FROM-CACHE
+> Task :core:ui:generateAndroidMainAssets UP-TO-DATE
+> Task :core:ui:mergeAndroidMainAssets
+> Task :core:ui:writeAndroidMainAarMetadata
+> Task :core:ui:processAndroidMainManifest FROM-CACHE
+> Task :core:ui:mapAndroidMainSourceSetPaths
+> Task :core:ui:compileAndroidMainLibraryResources FROM-CACHE
+> Task :core:ui:bundleAndroidMainClassesToCompileJar
+> Task :core:ui:bundleAndroidMainClassesToRuntimeJar
+> Task :core:ui:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:ui:androidJar
+> Task :core:ui:preAndroidHostTestBuild UP-TO-DATE
+> Task :core:ui:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :core:ui:generateAndroidHostTestAssets UP-TO-DATE
+> Task :core:graph:compileAndroidMain FROM-CACHE
+> Task :core:graph:bundleAndroidMainClassesToCompileJar
+> Task :core:ui:mergeAndroidHostTestAssets
+> Task :core:graph:bundleAndroidMainClassesToRuntimeJar
+> Task :core:graph:compressAndroidMainJavaRes FROM-CACHE
+> Task :ui:mergeAndroidHostTestResources FROM-CACHE
+> Task :implementation:compileAndroidMain FROM-CACHE
+> Task :plugins:aps:compileAndroidMain FROM-CACHE
+> Task :core:ui:checkAndroidHostTestAarMetadata
+> Task :implementation:compressAndroidMainJavaRes FROM-CACHE
+> Task :implementation:bundleAndroidMainClassesToRuntimeJar
+> Task :plugins:aps:bundleAndroidMainClassesToCompileJar
+> Task :plugins:aps:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:ui:mapAndroidHostTestSourceSetPaths
+> Task :core:ui:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:aps:bundleAndroidMainClassesToRuntimeJar
+> Task :implementation:bundleAndroidMainClassesToCompileJar
+> Task :shared:tests:compileAndroidMain FROM-CACHE
+> Task :shared:tests:bundleAndroidMainClassesToRuntimeJar
+> Task :shared:tests:bundleAndroidMainClassesToCompileJar
+> Task :shared:tests:compressAndroidMainJavaRes FROM-CACHE
+> Task :core:ui:mergeAndroidHostTestResources FROM-CACHE
+> Task :ui:compileAndroidMain FROM-CACHE
+> Task :ui:mergeAndroidHostTestAssets
+> Task :core:ui:mergeAndroidHostTestManifest
+> Task :core:ui:processAndroidHostTestManifest
+> Task :ui:bundleAndroidMainClassesToCompileJar
+> Task :ui:bundleAndroidMainClassesToRuntimeJar
+> Task :ui:processAndroidMainManifest FROM-CACHE
+> Task :ui:checkAndroidHostTestAarMetadata
+> Task :core:ui:processAndroidHostTestResources FROM-CACHE
+> Task :ui:mergeAndroidHostTestManifest
+> Task :ui:processAndroidHostTestManifest
+> Task :core:ui:packageAndroidHostTestForUnitTest
+> Task :core:ui:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :core:ui:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :core:ui:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :core:ui:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :core:ui:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :core:ui:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :core:ui:generateAndroidHostTestConfig
+> Task :core:ui:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :core:ui:generateResourceAccessorsForCommonTest SKIPPED
+> Task :ui:processAndroidHostTestResources FROM-CACHE
+> Task :ui:packageAndroidHostTestForUnitTest
+> Task :ui:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :ui:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :ui:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :ui:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :ui:generateAndroidHostTestConfig
+> Task :ui:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :ui:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :ui:generateResourceAccessorsForCommonTest SKIPPED
+> Task :ui:compileAndroidHostTest FROM-CACHE
+> Task :ui:compressAndroidMainJavaRes FROM-CACHE
+> Task :ui:extractAndroidHostTestJavaRes
+> Task :core:ui:extractAndroidHostTestJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :core:ui:compileAndroidHostTest
+> Task :ui:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :core:ui:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 3s
+198 actionable tasks: 114 executed, 84 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

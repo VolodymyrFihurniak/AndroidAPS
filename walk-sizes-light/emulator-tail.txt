@@ -1,0 +1,50 @@
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAHVYsEEjSJdj7eCtkj9C7oRHA2kFvVxe2PfEi/lEzUcQjIbEAh6JrOqXMYNkZy183gVFVJ22A9FK5svPP7MB8JAbcOZeHnfYpz9ITR5zBmtH2GDhcu7z8zcuoDhGrGqfHUfPOAJbM9RLpQfjAOWl5RZ1v9xjM68GXzyP2cHA8dFnLHRr2HdPCvCujhj8axtQr6w8JZkOvYosgEIkSGrOp2uoxxQ4Y2i+3z57XNs4uTgGBPLKnPnZir4u+Y+93u2Yd1vKxT3+fSNhWBn251cSTrOQX3NdEsRpURtI/AuDQ9OuZ2eEhI3bedgtekqT7iFb2tyJwj2pJW26yHcOOcYWwRPgiei29t5gpTnEJrVjQ5/bjDM98UgJVfWWeJk0v6L8yBiXR5nhp19Nm5Iqe0q3ROT9LsvNmo8cec/DkHt4EDo5CX6iBuGOu+AejQwZ8QBtBZcyWqcgzSh7THAUM9c6kbis5BY4A1iIWyrTYnBypOktKHMaxYXSRSUtyy9YnGLrSnaOB9xZhK3NrIbo3MYDLh3APij+OGRLZaBF2thvoBBiFoXStIwsYGZcPkHzuekBzlWioGsk9LeJt89R6yQ4b3VLciswTGX6OMY3Z3yQIb7sMtJURj2qrKOqaHSl1rNoN677EDsGW6gUKwMzhDXEKzqn43edsH1Al2qL18kzxcCl+LMOPgEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=walk
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f28c2001000 as it is in the protected range from 0x7f27c2000000 to 0x7f28c2200000
+pc_memory_init: above 4g size: 40000000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2358/jwks/7050375a-5df8-421e-a4fa-68119d0acd2b/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2358/jwks/7050375a-5df8-421e-a4fa-68119d0acd2b for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2358.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 29118 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Boot completed in 21410 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.

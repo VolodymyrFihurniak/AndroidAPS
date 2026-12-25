@@ -1,0 +1,150 @@
+> Task :shared:impl:androidJar
+> Task :shared:impl:preAndroidHostTestBuild UP-TO-DATE
+> Task :shared:impl:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :shared:impl:generateAndroidHostTestAssets UP-TO-DATE
+> Task :shared:impl:mergeAndroidHostTestAssets
+> Task :shared:impl:checkAndroidHostTestAarMetadata
+> Task :shared:impl:mapAndroidHostTestSourceSetPaths
+> Task :shared:impl:generateAndroidHostTestResources FROM-CACHE
+> Task :shared:impl:mergeAndroidHostTestManifest
+> Task :shared:impl:processAndroidHostTestManifest
+> Task :shared:impl:extractAndroidHostTestJavaRes
+> Task :plugins:source:nativecgm:androidJar
+> Task :plugins:source:nativecgm:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:source:nativecgm:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:source:nativecgm:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:source:nativecgm:mergeAndroidHostTestAssets
+> Task :plugins:source:nativecgm:checkAndroidHostTestAarMetadata
+> Task :plugins:source:nativecgm:mapAndroidHostTestSourceSetPaths
+> Task :plugins:source:nativecgm:generateAndroidHostTestResources FROM-CACHE
+
+> Task :shared:impl:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :shared:impl:processAndroidHostTestResources
+> Task :shared:impl:packageAndroidHostTestForUnitTest
+> Task :shared:impl:generateAndroidHostTestConfig
+
+> Task :plugins:source:nativecgm:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :shared:impl:compileAndroidHostTest
+> Task :plugins:source:nativecgm:mergeAndroidHostTestManifest
+> Task :plugins:source:nativecgm:processAndroidHostTestManifest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+warn: removing resource app.aaps.plugins.nativecgm.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/carbs_and_bolus without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/cleanup_db_confirm without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/delta_minutes without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/no_temp_basal_running without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/stats_tab_cycle without required default value.
+
+> Task :plugins:source:nativecgm:processAndroidHostTestResources
+> Task :plugins:source:nativecgm:packageAndroidHostTestForUnitTest
+> Task :plugins:source:nativecgm:generateAndroidHostTestConfig
+> Task :plugins:source:nativecgm:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:nativecgm:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:nativecgm:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:source:nativecgm:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:source:nativecgm:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:source:nativecgm:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:source:nativecgm:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :plugins:source:nativecgm:generateResourceAccessorsForCommonTest SKIPPED
+> Task :shared:impl:testAndroidHostTest
+> Task :plugins:source:nativecgm:extractAndroidHostTestJavaRes
+> Task :plugins:source:dexcomg7:driver:androidJar
+> Task :plugins:source:dexcomg7:driver:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:source:dexcomg7:driver:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:source:dexcomg7:driver:generateAndroidHostTestAssets UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:source:dexcomg7:driver:mergeAndroidHostTestAssets
+> Task :plugins:source:nativecgm:compileAndroidHostTest
+> Task :plugins:source:dexcomg7:driver:checkAndroidHostTestAarMetadata
+> Task :plugins:source:dexcomg7:driver:mapAndroidHostTestSourceSetPaths
+> Task :plugins:source:dexcomg7:driver:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:source:dexcomg7:driver:mergeAndroidHostTestManifest
+> Task :plugins:source:dexcomg7:driver:processAndroidHostTestManifest
+> Task :plugins:source:dexcomg7:driver:extractAndroidHostTestJavaRes
+> Task :plugins:source:dexcomg7:emulator:androidJar
+> Task :plugins:source:dexcomg7:emulator:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:source:dexcomg7:emulator:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:source:dexcomg7:emulator:generateAndroidHostTestAssets UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:source:nativecgm:testAndroidHostTest
+> Task :plugins:source:dexcomg7:driver:mergeAndroidHostTestResources
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :plugins:source:dexcomg7:emulator:mergeAndroidHostTestAssets
+
+> Task :plugins:source:dexcomg7:driver:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:source:dexcomg7:emulator:checkAndroidHostTestAarMetadata
+> Task :plugins:source:dexcomg7:emulator:mapAndroidHostTestSourceSetPaths
+> Task :plugins:source:dexcomg7:emulator:generateAndroidHostTestResources FROM-CACHE
+
+> Task :plugins:source:dexcomg7:emulator:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:source:dexcomg7:driver:processAndroidHostTestResources
+> Task :plugins:source:dexcomg7:driver:packageAndroidHostTestForUnitTest
+> Task :plugins:source:dexcomg7:driver:generateAndroidHostTestConfig
+> Task :plugins:source:dexcomg7:emulator:mergeAndroidHostTestManifest
+> Task :plugins:source:dexcomg7:emulator:processAndroidHostTestManifest
+> Task :plugins:source:dexcomg7:emulator:processAndroidHostTestResources
+> Task :plugins:source:dexcomg7:emulator:packageAndroidHostTestForUnitTest
+> Task :plugins:source:dexcomg7:emulator:generateAndroidHostTestConfig
+> Task :plugins:source:dexcomg7:emulator:compileAndroidHostTest
+> Task :plugins:source:dexcomg7:emulator:extractAndroidHostTestJavaRes
+> Task :plugins:source:dexcomg7:driver:compileAndroidHostTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:source:dexcomg7:libkeks:androidJar
+> Task :plugins:source:dexcomg7:libkeks:compileAndroidHostTest
+> Task :plugins:source:dexcomg7:libkeks:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:source:dexcomg7:libkeks:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:source:dexcomg7:libkeks:extractAndroidHostTestJavaRes
+> Task :plugins:source:dexcomg7:emulator:testAndroidHostTest
+> Task :plugins:source:dexcomg7:driver:testAndroidHostTest
+> Task :plugins:source:nativecgm:driver:androidJar
+> Task :plugins:source:dexcomg7:libkeks:testAndroidHostTest
+> Task :plugins:source:nativecgm:driver:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:source:nativecgm:driver:compressAndroidHostTestJavaRes
+> Task :plugins:source:nativecgm:driver:extractAndroidHostTestJavaRes
+
+> Task :plugins:source:nativecgm:driver:compileAndroidHostTest
+Problem found: Kotlin compiler: TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS (id: TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Java type mismatch: inferred type is 'T? (of fun <T : Throwable> assertThrows)', but 'T (of fun <T : Throwable> assertThrows)' was expected.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/driver/src/androidHostTest/kotlin/app/aaps/plugins/nativecgm/driver/Junit4.kt:64
+Problem found: Kotlin compiler: REDUNDANT_CALL_OF_CONVERSION_METHOD (id: REDUNDANT_CALL_OF_CONVERSION_METHOD, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Redundant call of conversion method.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/driver/src/androidHostTest/kotlin/app/aaps/plugins/nativecgm/driver/anytime/AnytimeNativeCt3Tests.kt:27
+Problem found: Kotlin compiler: REDUNDANT_CALL_OF_CONVERSION_METHOD (id: REDUNDANT_CALL_OF_CONVERSION_METHOD, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    Redundant call of conversion method.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/driver/src/androidHostTest/kotlin/app/aaps/plugins/nativecgm/driver/anytime/AnytimeNativeCt3Tests.kt:29
+Problem found: Kotlin compiler: UNNECESSARY_LATEINIT (id: UNNECESSARY_LATEINIT, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'lateinit' is unnecessary: definitely initialized in constructors.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/source/nativecgm/driver/src/androidHostTest/kotlin/app/aaps/plugins/nativecgm/driver/libre3/Libre3DriverTest.kt:231
+
+> Task :plugins:source:nativecgm:driver:testAndroidHostTest
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:ui:testAndroidHostTest'.
+> There were failing tests. See the report at: file:///home/runner/work/AndroidAPS/AndroidAPS/core/ui/build/reports/tests/testAndroidHostTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 20m 8s
+780 actionable tasks: 745 executed, 35 from cache

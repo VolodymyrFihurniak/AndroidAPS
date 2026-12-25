@@ -1,0 +1,41 @@
+gradle exit: 1
+BUILD FAILED in 20m 8s
+> Task :core:ui:testAndroidHostTest FAILED
+TOTAL {'passed': 8428, 'failed': 1}
+:appshell {'passed': 65}
+:core:graph {'passed': 4}
+:core:interfaces {'passed': 234}
+:core:keys {'passed': 28}
+:core:objects {'passed': 244}
+:core:ui {'passed': 225, 'failed': 1}
+:core:utils {'passed': 54}
+:database:impl {'passed': 413}
+:database:persistence {'passed': 61}
+:implementation {'passed': 1467}
+:plugins:aps {'passed': 536}
+:plugins:automation {'passed': 359}
+:plugins:calibration {'passed': 48}
+:plugins:configuration {'passed': 53}
+:plugins:constraints {'passed': 132}
+:plugins:main {'passed': 80}
+:plugins:sensitivity {'passed': 54}
+:plugins:smoothing {'passed': 8}
+:plugins:source {'passed': 225}
+:plugins:source:dexcomg7:driver {'passed': 388}
+:plugins:source:dexcomg7:emulator {'passed': 38}
+:plugins:source:dexcomg7:libkeks {'passed': 48}
+:plugins:source:nativecgm {'passed': 84}
+:plugins:source:nativecgm:driver {'passed': 651}
+:plugins:sync {'passed': 1274}
+:pump:virtual {'passed': 24}
+:shared:impl {'passed': 154}
+:ui {'passed': 1385}
+:workflow {'passed': 92}
+
+FAILED TESTS 1
+:core:ui app.aaps.core.ui.compose.dialogs.DialogButtonsTest > with a big font they stand under each other
+value of                : box-impl(...)
+expected to be less than: 52.0.dp
+but was                 : 70.0.dp
+	at app.aaps.core.ui.compose.dialogs.DialogButtonsTest.with a big font they stand under each other(DialogButtonsTest.kt:58)
+causes:

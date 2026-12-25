@@ -1,0 +1,8 @@
+gradle exit: 0
+BUILD SUCCESSFUL in 4m 3s
+TOTAL {'passed': 1611}
+:core:ui {'passed': 226}
+:ui {'passed': 1385}
+
+FAILED TESTS 0
+

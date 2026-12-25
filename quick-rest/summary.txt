@@ -1,0 +1,16 @@
+gradle exit: 0
+BUILD SUCCESSFUL in 9m 26s
+TOTAL {'passed': 4439}
+:appshell {'passed': 65}
+:core:objects {'passed': 244}
+:implementation {'passed': 1467}
+:plugins:aps {'passed': 536}
+:plugins:automation {'passed': 359}
+:plugins:configuration {'passed': 53}
+:plugins:constraints {'passed': 132}
+:plugins:source {'passed': 225}
+:plugins:source:nativecgm {'passed': 84}
+:plugins:sync {'passed': 1274}
+
+FAILED TESTS 0
+

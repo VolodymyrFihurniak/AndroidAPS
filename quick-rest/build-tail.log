@@ -1,0 +1,150 @@
+warn: removing resource app.aaps.plugins.nativecgm.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/carbs_and_bolus without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/cleanup_db_confirm without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/delta_minutes without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/no_temp_basal_running without required default value.
+warn: removing resource app.aaps.plugins.nativecgm.test:string/stats_tab_cycle without required default value.
+
+> Task :plugins:source:nativecgm:processAndroidHostTestResources
+> Task :plugins:source:nativecgm:packageAndroidHostTestForUnitTest
+> Task :plugins:source:nativecgm:generateAndroidHostTestConfig
+> Task :plugins:source:nativecgm:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:nativecgm:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:source:nativecgm:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:source:nativecgm:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:source:nativecgm:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:source:nativecgm:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:source:nativecgm:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :plugins:source:nativecgm:generateResourceAccessorsForCommonTest SKIPPED
+> Task :plugins:source:nativecgm:extractAndroidHostTestJavaRes
+> Task :plugins:constraints:androidJar
+> Task :plugins:constraints:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:constraints:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:constraints:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:constraints:mergeAndroidHostTestAssets
+> Task :plugins:constraints:checkAndroidHostTestAarMetadata
+> Task :plugins:constraints:mapAndroidHostTestSourceSetPaths
+> Task :plugins:constraints:generateAndroidHostTestResources FROM-CACHE
+> Task :plugins:aps:androidJar
+> Task :plugins:aps:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:aps:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:aps:generateAndroidHostTestAssets UP-TO-DATE
+> Task :plugins:aps:mergeAndroidHostTestAssets
+> Task :plugins:aps:checkAndroidHostTestAarMetadata
+> Task :plugins:aps:mapAndroidHostTestSourceSetPaths
+> Task :plugins:aps:generateAndroidHostTestResources
+> Task :plugins:source:nativecgm:compileAndroidHostTest
+> Task :plugins:sync:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :plugins:constraints:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:aps:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:constraints:mergeAndroidHostTestManifest
+> Task :plugins:constraints:processAndroidHostTestManifest
+> Task :plugins:constraints:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:constraints:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:constraints:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:constraints:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:constraints:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:constraints:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:constraints:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :plugins:constraints:generateResourceAccessorsForCommonTest SKIPPED
+> Task :plugins:constraints:extractAndroidHostTestJavaRes
+> Task :plugins:aps:mergeAndroidHostTestManifest
+> Task :plugins:aps:processAndroidHostTestManifest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+warn: removing resource app.aaps.plugins.constraints.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/carbs_and_bolus without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/cleanup_db_confirm without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/delta_minutes without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/no_temp_basal_running without required default value.
+warn: removing resource app.aaps.plugins.constraints.test:string/stats_tab_cycle without required default value.
+
+> Task :plugins:constraints:processAndroidHostTestResources
+> Task :plugins:constraints:packageAndroidHostTestForUnitTest
+warn: removing resource app.aaps.plugins.aps.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.aps.test:string/cleanup_db_confirm without required default value.
+
+> Task :plugins:constraints:generateAndroidHostTestConfig
+> Task :plugins:aps:processAndroidHostTestResources
+> Task :plugins:aps:packageAndroidHostTestForUnitTest
+> Task :plugins:source:nativecgm:testAndroidHostTest
+> Task :plugins:aps:generateAndroidHostTestConfig
+> Task :plugins:aps:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:aps:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:aps:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:aps:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:aps:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:aps:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:aps:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :plugins:aps:generateResourceAccessorsForCommonTest SKIPPED
+> Task :plugins:constraints:compileAndroidHostTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:aps:compileAndroidHostTest
+> Task :plugins:constraints:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :plugins:aps:compileAndroidHostTest
+Problem found: Kotlin compiler: DEPRECATION (id: DEPRECATION, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    'fun <T : Any, R> KStubbing<T>.onBlocking(methodCall: suspend T.() -> R): OngoingStubbing<R>' is deprecated. Use on { methodCall } instead.
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/plugins/aps/src/androidHostTest/kotlin/app/aaps/plugins/aps/loop/LoopPluginTest.kt:224
+
+> Task :plugins:aps:extractAndroidHostTestJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:configuration:androidJar
+> Task :plugins:configuration:preAndroidHostTestBuild UP-TO-DATE
+> Task :plugins:configuration:compressAndroidHostTestJavaRes NO-SOURCE
+> Task :plugins:configuration:generateAndroidHostTestAssets UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:aps:testAndroidHostTest
+> Task :plugins:configuration:mergeAndroidHostTestAssets
+> Task :plugins:configuration:checkAndroidHostTestAarMetadata
+> Task :plugins:configuration:mapAndroidHostTestSourceSetPaths
+> Task :plugins:configuration:generateAndroidHostTestResources FROM-CACHE
+
+> Task :plugins:configuration:mergeAndroidHostTestResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+
+> Task :plugins:configuration:mergeAndroidHostTestManifest
+> Task :plugins:configuration:processAndroidHostTestManifest
+> Task :plugins:configuration:convertXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:configuration:copyNonXmlValueResourcesForAndroidHostTest NO-SOURCE
+> Task :plugins:configuration:prepareComposeResourcesTaskForAndroidHostTest NO-SOURCE
+> Task :plugins:configuration:generateResourceAccessorsForAndroidHostTest SKIPPED
+> Task :plugins:configuration:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:configuration:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :plugins:configuration:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :plugins:configuration:generateResourceAccessorsForCommonTest SKIPPED
+> Task :plugins:configuration:extractAndroidHostTestJavaRes
+warn: removing resource app.aaps.plugins.configuration.test:string/autosens_state_off without required default value.
+warn: removing resource app.aaps.plugins.configuration.test:string/cleanup_db_confirm without required default value.
+
+> Task :plugins:configuration:processAndroidHostTestResources
+> Task :plugins:configuration:packageAndroidHostTestForUnitTest
+> Task :plugins:configuration:generateAndroidHostTestConfig
+> Task :plugins:configuration:compileAndroidHostTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :plugins:configuration:testAndroidHostTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 9m 26s
+531 actionable tasks: 404 executed, 127 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html

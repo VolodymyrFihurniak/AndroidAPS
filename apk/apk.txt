@@ -1,0 +1,11 @@
+-rw-r--r-- 1 runner runner 161686776 Dec 25 17:23 aaps-design.apk
+a6126af2d4ef1da0e2791bca263505d0be65b72de337879d5a96f767d1e3e451  aaps-design.apk
+package: name='info.nightscout.androidaps.test' versionCode='1500' versionName='4.0.1-aisf3.2.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+minSdkVersion:'31'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.BLUETOOTH_CONNECT'
+V2 Signer: certificate DN: CN=Android Debug, O=Android, C=US
+V2 Signer: certificate SHA-256 digest: 25ca668dc1ce267a51ef0772d40fa055384e5f09dccaf1dc4f7dfec7ff4343e7
+V2 Signer: certificate SHA-1 digest: e2cbc04f8a46bf301cfbb3317bacead814d9a054
+V2 Signer: certificate MD5 digest: d449bf8e643c29b6c94d6487fe1c3b98

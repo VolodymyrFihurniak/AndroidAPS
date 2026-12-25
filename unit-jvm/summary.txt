@@ -1,0 +1,24 @@
+gradle exit: 0
+BUILD SUCCESSFUL in 5m 23s
+TOTAL {'passed': 1612, 'skipped': 3}
+:core:data {'passed': 142}
+:core:interfaces {'passed': 103}
+:core:nssdk {'passed': 227}
+:core:objects {'passed': 37}
+:core:ui {'passed': 13}
+:core:utils {'passed': 43}
+:database:impl {'passed': 48}
+:database:persistence {'passed': 59}
+:desktop:shell {'passed': 73, 'skipped': 3}
+:implementation {'passed': 219}
+:plugins:aps {'passed': 162}
+:plugins:source:dexcomg7:libkeks {'passed': 48}
+:plugins:source:nativecgm:driver {'passed': 71}
+:plugins:sync {'passed': 35}
+:shared:clientbindings {'passed': 3}
+:shared:impl {'passed': 55}
+:ui {'passed': 220}
+:workflow {'passed': 54}
+
+FAILED TESTS 0
+

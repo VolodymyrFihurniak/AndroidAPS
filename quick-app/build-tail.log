@@ -1,0 +1,150 @@
+> Task :pump:diaconn:emulator:javaPreCompileRelease FROM-CACHE
+> Task :pump:diaconn:emulator:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:carelevo:compileReleaseKotlin FROM-CACHE
+> Task :pump:diaconn:emulator:bundleLibCompileToJarRelease
+> Task :pump:carelevo:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:common:compileReleaseKotlin FROM-CACHE
+> Task :pump:common:javaPreCompileRelease FROM-CACHE
+> Task :pump:diaconn:javaPreCompileRelease FROM-CACHE
+> Task :pump:common:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:common:bundleLibCompileToJarRelease
+> Task :pump:carelevo:bundleLibCompileToJarRelease
+> Task :pump:equil:protocol:compileReleaseKotlin FROM-CACHE
+> Task :pump:equil:protocol:javaPreCompileRelease FROM-CACHE
+> Task :pump:equil:protocol:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:equil:protocol:bundleLibCompileToJarRelease
+> Task :pump:equil:emulator:compileReleaseKotlin FROM-CACHE
+> Task :pump:equil:emulator:javaPreCompileRelease FROM-CACHE
+> Task :pump:equil:emulator:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:diaconn:kspReleaseKotlin FROM-CACHE
+> Task :pump:eopatch:compileReleaseKotlin FROM-CACHE
+> Task :pump:diaconn:compileReleaseKotlin FROM-CACHE
+> Task :pump:eopatch:javaPreCompileRelease FROM-CACHE
+> Task :pump:diaconn:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:eopatch:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:equil:emulator:bundleLibCompileToJarRelease
+> Task :pump:diaconn:bundleLibCompileToJarRelease
+> Task :app:packageFullReleaseResources
+> Task :pump:equil:kspReleaseKotlin FROM-CACHE
+> Task :pump:equil:compileReleaseKotlin FROM-CACHE
+> Task :pump:equil:javaPreCompileRelease FROM-CACHE
+> Task :pump:equil:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:processFullReleaseNavigationResources FROM-CACHE
+
+> Task :app:mergeFullReleaseResources
+/home/runner/work/AndroidAPS/AndroidAPS/pump/medtrum/build/intermediates/packaged_res/release/packageReleaseResources/values-de-rDE/values-de-rDE.xml:60:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+/home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:331:4: Multiple substitutions specified in non-positional format of string resource string/wear_action_tempt_range_error. Did you mean to add the formatted="false" attribute?
+
+> Task :pump:equil:bundleLibCompileToJarRelease
+> Task :pump:eopatch:bundleLibCompileToJarRelease
+> Task :app:generateAppStringOwners
+> Task :app:generateFullReleaseBuildConfig
+> Task :app:parseFullReleaseLocalResources
+> Task :app:generateFullReleaseRFile FROM-CACHE
+> Task :pump:medtronic:javaPreCompileRelease FROM-CACHE
+> Task :pump:rileylink:compileReleaseKotlin FROM-CACHE
+> Task :pump:rileylink:javaPreCompileRelease FROM-CACHE
+> Task :pump:insight:kspReleaseKotlin FROM-CACHE
+> Task :pump:rileylink:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:rileylink:bundleLibCompileToJarRelease
+> Task :pump:insight:compileReleaseKotlin FROM-CACHE
+> Task :pump:insight:javaPreCompileRelease FROM-CACHE
+> Task :pump:insight:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:medtrum:compileReleaseKotlin FROM-CACHE
+> Task :pump:medtrum:javaPreCompileRelease FROM-CACHE
+> Task :pump:insight:bundleLibCompileToJarRelease
+> Task :pump:medtrum:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:virtual:kmpPartiallyResolvedDependenciesChecker
+> Task :pump:virtual:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :pump:virtual:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :pump:virtual:generateResourceAccessorsForCommonMain SKIPPED
+> Task :pump:virtual:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :pump:virtual:generateComposeResClass SKIPPED
+> Task :pump:virtual:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :pump:medtrum:bundleLibCompileToJarRelease
+> Task :pump:medtronic:compileReleaseKotlin FROM-CACHE
+> Task :pump:medtronic:compileReleaseJavaWithJavac NO-SOURCE
+
+> Task :pump:virtual:generateVirtualStrings
+generateVirtualStrings: 30 partial and 0 empty locales - see /home/runner/work/AndroidAPS/AndroidAPS/pump/virtual/build/reports/virtualStrings/translations.txt
+
+> Task :pump:dana:common:kspReleaseKotlin FROM-CACHE
+> Task :pump:medtronic:bundleLibCompileToJarRelease
+> Task :pump:dana:danar:emulator:javaPreCompileRelease FROM-CACHE
+> Task :pump:dana:danar:javaPreCompileRelease FROM-CACHE
+> Task :pump:dana:danars:emulator:javaPreCompileRelease FROM-CACHE
+> Task :pump:dana:danars:javaPreCompileRelease FROM-CACHE
+> Task :pump:dana:common:compileReleaseKotlin FROM-CACHE
+> Task :pump:dana:common:javaPreCompileRelease FROM-CACHE
+> Task :pump:dana:common:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:virtual:compileAndroidMain FROM-CACHE
+> Task :pump:dana:common:bundleLibCompileToJarRelease
+> Task :pump:virtual:bundleAndroidMainClassesToCompileJar
+> Task :pump:dana:danars:emulator:compileReleaseKotlin FROM-CACHE
+> Task :pump:dana:danars:emulator:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:dana:danars:emulator:bundleLibCompileToJarRelease
+> Task :pump:dana:danar:emulator:compileReleaseKotlin FROM-CACHE
+> Task :pump:dana:danar:emulator:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:dana:danar:emulator:bundleLibCompileToJarRelease
+> Task :pump:omnipod:common:compileReleaseKotlin FROM-CACHE
+> Task :pump:omnipod:common:javaPreCompileRelease FROM-CACHE
+> Task :pump:omnipod:common:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:common:bundleLibCompileToJarRelease
+> Task :pump:omnipod:dash:kspReleaseKotlin FROM-CACHE
+> Task :pump:dana:danars:compileReleaseKotlin FROM-CACHE
+> Task :pump:dana:danars:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:dash:compileReleaseKotlin FROM-CACHE
+> Task :pump:dana:danars:bundleLibCompileToJarRelease
+> Task :pump:dana:danar:compileReleaseKotlin FROM-CACHE
+> Task :pump:omnipod:dash:javaPreCompileRelease FROM-CACHE
+> Task :pump:omnipod:dash:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:dana:danar:compileReleaseJavaWithJavac NO-SOURCE
+> Task :pump:omnipod:dash:bundleLibCompileToJarRelease
+> Task :app:preAapsclientReleaseBuild UP-TO-DATE
+> Task :pump:dana:danar:bundleLibCompileToJarRelease
+> Task :pump:omnipod:eros:kspReleaseKotlin FROM-CACHE
+> Task :pump:omnipod:eros:compileReleaseKotlin FROM-CACHE
+> Task :app:dataBindingMergeDependencyArtifactsAapsclientRelease
+> Task :app:generateAapsclientReleaseResValues FROM-CACHE
+> Task :app:generateAapsclientReleaseResources FROM-CACHE
+> Task :pump:omnipod:eros:javaPreCompileRelease FROM-CACHE
+> Task :app:injectCrashlyticsMappingFileIdAapsclientRelease
+> Task :app:extractAapsclientReleaseVersionControlInfo
+> Task :app:injectCrashlyticsVersionControlInfoAapsclientRelease FROM-CACHE
+> Task :app:processAapsclientReleaseGoogleServices FROM-CACHE
+> Task :pump:omnipod:eros:compileReleaseJavaWithJavac FROM-CACHE
+> Task :pump:omnipod:eros:bundleLibCompileToJarRelease
+> Task :app:packageAapsclientReleaseResources
+> Task :app:processAapsclientReleaseNavigationResources FROM-CACHE
+> Task :app:generateAapsclientReleaseBuildConfig
+> Task :app:parseAapsclientReleaseLocalResources
+> Task :app:generateAapsclientReleaseRFile FROM-CACHE
+
+> Task :app:mergeAapsclientReleaseResources
+/home/runner/work/AndroidAPS/AndroidAPS/core/interfaces/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:43:4: Multiple substitutions specified in non-positional format of string resource string/half_basal_exercise_target_summary. Did you mean to add the formatted="false" attribute?
+/home/runner/work/AndroidAPS/AndroidAPS/plugins/sync/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res/values-de-rDE/values-de-rDE.xml:331:4: Multiple substitutions specified in non-positional format of string resource string/wear_action_tempt_range_error. Did you mean to add the formatted="false" attribute?
+
+> Task :app:dataBindingGenBaseClassesFullRelease FROM-CACHE
+> Task :app:dataBindingGenBaseClassesAapsclientRelease FROM-CACHE
+
+> Task :app:compileAapsclientReleaseKotlin
+Problem found: Kotlin compiler: UNUSED_GRAPH_INPUT_WARNING (id: UNUSED_GRAPH_INPUT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    [Metro/UnusedGraphInputs] Graph input MetroMemberInjector is unused and can be removed
+
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#unusedgraphinputs
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/app/src/main/kotlin/app/aaps/di/metro/AppRootGraph.kt:549
+Problem found: Kotlin compiler: UNUSED_GRAPH_INPUT_WARNING (id: UNUSED_GRAPH_INPUT_WARNING, in kotlin > compiler:warning)
+  Kotlin compiler warning
+    [Metro/UnusedGraphInputs] Graph input PumpEmulators is unused and can be removed
+
+      docs: https://zacsweers.github.io/metro/latest/diagnostics/#unusedgraphinputs
+    Location: /home/runner/work/AndroidAPS/AndroidAPS/app/src/main/kotlin/app/aaps/di/metro/AppRootGraph.kt:561
+
+> Task :app:compileFullReleaseKotlin
+
+[Incubating] Problems report is available at: file:///home/runner/work/AndroidAPS/AndroidAPS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 10s
+512 actionable tasks: 194 executed, 318 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
