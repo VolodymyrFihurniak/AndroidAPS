@@ -152,7 +152,8 @@ internal fun ConnectScreen(
                     }
                 }
             }
-            if (input.code.isNotEmpty() && sensor == null && impossible == null) Text(
+            // With a kind still to choose, the question above says what is missing
+            if (input.code.isNotEmpty() && sensor == null && impossible == null && (types.size < 2 || type.isNotEmpty())) Text(
                 text = stringResource(R.string.native_cgm_code_not_yet), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }

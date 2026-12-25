@@ -155,9 +155,6 @@ class NativeCgmPlugin(
         if (config.isEnabled(ExternalOptions.EMULATE_DEXCOM_G7)) EmulatedG7Platform(G7AndroidPlatform(context), G7EmulatorClock(elapsedMs = SystemClock::elapsedRealtime)) else null
     }
 
-    /** The codes of the made up sensors, to scan one without a camera. */
-    val emulatedCodes: List<String> get() = emulatedG7?.sensors?.all?.filter { !it.paired }?.map { it.applicatorCode }.orEmpty()
-
     val dexcomG7: DexcomG7Driver by lazy {
         DexcomG7Driver(
             platform = emulatedG7 ?: G7AndroidPlatform(context),
