@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_cgm">Direct sensor</string>
+    <string name="description_source_native_cgm">AAPS reads the sensor itself over Bluetooth, with no other app. Now: Libre 2 and Libre 2 Plus. Experimental.</string>
+    <string name="native_cgm_needs_scan">The sensor does not answer this phone any more, another app may have taken it. Scan the sensor again.</string>
+    <string name="native_cgm_ended">The sensor has reached the end of its time. Put on a new one.</string>
+    <string name="native_cgm_failed">The sensor has stopped itself. Put on a new one.</string>
+    <string name="native_cgm_no_value">The sensor has given no usable value for %1$d minutes.</string>
+    <string name="native_cgm_too_cold">The skin under the sensor is too cold. There has been no value for %1$d minutes.</string>
+    <string name="native_cgm_too_warm">The skin under the sensor is too warm. There has been no value for %1$d minutes.</string>
+    <string name="native_cgm_phone_clock">The time on the phone does not fit the sensor, so its values cannot be used. Check the date and time.</string>
+</resources>

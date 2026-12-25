@@ -133,6 +133,9 @@ enum class NotificationId(
     BG_READINGS_MISSED(URGENT, CGM),
     SENSOR_CHANGE_DETECTED(NORMAL, CGM),
 
+    // CGM — a sensor AAPS reads by itself: it must be scanned again, is over, or gives no usable value
+    CGM_SENSOR_PROBLEM(IMPORTANT, CGM),
+
     // CGM — Aidex
     AIDEX_SENSOR_EXPIRED(IMPORTANT, CGM),
     AIDEX_SENSOR_ERROR(IMPORTANT, CGM),

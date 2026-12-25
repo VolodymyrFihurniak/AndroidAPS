@@ -5,9 +5,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import app.aaps.core.data.configuration.Constants
 import app.aaps.core.data.model.GV
-import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.data.model.SourceSensor
 import app.aaps.core.data.model.TE
 import app.aaps.core.data.model.TrendArrow
@@ -30,7 +28,6 @@ import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.interfaces.utils.fabric.FabricPrivacy
 import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.DoubleKey
-import app.aaps.core.keys.DoubleNonKey
 import app.aaps.core.keys.LongNonKey
 import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.core.keys.interfaces.TextRef
@@ -54,9 +51,6 @@ import dev.zacsweers.metro.binding
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlin.math.abs
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.pow
 import kotlin.math.round
 
 @ContributesIntoMap(AppScope::class, binding = binding<PluginBase>())
@@ -176,41 +170,21 @@ class XdripSourcePlugin(
             if (extraRaw != 0.0 || sourceCGM !in listOf("Libre2", "Libre2 Native", "Libre3", "G7")) return null
 
             val now = dateUtil.now()
-            LibreCalibration.handleTrigger(preferences, now)
-            val calibrationMinutes = LibreCalibration.remainingMinutes(preferences, now)
-            if (LibreCalibration.stopsSmb(preferences, now))
-                aapsLogger.debug(LTag.BGSOURCE, "Sensor calibrating for another ${calibrationMinutes}m")
-
             val fromXdrip = bundle.getDouble(Intents.EXTRA_BG_ESTIMATE, 0.0)
-            val offset = preferences.get(DoubleKey.FslCalOffset)
-            val slope = preferences.get(DoubleKey.FslCalSlope)
-            val factor = preferences.get(DoubleKey.FslSmoothAlpha)
-            val lastSmooth = preferences.get(DoubleNonKey.FslLastSmooth)
-            val lastTimeRaw = preferences.get(LongNonKey.FslSmoothLastTimeRaw)
             val thisTimeRaw = bundle.getLong(Intents.EXTRA_TIMESTAMP, 0)
-            val elapsedMinutes = (thisTimeRaw - lastTimeRaw) / 60000.0
-            val offsetMgdl = offset * if (profileUtil.units == GlucoseUnit.MMOL) Constants.MMOLL_TO_MGDL else 1.0
-            val calibrated = max(40.0, fromXdrip * slope + offsetMgdl)
-            val maxGap = 20.0
-            val cgmDelta = if (sourceCGM == "G7") 5.0 else 1.0
-            // No smoothing just after the start of a calibration, and less smoothing after a gap
-            val effectiveAlpha =
-                if (LibreCalibration.DURATION_MINUTES - calibrationMinutes < 2 && !preferences.get(BooleanKey.FslCalibrationEnd)) 1.0
-                else min(1.0, factor + (1.0 - factor) * (max(0.0, elapsedMinutes - cgmDelta) / (maxGap - cgmDelta)).pow(2.0))
-            // exponential smoothing, see https://en.wikipedia.org/wiki/Exponential_smoothing
-            val smooth = if (lastSmooth > 0.0) lastSmooth + effectiveAlpha * (calibrated - lastSmooth) else calibrated
-            preferences.put(DoubleNonKey.FslLastRaw, calibrated)
-            preferences.put(DoubleNonKey.FslLastSmooth, smooth)
-            preferences.put(LongNonKey.FslSmoothLastTimeRaw, thisTimeRaw)
+            val filtered = LibreOneMinuteFilter.next(preferences, profileUtil.units, fromXdrip, thisTimeRaw, now, intervalMinutes = if (sourceCGM == "G7") 5.0 else 1.0)
+            if (LibreCalibration.stopsSmb(preferences, now))
+                aapsLogger.debug(LTag.BGSOURCE, "Sensor calibrating for another ${LibreCalibration.remainingMinutes(preferences, now)}m")
             aapsLogger.debug(
                 LTag.BGSOURCE,
-                "Calibration json: {\"calibration_offset\":$offset,\"calibration_slope\":$slope,\"smoothFactor\":$factor,\"effectiveAlpha\":$effectiveAlpha" +
+                "Calibration json: {\"calibration_offset\":${preferences.get(DoubleKey.FslCalOffset)},\"calibration_slope\":${preferences.get(DoubleKey.FslCalSlope)}" +
+                    ",\"smoothFactor\":${preferences.get(DoubleKey.FslSmoothAlpha)},\"effectiveAlpha\":${filtered.effectiveAlpha}" +
                     ",\"calibrationStart\":${preferences.get(LongNonKey.FslCalibrationStart)},\"calibrationIgnore\":${preferences.get(BooleanKey.FslCalibrationEnd)}}"
             )
             return GV(
                 timestamp = thisTimeRaw,
-                value = smooth,
-                raw = calibrated,
+                value = filtered.smoothed,
+                raw = filtered.calibrated,
                 noise = fromXdrip,
                 trendArrow = TrendArrow.fromString(bundle.getString(Intents.EXTRA_BG_SLOPE_NAME)),
                 sourceSensor = SourceSensor.fromString(sourceCGM)
