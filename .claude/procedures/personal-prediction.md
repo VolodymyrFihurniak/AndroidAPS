@@ -28,6 +28,11 @@ a bigger change.
   too kind.
 - In closed loop data insulin follows rising BG, so a free model learns that insulin raises BG.
   The insulin effect keeps a known curve and a fixed sign. Do not let a network learn it freely.
+- Lows are about one moment in 70, so a plain mean error is smallest for a curve that never goes low.
+  Two things keep them in view: a moment with a low in its next 2 hours weighs `Samples.HYPO_WEIGHT`
+  in the loss of both networks (not in the linear fit, which carries the personal ISF), and the low
+  warning uses `ForecastAlerts.LOW_BAND_SHARE` of the measured band as its margin. Do not drop either
+  without measuring the lows caught and the false warnings again.
 - Everything is plain Kotlin in `commonMain`. The owner chose no Rust and no ML library.
 - Training runs in the background with a time limit and can be stopped; the old model stays until
   a new one is ready.

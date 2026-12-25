@@ -98,6 +98,11 @@ class Trainer(
         samples.forEach { weights[it] = Samples.weight(now - grid.timeOf(it)) }
         val futures = HashMap<Int, DoubleArray>(samples.size * 2)
         samples.forEach { futures[it] = Samples.futureBg(grid, it)!! }
+        // The networks and the yardstick count a moment with a low ahead more, so a curve that never goes low is not
+        // the one with the smallest loss. The linear part keeps the plain weights: its job is the personal ISF, and
+        // leaning it towards the lows would move that.
+        val networkWeights = DoubleArray(grid.size)
+        samples.forEach { networkWeights[it] = weights[it] * Samples.hypoWeight(futures.getValue(it)) }
 
         // Linear part, both fits in one pass
         progress("Linear fit")
@@ -133,13 +138,13 @@ class Trainer(
         logLinear(linearAll)
         // The yardstick that reads only BG, on the same learning days
         val dayMeans = CgmOnlyBaseline.dayMeans(grid)
-        val cgmOnly = CgmOnlyBaseline.fit(grid, dayMeans, learn, futures, weights)
+        val cgmOnly = CgmOnlyBaseline.fit(grid, dayMeans, learn, futures, networkWeights)
         times.add(LINEAR, linearStart)
 
         // Network on the learning days, early stop on the validation days
         val networkStart = timeSource.markNow()
-        val learnSet = networkSet(grid, effects, unexplained, linearLearn, learn, futures, weights)
-        val validationSet = networkSet(grid, effects, unexplained, linearLearn, validation, futures, weights)
+        val learnSet = networkSet(grid, effects, unexplained, linearLearn, learn, futures, networkWeights)
+        val validationSet = networkSet(grid, effects, unexplained, linearLearn, validation, futures, networkWeights)
         val scaling = Scaling.of(learnSet.x)
         scaling.apply(learnSet.x)
         scaling.apply(validationSet.x)
@@ -194,7 +199,7 @@ class Trainer(
         // The model used: the linear part of all days, the network trained again on all days
         progress("Final training")
         val finalStart = timeSource.markNow()
-        val allSet = networkSet(grid, effects, unexplained, linearAll, samples, futures, weights)
+        val allSet = networkSet(grid, effects, unexplained, linearAll, samples, futures, networkWeights)
         val finalScaling = Scaling.of(allSet.x)
         finalScaling.apply(allSet.x)
         val finalNetwork = ResidualNetwork(inputs = Samples.INPUTS, seed = SEED)

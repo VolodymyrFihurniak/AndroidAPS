@@ -273,7 +273,10 @@ time of day, and predicts BG for the next 2 hours as two curves. **It never chan
 delivery**: the loop, SMB, temp basals and all limits work as before, and the loop never waits for it.
 * Switch it on in *Config Builder → Experimental → Personal prediction*. Its one setting is how many
   days of history it learns from (180 by default, 30 to 730); older days count less (half every 90
-  days). The model is saved on the phone and is not part of the settings export.
+  days), and a moment whose next 2 hours reach 80 mg/dl or below counts 8 times (only for the two
+  networks, not for the personal ISF), because lows are rare and a plain mean error is smallest for a
+  curve that never goes low (measured on made-up days: a tenth more lows seen, 3 % worse mean error at
+  60 minutes). The model is saved on the phone and is not part of the settings export.
 * **Two curves.**
   * *Expected*: where BG really goes, the loop included, as the loop usually acted in the history. A
     small recurrent network (GRU, 32 units) reads the last 3 hours step by step (BG, insulin, IOB,
@@ -352,7 +355,9 @@ delivery**: the loop, SMB, temp basals and all limits work as before, and the lo
   BG in 30, 60 and 120 minutes on both curves, the eventual BG, the personal ISF, the typical error
   and when the model learned. There is no button: a dose is typed by hand.
 * **Warnings.** In the settings of the plugin two switches, off by default: *Warn of a low* (the
-  forecast goes below the low mark in the next 30 minutes) and *Warn of a high* (above the high mark
+  forecast, minus half of the typical error the test days measured for that point, goes below the low
+  mark in the next 30 minutes; that lower edge is the value the warning names, because a curve fitted
+  on the mean error lands above a real low more often than in it) and *Warn of a high* (above the high mark
   in the next 60 minutes). They use the GRU curve, and do not wait for the live check: a warning is
   not a dose. The same warning comes again after 30 minutes at the soonest.
 * **Copy report** on the plugin screen puts a text report of the model, both error tables, the live

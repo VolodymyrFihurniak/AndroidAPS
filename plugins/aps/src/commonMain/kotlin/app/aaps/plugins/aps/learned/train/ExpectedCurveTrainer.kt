@@ -88,7 +88,8 @@ class ExpectedCurveTrainer(
                 step += i
             }
         }
-        val weight = FloatArray(phase.size) { Samples.weight(now - grids[phase[it]].timeOf(step[it])).toFloat() }
+        // A moment with a low in its next 2 hours weighs more, as for the other network ([Samples.networkWeight])
+        val weight = FloatArray(phase.size) { Samples.networkWeight(grids[phase[it]], now, step[it]).toFloat() }
         val role = ByteArray(phase.size) { roleOf(grids[phase[it]].timeOf(step[it]), validationFrom, testFrom) }
         log("Expected curve: ${phase.size} of $count samples from ${grids.size} phases")
         return Data(grids, effects, rows, stepScaling, phase.toIntArray(), step.toIntArray(), weight, role)
