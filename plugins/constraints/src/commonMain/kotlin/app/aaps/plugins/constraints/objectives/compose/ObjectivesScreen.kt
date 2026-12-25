@@ -1,27 +1,23 @@
 package app.aaps.plugins.constraints.objectives.compose
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Check
@@ -29,38 +25,40 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.AapsSpacing
+import app.aaps.core.ui.compose.GROUP_SHAPE
+import app.aaps.core.ui.compose.ListGroup
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.core.ui.compose.stringResource
 import app.aaps.plugins.constraints.ConstraintsStrings
 
@@ -79,11 +77,12 @@ fun ObjectivesScreen(
     scrollToIndex: Int,
     onScrollHandled: () -> Unit
 ) {
-    val listState = rememberLazyListState()
+    val scroll = rememberScrollState()
 
+    // The objective in work stands on top, whichever it is
     LaunchedEffect(scrollToIndex) {
         if (scrollToIndex >= 0) {
-            listState.animateScrollToItem(scrollToIndex)
+            scroll.animateScrollTo(0)
             onScrollHandled()
         }
     }
@@ -98,32 +97,85 @@ fun ObjectivesScreen(
             )
         }
 
-        LazyColumn(
-            state = listState,
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(0.dp)
+                .verticalScroll(scroll)
+                .padding(vertical = AapsSpacing.medium)
         ) {
-            itemsIndexed(
-                items = state.objectives,
-                key = { _, item -> item.index }
-            ) { index, objective ->
-                ObjectiveTimelineItem(
-                    objective = objective,
-                    isLast = index == state.objectives.lastIndex,
-                    isFakeMode = state.isFakeMode,
-                    onStart = { onStart(objective.index) },
-                    onVerify = { onVerify(objective.index) },
-                    onRequestUnstart = { onRequestUnstart(objective.index) },
-                    onUnfinish = { onUnfinish(objective.index) },
-                    onShowLearned = { onShowLearned(objective.index) },
-                    onOpenExam = { taskIndex -> onOpenExam(objective.index, taskIndex) },
-                    onInvokeUITask = { taskIndex -> onInvokeUITask(objective.index, taskIndex) }
-                )
+            val (done, left) = state.objectives.partition { it.state == ObjectiveState.ACCOMPLISHED }
+            val (later, now) = left.partition { it.state == ObjectiveState.LOCKED }
+            if (state.objectives.size > 1) Progress(done.size, state.objectives.size)
+            for (objective in now) key(objective.index) {
+                ObjectiveCard {
+                    if (objective.state == ObjectiveState.STARTED) ActiveObjectiveContent(
+                        objective = objective,
+                        isFakeMode = state.isFakeMode,
+                        onVerify = { onVerify(objective.index) },
+                        onRequestUnstart = { onRequestUnstart(objective.index) },
+                        onOpenExam = { taskIndex -> onOpenExam(objective.index, taskIndex) },
+                        onInvokeUITask = { taskIndex -> onInvokeUITask(objective.index, taskIndex) }
+                    )
+                    else NotStartedObjectiveContent(objective = objective, onStart = { onStart(objective.index) })
+                }
             }
-            item { Spacer(modifier = Modifier.height(16.dp)) }
+            if (done.isNotEmpty()) ListGroup {
+                for (objective in done) key(objective.index) {
+                    AccomplishedObjectiveRow(objective, onShowLearned = { onShowLearned(objective.index) }, onUnfinish = { onUnfinish(objective.index) })
+                }
+            }
+            if (later.isNotEmpty()) ListGroup {
+                for (objective in later) key(objective.index) {
+                    ListRow(
+                        title = objective.title,
+                        text = stringResource(ConstraintsStrings.objectives_state_locked),
+                        trailing = { Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp)) }
+                    )
+                }
+            }
         }
+    }
+}
+
+/** How much of the learning is behind, in words and as a bar. */
+@Composable
+private fun Progress(done: Int, all: Int) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AapsSpacing.large)
+            .padding(bottom = AapsSpacing.large)
+    ) {
+        Text(
+            text = if (done == all) stringResource(ConstraintsStrings.objectives_done_all, all) else stringResource(ConstraintsStrings.objectives_done_of, done, all),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.semantics { heading() }
+        )
+        LinearProgressIndicator(
+            progress = { done.toFloat() / all },
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            drawStopIndicator = {},
+            // The words above say the same
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+                .clearAndSetSemantics {}
+        )
+    }
+}
+
+@Composable
+private fun ObjectiveCard(content: @Composable () -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = GROUP_SHAPE,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AapsSpacing.large)
+            .padding(bottom = AapsSpacing.medium)
+    ) {
+        Box(modifier = Modifier.padding(AapsSpacing.large)) { content() }
     }
 }
 
@@ -167,249 +219,30 @@ private fun DebugControls(
     HorizontalDivider()
 }
 
+/** A finished objective in one row. A press shows what it was about and what to remember. */
 @Composable
-private fun ObjectiveTimelineItem(
-    objective: ObjectiveUiItem,
-    isLast: Boolean,
-    isFakeMode: Boolean,
-    onStart: () -> Unit,
-    onVerify: () -> Unit,
-    onRequestUnstart: () -> Unit,
-    onUnfinish: () -> Unit,
-    onShowLearned: () -> Unit,
-    onOpenExam: (taskIndex: Int) -> Unit,
-    onInvokeUITask: (taskIndex: Int) -> Unit
-) {
-    val accomplishedColor = MaterialTheme.colorScheme.primary
-    val activeColor = MaterialTheme.colorScheme.tertiary
-    val lockedColor = MaterialTheme.colorScheme.outlineVariant
-    val notStartedColor = MaterialTheme.colorScheme.outline
-
-    val circleColor = when (objective.state) {
-        ObjectiveState.ACCOMPLISHED -> accomplishedColor
-        ObjectiveState.STARTED      -> activeColor
-        ObjectiveState.NOT_STARTED  -> notStartedColor
-        ObjectiveState.LOCKED       -> lockedColor
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-    ) {
-        // Timeline column: circle + connector line
-        TimelineIndicator(
-            circleColor = circleColor,
-            isAccomplished = objective.state == ObjectiveState.ACCOMPLISHED,
-            isActive = objective.state == ObjectiveState.STARTED,
-            isLast = isLast,
-            lineColor = if (objective.state == ObjectiveState.ACCOMPLISHED) accomplishedColor else lockedColor,
-            stateLabel = stringResource(
-                when (objective.state) {
-                    ObjectiveState.ACCOMPLISHED -> ConstraintsStrings.objectives_state_done
-                    ObjectiveState.STARTED      -> ConstraintsStrings.objectives_state_in_progress
-                    ObjectiveState.NOT_STARTED  -> ConstraintsStrings.objectives_state_not_started
-                    ObjectiveState.LOCKED       -> ConstraintsStrings.objectives_state_locked
-                }
-            )
-        )
-
-        Spacer(modifier = Modifier.width(12.dp))
-
-        // Content column
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(bottom = 16.dp)
-                .animateContentSize()
-        ) {
-            when (objective.state) {
-                ObjectiveState.ACCOMPLISHED -> AccomplishedObjectiveContent(
-                    objective = objective,
-                    onShowLearned = onShowLearned,
-                    onUnfinish = onUnfinish
-                )
-
-                ObjectiveState.STARTED      -> ActiveObjectiveContent(
-                    objective = objective,
-                    isFakeMode = isFakeMode,
-                    onVerify = onVerify,
-                    onRequestUnstart = onRequestUnstart,
-                    onOpenExam = onOpenExam,
-                    onInvokeUITask = onInvokeUITask
-                )
-
-                ObjectiveState.NOT_STARTED  -> NotStartedObjectiveContent(
-                    objective = objective,
-                    onStart = onStart
-                )
-
-                ObjectiveState.LOCKED       -> LockedObjectiveContent(objective = objective)
-            }
-        }
-    }
-}
-
-@Composable
-private fun TimelineIndicator(
-    circleColor: Color,
-    isAccomplished: Boolean,
-    isActive: Boolean,
-    isLast: Boolean,
-    lineColor: Color,
-    stateLabel: String
-) {
-    val checkColor = MaterialTheme.colorScheme.onPrimary
-    // The circle and tick are drawn, so done / in progress / locked was colour only. Said before the
-    // objective's content, in the order the timeline is read.
-    Box(
-        modifier = Modifier
-            .width(32.dp)
-            .fillMaxHeight()
-            .semantics { contentDescription = stateLabel },
-        contentAlignment = Alignment.TopCenter
-    ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val centerX = size.width / 2
-            val circleRadius = if (isActive) 14.dp.toPx() else 12.dp.toPx()
-            val circleY = circleRadius + 4.dp.toPx()
-
-            // Draw connector line below circle
-            if (!isLast) {
-                drawLine(
-                    color = lineColor,
-                    start = Offset(centerX, circleY + circleRadius),
-                    end = Offset(centerX, size.height),
-                    strokeWidth = 2.dp.toPx(),
-                    cap = StrokeCap.Round
-                )
-            }
-
-            // Draw circle
-            drawCircle(
-                color = circleColor,
-                radius = circleRadius,
-                center = Offset(centerX, circleY)
-            )
-
-            // Draw check mark for accomplished
-            if (isAccomplished) {
-                val checkSize = circleRadius * 0.55f
-                val checkStartX = centerX - checkSize * 0.6f
-                val checkMidX = centerX - checkSize * 0.1f
-                val checkEndX = centerX + checkSize * 0.7f
-                val checkStartY = circleY + checkSize * 0.1f
-                val checkMidY = circleY + checkSize * 0.5f
-                val checkEndY = circleY - checkSize * 0.4f
-
-                drawLine(
-                    color = checkColor,
-                    start = Offset(checkStartX, checkStartY),
-                    end = Offset(checkMidX, checkMidY),
-                    strokeWidth = 2.5.dp.toPx(),
-                    cap = StrokeCap.Round
-                )
-                drawLine(
-                    color = checkColor,
-                    start = Offset(checkMidX, checkMidY),
-                    end = Offset(checkEndX, checkEndY),
-                    strokeWidth = 2.5.dp.toPx(),
-                    cap = StrokeCap.Round
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun AccomplishedObjectiveContent(
-    objective: ObjectiveUiItem,
-    onShowLearned: () -> Unit,
-    onUnfinish: () -> Unit
-) {
+private fun AccomplishedObjectiveRow(objective: ObjectiveUiItem, onShowLearned: () -> Unit, onUnfinish: () -> Unit) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-
-    Column {
-        // Title row
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = objective.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                objective.accomplishedOn?.let { date ->
-                    Text(
-                        text = date,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-            if (objective.learned.isNotEmpty()) {
-                TextButton(onClick = onShowLearned) {
-                    Icon(
-                        imageVector = Icons.Default.School,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = stringResource(ConstraintsStrings.what_i_ve_learned),
-                        style = MaterialTheme.typography.labelSmall
-                    )
-                }
-            }
-        }
-
-        // Description (collapsed by default)
-        objective.description?.let { desc ->
-            AnimatedVisibility(
-                visible = expanded,
-                enter = expandVertically(),
-                exit = shrinkVertically()
-            ) {
+    val done = stringResource(ConstraintsStrings.objectives_state_done)
+    val learned = objective.learned.isNotEmpty()
+    ListRow(
+        title = objective.title,
+        text = objective.accomplishedOn ?: done,
+        // The tick says "done" only to the eye
+        trailing = { Icon(Icons.Default.Check, contentDescription = done, modifier = Modifier.size(20.dp)) },
+        below = if (!expanded) null else {
+            {
                 Column {
-                    Text(
-                        text = desc,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp)
-                    )
-                    TextButton(onClick = onUnfinish) {
-                        Text(
-                            text = stringResource(ConstraintsStrings.objectives_button_unfinish),
-                            textAlign = TextAlign.Center
-                        )
+                    objective.description?.let {
+                        Text(text = it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = AapsSpacing.medium))
                     }
+                    if (learned) TextButton(onClick = onShowLearned, contentPadding = PaddingValues(0.dp)) { Text(stringResource(ConstraintsStrings.what_i_ve_learned)) }
+                    TextButton(onClick = onUnfinish, contentPadding = PaddingValues(0.dp)) { Text(stringResource(ConstraintsStrings.objectives_button_unfinish)) }
                 }
             }
-        }
-
-        // Expand/collapse toggle
-        Row(
-            modifier = Modifier
-                .clickable { expanded = !expanded }
-                .padding(vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = if (expanded) Icons.Default.ExpandMore else Icons.Default.ChevronRight,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = if (expanded) stringResource(ConstraintsStrings.objectives_collapse) else stringResource(ConstraintsStrings.objectives_expand),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
+        },
+        onClick = { expanded = !expanded }
+    )
 }
 
 @Composable
@@ -444,7 +277,7 @@ private fun ActiveObjectiveContent(
         objective.gate?.let { gate ->
             Text(
                 text = gate,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp)
@@ -453,11 +286,9 @@ private fun ActiveObjectiveContent(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Task card
-        OutlinedCard(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
+        // What is to be done
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Column {
                 objective.tasks.forEachIndexed { index, task ->
                     TaskRow(
                         task = task,
@@ -485,7 +316,8 @@ private fun ActiveObjectiveContent(
                             modifier = Modifier
                                 .weight(1f)
                                 .height(6.dp),
-                            trackColor = MaterialTheme.colorScheme.surfaceVariant
+                            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            drawStopIndicator = {}
                         )
                         Text(
                             text = "${objective.completedTaskCount}/${objective.totalTaskCount}",
@@ -495,37 +327,18 @@ private fun ActiveObjectiveContent(
                     }
                 }
 
-                // Action buttons
-                Spacer(modifier = Modifier.height(12.dp))
-                Row(
+                // Under each other: side by side their words break with a big font
+                Button(
+                    onClick = onVerify,
+                    enabled = objective.progress >= 1f || isFakeMode,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(top = AapsSpacing.medium)
                 ) {
-                    OutlinedButton(
-                        onClick = onRequestUnstart,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                    ) {
-                        Text(
-                            text = stringResource(ConstraintsStrings.objectives_button_unstart),
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                    Button(
-                        onClick = onVerify,
-                        enabled = objective.progress >= 1f || isFakeMode,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                    ) {
-                        Text(
-                            text = stringResource(ConstraintsStrings.objectives_button_verify),
-                            textAlign = TextAlign.Center
-                        )
-                    }
+                    Text(text = stringResource(ConstraintsStrings.objectives_button_verify), textAlign = TextAlign.Center)
+                }
+                TextButton(onClick = onRequestUnstart, modifier = Modifier.fillMaxWidth()) {
+                    Text(text = stringResource(ConstraintsStrings.objectives_button_unstart), textAlign = TextAlign.Center)
                 }
             }
         }
@@ -593,9 +406,9 @@ private fun TaskRow(
             // Progress text
             Text(
                 text = task.progress,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = if (task.isCompleted) completedColor else MaterialTheme.colorScheme.error
+                color = if (task.isCompleted) completedColor else MaterialTheme.colorScheme.onSurfaceVariant
             )
             // Hints (expandable, only when not completed)
             if (!task.isCompleted && task.hints.isNotEmpty()) {
@@ -650,7 +463,7 @@ private fun HintText(text: String) {
 
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall,
+        style = MaterialTheme.typography.bodyMedium,
         color = if (url != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = if (url != null) {
             Modifier
@@ -670,13 +483,14 @@ private fun NotStartedObjectiveContent(
     Column {
         Text(
             text = objective.title,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurface
         )
         objective.description?.let { desc ->
             Text(
                 text = desc,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp)
             )
@@ -684,51 +498,17 @@ private fun NotStartedObjectiveContent(
         objective.gate?.let { gate ->
             Text(
                 text = gate,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp)
             )
         }
         Spacer(modifier = Modifier.height(8.dp))
-        Button(onClick = onStart) {
+        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = stringResource(ConstraintsStrings.objectives_button_start),
                 textAlign = TextAlign.Center
-            )
-        }
-    }
-}
-
-@Composable
-private fun LockedObjectiveContent(
-    objective: ObjectiveUiItem
-) {
-    Column {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Text(
-                text = objective.title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Icon(
-                imageVector = Icons.Default.Lock,
-                contentDescription = null,
-                modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.outlineVariant
-            )
-        }
-        objective.description?.let { desc ->
-            Text(
-                text = desc,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.outlineVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 2.dp)
             )
         }
     }

@@ -37,7 +37,7 @@
     <string name="noisycgm_whattodo">Що робити, якщо дані CGM шумні?</string>
     <string name="noisycgm_nothing">Не робити нічого – AAPS впорається сам.</string>
     <string name="noisycgm_pause">Вимкніть закриту петлю, щоб уникнути можливого передозування або недодозування.</string>
-    <string name="noisycgm_replacesensor">Замініть постійно шумний або неточний сенсор.</string>
+    <string name="noisycgm_replacesensor">Замініть постійно шумний або неточний датчик.</string>
     <string name="noisycgm_checksmoothing">Переконайтеся, що ваші дані глюкози згладжені — вашим застосунком CGM або плагіном згладжування в AAPS.</string>
     <string name="noisycgm_hint1">https://wiki.aaps.app/en/latest/CompatibleCgms/SmoothingBloodGlucoseData.html</string>
     <string name="exerciseprofile_label">Вправи та профілі</string>

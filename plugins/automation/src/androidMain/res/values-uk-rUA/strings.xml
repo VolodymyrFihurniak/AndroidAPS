@@ -12,7 +12,7 @@
     <string name="automation_category_time">Час і розклад</string>
     <string name="automation_category_glucose">Глюкоза та терапія</string>
     <string name="automation_category_device">Стан пристрою</string>
-    <string name="automation_category_sensors">Сенсори та з’єднання</string>
+    <string name="automation_category_sensors">Датчики та з’єднання</string>
     <string name="automation_category_other">Інше</string>
     <string name="automation_choose_trigger">Додати тригер</string>
     <string name="automation_add_group">Група</string>
@@ -102,8 +102,8 @@
     <string name="cobcompared">COB %1$s %2$.0f</string>
     <string name="triggerHeartRate">Пульс</string>
     <string name="triggerHeartRateDesc">Пульс %1$s %2$.0f</string>
-    <string name="triggerSensorAgeLabel">Вік сенсора</string>
-    <string name="triggerSensorAgeDesc">Вік сенсора %1$s %2$.1f год</string>
+    <string name="triggerSensorAgeLabel">Вік датчика</string>
+    <string name="triggerSensorAgeDesc">Вік датчика %1$s %2$.1f год</string>
     <string name="triggerCannulaAgeLabel">Вік канюлі</string>
     <string name="triggerCannulaAgeDesc">Вік канюлі %1$s %2$.1f год</string>
     <string name="triggerPodChangeLabel">Активація Pod</string>

@@ -10,7 +10,7 @@
     <string name="treatments">Терапія</string>
     <string name="treatments_history">Історія терапії</string>
     <string name="treatments_desc">Перегляд історії терапії та керування нею</string>
-    <string name="nav_configuration">Конфігурація</string>
+    <string name="nav_configuration">Алгоритм і модулі</string>
     <string name="nav_configuration_desc">Налаштуйте вашу конфігурацію (CGM, помпа, ...) і ввімкніть функції</string>
     <string name="count_selected">Обрано %1$d</string>
     <string name="delete">Видалити</string>
@@ -73,7 +73,7 @@
     <string name="preference_range_summary" comment="%1$s=current value, %2$s=unit label, %3$s=minimum, %4$s=maximum. Example: 5.0 U (0.0 – 10.0)">%1$s%2$s (%3$s – %4$s)</string>
     <string name="statuslights">Покажчики статусу</string>
     <string name="configbuilder_insulin">Інсулін</string>
-    <string name="configbuilder_bgsource">Джерело ГК</string>
+    <string name="configbuilder_bgsource">Джерело глюкози</string>
     <string name="configbuilder_smoothing">Згладжування</string>
     <string name="configbuilder_calibration">Калібрування</string>
     <string name="configbuilder_pump">Помпа</string>
@@ -121,7 +121,7 @@
     <string name="value_with_plus_sign" comment="A value that is added, or a time later than now. %1$s = the value with its unit. Example: +15 min">+%1$s</string>
     <string name="value_with_minus_sign" comment="A time earlier than now. %1$s = the value with its unit. Example: -15 min">-%1$s</string>
     <string name="value_with_remaining_time" comment="A short fact followed by how long something still runs. %1$s=the fact, %2$s=the remaining time with unit. Example: 110% +2h · 2 h 40 min">%1$s · %2$s</string>
-    <string name="objectives">Завдання</string>
+    <string name="objectives">Навчальні завдання</string>
     <string name="please_wait">Будь ласка, зачекайте…</string>
     <string name="stop">Стоп</string>
     <string name="stop_pressed">НАТИСНУТО СТОП</string>
@@ -187,8 +187,8 @@
     <!-- Calibration entry rejection reasons. Built by the master, also for a calibration sent by a client. -->
     <string name="cal_reject_delta_too_high" comment="%1$s = how fast BG changes now, %2$s = the limit, %3$s = BG unit. Example: (Δ 0.5 mmol/L per 5 min, limit 0.3)">Калібрування не збережено: ГК змінюється надто швидко (Δ %1$s %3$s за 5 хв, межа %2$s). Спробуйте знову, коли глюкоза стабілізується.</string>
     <string name="cal_reject_no_pair">Калібрування не збережено: за останні 10 хвилин немає показника CGM.</string>
-    <string name="cal_reject_warmup">Калібрування не збережено: сенсор ще у 2-годинному періоді розігріву.</string>
-    <string name="cal_reject_no_session">Калібрування не збережено: немає активної сесії сенсора. Спершу позначте заміну сенсора.</string>
+    <string name="cal_reject_warmup">Калібрування не збережено: датчик ще у 2-годинному періоді розігріву.</string>
+    <string name="cal_reject_no_session">Калібрування не збережено: немає активної сесії датчика. Спершу позначте заміну датчика.</string>
     <string name="cgm">CGM</string>
     <string name="treatmentdeliveryerror">Болюс повідомив про помилку. Вручну перевірте, скільки інсуліну та вуглеводів було фактично подано</string>
     <string name="bolus_reminder">Нагадати про болюс, коли ГК відновиться</string>
@@ -246,10 +246,10 @@
     <string name="prime_not_available">Ця помпа сама заповнюється під час активації. Підготовка/Заповнення з AAPS недоступне.</string>
     <string name="btn_status_cannula_change" comment="Button on the Cannula row of the overview status section. Opens the Prime/Fill dialog.">Замінити</string>
     <string name="btn_status_insulin_fill" comment="Button on the Insulin row of the overview status section. Opens the Prime/Fill dialog.">Заповнити</string>
-    <string name="site_rotation">Чергування місць введення</string>
+    <string name="site_rotation">Місця введення</string>
     <string name="edit_site">Редагувати</string>
     <string name="select_arrow">Вибрати стрілку</string>
-    <string name="site_filter_info">Виберіть тип події терапії, який хочете бачити: Заміна канюлі та/або Заміна сенсора</string>
+    <string name="site_filter_info">Виберіть тип події терапії, який хочете бачити: Заміна канюлі та/або Заміна датчика</string>
     <string name="selected_location">Вибрано: %1$s</string>
     <string name="last_site_location">Останнє місце: %1$s</string>
     <string name="pick_site">Вибрати місце</string>
@@ -350,11 +350,11 @@
     <string name="careportal_exercise_message">Тренування: %1$s</string>
     <string name="careportal_pump_site_change_message" comment="Automation action that records a pump site change. %1$s = the note the user entered, may be empty. Example: Pump Site Change : new reservoir">Заміна канюлі : %1$s</string>
     <string name="careportal_pump_site_change">Заміна канюлі</string>
-    <string name="cgm_sensor_insert">Встановлення сенсора</string>
+    <string name="cgm_sensor_insert">Встановлення датчика</string>
     <string name="careportal_pump_site_management">Місця введення помпи</string>
-    <string name="careportal_cgm_site_management">Місця сенсора CGM</string>
-    <string name="careportal_cgmsensorstart">Запуск сенсора</string>
-    <string name="careportal_cgm_sensor_stop">Зупинка сенсора</string>
+    <string name="careportal_cgm_site_management">Місця датчика CGM</string>
+    <string name="careportal_cgmsensorstart">Запуск датчика</string>
+    <string name="careportal_cgm_sensor_stop">Зупинка датчика</string>
     <string name="careportal_dad_alert">D.A.D. сигнал</string>
     <string name="careportal_insulin_cartridge_change">Зміна картриджа інсуліну</string>
     <string name="careportal_profileswitch">Перемикання профілю</string>
@@ -502,7 +502,7 @@
     <string name="treatment_insulin_desc">Ввести болюс вручну</string>
     <string name="treatment_carbs_desc">Записати вуглеводи без інсуліну</string>
     <string name="treatment_calculator_desc">Розрахувати болюс</string>
-    <string name="insulin_management" comment="Name of the screen for editing insulin types (DIA, peak). Must NOT translate to the same word as overview_insulin_label, which names the bolus action - both can sit next to each other on the quick launch toolbar, and one of them delivers insulin.">Налаштування інсуліну</string>
+    <string name="insulin_management" comment="Name of the screen for editing insulin types (DIA, peak). Must NOT translate to the same word as overview_insulin_label, which names the bolus action - both can sit next to each other on the quick launch toolbar, and one of them delivers insulin.">Види інсуліну</string>
     <string name="manage_insulin_desc">Керувати налаштуваннями інсуліну й активувати їх</string>
     <string name="concentration_disable_blocked">Неможливо вимкнути підтримку концентрації, поки є інсуліни не U100. Спочатку видаліть усі налаштування інсуліну не U100 і перейдіть на профіль U100.</string>
     <string name="simple_mode_blocked_by_concentration">Неможливо увімкнути простий режим, поки використовується інсулін, відмінний від U100. Спочатку перейдіть на інсулін U100.</string>
@@ -511,15 +511,15 @@
     <string name="manage_temp_basal_desc">Почати тимчасовий базал</string>
     <string name="manage_extended_bolus_desc">Почати введення подовженого болюсу</string>
     <string name="manage_site_rotation_desc">Відстежувати й чергувати місця введення</string>
-    <string name="manage_quickwizard_desc">Керувати шаблонами швидкого майстра</string>
+    <string name="manage_quickwizard_desc">Перелік швидких болюсів</string>
     <string name="treatment_note_desc">Додати примітку до ваших записів</string>
     <string name="treatment_question_desc">Записати питання для вашого лікаря</string>
     <string name="treatment_cgm_desc">Відкрити застосунок CGM</string>
-    <string name="treatment_calibration_desc">Калібрувати сенсор CGM</string>
+    <string name="treatment_calibration_desc">Калібрувати датчик CGM</string>
     <string name="treatment_bg_check_desc">Записати вимірювання глюкози крові</string>
     <string name="treatment_exercise_desc">Записати фізичну активність</string>
     <string name="treatment_announcement_desc">Опублікувати оголошення</string>
-    <string name="treatment_sensor_insert_desc">Записати встановлення сенсора CGM</string>
+    <string name="treatment_sensor_insert_desc">Записати встановлення датчика CGM</string>
     <string name="treatment_battery_change_desc">Записати заміну батареї помпи</string>
     <string name="treatment_cannula_change_desc">Записати заміну канюлі/інфузійного набору</string>
     <string name="treatment_fill_desc">Підготовка та заповнення канюлі</string>
@@ -530,7 +530,7 @@
     <string name="user_entry">Введення користувача</string>
     <string name="aaps">AAPS</string>
     <string name="glucosetype_finger">Палець</string>
-    <string name="glucosetype_sensor">Сенсор</string>
+    <string name="glucosetype_sensor">Датчик</string>
     <string name="manual">Вручну</string>
     <string name="unknown">Невідомо</string>
     <string name="eatingsoon">Очікуваний прийом їжі</string>
@@ -543,7 +543,7 @@
     <string name="custom">Користувацька</string>
     <string name="preset_settings">Налаштування шаблонів</string>
     <string name="activation">Активація</string>
-    <string name="temp_target_management">Тимчасова ціль</string>
+    <string name="temp_target_management">Тимчасові цілі</string>
     <string name="revert_to_defaults">Повернути значення за замовчуванням</string>
     <string name="loop">Петля</string>
     <string name="ns">NS</string>
@@ -632,7 +632,7 @@
     <string name="uel_cancel_extended_bolus">СКАСУВАТИ ПОДОВЖЕНИЙ БОЛЮС</string>
     <string name="uel_cancel_tt">СКАСУВАТИ ТИМЧАСОВУ ЦІЛЬ</string>
     <string name="uel_careportal">CAREPORTAL</string>
-    <string name="uel_sensor_location">МІСЦЕ СЕНСОРА</string>
+    <string name="uel_sensor_location">МІСЦЕ ДАТЧИКА</string>
     <string name="uel_site_change">ЗАМІНА КАНЮЛІ</string>
     <string name="uel_site_location">МІСЦЕ ВВЕДЕННЯ</string>
     <string name="uel_reservoir_change">ЗАМІНА РЕЗЕРВУАРА</string>
@@ -812,8 +812,8 @@
     <string name="wizard_trend_detail">Тренд за 15 хв (%1$s %2$s)</string>
     <string name="wizard_constraint_bolus_size">Порушення обмеження інсуліну!\nНе можна подати %1$.2f Од</string>
     <string name="wizard_pump_not_available">Помпа недоступна!</string>
-    <string name="quick_wizard_not_available">Вибраний швидкий майстер більше недоступний, оновіть плитку</string>
-    <string name="quickwizard_managemnt">Швидкий майстер</string>
+    <string name="quick_wizard_not_available">Цього швидкого болюсу вже немає, оновіть плитку</string>
+    <string name="quickwizard_managemnt">Швидкі болюси</string>
     <!--    Preferences-->
     <string name="child">Дитина</string>
     <string name="teenage">Підліток</string>
@@ -961,7 +961,7 @@
     <string name="nav_about_desc">Переглянути версію та інформацію про застосунок</string>
     <string name="nav_exit">Вихід</string>
     <string name="open_navigation">Відкрити панель навігації</string>
-    <string name="nav_history_browser">Перегляд історії</string>
+    <string name="nav_history_browser">Історія по днях</string>
     <string name="nav_history_browser_desc">Переглядати графіки історії</string>
     <string name="appearance">Вигляд</string>
     <string name="manage">Керувати</string>
@@ -995,7 +995,7 @@
     <string name="device_maintenance">Обслуговування пристрою</string>
     <string name="from_label">Від</string>
     <string name="to_label">До</string>
-    <string name="sensor_label">Сенсор</string>
+    <string name="sensor_label">Датчик</string>
     <string name="insulin_label">Інсулін</string>
     <string name="pb_label">Батарея помпи</string>
     <string name="cannula">Канюля</string>
@@ -1100,7 +1100,7 @@
     <string name="nav_logsettings">Налаштування журналу</string>
     <string name="resettodefaults">Скинути до значень за замовчуванням</string>
     <!--    Maintenance-->
-    <string name="maintenance">Обслуговування</string>
+    <string name="maintenance">Файли й резервні копії</string>
     <string name="description_maintenance">Надає інструменти для обслуговування (надсилання журналів, видалення журналів).</string>
     <string name="log_files">Файли журналів</string>
     <string name="delete_logs">Видалити журнали</string>

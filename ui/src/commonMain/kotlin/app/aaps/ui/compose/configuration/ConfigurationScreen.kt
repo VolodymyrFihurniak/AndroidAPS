@@ -12,29 +12,33 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTopAppBar
+import app.aaps.core.ui.compose.ListGroup
+import app.aaps.core.ui.compose.ListHeading
 import app.aaps.core.ui.compose.dialogs.OkCancelDialog
 import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.preference.SyncBadge
@@ -43,7 +47,8 @@ import app.aaps.ui.UiStrings
 import app.aaps.ui.plugin.HardwarePumpConfirmation
 
 /**
- * The plugin categories, each with its enabled plugins under the name.
+ * The plugin categories, each with its enabled plugins under the name. autoISF build: in two groups, those with one choice
+ * and those with many, and a category without a plugin says so in words, it showed only "-".
  *
  * Two things happen on a row. The enabled plugins are chips that open the plugin directly. A tap on
  * the rest of the row opens the category screen, where the plugins are switched. Only that second
@@ -85,17 +90,18 @@ fun ConfigurationScreen(
             )
         }
     ) { paddingValues ->
-        LazyColumn(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .verticalScroll(rememberScrollState())
         ) {
-            categories.forEachIndexed { index, category ->
-                item(key = "cat_${category.type}") {
-                    Column {
-                        // A thin line between categories, from the name to the edge, so the icon column stays
-                        // free. With chips under the names, the categories ran into each other without it.
-                        if (index > 0) HorizontalDivider(modifier = Modifier.padding(start = AapsSpacing.xxLarge + nameIndent))
+            val (many, one) = categories.partition { it.isMultiSelect }
+            for ((title, group) in listOf(UiStrings.configuration_pick_one to one, UiStrings.configuration_pick_many to many)) {
+                if (group.isEmpty()) continue
+                ListHeading(stringResource(title))
+                ListGroup {
+                    for (category in group) key(category.type) {
                         CategoryRow(
                             category = category,
                             onOpenCategory = { onNavigate(NavigationRequest.PluginCategory(category.type)) },
@@ -129,7 +135,7 @@ private fun CategoryRow(
             // The chips open the plugins, so the row says what it does itself: it changes them.
             .clickable(onClickLabel = stringResource(CoreUiStrings.change), onClick = onOpenCategory)
             .padding(
-                start = AapsSpacing.xxLarge,
+                start = AapsSpacing.large,
                 top = AapsSpacing.large,
                 bottom = if (hasChips) AapsSpacing.small else AapsSpacing.large,
                 end = AapsSpacing.small
@@ -145,14 +151,11 @@ private fun CategoryRow(
                 modifier = Modifier.size(categoryIconSize)
             )
             Spacer(modifier = Modifier.width(AapsSpacing.extraLarge))
-            // One step above the chip text, so the name reads as the heading of its plugins. The same size
-            // as the plugin names on the cards of the category screen.
             Text(
                 text = categoryName,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
             // Synced (master-linked) category: the same PhonelinkRing badge used on synced preference rows.
@@ -166,14 +169,14 @@ private fun CategoryRow(
         }
         // Under the name, past the icon and the space after it.
         Box(modifier = Modifier.padding(start = nameIndent, end = AapsSpacing.large)) {
-            EnabledPlugins(row = row, onNavigate = onNavigate, onMore = onOpenCategory)
+            EnabledPlugins(row = row, isMultiSelect = category.isMultiSelect, onNavigate = onNavigate, onMore = onOpenCategory)
         }
     }
 }
 
 private val categoryIconSize = 24.dp
 
-/** From the start padding of a row to its category name. The chips and the dividers start there too. */
+/** From the start padding of a row to its category name. The chips start there too. */
 private val nameIndent = categoryIconSize + AapsSpacing.extraLarge
 
 /**
@@ -193,11 +196,12 @@ private val nameIndent = categoryIconSize + AapsSpacing.extraLarge
 @Composable
 private fun EnabledPlugins(
     row: EnabledPluginsRow,
+    isMultiSelect: Boolean,
     onNavigate: (NavigationRequest) -> Unit,
     onMore: () -> Unit
 ) {
     if (row.items.isEmpty() && row.moreCount == 0) {
-        PlainName("-")
+        PlainName(stringResource(if (isMultiSelect) UiStrings.configuration_nothing_on else UiStrings.configuration_nothing_picked))
         return
     }
     FlowRow(
@@ -252,7 +256,7 @@ private fun PluginChip(
 private fun PlainName(text: String) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodySmall,
+        style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis

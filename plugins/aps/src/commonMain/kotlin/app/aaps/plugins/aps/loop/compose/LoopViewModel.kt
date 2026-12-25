@@ -13,6 +13,7 @@ import app.aaps.core.keys.BooleanNonKey
 import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.plugins.aps.ApsStrings
 import app.aaps.plugins.aps.loop.events.EventLoopSetLastRunGui
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -78,7 +79,7 @@ class LoopViewModel(
         val lastRun = loop.lastRun
         if (lastRun == null) {
             _uiState.value = LoopUiState(
-                statusMessage = rh.gs(CoreUiStrings.not_available_full)
+                statusMessage = rh.gs(ApsStrings.loop_no_run_yet)
             )
             return
         }

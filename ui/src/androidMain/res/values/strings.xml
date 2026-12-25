@@ -416,6 +416,10 @@
     <string name="cal_precheck_mark_sensor_change">Mark sensor change</string>
     <string name="graph_therapy_event_bg_with_note" comment="Shown when the user taps a BG check in the overview graph. %1$s = glucose with its unit, %2$s = the note the user wrote. Example: 6.1 mmol/L, before lunch">%1$s, %2$s</string>
     <string name="configuration_more_plugins" comment="Small button in Configuration, after the names of the first three enabled plugins of a category. It says how many more plugins are enabled and opens the list of all of them. %1$d = how many more. Example: +2">+%1$d</string>
+    <string name="configuration_pick_one" comment="Heading: of these modules exactly one is chosen, for example the pump">One of each</string>
+    <string name="configuration_pick_many" comment="Heading: of these modules any number can be on">As many as you like</string>
+    <string name="configuration_nothing_on" comment="Under a kind of module, small letters">nothing is on</string>
+    <string name="configuration_nothing_picked" comment="Under a kind of module, small letters">nothing is chosen</string>
 
     <!-- autoISF: exercise mode button in the overview -->
     <string name="exercise_mode" comment="Name of the overview button that switches the autoISF exercise mode. In this mode a high temp target raises the insulin sensitivity.">Exercise mode</string>
@@ -869,6 +873,7 @@
     <string name="wizard_result_steps">All calculation steps</string>
     <string name="wizard_include">Include</string>
     <string name="wizard_part" comment="A part of the bolus calculation: its name and its value. Example: Carbs 24 g">%1$s %2$s</string>
+    <string name="wizard_no_glucose" comment="In the calculator in place of the glucose value, small letters">no fresh glucose</string>
     <string name="wizard_from_meal" comment="Chip of the bolus calculator: add the carbs of a food">From meal</string>
     <string name="wizard_more">Correction, percentage, BG</string>
     <string name="wizard_more_values" comment="Right of the folded row. %1$s = percentage, %2$s = correction. Example: 100 %, 0.00 U">%1$s, %2$s</string>

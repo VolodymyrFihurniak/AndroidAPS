@@ -47,7 +47,7 @@
     <string name="native_cgm_warmup">Розігрів</string>
     <string name="native_cgm_will_work">Працюватиме</string>
     <string name="native_cgm_log_entry">Запис у журнал</string>
-    <string name="native_cgm_log_change">Заміна сенсора</string>
+    <string name="native_cgm_log_change">Заміна датчика</string>
     <string name="native_cgm_log_off">вимкнено в налаштуваннях</string>
     <string name="native_cgm_no_undo">Запуск не можна скасувати</string>
     <string name="native_cgm_no_undo_text">Відлік починається одразу, датчик працюватиме днів: %1$d. Після кнопки притуліть телефон до датчика ще раз.</string>

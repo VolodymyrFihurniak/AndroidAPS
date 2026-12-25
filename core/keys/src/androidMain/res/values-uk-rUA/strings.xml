@@ -35,8 +35,8 @@
     <string name="pref_summary_alert_override_dnd">Увімкнено: сигнали лунають, навіть коли телефон у беззвучному режимі або в режимі «Не турбувати». Вимкнено: тоді сигнали не лунають. У режимі «Не турбувати» вони лише вібрують.</string>
     <!-- BG Source preferences -->
     <string name="pref_title_bg_source_upload_to_ns">Вивантажувати дані ГК в NS</string>
-    <string name="pref_title_bg_source_create_sensor_change">Записувати заміну сенсора</string>
-    <string name="pref_summary_bg_source_create_sensor_change">Створювати подію терапії «Заміна сенсора», коли сенсор встановлено.</string>
+    <string name="pref_title_bg_source_create_sensor_change">Записувати заміну датчика</string>
+    <string name="pref_summary_bg_source_create_sensor_change">Створювати подію терапії «Заміна датчика», коли датчик встановлено.</string>
     <!-- APS preferences -->
     <string name="pref_title_aps_use_dynamic_sensitivity">Використовувати динамічну чутливість</string>
     <string name="pref_summary_aps_use_dynamic_sensitivity">Використовувати DynamicISF для коригування чутливості замість Autosens.</string>
@@ -154,7 +154,7 @@
     <string name="pref_summary_wear_broadcast_data">Передавати дані AAPS у сторонні застосунки для годинника через intent.</string>
     <!-- Site rotation preferences -->
     <string name="pref_title_site_rotation_manage_pump">Керувати чергуванням місць введення помпи</string>
-    <string name="pref_title_site_rotation_manage_cgm">Керувати чергуванням місць сенсора CGM</string>
+    <string name="pref_title_site_rotation_manage_cgm">Керувати чергуванням місць датчика CGM</string>
     <!-- IntKey: Overview preferences -->
     <string name="pref_title_carbs_button_increment_1">Крок кнопки вуглеводів 1</string>
     <string name="pref_title_carbs_button_increment_2">Крок кнопки вуглеводів 2</string>
@@ -164,10 +164,10 @@
     <string name="pref_title_cage_critical">Критичний поріг віку канюлі</string>
     <string name="pref_title_iage_warning">Поріг попередження віку інсуліну</string>
     <string name="pref_title_iage_critical">Критичний поріг віку інсуліну</string>
-    <string name="pref_title_sage_warning">Попереджувальний поріг віку сенсора</string>
-    <string name="pref_title_sage_critical">Критичний поріг віку сенсора</string>
-    <string name="pref_title_sbat_warning">Попереджувальний поріг заряду батареї сенсора</string>
-    <string name="pref_title_sbat_critical">Критичний поріг заряду батареї сенсора</string>
+    <string name="pref_title_sage_warning">Попереджувальний поріг віку датчика</string>
+    <string name="pref_title_sage_critical">Критичний поріг віку датчика</string>
+    <string name="pref_title_sbat_warning">Попереджувальний поріг заряду батареї датчика</string>
+    <string name="pref_title_sbat_critical">Критичний поріг заряду батареї датчика</string>
     <string name="pref_title_bage_warning">Поріг попередження віку батареї помпи</string>
     <string name="pref_title_bage_critical">Критичний поріг віку батареї помпи</string>
     <string name="pref_title_res_warning">Попереджувальний поріг рівня резервуара</string>

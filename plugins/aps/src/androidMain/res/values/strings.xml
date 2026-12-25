@@ -173,4 +173,6 @@
     <string name="need_step_count_permission">AutoISF needs the physical activity permission to read the steps that the phone counts.</string>
     <string name="learned_reset_confirm">The model learns again from the start. Until it has learned, the Insulin dialog shows no advice of the model.</string>
     <string name="learned_report_copied">Report copied</string>
+    <string name="aps_no_run_yet" comment="In place of an empty page of the algorithm">Nothing has been calculated yet. The first calculation comes with the next glucose value. To calculate now, pull the page down.</string>
+    <string name="loop_no_run_yet" comment="In place of an empty page of the loop">The loop has not run yet. It runs with every new glucose value. To run it now, pull the page down.</string>
 </resources>
