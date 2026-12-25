@@ -32,9 +32,11 @@ import app.aaps.core.keys.UnitDoubleKey
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.core.ui.compose.LocalDateUtil
 import app.aaps.core.ui.compose.LocalPreferences
 import app.aaps.core.ui.compose.LocalProfileUtil
+import app.aaps.core.ui.compose.stringResource as refResource
 import app.aaps.core.ui.extensions.directionToDescription
 import app.aaps.core.ui.extensions.directionToIcon
 import app.aaps.plugins.nativecgm.R
@@ -45,7 +47,6 @@ import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorSnapshot
 import java.util.Locale
-import app.aaps.core.ui.compose.stringResource as refResource
 
 /** @param usedMgdl the last value as AAPS uses it: with the calibration and smoothing of the user */
 internal class SensorInfoState(
@@ -107,17 +108,20 @@ internal fun SensorInfoScreen(state: SensorInfoState, onAgain: () -> Unit, onNew
                 }
             )
         )
-        if (!over && state.takesFingerstick) LinkCard(
-            stringResource(R.string.native_cgm_fingerstick), state.fingerstick?.let { stringResource(R.string.native_cgm_fingerstick_given, it) } ?: stringResource(R.string.native_cgm_fingerstick_none), onFingerstick
-        )
         if (!over) Link(state)
-        ErrorsLink(state.errors, state.now, onErrors)
-        val calibration = state.calibration
-        if (!over && calibration != null) LinkCard(
-            stringResource(R.string.native_cgm_calibration),
-            stringResource(R.string.native_cgm_calibration_values, number(calibration.first, if (LocalProfileUtil.current.units == GlucoseUnit.MMOL) 1 else 0), number(calibration.second, 2)),
-            onCalibration
-        )
+        SensorRows {
+            if (!over && state.takesFingerstick) ListRow(
+                title = stringResource(R.string.native_cgm_fingerstick),
+                text = state.fingerstick?.let { stringResource(R.string.native_cgm_fingerstick_given, it) } ?: stringResource(R.string.native_cgm_fingerstick_none), onClick = onFingerstick
+            )
+            ErrorsLink(state.errors, state.now, onErrors)
+            val calibration = state.calibration
+            if (!over && calibration != null) ListRow(
+                title = stringResource(R.string.native_cgm_calibration),
+                text = stringResource(R.string.native_cgm_calibration_values, number(calibration.first, if (LocalProfileUtil.current.units == GlucoseUnit.MMOL) 1 else 0), number(calibration.second, 2)),
+                onClick = onCalibration
+            )
+        }
     }
 }
 

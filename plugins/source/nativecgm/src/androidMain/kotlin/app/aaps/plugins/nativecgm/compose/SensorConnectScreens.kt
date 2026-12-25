@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -37,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import app.aaps.core.data.time.T
 import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.ListRow
 import app.aaps.core.ui.compose.icons.IcCgmInsert
 import app.aaps.plugins.nativecgm.R
 import app.aaps.plugins.nativecgm.SensorNfc
@@ -70,23 +70,14 @@ internal enum class SensorChoice(val title: String, val how: Int, val family: Se
 internal fun SensorChoiceScreen(errors: List<SensorError>, now: Long, onPick: (SensorFamily) -> Unit, onErrors: () -> Unit) {
     SensorPage(buttons = {}) {
         if (SensorChoice.entries.any { !it.tested }) StateCard(Tone.WARNING, Icons.Default.Warning, stringResource(R.string.native_cgm_untested), stringResource(R.string.native_cgm_untested_text))
-        SensorChoice.entries.forEach { choice ->
-            SensorCard(Tone.INFO, onClick = { onPick(choice.family) }) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AapsSpacing.large)) {
-                    Icon(IcCgmInsert, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(text = choice.title, style = MaterialTheme.typography.titleSmall)
-                        Text(text = stringResource(choice.how), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Text(
-                        text = stringResource(if (choice.tested) R.string.native_cgm_ready else R.string.native_cgm_not_tested), style = MaterialTheme.typography.labelLarge,
-                        color = if (choice.tested) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+        SensorRows {
+            SensorChoice.entries.forEach { choice ->
+                val state = stringResource(if (choice.tested) R.string.native_cgm_ready else R.string.native_cgm_not_tested)
+                ListRow(title = choice.title, text = stringResource(choice.how) + "\n" + state, onClick = { onPick(choice.family) })
             }
         }
         // A sensor that cannot be connected has no screen of its own to look for the cause on
-        if (errors.isNotEmpty()) ErrorsLink(errors, now, onErrors)
+        if (errors.isNotEmpty()) SensorRows { ErrorsLink(errors, now, onErrors) }
     }
 }
 
