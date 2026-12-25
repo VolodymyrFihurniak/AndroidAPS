@@ -327,8 +327,10 @@ delivery**: the loop, SMB, temp basals and all limits work as before, and the lo
   the one of the last model when it has the same size, so one more day of data needs few epochs.
   The GRU that is measured does so only when the last model never saw the validation and test days;
   else its test error would look better than it is.
-  A training stops after 20 minutes at most (each of the two passes of the expected curve after 6
-  minutes), and *Stop* ends it; the old model stays until a new one is ready. It needs at least about
+  A training stops after 20 minutes at most, and *Stop* ends it; the old model stays until a new one
+  is ready. The two passes of the expected curve take at most 6 minutes each, and never more than
+  what is left of those 20 minutes once 3 are kept for measuring and saving, so a slow phone finishes
+  with a model instead of being stopped with nothing. It needs at least about
   4 weeks of history (3 of them are kept back to validate and test). A model saved by an older
   version is not used; it learns again.
 * **Every minute.** Each new reading in the database gives a new forecast that starts at that

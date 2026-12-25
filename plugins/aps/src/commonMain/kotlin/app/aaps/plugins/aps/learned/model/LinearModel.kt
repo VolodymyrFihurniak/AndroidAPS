@@ -41,6 +41,18 @@ object LinearFeatures {
     /** The carb weights must not be below 0 */
     val NON_NEGATIVE: Set<Int> = (CARBS until DRIFT).toSet()
 
+    /**
+     * How much harder the time-of-day terms of the insulin effect are pulled towards 0 than the other weights. A
+     * personal ISF that swings over the day needs good evidence: in closed loop data the insulin of a meal nobody
+     * entered lands in one part of the day, and a free fit then makes insulin look weak exactly there (measured: 0.40
+     * of the true ISF at 20:00 on made-up days with meals nobody entered). The constant term is pulled as before, so
+     * the overall personal ISF still moves with the data.
+     */
+    const val INSULIN_DAY_PULL = 10.0
+
+    /** The pull of each weight towards its prior, relative to the others, for [RidgeFit.solve] */
+    val PULL_FACTOR: DoubleArray = DoubleArray(SIZE) { 1.0 }.also { for (k in INSULIN + 1 until CARBS) it[k] = INSULIN_DAY_PULL }
+
     /** The 1, sin, cos, sin 2x, cos 2x terms of a time of day */
     fun dayTerms(angle: Double) = doubleArrayOf(1.0, sin(angle), cos(angle), sin(2 * angle), cos(2 * angle))
 

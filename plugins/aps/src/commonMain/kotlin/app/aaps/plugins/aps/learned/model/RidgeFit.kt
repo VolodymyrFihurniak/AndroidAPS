@@ -41,11 +41,12 @@ object RidgeFit {
 
     /**
      * The parameters for [acc]. Parameters in [nonNegative] that come out below 0 are set to 0 and the others are
-     * fitted again, at most [MAX_ROUNDS] times.
+     * fitted again, at most [MAX_ROUNDS] times. [pullFactor], one value per parameter, pulls single parameters towards
+     * their prior harder than [lambda] alone: a parameter needs that much more evidence to move.
      */
-    fun solve(acc: RidgeAccumulator, prior: DoubleArray, nonNegative: Set<Int>, lambda: Double = 1e-3): DoubleArray {
+    fun solve(acc: RidgeAccumulator, prior: DoubleArray, nonNegative: Set<Int>, lambda: Double = 1e-3, pullFactor: DoubleArray? = null): DoubleArray {
         val n = acc.n
-        val pull = DoubleArray(n) { lambda * acc.xtx[it][it] + EPSILON }
+        val pull = DoubleArray(n) { lambda * (pullFactor?.get(it) ?: 1.0) * acc.xtx[it][it] + EPSILON }
         val zero = mutableSetOf<Int>()
         var theta = DoubleArray(n)
         repeat(MAX_ROUNDS) {
