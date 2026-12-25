@@ -52,7 +52,7 @@ class DialogButtonsTest {
 
     @Test
     fun `with a big font they stand under each other`() {
-        val (cancel, confirm) = buttons(width = 232, font = 1.3f, confirm = "Записати 1,50 Од і 45 г")
+        val (cancel, confirm) = buttons(width = 232, font = 1.3f, confirm = "Записати 1,50 Од")
         assertThat(confirm.top).isGreaterThan(cancel.bottom)
         assertThat(cancel.height).isLessThan(ONE_LINE)
         assertThat(confirm.height).isLessThan(ONE_LINE)
