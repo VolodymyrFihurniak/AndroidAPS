@@ -3,6 +3,7 @@
 
     <!-- A Libre sensor is started and paired by holding the phone to it. Everything else works without NFC. -->
     <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-feature
         android:name="android.hardware.nfc"
         android:required="false" />

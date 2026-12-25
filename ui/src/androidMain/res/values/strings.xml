@@ -773,6 +773,21 @@
     <string name="tile_loop_gives_smb" comment="Bolus tile: the loop gives this insulin itself as small boluses">loop gives it (SMB)</string>
     <string name="tile_profile_temporary" comment="The profile tile: a percentage or time shift runs">temporary</string>
     <string name="tile_profile_temporary_left" comment="%1$s=time left. Example: temporary · 1h 20min">temporary · %1$s</string>
+    <!-- autoISF build: the sensor tile for a sensor that AAPS reads itself. It is narrow: keep every text short -->
+    <string name="tile_minutes" comment="%1$d=minutes. Example: 12 min">%1$d min</string>
+    <string name="tile_sensor_none">No sensor</string>
+    <string name="tile_sensor_connect" comment="Sensor tile, under No sensor: tap to connect one">connect one</string>
+    <string name="tile_sensor_connecting">Connecting</string>
+    <string name="tile_sensor_warmup">Warm-up</string>
+    <string name="tile_sensor_left" comment="%1$s=time left with unit. Example: 12d1h left">%1$s left</string>
+    <string name="tile_sensor_no_signal">No signal</string>
+    <string name="tile_sensor_no_value">No values</string>
+    <string name="tile_sensor_cold" comment="Why the sensor gives no value: the skin is too cold. %1$s=for how long. Example: 24 min, cold">%1$s, cold</string>
+    <string name="tile_sensor_warm" comment="Why the sensor gives no value: the skin is too warm. %1$s=for how long. Example: 24 min, warm">%1$s, warm</string>
+    <string name="tile_sensor_scan" comment="Sensor tile: the sensor must be scanned with the phone again">Scan again</string>
+    <string name="tile_sensor_not_answering">sensor does not answer</string>
+    <string name="tile_sensor_ended" comment="Sensor tile: the time of the sensor is over">Ended</string>
+    <string name="tile_sensor_replace">put on a new one</string>
     <string name="tile_battery" comment="%1$s=battery level. Example: Battery 12 %">Battery %1$s</string>
     <string name="notifications_dismiss_all" comment="Dismisses the routine notifications, not the urgent or important ones. %1$d=how many">Dismiss all (%1$d)</string>
     <string name="profile_reset_title">Discard unsaved changes?</string>

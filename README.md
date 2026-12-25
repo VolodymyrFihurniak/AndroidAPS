@@ -516,6 +516,20 @@ Screens only: no dose calculation, limit, PIN or confirmation is changed.
   boluses and carbs now apart. Records are removed, and removed records shown, under their chip; a tap on a record in
   *All* opens it. With a closed loop, *All* holds many temporary basals.
 
+### Direct sensors (experimental, not tested on a phone or a real sensor)
+* **BG source *Direct sensor*:** AAPS reads the sensor itself by Bluetooth, with no other app. Now Libre 2 and
+  Libre 2 Plus. The calculation and the protocol come from [Glucy](https://github.com/ctqvva/Glucy) 1.3.4-Alpha and
+  [Juggluco](https://github.com/j-kaltes/Juggluco) (GPL-3.0-or-later), the Bluetooth layer from AAPS 4.1.
+* **Connect:** Manage > the BG source, or the *Sensor* tile. Pick the sensor and hold the phone to it. A new sensor
+  is started only after a question. The scan takes the sensor away from LibreLink, Juggluco and xDrip+.
+* **Values:** one a minute, at the time the sensor measured them. No value goes to the loop during the warm-up of
+  60 minutes, while the signal jumps, with skin below 20 °C or above 40 °C, or when the sensor reports a fault. A gap of up
+  to 45 minutes is filled by Bluetooth, up to 8 hours by a scan. The *Libre special settings* count here too.
+* **Screen of the sensor:** its state and what to do, the last value, its start and end, the link, the skin
+  temperature. The *Sensor* tile shows the same in short; a long press opens the supplies.
+* **Sensor errors:** a list of the last 3 weeks: when, what it means, how often, and the code of the sensor or the
+  phone. *Copy the list* copies it without the serial number, the address and the keys.
+
 ### Fixes compared to AAPS 4.0
 * **Bolus PIN works on its own, as in AAPS 3.4.** AAPS 4.0 ignored every protection while no master
   password was set, and the bolus protection while the settings had none, without telling. Now each

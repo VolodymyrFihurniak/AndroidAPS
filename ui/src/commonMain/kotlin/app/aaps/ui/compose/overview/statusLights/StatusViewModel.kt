@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.aaps.core.data.model.TE
 import app.aaps.core.data.pump.defs.PumpType
+import app.aaps.core.data.time.T
 import app.aaps.core.interfaces.concurrent.aapsIoDispatcher
 import app.aaps.core.interfaces.configuration.Config
 import app.aaps.core.interfaces.db.PersistenceLayer
@@ -16,12 +17,16 @@ import app.aaps.core.interfaces.rx.bus.RxBus
 import app.aaps.core.interfaces.rx.events.EventConfigBuilderChange
 import app.aaps.core.interfaces.rx.events.EventInitializationChanged
 import app.aaps.core.interfaces.rx.events.EventNsClientStatusUpdated
+import app.aaps.core.interfaces.source.SensorTileSource
+import app.aaps.core.interfaces.source.SensorTileState
+import app.aaps.core.interfaces.source.activeBgSourceOrNull
 import app.aaps.core.interfaces.stats.TddCalculator
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.interfaces.utils.DecimalFormatter
 import app.aaps.core.keys.IntKey
 import app.aaps.core.keys.interfaces.IntPreferenceKey
 import app.aaps.core.keys.interfaces.Preferences
+import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
 import app.aaps.ui.UiStrings
 import app.aaps.core.ui.compose.StatusLevel
@@ -100,8 +105,16 @@ class StatusViewModel(
         persistenceLayer.databaseClearedFlow.map { },
         // AAPSCLIENT: the reservoir comes from the NS device status
         rxBus.toFlow(EventNsClientStatusUpdated::class).map { },
-        pumpLevelChanges()
+        pumpLevelChanges(),
+        sensorTileChanges()
     )
+
+    /** autoISF build: the state of a sensor that AAPS reads itself. Another source gives another flow, see [pumpLevelChanges]. */
+    private fun sensorTileChanges(): Flow<Unit> =
+        rxBus.toFlow(EventConfigBuilderChange::class)
+            .map { }
+            .onStart { emit(Unit) }
+            .flatMapLatest { (activePlugin.activeBgSourceOrNull() as? SensorTileSource)?.sensorTile?.drop(1)?.map { } ?: emptyFlow() }
 
     /**
      * Reservoir and battery level are the only values here that come from the pump. Both are StateFlows,
@@ -160,7 +173,8 @@ class StatusViewModel(
                     batteryStatus = batteryStatus,
                     showFill = pumpDescription.isRefillingCapable && isInitialized,
                     showPumpBatteryChange = pumpDescription.isBatteryReplaceable || pump.isBatteryChangeLoggingEnabled(),
-                    isPatchPump = isPatchPump
+                    isPatchPump = isPatchPump,
+                    sensorScreen = (activePlugin.activeBgSourceOrNull() as? SensorTileSource)?.let { it::class.simpleName }
                 )
             }
 
@@ -192,8 +206,53 @@ class StatusViewModel(
             levelStatus = if (levelPercent >= 0) getLevelStatus((levelPercent * 100).toDouble(), IntKey.OverviewSbatWarning, IntKey.OverviewSbatCritical) else StatusLevel.UNSPECIFIED,
             levelPercent = if (levelPercent >= 0) 1f - levelPercent else -1f,
             icon = IcCgmInsert,
-            compactLevel = false // Overview: sensor battery not shown
+            compactLevel = false, // Overview: sensor battery not shown
+            tile = (bgSource as? SensorTileSource)?.let { tileText(it.sensorTile.value) }
         )
+    }
+
+    /** autoISF build: the sensor tile for a sensor that AAPS reads itself. */
+    private fun tileText(sensor: SensorTileState): StatusItem.TileText {
+        val now = dateUtil.now()
+        val waiting = sensor.sinceMs?.let { formatMinutes(now - it) }.orEmpty()
+        fun text(value: TextRef, line: String, status: StatusLevel) = StatusItem.TileText(rh.gs(value), line, status)
+        return when (sensor.state) {
+            SensorTileState.State.NONE          -> text(UiStrings.tile_sensor_none, rh.gs(UiStrings.tile_sensor_connect), StatusLevel.WARNING)
+            SensorTileState.State.CONNECTING    -> text(UiStrings.tile_sensor_connecting, "", StatusLevel.NORMAL)
+            SensorTileState.State.WARMING_UP    ->
+                text(UiStrings.tile_sensor_warmup, rh.gs(UiStrings.tile_sensor_left, formatMinutes(sensor.warmupEndsAtMs - now, up = true)), StatusLevel.NORMAL)
+
+            SensorTileState.State.WORKING       -> {
+                val left = sensor.endsAtMs - now
+                StatusItem.TileText(
+                    value = formatAge(sensor.startedAtMs),
+                    line = if (left > 0) rh.gs(UiStrings.tile_sensor_left, formatLeft(left)) else rh.gs(UiStrings.tile_sensor_replace),
+                    status = if (left < T.days(1).msecs()) StatusLevel.WARNING else StatusLevel.NORMAL
+                )
+            }
+
+            SensorTileState.State.SIGNAL_LOST   -> text(UiStrings.tile_sensor_no_signal, waiting, StatusLevel.WARNING)
+            SensorTileState.State.NO_VALUE      -> text(UiStrings.tile_sensor_no_value, waiting, StatusLevel.CRITICAL)
+            SensorTileState.State.NO_VALUE_COLD -> text(UiStrings.tile_sensor_no_value, rh.gs(UiStrings.tile_sensor_cold, waiting), StatusLevel.CRITICAL)
+            SensorTileState.State.NO_VALUE_WARM -> text(UiStrings.tile_sensor_no_value, rh.gs(UiStrings.tile_sensor_warm, waiting), StatusLevel.CRITICAL)
+            SensorTileState.State.NEEDS_SCAN    -> text(UiStrings.tile_sensor_scan, rh.gs(UiStrings.tile_sensor_not_answering), StatusLevel.WARNING)
+            SensorTileState.State.ENDED         -> text(UiStrings.tile_sensor_ended, rh.gs(UiStrings.tile_sensor_replace), StatusLevel.CRITICAL)
+        }
+    }
+
+    /** Whole minutes, from an hour on hours. [up]: a time that is left is never "0 min". */
+    private fun formatMinutes(ms: Long, up: Boolean = false): String {
+        val minutes = ((if (up) ms + T.mins(1).msecs() - 1 else ms) / T.mins(1).msecs()).coerceAtLeast(0)
+        return if (minutes < 60) rh.gs(UiStrings.tile_minutes, minutes.toInt()) else rh.gs(UiStrings.status_age_short_hours, minutes / 60)
+    }
+
+    private fun formatLeft(ms: Long): String {
+        val hours = ms / T.hours(1).msecs()
+        return when {
+            hours < 1  -> formatMinutes(ms, up = true)
+            hours < 24 -> rh.gs(UiStrings.status_age_short_hours, hours)
+            else       -> rh.gs(UiStrings.status_age_short, hours / 24, hours % 24)
+        }
     }
 
     private suspend fun buildInsulinStatus(isPatchPump: Boolean, maxReading: Double): StatusItem {

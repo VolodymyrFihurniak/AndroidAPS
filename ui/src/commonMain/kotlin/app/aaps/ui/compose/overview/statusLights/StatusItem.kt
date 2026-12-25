@@ -21,5 +21,11 @@ data class StatusItem(
     val icon: ImageVector,
     val compactAge: Boolean = true,     // Show age in collapsed view
     val compactLevel: Boolean = true,   // Show level in collapsed view
-    val expandedLevel: Boolean = true   // Show level in expanded view
-)
+    val expandedLevel: Boolean = true,  // Show level in expanded view
+    /** autoISF build: what the tile of the overview says instead of the age, when the source knows more. */
+    val tile: TileText? = null
+) {
+
+    /** autoISF build: the two lines of a tile. [status] colours it, from WARNING up. */
+    data class TileText(val value: String, val line: String, val status: StatusLevel)
+}

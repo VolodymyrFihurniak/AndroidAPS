@@ -9,4 +9,135 @@
     <string name="native_cgm_too_cold">The skin under the sensor is too cold. There has been no value for %1$d minutes.</string>
     <string name="native_cgm_too_warm">The skin under the sensor is too warm. There has been no value for %1$d minutes.</string>
     <string name="native_cgm_phone_clock">The time on the phone does not fit the sensor, so its values cannot be used. Check the date and time.</string>
+    <!-- autoISF build: the screens of the sensor -->
+    <string name="native_cgm_sensor">Sensor</string>
+    <string name="native_cgm_new_sensor">New sensor</string>
+    <string name="native_cgm_libre2">Libre 2 / 2 Plus</string>
+    <string name="native_cgm_readings">Readings</string>
+    <string name="native_cgm_ready" comment="Next to a sensor in the list: it can be connected">Ready</string>
+    <string name="native_cgm_later" comment="Next to a sensor in the list: it will be added later">Later</string>
+    <string name="native_cgm_how_nfc">Scan with the phone</string>
+    <string name="native_cgm_how_code_certificate">Code and certificate</string>
+    <string name="native_cgm_how_bluetooth">Bluetooth</string>
+    <string name="native_cgm_how_qr_pin">QR code and PIN</string>
+    <string name="native_cgm_how_code">Code</string>
+    <string name="native_cgm_how_qr">QR code</string>
+    <string name="native_cgm_hold">Hold the phone to the sensor</string>
+    <string name="native_cgm_hold_to_start">Hold the phone to the sensor to start it</string>
+    <string name="native_cgm_hold_text" comment="Goes on from: Hold the phone to the sensor">and keep it there until it vibrates, a few seconds</string>
+    <string name="native_cgm_reading">Reading the sensor</string>
+    <string name="native_cgm_do_not_move">Do not move the phone</string>
+    <string name="native_cgm_nfc_on">NFC is on</string>
+    <string name="native_cgm_nfc_off">NFC is off</string>
+    <string name="native_cgm_nfc_missing">This phone has no NFC</string>
+    <string name="native_cgm_nfc_settings">Switch NFC on</string>
+    <string name="native_cgm_bluetooth_on">Bluetooth is on</string>
+    <string name="native_cgm_bluetooth_off">Bluetooth is off</string>
+    <string name="native_cgm_bluetooth_off_text">Switch Bluetooth on: the sensor sends its values with it.</string>
+    <string name="native_cgm_takes_over">Another app will lose the sensor</string>
+    <string name="native_cgm_takes_over_text">LibreLink, Juggluco or xDrip+ will get no more values from it.</string>
+    <string name="native_cgm_cancel">Cancel</string>
+    <string name="native_cgm_scan_no">The scan did not work</string>
+    <string name="native_cgm_scan_moved">The phone was moved away too early, or the answer was damaged. Hold it to the sensor again.</string>
+    <string name="native_cgm_scan_not_started">The sensor did not confirm the start. Scan it again: the scan shows whether it runs.</string>
+    <string name="native_cgm_scan_no_bluetooth">The sensor was read, but its Bluetooth did not switch on. Scan it again.</string>
+    <string name="native_cgm_scan_libre1">This is a Libre 1. It has no Bluetooth, so AAPS cannot read it by itself.</string>
+    <string name="native_cgm_scan_libre3">This is a Libre 3. AAPS cannot read it by itself yet.</string>
+    <string name="native_cgm_scan_unknown">This is not a Libre 2, or one from a region that is not known here.</string>
+    <string name="native_cgm_scan_over">The time of this sensor is over. Put on a new one.</string>
+    <string name="native_cgm_scan_failed_sensor">This sensor has stopped itself. Put on a new one.</string>
+    <string name="native_cgm_scan_other_sensor">This is another new sensor, not the one you confirmed. Nothing was started.</string>
+    <string name="native_cgm_new_found">New sensor found</string>
+    <string name="native_cgm_model_serial" comment="%1$s=model, %2$s=serial number. Example: Libre 2 Plus, 3MH01AB2CDE">%1$s, %2$s</string>
+    <string name="native_cgm_warmup">Warm-up</string>
+    <string name="native_cgm_will_work" comment="The time a sensor lasts. Example: Will work for: 15 days">Will work for</string>
+    <string name="native_cgm_log_entry">Log entry</string>
+    <string name="native_cgm_log_change">Sensor change</string>
+    <string name="native_cgm_log_off">off in the settings</string>
+    <string name="native_cgm_no_undo">The start cannot be undone</string>
+    <string name="native_cgm_no_undo_text" comment="%1$d=days the sensor lasts. Example: 15">The %1$d days begin at once. After the button hold the phone to the sensor again.</string>
+    <string name="native_cgm_replaces">AAPS will stop reading the sensor in use now.</string>
+    <string name="native_cgm_start">Start the sensor</string>
+    <string name="native_cgm_not_now">Not now</string>
+    <string name="native_cgm_minutes" comment="%1$d=minutes">%1$d min</string>
+    <string name="native_cgm_hours_minutes" comment="%1$d=hours, %2$d=minutes">%1$d h %2$d min</string>
+    <string name="native_cgm_days_hours" comment="%1$d=days, %2$d=hours. Example: 12 d 1 h">%1$d d %2$d h</string>
+    <string name="native_cgm_days" comment="%1$d=days, 14 or 15">%1$d days</string>
+    <string name="native_cgm_left" comment="%1$s=time. Example: 12 d 1 h left">%1$s left</string>
+    <string name="native_cgm_ago" comment="%1$s=time. Example: 12 min ago">%1$s ago</string>
+    <string name="native_cgm_just_now">just now</string>
+    <string name="native_cgm_over" comment="Next to the name of a sensor whose time is over">over</string>
+    <string name="native_cgm_connecting">Connecting to the sensor</string>
+    <string name="native_cgm_connecting_text">It can take a few minutes. Keep the phone near.</string>
+    <string name="native_cgm_warmup_left" comment="%1$s=time. Example: Warm-up, 38 min left">Warm-up, %1$s left</string>
+    <string name="native_cgm_first_value" comment="%1$s=time of day. Example: 13:28">First value at %1$s</string>
+    <string name="native_cgm_units_ago" comment="%1$s=unit of glucose, %2$s=how long ago. Example: mmol/l, just now">%1$s, %2$s</string>
+    <string name="native_cgm_last_value" comment="%1$s=time of day, %2$s=unit of glucose. Example: Last value at 12:38, mmol/l">Last value\nat %1$s, %2$s</string>
+    <string name="native_cgm_lost_for" comment="%1$s=time. Example: No signal for 12 min">No signal for %1$s</string>
+    <string name="native_cgm_lost">No signal</string>
+    <string name="native_cgm_lost_text">Put the phone closer to the sensor</string>
+    <string name="native_cgm_no_value_for" comment="%1$s=time. Example: No values for 24 min">No values for %1$s</string>
+    <string name="native_cgm_cold_text">The skin under the sensor is too cold. Warm the place with the sensor.</string>
+    <string name="native_cgm_warm_text">The skin under the sensor is too warm. Let the place with the sensor cool down.</string>
+    <string name="native_cgm_unstable_text">The signal of the sensor jumps. It often passes by itself. Do not press on the sensor.</string>
+    <string name="native_cgm_scan_once_more">Scan the sensor again</string>
+    <string name="native_cgm_taken_text">It does not accept this phone any more. Most likely another app has connected to it.</string>
+    <string name="native_cgm_worked_days" comment="%1$d=days, 14 or 15">The sensor has worked its %1$d days</string>
+    <string name="native_cgm_stopped_itself">The sensor has stopped itself</string>
+    <string name="native_cgm_put_on_new">Put on a new one and scan it</string>
+    <string name="native_cgm_started_at">Started</string>
+    <string name="native_cgm_ends_at">Ends</string>
+    <string name="native_cgm_ended_at">Ended</string>
+    <string name="native_cgm_link">Connection</string>
+    <string name="native_cgm_link_up">Connected</string>
+    <string name="native_cgm_link_searching">Looking for the sensor</string>
+    <string name="native_cgm_link_refused">Refused by the sensor</string>
+    <string name="native_cgm_last_message">Last message</string>
+    <string name="native_cgm_none_yet">none yet</string>
+    <string name="native_cgm_skin">Skin temperature</string>
+    <string name="native_cgm_celsius" comment="%1$s=degrees. Example: 33.1 °C">%1$s °C</string>
+    <string name="native_cgm_serial">Serial number</string>
+    <string name="native_cgm_calibration">Calibration and smoothing</string>
+    <string name="native_cgm_calibration_values" comment="%1$s=offset, %2$s=slope. Example: Offset 0.0, slope 1.00">Offset %1$s, slope %2$s</string>
+    <string name="native_cgm_scan" comment="Button">Scan</string>
+    <string name="native_cgm_scan_again" comment="Button">Scan again</string>
+    <string name="native_cgm_disconnect">Disconnect the sensor</string>
+    <string name="native_cgm_disconnect_text">AAPS stops reading it, and the loop gets no more values. The sensor goes on running: you can scan it again here or in another app.</string>
+    <string name="native_cgm_connect_new">Connect a new sensor</string>
+    <string name="native_cgm_errors">Sensor errors</string>
+    <string name="native_cgm_errors_none">No errors</string>
+    <string name="native_cgm_errors_none_text">What goes wrong with the sensor in the last 3 weeks is listed here.</string>
+    <string name="native_cgm_errors_last" comment="%1$s=the last error, %2$s=how long ago. Example: Skin too cold, 12 min ago">%1$s, %2$s</string>
+    <string name="native_cgm_errors_times" comment="%1$d=how often an error came">×%1$d</string>
+    <string name="native_cgm_errors_code" comment="%1$s=a technical code">Code: %1$s</string>
+    <string name="native_cgm_errors_copy">Copy the list</string>
+    <string name="native_cgm_err_scan_moved">Scan broken off</string>
+    <string name="native_cgm_err_scan_not_started">Sensor not started</string>
+    <string name="native_cgm_err_scan_no_bluetooth">Sensor Bluetooth not switched on</string>
+    <string name="native_cgm_err_scan_not_supported">Not a supported sensor</string>
+    <string name="native_cgm_err_scan_over">Scanned an old sensor</string>
+    <string name="native_cgm_err_bluetooth_off">Bluetooth was off</string>
+    <string name="native_cgm_err_not_allowed">Bluetooth not allowed</string>
+    <string name="native_cgm_err_not_allowed_text">Allow AAPS to use nearby devices in the settings of the phone.</string>
+    <string name="native_cgm_err_not_found">Sensor not found</string>
+    <string name="native_cgm_err_not_found_text">The phone was too far away, or the sensor was busy with another device. AAPS goes on trying.</string>
+    <string name="native_cgm_err_link_lost">Connection lost</string>
+    <string name="native_cgm_err_link_lost_text">AAPS connects again by itself. Often one is no problem; many a day mean a weak signal.</string>
+    <string name="native_cgm_err_silent">Sensor sent nothing</string>
+    <string name="native_cgm_err_silent_text">It was connected, but no message came for 2.5 minutes. AAPS connected anew.</string>
+    <string name="native_cgm_err_login_refused">Sensor refused the phone</string>
+    <string name="native_cgm_err_login_refused_text">Once can be chance. After 3 in a row AAPS asks for a scan.</string>
+    <string name="native_cgm_err_needs_scan">A new scan was needed</string>
+    <string name="native_cgm_err_damaged">Damaged message</string>
+    <string name="native_cgm_err_damaged_text">It was not used. The next good message fills the gap.</string>
+    <string name="native_cgm_err_phone_clock">The time on the phone is wrong</string>
+    <string name="native_cgm_err_too_cold">Skin too cold</string>
+    <string name="native_cgm_err_too_cold_text">Below 20 °C the values are not right, so they were not used.</string>
+    <string name="native_cgm_err_too_warm">Skin too warm</string>
+    <string name="native_cgm_err_too_warm_text">Above 40 °C the values are not right, so they were not used.</string>
+    <string name="native_cgm_err_unstable">Value rejected</string>
+    <string name="native_cgm_err_not_stored">Value not stored</string>
+    <string name="native_cgm_err_not_stored_text">AAPS could not write it to its database. It tries again with the next message.</string>
+    <string name="native_cgm_err_ended">The sensor has ended</string>
+    <string name="native_cgm_err_failed">The sensor has failed</string>
 </resources>

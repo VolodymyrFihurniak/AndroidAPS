@@ -27,6 +27,10 @@ kotlin {
             api(libs.jetbrains.compose.foundation)
             api(libs.jetbrains.compose.ui)
             api(libs.jetbrains.compose.material3)
+            api(libs.jetbrains.lifecycle.runtime.compose)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.activity.compose)
         }
         // Hand written: the test convention plugins apply com.android.library, which a multiplatform module cannot.
         getByName("androidHostTest").dependencies {
@@ -38,6 +42,13 @@ kotlin {
             implementation(libs.org.mockito.kotlin)
             implementation(libs.com.google.truth)
             implementation(libs.kotlinx.coroutines.test)
+            // The real org.json: the platform stub answers null, and the profile fixtures of :shared:tests need text
+            implementation(libs.org.json.android)
+            // Robolectric draws the screens for the pictures. The vintage engine runs its JUnit 4 tests.
+            implementation(libs.org.robolectric)
+            implementation(libs.jetbrains.compose.ui.test.junit4)
+            implementation(libs.androidx.compose.ui.test.manifest)
+            runtimeOnly(libs.org.junit.vintage.engine)
             runtimeOnly(libs.org.junit.platform.launcher)
         }
     }

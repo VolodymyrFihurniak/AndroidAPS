@@ -13,5 +13,7 @@ data class StatusUiState(
     val batteryStatus: StatusItem? = null,
     val showFill: Boolean = false,
     val showPumpBatteryChange: Boolean = false,
-    val isPatchPump: Boolean = false
+    val isPatchPump: Boolean = false,
+    /** autoISF build: the screen of the BG source that reads the sensor itself, null for the other sources. */
+    val sensorScreen: String? = null
 )

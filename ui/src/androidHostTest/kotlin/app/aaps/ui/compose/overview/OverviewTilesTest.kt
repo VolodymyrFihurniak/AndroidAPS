@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import app.aaps.core.data.model.RM
@@ -16,6 +17,7 @@ import app.aaps.core.ui.compose.StatusLevel
 import app.aaps.core.ui.compose.icons.IcCannulaChange
 import app.aaps.core.ui.compose.icons.IcCgmInsert
 import app.aaps.core.ui.compose.icons.IcPluginInsulin
+import app.aaps.core.ui.compose.navigation.NavigationRequest
 import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
 import app.aaps.ui.compose.main.TempTargetChipState
 import app.aaps.ui.compose.overview.chips.BasalUiState
@@ -63,7 +65,10 @@ class OverviewTilesTest {
         profileName: String = "Day",
         isProfileModified: Boolean = false,
         targetState: TempTargetChipState = TempTargetChipState.None,
-        exercise: Boolean = true
+        exercise: Boolean = true,
+        sensorTile: StatusItem.TileText? = null,
+        sensorScreen: String? = null,
+        onNavigate: (NavigationRequest) -> Unit = {}
     ) {
         compose.setAapsContent(AapsScreenFixture()) {
             val density = LocalDensity.current
@@ -85,13 +90,14 @@ class OverviewTilesTest {
                 exerciseModeUiState = ExerciseModeUiState(visible = exercise), onExerciseModeClick = {}, onStartActivity = {},
                 onCancelTempTarget = {}, tileSheets = mock(),
                 statusState = StatusUiState(
-                    sensorStatus = StatusItem(label = "Sensor", age = "6d0h", agePercent = 0.6f, icon = IcCgmInsert),
+                    sensorStatus = StatusItem(label = "Sensor", age = "6d0h", agePercent = 0.6f, icon = IcCgmInsert, tile = sensorTile),
+                    sensorScreen = sensorScreen,
                     insulinStatus = StatusItem(label = "Insulin", age = "1d2h", agePercent = 0.2f, level = "50 U", levelPercent = 0.2f, levelStatus = reservoirLevel, icon = IcPluginInsulin),
                     cannulaStatus = StatusItem(label = "Cannula", age = cannulaAge, agePercent = 0.3f, ageStatus = cannulaLevel, icon = IcCannulaChange)
                 ),
                 pumpName = "Virtual Pump", pumpIcon = null, showPump = true,
                 statusLightsDef = PreferenceSubScreenDef(key = "statuslights", titleResId = CoreUiR.string.statuslights),
-                commandsAllowed = true, onNavigate = {}, onIobClick = {}
+                commandsAllowed = true, onNavigate = onNavigate, onIobClick = {}
             )
             }
         }
@@ -165,6 +171,17 @@ class OverviewTilesTest {
         tiles(reservoirLevel = StatusLevel.WARNING, cannulaLevel = StatusLevel.WARNING)
 
         compose.onNodeWithText("low insulin", useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun `the tile of a sensor AAPS reads itself says how it is doing and opens its screen`() {
+        val asked = mutableListOf<NavigationRequest>()
+        tiles(sensorTile = StatusItem.TileText("No values", "24 min, cold", StatusLevel.CRITICAL), sensorScreen = "NativeCgmPlugin", onNavigate = { asked += it })
+
+        compose.onNodeWithText("24 min, cold", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("6d0h", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("No values", useUnmergedTree = true).performClick()
+        assertEquals(listOf<NavigationRequest>(NavigationRequest.Plugin("NativeCgmPlugin")), asked)
     }
 
     @Test

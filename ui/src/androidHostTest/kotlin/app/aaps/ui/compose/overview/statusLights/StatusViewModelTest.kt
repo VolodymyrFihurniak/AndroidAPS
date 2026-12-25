@@ -16,6 +16,8 @@ import app.aaps.core.interfaces.rx.events.EventConfigBuilderChange
 import app.aaps.core.interfaces.rx.events.EventInitializationChanged
 import app.aaps.core.interfaces.rx.events.EventNsClientStatusUpdated
 import app.aaps.core.interfaces.source.BgSource
+import app.aaps.core.interfaces.source.SensorTileSource
+import app.aaps.core.interfaces.source.SensorTileState
 import app.aaps.core.interfaces.stats.TddCalculator
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.interfaces.utils.DecimalFormatter
@@ -23,6 +25,7 @@ import app.aaps.core.interfaces.utils.TimeDiff
 import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
+import app.aaps.core.ui.compose.StatusLevel
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -232,6 +235,35 @@ internal class StatusViewModelTest {
 
         assertThat(viewModel.uiState.value.insulinStatus?.level).isEqualTo("50+ U")
         screen.cancelAndJoin()
+    }
+
+    /** autoISF build: a sensor that AAPS reads itself says how it is doing, and its tile opens its own screen. */
+    @Test
+    fun `the tile of a direct sensor follows its state`() = runBlocking<Unit> {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        givenStatusData()
+        val now = 1_800_000_000_000L
+        whenever(dateUtil.now()).thenReturn(now)
+        whenever(rh.gs(any<TextRef>())).thenAnswer { (it.arguments[0] as TextRef.Named).name }
+        whenever(rh.gs(any<TextRef>(), any())).thenAnswer { "${(it.arguments[0] as TextRef.Named).name} ${it.arguments[1]}" }
+        val source = DirectSource(SensorTileState(SensorTileState.State.WARMING_UP, startedAtMs = now - 1_320_000, warmupEndsAtMs = now + 2_280_000, endsAtMs = now + 1_000_000_000))
+        whenever(activePlugin.activeBgSource).thenReturn(source)
+        val viewModel = newViewModel()
+        val screen = show(viewModel)
+        awaitValue(finished, 1)
+        assertThat(viewModel.uiState.value.sensorScreen).isEqualTo("DirectSource")
+        assertThat(viewModel.uiState.value.sensorStatus?.tile).isEqualTo(StatusItem.TileText("tile_sensor_warmup", "tile_sensor_left tile_minutes 38", StatusLevel.NORMAL))
+
+        source.sensorTile.value = SensorTileState(SensorTileState.State.NO_VALUE_COLD, sinceMs = now - 24 * 60_000)
+        awaitValue(finished, 2)
+        assertThat(viewModel.uiState.value.sensorStatus?.tile).isEqualTo(StatusItem.TileText("tile_sensor_no_value", "tile_sensor_cold tile_minutes 24", StatusLevel.CRITICAL))
+        screen.cancelAndJoin()
+    }
+
+    private class DirectSource(state: SensorTileState) : BgSource by mock<BgSource>(), SensorTileSource {
+
+        override val sensorTile = MutableStateFlow(state)
+        override val sensorBatteryLevel: Int get() = -1
     }
 
     /** Collects the state the way a screen does. */

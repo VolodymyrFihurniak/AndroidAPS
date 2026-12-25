@@ -135,7 +135,7 @@ import app.aaps.ui.compose.overview.statusLights.StatusUiState
  *   age of cannula and insulin (the battery only when it is critical); the exercise mode with its effect on basal and
  *   ISF, which opens the activity sheet.
  *
- * The sensor tile opens the status sheet (sensor change, fill, battery change, status light settings), which were in
+ * The sensor tile opens the screen of the sensor when AAPS reads it itself, else the status sheet (sensor change, fill, battery change, status light settings), which were in
  * the status row before.
  */
 @Composable
@@ -258,7 +258,14 @@ fun OverviewTiles(
                 onLongClick = if (showPump) ({ onNavigate(NavigationRequest.Element(ElementType.PUMP)) }) else null,
                 modifier = Modifier.weight(1f)
             )
-            SensorTile(statusState.sensorStatus, onClick = { sheet = TileSheetKind.SUPPLIES }, modifier = Modifier.weight(1f))
+            // autoISF build: a sensor that AAPS reads itself has a screen of its own. The sheet is then on the long press.
+            val sensorScreen = statusState.sensorScreen
+            SensorTile(
+                statusState.sensorStatus,
+                onClick = { if (sensorScreen != null) onNavigate(NavigationRequest.Plugin(sensorScreen)) else sheet = TileSheetKind.SUPPLIES },
+                onLongClick = if (sensorScreen != null) ({ sheet = TileSheetKind.SUPPLIES }) else null,
+                modifier = Modifier.weight(1f)
+            )
             ProfileTile(
                 name = profileName,
                 isModified = isProfileModified,
@@ -637,11 +644,24 @@ private fun LoopTile(
 }
 
 @Composable
-private fun SensorTile(sensor: StatusItem?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun SensorTile(sensor: StatusItem?, onClick: () -> Unit, onLongClick: (() -> Unit)?, modifier: Modifier = Modifier) {
+    val tile = sensor?.tile
+    if (tile != null) {
+        val color = if (tile.status.isAlarm()) statusColor(tile.status) else null
+        Tile(
+            icon = IcCgmInsert, iconColor = color ?: MaterialTheme.colorScheme.onSurfaceVariant,
+            title = sensor.label, onClick = onClick, onLongClick = onLongClick, tint = color, modifier = modifier
+        ) {
+            // Words, as "No signal", go onto a second line; the age is short
+            WordsText(tile.value, MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium), color ?: MaterialTheme.colorScheme.onSurface)
+            TileLine(tile.line, color)
+        }
+        return
+    }
     Tile(
         icon = IcCgmInsert, iconColor = sensor?.let { statusColor(it.ageStatus) } ?: MaterialTheme.colorScheme.onSurfaceVariant,
         title = sensor?.label ?: stringResource(CoreUiStrings.sensor_label),
-        onClick = onClick, modifier = modifier
+        onClick = onClick, onLongClick = onLongClick, modifier = modifier
     ) {
         TileValue(sensor?.age?.ifEmpty { null } ?: stringResource(UiStrings.basal_unknown), sensor?.let { statusColor(it.ageStatus) })
         if (sensor?.level != null) TileLine(sensor.level, statusColor(sensor.levelStatus))

@@ -9,11 +9,16 @@ import app.aaps.core.data.ue.Sources
 import app.aaps.core.interfaces.db.PersistenceLayer
 import app.aaps.core.interfaces.pump.ble.EmulatedBleCentral
 import app.aaps.core.interfaces.source.BgSourceGroup
+import app.aaps.core.interfaces.source.SensorTileState
 import app.aaps.core.keys.BooleanKey
 import app.aaps.core.keys.DoubleKey
 import app.aaps.core.keys.DoubleNonKey
 import app.aaps.core.keys.LongNonKey
+import app.aaps.plugins.nativecgm.driver.SensorFamily
+import app.aaps.plugins.nativecgm.driver.SensorPhase
+import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
+import app.aaps.plugins.nativecgm.driver.SensorSnapshot
 import app.aaps.shared.tests.TestBaseWithProfile
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
@@ -108,5 +113,27 @@ class NativeCgmPluginTest : TestBaseWithProfile() {
     @Test
     fun `it is listed as a direct source`() {
         assertThat(plugin.sourceGroup).isEqualTo(BgSourceGroup.DIRECT)
+    }
+
+    @Test
+    fun `the value on the screen is the one the loop uses`() = runTest {
+        val gv = GV(timestamp = now - minute, value = 117.0, raw = 110.0, noise = 110.0, trendArrow = TrendArrow.FLAT, sourceSensor = SourceSensor.LIBRE_2)
+        val other = gv.copy(value = 99.0, sourceSensor = SourceSensor.DEXCOM_G6)
+        whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any())).thenReturn(listOf(other, gv))
+        assertThat(plugin.usedValue(reading(1, 110.0))).isEqualTo(117.0)
+        whenever(persistenceLayer.getBgReadingsDataFromTimeToTime(any(), any(), any())).thenReturn(emptyList())
+        assertThat(plugin.usedValue(reading(1, 110.0))).isNull()
+    }
+
+    @Test
+    fun `the tile names the cause`() {
+        fun snapshot(phase: SensorPhase, problem: SensorProblem? = null) = SensorSnapshot(
+            SensorFamily.LIBRE_2, "Libre 2", "", phase, linked = true, startedAtMs = 1, warmupEndsAtMs = 2, endsAtMs = 3, lastReading = null, lastContactMs = 4, problem = problem, problemSinceMs = 5
+        )
+        assertThat(plugin.tileOf(null).state).isEqualTo(SensorTileState.State.NONE)
+        assertThat(plugin.tileOf(snapshot(SensorPhase.SIGNAL_LOST))).isEqualTo(SensorTileState(SensorTileState.State.SIGNAL_LOST, 1, 2, 3, sinceMs = 4))
+        assertThat(plugin.tileOf(snapshot(SensorPhase.NO_VALUE, SensorProblem.TOO_COLD))).isEqualTo(SensorTileState(SensorTileState.State.NO_VALUE_COLD, 1, 2, 3, sinceMs = 5))
+        assertThat(plugin.tileOf(snapshot(SensorPhase.NO_VALUE, SensorProblem.UNSTABLE)).state).isEqualTo(SensorTileState.State.NO_VALUE)
+        assertThat(plugin.tileOf(snapshot(SensorPhase.FAILED)).state).isEqualTo(SensorTileState.State.ENDED)
     }
 }

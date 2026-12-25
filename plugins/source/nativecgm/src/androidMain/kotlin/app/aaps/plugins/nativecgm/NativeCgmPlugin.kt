@@ -19,16 +19,24 @@ import app.aaps.core.interfaces.plugin.PermissionGroup
 import app.aaps.core.interfaces.plugin.PluginBase
 import app.aaps.core.interfaces.plugin.PluginDescription
 import app.aaps.core.interfaces.profile.ProfileUtil
+import app.aaps.core.interfaces.pump.ble.AdapterState
 import app.aaps.core.interfaces.pump.ble.BleCentral
 import app.aaps.core.interfaces.resources.ResourceHelper
 import app.aaps.core.interfaces.source.BgSourceGroup
 import app.aaps.core.interfaces.source.CgmAttention
 import app.aaps.core.interfaces.source.CgmDriver
+import app.aaps.core.interfaces.source.SensorTileSource
+import app.aaps.core.interfaces.source.SensorTileState
 import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.keys.BooleanKey
+import app.aaps.core.keys.DoubleKey
 import app.aaps.core.keys.interfaces.Preferences
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.compose.icons.IcGenericCgm
+import app.aaps.core.ui.compose.preference.PreferenceSubScreenDef
+import app.aaps.plugins.nativecgm.compose.NativeCgmComposeContent
+import app.aaps.plugins.nativecgm.driver.SensorErrorKind
+import app.aaps.plugins.nativecgm.driver.SensorErrors
 import app.aaps.plugins.nativecgm.driver.SensorPhase
 import app.aaps.plugins.nativecgm.driver.SensorProblem
 import app.aaps.plugins.nativecgm.driver.SensorReading
@@ -39,7 +47,6 @@ import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
 import app.aaps.plugins.nativecgm.driver.libre2.NfcTag
 import app.aaps.plugins.source.AbstractBgSourceWithSensorInsertLogPlugin
 import app.aaps.plugins.source.LibreOneMinuteFilter
-import app.aaps.plugins.source.compose.BgSourceComposeContent
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -56,7 +63,7 @@ import kotlinx.coroutines.launch
 import java.security.SecureRandom
 import kotlin.math.abs
 
-/** The BG source for sensors AAPS talks to by itself. Now Libre 2; each new driver is added here. */
+/** autoISF build: the BG source for sensors AAPS talks to by itself. Now Libre 2; each new driver is added here. */
 @ContributesIntoMap(AppScope::class, binding = binding<PluginBase>())
 @IntKey(405)
 @SingleIn(AppScope::class)
@@ -67,14 +74,14 @@ class NativeCgmPlugin(
     aapsLogger: AAPSLogger,
     preferences: Preferences,
     notificationManager: NotificationManager,
-    central: BleCentral,
+    private val central: BleCentral,
     private val persistenceLayer: PersistenceLayer,
     private val dateUtil: DateUtil,
     private val profileUtil: ProfileUtil
 ) : AbstractBgSourceWithSensorInsertLogPlugin(
     pluginDescription = PluginDescription()
         .mainType(PluginType.BGSOURCE)
-        .composeContent { BgSourceComposeContent(title = rh.gs(R.string.native_cgm)) }
+        .composeContent { NativeCgmComposeContent(it as NativeCgmPlugin) }
         .icon(IcGenericCgm)
         .pluginName(TextRef.AndroidRes(R.string.native_cgm))
         .preferencesVisibleInSimpleMode(false)
@@ -83,10 +90,13 @@ class NativeCgmPlugin(
     rh = rh,
     preferences = preferences,
     notificationManager = notificationManager
-), CgmDriver {
+), CgmDriver, SensorTileSource {
 
     private val random = SecureRandom()
     private val scan by lazy { Libre2Scan(clock = dateUtil::now, random = random::nextBytes, log = ::log) }
+
+    /** What went wrong lately, for the user and for whoever looks for the cause. */
+    val errors: SensorErrors by lazy { SensorErrors(FileSensorStore(context, "errors"), dateUtil::now) }
 
     /** Made on first use, so nothing is read from the storage while the app starts. */
     val libre2: Libre2Driver by lazy {
@@ -97,6 +107,7 @@ class NativeCgmPlugin(
             random = random::nextBytes,
             onReadings = { store(SourceSensor.LIBRE_2, it) },
             keepAwake = WakeLockKeepAwake(context),
+            errors = errors,
             log = ::log
         )
     }
@@ -105,6 +116,12 @@ class NativeCgmPlugin(
 
     private val _attention = MutableStateFlow<CgmAttention?>(null)
     override val attention: StateFlow<CgmAttention?> = _attention
+
+    private val _sensorTile = MutableStateFlow(SensorTileState(SensorTileState.State.CONNECTING))
+    override val sensorTile: StateFlow<SensorTileState> = _sensorTile
+
+    /** Whether the phone's Bluetooth is on, for the screens. */
+    val bluetooth: StateFlow<AdapterState> get() = central.adapterState
 
     override val sourceGroup: BgSourceGroup get() = BgSourceGroup.DIRECT
 
@@ -129,6 +146,7 @@ class NativeCgmPlugin(
         running.launch {
             libre2.snapshot.collect {
                 _attention.value = if (it == null) CgmAttention.NOT_PAIRED else null
+                _sensorTile.value = tileOf(it)
                 alert(it)
             }
         }
@@ -142,20 +160,59 @@ class NativeCgmPlugin(
         super.onStop()
     }
 
-    /** The phone is held to a sensor. [start]: the user has confirmed that a new sensor may be started. */
-    suspend fun scanned(uid: ByteArray, tag: NfcTag, start: Boolean): Libre2ScanResult {
-        val result = scan.scan(tag, uid, libre2.paired, start)
+    /** The phone is held to a sensor. [startSerial]: the new sensor the user has confirmed to start, if any. */
+    suspend fun scanned(uid: ByteArray, tag: NfcTag, startSerial: String?): Libre2ScanResult {
+        val result = scan.scan(tag, uid, libre2.paired, startSerial)
         when (result) {
-            is Libre2ScanResult.Paired -> {
+            is Libre2ScanResult.Paired       -> {
                 libre2.paired(result)
                 recordSensorChange(result.sensor.startedAtMs)
             }
 
-            is Libre2ScanResult.Over   -> libre2.over(result.serial, result.failed)
-            else                       -> Unit
+            is Libre2ScanResult.Over         ->
+                if (result.serial == libre2.paired?.serial) libre2.over(result.serial, result.failed)
+                else errors.add(SensorErrorKind.SCAN_OVER, if (result.failed) "FAILED" else "ENDED")
+
+            is Libre2ScanResult.Failed       -> errors.add(
+                when (result.step) {
+                    Libre2ScanResult.Failed.Step.IDENTIFY,
+                    Libre2ScanResult.Failed.Step.READ      -> SensorErrorKind.SCAN_MOVED
+
+                    Libre2ScanResult.Failed.Step.START     -> SensorErrorKind.SCAN_NOT_STARTED
+                    Libre2ScanResult.Failed.Step.BLUETOOTH -> SensorErrorKind.SCAN_NO_BLUETOOTH
+                },
+                codeOf(result)
+            )
+
+            is Libre2ScanResult.NotSupported -> errors.add(SensorErrorKind.SCAN_NOT_SUPPORTED, codeOf(result))
+            is Libre2ScanResult.NotStarted   -> Unit
         }
         return result
     }
+
+    /** Where a scan stopped, as it is in the list of errors and on the screen. */
+    private fun codeOf(result: Libre2ScanResult): String = when (result) {
+        is Libre2ScanResult.Failed       -> listOf(result.step.name, result.detail)
+        is Libre2ScanResult.NotSupported -> listOf(result.kind.name, result.detail)
+        else                             -> emptyList()
+    }.filter { it.isNotEmpty() }.joinToString(", ")
+
+    /** The user gives up the sensor on this phone. It goes on running, and can be scanned again. */
+    suspend fun disconnect() = libre2.forget()
+
+    /** The settings of the source, with the calibration of the Libre values that also counts here. */
+    override fun getPreferenceScreenContent() = PreferenceSubScreenDef(
+        key = "native_cgm_settings",
+        title = TextRef.AndroidRes(R.string.native_cgm),
+        items = listOf(
+            BooleanKey.BgSourceUploadToNs,
+            BooleanKey.BgSourceCreateSensorChange,
+            DoubleKey.FslCalOffset,
+            DoubleKey.FslCalSlope,
+            DoubleKey.FslSmoothAlpha
+        ),
+        icon = pluginDescription.icon
+    )
 
     // ---- The readings -----------------------------------------------------------------------------------------------
 
@@ -188,6 +245,11 @@ class NativeCgmPlugin(
             }
         if (values.isNotEmpty()) persistenceLayer.insertCgmSourceData(Sources.BG, values, emptyList(), null)
     }
+
+    /** What AAPS uses for [reading], in mg/dL: with the calibration and smoothing of the user, or null when it is not stored. */
+    suspend fun usedValue(reading: SensorReading): Double? =
+        persistenceLayer.getBgReadingsDataFromTimeToTime(reading.timeMs - T.secs(1).msecs(), reading.timeMs + T.secs(1).msecs(), true)
+            .firstOrNull { it.isValid && it.sourceSensor in OWN_SENSORS }?.value
 
     /** Once for a sensor: not when the user, or the app used before, has recorded this change already. */
     internal suspend fun recordSensorChange(startedAtMs: Long) {
@@ -226,10 +288,34 @@ class NativeCgmPlugin(
         else notificationManager.post(NotificationId.CGM_SENSOR_PROBLEM, rh.gs(TextRef.AndroidRes(text), minutes), validMinutes = 0)
     }
 
+    internal fun tileOf(snapshot: SensorSnapshot?): SensorTileState {
+        snapshot ?: return SensorTileState(SensorTileState.State.NONE)
+        val state = when (snapshot.phase) {
+            SensorPhase.CONNECTING  -> SensorTileState.State.CONNECTING
+            SensorPhase.WARMING_UP  -> SensorTileState.State.WARMING_UP
+            SensorPhase.WORKING     -> SensorTileState.State.WORKING
+            SensorPhase.SIGNAL_LOST -> SensorTileState.State.SIGNAL_LOST
+            SensorPhase.NEEDS_SCAN  -> SensorTileState.State.NEEDS_SCAN
+            SensorPhase.ENDED,
+            SensorPhase.FAILED      -> SensorTileState.State.ENDED
+
+            SensorPhase.NO_VALUE    -> when (snapshot.problem) {
+                SensorProblem.TOO_COLD -> SensorTileState.State.NO_VALUE_COLD
+                SensorProblem.TOO_WARM -> SensorTileState.State.NO_VALUE_WARM
+                else                   -> SensorTileState.State.NO_VALUE
+            }
+        }
+        return SensorTileState(
+            state, snapshot.startedAtMs, snapshot.warmupEndsAtMs, snapshot.endsAtMs,
+            sinceMs = if (snapshot.phase == SensorPhase.SIGNAL_LOST) snapshot.lastContactMs else snapshot.problemSinceMs
+        )
+    }
+
     private fun log(message: String) = aapsLogger.debug(LTag.BGSOURCE, message)
 
     private companion object {
 
+        val OWN_SENSORS = setOf(SourceSensor.LIBRE_2)
         val HISTORY_CLOSE_MS = T.mins(7).msecs()
         val LATEST_FUTURE_MS = T.mins(2).msecs()
 

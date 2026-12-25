@@ -1,0 +1,188 @@
+package app.aaps.plugins.nativecgm.compose
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
+import app.aaps.core.data.model.GlucoseUnit
+import app.aaps.core.interfaces.profile.ProfileUtil
+import app.aaps.core.interfaces.utils.DateUtil
+import app.aaps.core.keys.StringKey
+import app.aaps.core.keys.UnitDoubleKey
+import app.aaps.core.keys.interfaces.Preferences
+import app.aaps.core.ui.compose.AapsTheme
+import app.aaps.core.ui.compose.LocalDateUtil
+import app.aaps.core.ui.compose.LocalPreferences
+import app.aaps.core.ui.compose.LocalProfileUtil
+import app.aaps.plugins.nativecgm.SensorNfc
+import app.aaps.plugins.nativecgm.driver.SensorError
+import app.aaps.plugins.nativecgm.driver.SensorErrorKind
+import app.aaps.plugins.nativecgm.driver.SensorFamily
+import app.aaps.plugins.nativecgm.driver.SensorPhase
+import app.aaps.plugins.nativecgm.driver.SensorProblem
+import app.aaps.plugins.nativecgm.driver.SensorReading
+import app.aaps.plugins.nativecgm.driver.SensorSnapshot
+import app.aaps.plugins.nativecgm.driver.libre2.Libre2ScanResult
+import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.flow.MutableStateFlow
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.kotlin.any
+import org.mockito.kotlin.anyOrNull
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.whenever
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+/**
+ * autoISF build: draws the sensor screens in every state, in Ukrainian, to `build/screenshots` of this module, and checks
+ * the buttons that do something. Run with `./gradlew :plugins:source:nativecgm:testAndroidHostTest`.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "uk-w393dp-h850dp-port-xxhdpi")
+class SensorScreensScreenshotTest {
+
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val preferences: Preferences = mock()
+    private val dateUtil: DateUtil = mock()
+    private val profileUtil: ProfileUtil = mock()
+    private val minute = 60_000L
+    private val day = 24 * 60 * minute
+
+    /** 25 December 2026, 12:50 */
+    private val now = 1_798_203_000_000L
+
+    @Before
+    fun setUp() {
+        fun format(pattern: String, ms: Long) = SimpleDateFormat(pattern, Locale.forLanguageTag("uk")).apply { timeZone = TimeZone.getTimeZone("UTC") }.format(Date(ms))
+        whenever(preferences.observe(StringKey.GeneralDarkMode)).thenReturn(MutableStateFlow("light"))
+        whenever(preferences.get(UnitDoubleKey.OverviewHighMark)).thenReturn(10.0)
+        whenever(preferences.get(UnitDoubleKey.OverviewLowMark)).thenReturn(4.0)
+        whenever(profileUtil.units).thenReturn(GlucoseUnit.MMOL)
+        whenever(profileUtil.fromMgdlToUnits(any(), any())).thenAnswer { it.getArgument<Double>(0) / 18.0 }
+        whenever(profileUtil.fromMgdlToStringInUnits(anyOrNull(), any())).thenAnswer { String.format(Locale.forLanguageTag("uk"), "%.1f", it.getArgument<Double>(0) / 18.0) }
+        whenever(dateUtil.timeString(any())).thenAnswer { format("HH:mm", it.getArgument(0)) }
+        whenever(dateUtil.dateString(any())).thenAnswer { format("dd.MM.yy", it.getArgument(0)) }
+        whenever(dateUtil.dateAndTimeString(any())).thenAnswer { format("dd.MM.yy HH:mm", it.getArgument(0)) }
+    }
+
+    private fun shot(name: String, dark: Boolean = false, title: String = "Датчик", content: @Composable () -> Unit) {
+        if (dark) whenever(preferences.observe(StringKey.GeneralDarkMode)).thenReturn(MutableStateFlow("dark"))
+        compose.setContent {
+            CompositionLocalProvider(LocalPreferences provides preferences, LocalDateUtil provides dateUtil, LocalProfileUtil provides profileUtil) {
+                AapsTheme {
+                    Surface(color = MaterialTheme.colorScheme.background) {
+                        Column {
+                            Text(text = title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 64.dp, top = 18.dp, bottom = 10.dp))
+                            content()
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        val dir = File("build/screenshots").apply { mkdirs() }
+        File(dir, "sensor_$name${if (dark) "_dark" else ""}.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun sensor(
+        phase: SensorPhase, startedAgo: Long = 3 * day - 90 * minute, valueAgo: Long? = 0, mgdl: Double = 122.0, rate: Double? = 1.5, contactAgo: Long? = 0,
+        problem: SensorProblem? = null, temperature: Double? = 33.1
+    ) = SensorSnapshot(
+        family = SensorFamily.LIBRE_2, model = "Libre 2 Plus", serial = "3MH01AB2CDE", phase = phase, linked = contactAgo == 0L && phase != SensorPhase.NEEDS_SCAN,
+        startedAtMs = now - startedAgo, warmupEndsAtMs = now - startedAgo + 60 * minute, endsAtMs = now - startedAgo + 15 * day,
+        lastReading = valueAgo?.let { SensorReading(now - it, mgdl, rate, fromHistory = false) }, lastContactMs = contactAgo?.let { now - it },
+        problem = problem, problemSinceMs = problem?.let { now - 24 * minute }, temperature = temperature
+    )
+
+    private val errors = listOf(
+        SensorError(SensorErrorKind.TOO_COLD, "0xc000, 17.8 °C", now - 24 * minute, now - minute, 23),
+        SensorError(SensorErrorKind.LINK_LOST, "NO_LINK, status 8", now - 190 * minute, now - 160 * minute, 3),
+        SensorError(SensorErrorKind.LOGIN_REFUSED, "NO_LINK, status 19", now - 26 * 60 * minute, now - 26 * 60 * minute, 1),
+        SensorError(SensorErrorKind.DAMAGED, "", now - 27 * 60 * minute, now - 27 * 60 * minute, 1),
+        SensorError(SensorErrorKind.SCAN_MOVED, "READ, read blocks 12 failed", now - 3 * day, now - 3 * day + minute, 2)
+    )
+
+    private fun info(name: String, sensor: SensorSnapshot, dark: Boolean = false, bluetoothOn: Boolean = true, errors: List<SensorError> = emptyList(), clicked: (String) -> Unit = {}) = shot(name, dark) {
+        SensorInfoScreen(
+            SensorInfoState(sensor, sensor.lastReading?.mgdl, now, bluetoothOn, 0.0 to 1.0, errors),
+            { clicked("scan") }, { clicked("new") }, { clicked("disconnect") }, { clicked("errors") }, { clicked("calibration") }
+        )
+    }
+
+    @Test fun choice() = shot("01_choice", title = "Новий датчик") { SensorChoiceScreen(emptyList(), now, {}, {}) }
+    @Test fun scan() = shot("02_scan", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Waiting, false, {}, {}) }
+    @Test fun scanReading() = shot("02_scan_reading", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Reading, false, {}, {}) }
+    @Test fun scanProblem() = shot("02_scan_problem", title = "Libre 2 / 2 Plus") {
+        SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Problem(Libre2ScanResult.Failed(Libre2ScanResult.Failed.Step.READ)), false, {}, {})
+    }
+    @Test fun scanNoNfc() = shot("02_scan_nfc_off", title = "Libre 2 / 2 Plus") { SensorScanScreen(SensorNfc.State.OFF, false, ScanProgress.Waiting, false, {}, {}) }
+    @Test fun newSensor() = shot("03_new", title = "Libre 2 / 2 Plus") { NewSensorScreen(Libre2ScanResult.NotStarted("3MH01AB2CDE", "Libre 2 Plus", 60, 15 * 24 * 60), true, false, {}, {}) }
+
+    @Test fun warmup() = info("10_warmup", sensor(SensorPhase.WARMING_UP, startedAgo = 22 * minute, valueAgo = null, temperature = 32.4))
+    @Test fun working() = info("11_working", sensor(SensorPhase.WORKING))
+    @Test fun workingDark() = info("11_working", sensor(SensorPhase.WORKING), dark = true)
+    @Test fun lost() = info("12_lost", sensor(SensorPhase.SIGNAL_LOST, valueAgo = 12 * minute, contactAgo = 12 * minute), errors = errors.drop(1))
+    @Test fun noValue() = info("13_no_value", sensor(SensorPhase.NO_VALUE, valueAgo = 24 * minute, mgdl = 106.0, problem = SensorProblem.TOO_COLD, temperature = 17.8), errors = errors)
+    @Test fun noValueDark() = info("13_no_value", sensor(SensorPhase.NO_VALUE, valueAgo = 24 * minute, mgdl = 106.0, problem = SensorProblem.TOO_COLD, temperature = 17.8), dark = true, errors = errors)
+    @Test fun needsScan() = info("14_needs_scan", sensor(SensorPhase.NEEDS_SCAN, valueAgo = 9 * minute, mgdl = 130.0, contactAgo = 9 * minute), errors = errors.drop(2))
+    @Test fun ended() = info("15_ended", sensor(SensorPhase.ENDED, startedAgo = 15 * day + 10 * minute, valueAgo = 10 * minute, mgdl = 146.0, contactAgo = 10 * minute))
+    @Test fun lastDay() = info("16_last_day", sensor(SensorPhase.WORKING, startedAgo = 14 * day + 6 * 60 * minute))
+    @Test fun bluetoothOff() = info("17_bluetooth_off", sensor(SensorPhase.SIGNAL_LOST, valueAgo = 12 * minute, contactAgo = 12 * minute), bluetoothOn = false)
+
+    @Test fun errorList() = shot("20_errors", title = "Помилки датчика") { SensorErrorsScreen(errors) {} }
+    @Test fun errorListDark() = shot("20_errors", dark = true, title = "Помилки датчика") { SensorErrorsScreen(errors) {} }
+    @Test fun noErrors() = shot("21_no_errors", title = "Помилки датчика") { SensorErrorsScreen(emptyList()) {} }
+    @Test @Config(qualifiers = "uk-w393dp-h5200dp-port-xhdpi") fun everyError() = shot("22_every_error", title = "Помилки датчика") {
+        SensorErrorsScreen(SensorErrorKind.entries.map { SensorError(it, "status 0", now, now, 1) }) {}
+    }
+
+    // A narrow phone with big letters
+    @Test @Config(qualifiers = "uk-w320dp-h700dp-port-xhdpi", fontScale = 1.5f) fun workingSmall() = info("30_working_small", sensor(SensorPhase.WORKING), errors = errors)
+    @Test @Config(qualifiers = "uk-w320dp-h700dp-port-xhdpi", fontScale = 1.5f) fun warmupSmall() = info("30_warmup_small", sensor(SensorPhase.WARMING_UP, startedAgo = 22 * minute, valueAgo = null))
+    @Test @Config(qualifiers = "uk-w320dp-h700dp-port-xhdpi", fontScale = 1.5f) fun scanSmall() = shot("30_scan_small") { SensorScanScreen(SensorNfc.State.READY, true, ScanProgress.Waiting, false, {}, {}) }
+
+    @Test
+    fun theButtonsOfAWorkingSensor() {
+        val clicked = mutableListOf<String>()
+        info("11_working", sensor(SensorPhase.WORKING)) { clicked += it }
+        compose.onNodeWithText("Сканувати ще раз").performClick()
+        compose.onNodeWithText("Від'єднати датчик").performClick()
+        compose.onNodeWithText("Помилки датчика").performScrollTo().performClick()
+        compose.onNodeWithText("Калібрування й згладжування").performScrollTo().performClick()
+        assertThat(clicked).containsExactly("scan", "disconnect", "errors", "calibration").inOrder()
+    }
+
+    @Test
+    fun theCopiedListHasNoSerialNumber() {
+        val text = errorsAsText(errors, sensor(SensorPhase.NO_VALUE), dateUtil)
+        assertThat(text).contains("TOO_COLD x23  0xc000, 17.8 °C")
+        assertThat(text).contains("Libre 2 Plus, NO_VALUE")
+        assertThat(text).doesNotContain("3MH01AB2CDE")
+    }
+}
