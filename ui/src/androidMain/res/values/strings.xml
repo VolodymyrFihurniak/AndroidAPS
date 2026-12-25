@@ -832,6 +832,14 @@
     <string name="quick_create" comment="Button">Create a quick bolus</string>
     <string name="profile_turn_on" comment="Button on the page of a profile that is not in use">Turn on</string>
     <string name="profile_change_percent" comment="Button on the page of the profile in use: run it with another percentage or for some hours">Other percentage</string>
+    <string name="record_new" comment="Title of the form for a note, an exercise, a question or an announcement">New record</string>
+    <string name="record_what" comment="Heading over the kinds of a record">What it is</string>
+    <string name="record_save" comment="Button that writes the form into the journal">Record</string>
+    <string name="record_prime" comment="Button. %1$s=amount of insulin with unit that fills the tube and the cannula">Prime with %1$s</string>
+    <string name="record_prime_not_iob">This insulin fills the tube and the cannula. It does not count as insulin on board.</string>
+    <string name="record_sensor_says" comment="Under a meter value. %1$s=glucose with unit">The sensor says %1$s now</string>
+    <string name="record_exercise_hint_title">Do you need a higher target?</string>
+    <string name="record_exercise_hint">A record alone does not change the doses. Start the target “Activity” or a scene for that.</string>
     <string name="wizard_food_type" comment="Heading over the chips Normal, Some fat, Fatty">Type of food</string>
     <string name="wizard_carbs_type_normal" comment="Carb type: all carbs now">Normal</string>
     <string name="wizard_carbs_type_some_fat" comment="Carb type: a part of the carbs later (cake)">Some fat</string>

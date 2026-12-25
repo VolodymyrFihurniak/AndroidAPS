@@ -1,49 +1,18 @@
 package app.aaps.ui.compose.careDialog
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.aaps.core.data.configuration.Constants
 import app.aaps.core.data.format.NumberFormat
@@ -52,13 +21,9 @@ import app.aaps.core.data.model.TE
 import app.aaps.core.interfaces.navigation.ElementType
 import app.aaps.core.keys.interfaces.TextRef
 import app.aaps.core.ui.CoreUiStrings
-import app.aaps.core.ui.compose.AapsTopAppBar
-import app.aaps.core.ui.compose.DateTimeSection
+import app.aaps.core.ui.compose.AapsSpacing
 import app.aaps.core.ui.compose.ExpandableNumberInputRow
 import app.aaps.core.ui.compose.NumberInputRow
-import app.aaps.core.ui.compose.TimeOffsetRow
-import app.aaps.core.ui.compose.bottomBarSafeArea
-import app.aaps.core.ui.compose.clearFocusOnTap
 import app.aaps.core.ui.compose.dialogs.ElementConfirmationDialog
 import app.aaps.core.ui.compose.metroViewModel
 import app.aaps.core.ui.compose.rememberBringIntoViewOnExpand
@@ -68,6 +33,13 @@ import app.aaps.ui.UiStrings
 import app.aaps.ui.compose.EVENT_TIME_OFFSET_RANGE_MINUTES
 import app.aaps.ui.compose.EventDatePicker
 import app.aaps.ui.compose.EventTimePicker
+import app.aaps.ui.compose.components.BigNumberRow
+import app.aaps.ui.compose.components.Choice
+import app.aaps.ui.compose.components.ChoiceChips
+import app.aaps.ui.compose.components.DialogBlock
+import app.aaps.ui.compose.components.RecordForm
+import app.aaps.ui.compose.components.RecordNotes
+import app.aaps.ui.compose.components.RecordTime
 import app.aaps.ui.compose.components.labelRef
 
 @Composable
@@ -142,6 +114,7 @@ fun CareDialogScreen(
         eventType = uiState.eventType,
         dateString = viewModel.dateUtil.dateString(uiState.eventTime),
         timeString = viewModel.dateUtil.timeString(uiState.eventTime),
+        onEventTypeChange = viewModel::updateEventType,
         onMeterTypeChange = viewModel::updateMeterType,
         onBgValueChange = viewModel::updateBgValue,
         onDurationChange = viewModel::updateDuration,
@@ -173,140 +146,68 @@ internal fun CareDialogContent(
     onConfirmClick: () -> Unit,
     onDateClick: () -> Unit,
     onTimeClick: () -> Unit,
-    onPickSiteLocation: () -> Unit = {}
+    onPickSiteLocation: () -> Unit = {},
+    onEventTypeChange: (CareportalEventType) -> Unit = {}
 ) {
-    val focusManager = LocalFocusManager.current
+    val format = if (uiState.glucoseUnits == GlucoseUnit.MMOL) NumberFormat.DECIMAL_1 else NumberFormat.INTEGER
+    RecordForm(
+        title = stringResource(if (eventType in WORD_EVENTS) UiStrings.record_new else eventType.titleResId()),
+        // The value on the button is the one that is written down
+        confirmText = if (uiState.bgIsPrimary) stringResource(CoreUiStrings.confirm_record, stringResource(CoreUiStrings.value_with_unit, format.format(uiState.bgValue), stringResource(uiState.glucoseUnits.labelRef)))
+        else stringResource(UiStrings.record_save),
+        confirmEnabled = !uiState.bgIsPrimary || uiState.bgValue > 0.0,
+        onClose = onNavigateBack,
+        onConfirm = onConfirmClick
+    ) {
+        if (eventType in WORD_EVENTS) DialogBlock {
+            Text(stringResource(UiStrings.record_what), style = MaterialTheme.typography.titleSmall)
+            ChoiceChips(WORD_EVENTS.map { type -> Choice(text = stringResource(type.titleResId()), selected = type == eventType, onClick = { onEventTypeChange(type) }) })
+        }
 
-    Scaffold(
-        topBar = {
-            AapsTopAppBar(
-                title = { Text(stringResource(eventType.titleResId())) },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = stringResource(CoreUiStrings.close)
-                        )
-                    }
-                },
-                actions = {}
+        // Site rotation (for SENSOR_INSERT)
+        if (uiState.showSiteRotationSection) DialogBlock {
+            SiteLocationSummary(
+                siteType = TE.Type.SENSOR_CHANGE,
+                lastLocationString = uiState.lastSiteLocationString,
+                selectedLocationString = uiState.selectedSiteLocationString,
+                onPickSiteClick = onPickSiteLocation
             )
-        },
-        bottomBar = {
-            // The button shows only a value, so a screen reader would say just the amount and never
-            // what pressing it does. The verb only: the Text below is still read, so repeating the
-            // amount here would have it announced twice. See ChipAnnouncementTest.
-            val confirmDescription = stringResource(CoreUiStrings.confirm)
-            Button(
-                onClick = {
-                    focusManager.clearFocus()
-                    onConfirmClick()
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .bottomBarSafeArea()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { contentDescription = confirmDescription }
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Check,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(CoreUiStrings.ok))
-            }
         }
-    ) { paddingValues ->
-        val itemModifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(4.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
-                .clearFocusOnTap(focusManager)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // Single card with all inputs
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    // Site rotation (for SENSOR_INSERT)
-                    if (uiState.showSiteRotationSection) {
-                        SiteLocationSummary(
-                            siteType = TE.Type.SENSOR_CHANGE,
-                            lastLocationString = uiState.lastSiteLocationString,
-                            selectedLocationString = uiState.selectedSiteLocationString,
-                            onPickSiteClick = onPickSiteLocation,
-                            modifier = itemModifier
-                        )
-                    }
-
-                    // BG Section
-                    if (uiState.showBgSection) {
-                        BgSection(
-                            meterType = uiState.meterType,
-                            bgValue = uiState.bgValue,
-                            glucoseUnits = uiState.glucoseUnits,
-                            onMeterTypeChange = onMeterTypeChange,
-                            onBgValueChange = onBgValueChange,
-                            folded = !uiState.bgIsPrimary,
-                            modifier = itemModifier
-                        )
-                    }
-
-                    // Duration Section
-                    if (uiState.showDurationSection) {
-                        DurationSection(
-                            duration = uiState.duration,
-                            onDurationChange = onDurationChange,
-                            modifier = itemModifier
-                        )
-                    }
-
-                    // Time: -/+ in 5 minute steps like the other treatment dialogs, the pickers when expanded
-                    TimeOffsetRow(
-                        labelRef = CoreUiStrings.time,
-                        offsetMinutes = uiState.timeOffsetMinutes,
-                        onOffsetChange = onTimeOffsetChange,
-                        resolvedTimeText = if (uiState.timeOffsetMinutes != 0) stringResource(CoreUiStrings.value_with_unit, dateString, timeString) else null,
-                        offsetRange = EVENT_TIME_OFFSET_RANGE_MINUTES,
-                        dateTimeContent = {
-                            DateTimeSection(
-                                dateString = dateString,
-                                timeString = timeString,
-                                eventTimeChanged = uiState.eventTimeChanged,
-                                onDateClick = onDateClick,
-                                onTimeClick = onTimeClick
-                            )
-                        },
-                        modifier = itemModifier
-                    )
-
-                    // Notes Section
-                    if (uiState.showNotesSection) {
-                        TextField(
-                            value = uiState.notes,
-                            onValueChange = onNotesChange,
-                            label = { Text(stringResource(CoreUiStrings.notes_label)) },
-                            modifier = itemModifier,
-                            singleLine = false,
-                            maxLines = 3
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
+        if (uiState.showBgSection) DialogBlock {
+            BgSection(
+                meterType = uiState.meterType,
+                bgValue = uiState.bgValue,
+                sensorBg = uiState.sensorBg,
+                glucoseUnits = uiState.glucoseUnits,
+                onMeterTypeChange = onMeterTypeChange,
+                onBgValueChange = onBgValueChange,
+                folded = !uiState.bgIsPrimary
+            )
         }
+
+        if (uiState.showDurationSection) DialogBlock {
+            // An exercise has a duration, a note mostly has none
+            DurationSection(duration = uiState.duration, onDurationChange = onDurationChange, folded = eventType != CareportalEventType.EXERCISE)
+        }
+
+        if (eventType == CareportalEventType.EXERCISE) DialogBlock {
+            Text(stringResource(UiStrings.record_exercise_hint_title), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(UiStrings.record_exercise_hint), style = MaterialTheme.typography.bodyMedium)
+        }
+
+        RecordTime(
+            offsetMinutes = uiState.timeOffsetMinutes,
+            dateString = dateString,
+            timeString = timeString,
+            changed = uiState.eventTimeChanged,
+            offsetRange = EVENT_TIME_OFFSET_RANGE_MINUTES,
+            onOffsetChange = onTimeOffsetChange,
+            onDateClick = onDateClick,
+            onTimeClick = onTimeClick
+        )
+
+        if (uiState.showNotesSection) RecordNotes(uiState.notes, onNotesChange)
     }
 }
 
@@ -321,6 +222,7 @@ internal fun CareDialogContent(
 private fun BgSection(
     meterType: TE.MeterType,
     bgValue: Double,
+    sensorBg: Double,
     glucoseUnits: GlucoseUnit,
     onMeterTypeChange: (TE.MeterType) -> Unit,
     onBgValueChange: (Double) -> Unit,
@@ -366,9 +268,8 @@ private fun BgSection(
             }
         )
     } else {
-        Column(modifier = modifier) {
-            MeterTypeSelector(meterType = meterType, onMeterTypeChange = onMeterTypeChange)
-            NumberInputRow(
+        Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(AapsSpacing.medium)) {
+            BigNumberRow(
                 labelRef = CoreUiStrings.bg_label,
                 value = bgValue,
                 onValueChange = onBgValueChange,
@@ -377,6 +278,12 @@ private fun BgSection(
                 valueFormat = format,
                 unitLabel = unitLabel
             )
+            if (sensorBg > 0.0) Text(
+                text = stringResource(UiStrings.record_sensor_says, stringResource(CoreUiStrings.value_with_unit, format.format(sensorBg), stringResource(glucoseUnits.labelRef))),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            MeterTypeSelector(meterType = meterType, onMeterTypeChange = onMeterTypeChange)
         }
     }
 }
@@ -386,35 +293,11 @@ private fun MeterTypeSelector(
     meterType: TE.MeterType,
     onMeterTypeChange: (TE.MeterType) -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        listOf(TE.MeterType.FINGER, TE.MeterType.SENSOR, TE.MeterType.MANUAL).forEach { type ->
-            Row(
-                modifier = Modifier
-                    .selectable(
-                        selected = meterType == type,
-                        onClick = { onMeterTypeChange(type) },
-                        role = Role.RadioButton
-                    )
-                    .padding(vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(
-                    selected = meterType == type,
-                    onClick = null
-                )
-                Text(
-                    text = meterTypeLabel(type),
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(start = 2.dp)
-                )
-            }
+    ChoiceChips(
+        listOf(TE.MeterType.FINGER, TE.MeterType.SENSOR, TE.MeterType.MANUAL).map { type ->
+            Choice(text = meterTypeLabel(type), selected = meterType == type, onClick = { onMeterTypeChange(type) })
         }
-    }
+    )
 }
 
 @Composable
@@ -431,13 +314,26 @@ private data class BgParams(
     val format: NumberFormat
 )
 
-/** Folded: most notes have no duration, and an exercise is mostly only nudged. */
+/** Folded where the entry mostly has no duration. */
 @Composable
 private fun DurationSection(
     duration: Double,
     onDurationChange: (Double) -> Unit,
+    folded: Boolean,
     modifier: Modifier = Modifier
 ) {
+    if (!folded) {
+        NumberInputRow(
+            labelRef = CoreUiStrings.duration_label,
+            value = duration,
+            onValueChange = onDurationChange,
+            valueRange = Constants.ACTION_DURATION,
+            step = 5.0,
+            unitLabel = CoreUiStrings.units_min,
+            modifier = modifier.fillMaxWidth()
+        )
+        return
+    }
     var expanded by rememberSaveable { mutableStateOf(false) }
     val expandRequester = rememberBringIntoViewOnExpand(expanded)
     ExpandableNumberInputRow(

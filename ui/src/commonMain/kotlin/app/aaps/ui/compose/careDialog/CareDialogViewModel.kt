@@ -85,6 +85,7 @@ class CareDialogViewModel(
                 eventType = eventType,
                 meterType = TE.MeterType.SENSOR,
                 bgValue = currentBg,
+                sensorBg = currentBg,
                 duration = 0.0,
                 notes = "",
                 eventTime = now,
@@ -137,6 +138,11 @@ class CareDialogViewModel(
     fun bodyType(): BodyType = BodyType.fromPref(preferences.get(IntKey.SiteRotationUserProfile))
 
     fun siteRotationEntries(): List<TE> = uiState.value.siteRotationEntries
+
+    /** autoISF build: a note can become an exercise or a question without losing what was typed. */
+    fun updateEventType(eventType: CareportalEventType) {
+        if (eventType in WORD_EVENTS && uiState.value.eventType in WORD_EVENTS) _uiState.update { it.copy(eventType = eventType) }
+    }
 
     fun updateMeterType(meterType: TE.MeterType) {
         _uiState.update { it.copy(meterType = meterType) }

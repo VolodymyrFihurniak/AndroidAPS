@@ -797,6 +797,14 @@
     <string name="quick_create">Створити швидкий болюс</string>
     <string name="profile_turn_on">Увімкнути</string>
     <string name="profile_change_percent">Інший відсоток</string>
+    <string name="record_new">Новий запис</string>
+    <string name="record_what">Що це</string>
+    <string name="record_save">Записати</string>
+    <string name="record_prime">Заповнити %1$s</string>
+    <string name="record_prime_not_iob">Цей інсулін заповнює трубку й канюлю. Він не рахується в IOB.</string>
+    <string name="record_sensor_says">Датчик зараз показує %1$s</string>
+    <string name="record_exercise_hint_title">Потрібна вища ціль?</string>
+    <string name="record_exercise_hint">Запис сам по собі не змінює дози. Для цього запустіть ціль «Активність» або сцену.</string>
     <string name="wizard_food_type">Тип їжі</string>
     <string name="wizard_carbs_type_normal">Звичайна</string>
     <string name="wizard_carbs_type_some_fat">Трохи жиру</string>
