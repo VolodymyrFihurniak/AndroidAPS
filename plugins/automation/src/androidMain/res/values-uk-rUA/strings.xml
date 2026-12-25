@@ -226,4 +226,6 @@
     <string name="aisf_example_meal">Приклад AutoISF: їжа, вага bgAccel вгору</string>
     <string name="aisf_example_after_meal">Приклад AutoISF: після їжі, вага bgAccel назад</string>
     <string name="aisf_daily_settings_export">Щоденний експорт налаштувань</string>
+    <string name="input_on">Увімкнено</string>
+    <string name="input_off">Вимкнено</string>
 </resources>

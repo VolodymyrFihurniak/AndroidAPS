@@ -236,4 +236,6 @@
     <string name="aisf_example_meal">AutoISF example: meal, bgAccel weight up</string>
     <string name="aisf_example_after_meal">AutoISF example: after meal, bgAccel weight back</string>
     <string name="aisf_daily_settings_export">Daily settings export</string>
+    <string name="input_on" comment="Choice in the editor of a rule">On</string>
+    <string name="input_off">Off</string>
 </resources>

@@ -549,14 +549,16 @@ private fun DeliveryModeSegments(recordOnly: Boolean, enabled: Boolean, onRecord
             selected = !recordOnly,
             onClick = { onRecordOnlyChange(false) },
             enabled = enabled,
-            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
+            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+            icon = {} // autoISF build: the choice is in ink, the tick did not fit with a big font
         ) { Text(stringResource(UiStrings.insulin_mode_give)) }
         SegmentedButton(
             colors = inkSegmentColors(),
             selected = recordOnly,
             onClick = { onRecordOnlyChange(true) },
             enabled = enabled,
-            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+            icon = {}
         ) { Text(stringResource(UiStrings.insulin_mode_record)) }
     }
 }
