@@ -30,11 +30,16 @@ fun WordsText(text: String, style: TextStyle, color: Color, modifier: Modifier =
     val longestWord = remember(text, style, density, measurer) {
         wordsOf(text).maxOfOrNull { measurer.measure(text = it, style = style, softWrap = false, density = density).size.width } ?: 0
     }
-    val share = if (width in 1 until longestWord) ((width - 1f) / longestWord).coerceAtLeast(WORDS_MIN_SHARE) else 1f
+    val share = if (width in 1 until longestWord) (width * WORDS_ROOM / longestWord).coerceAtLeast(WORDS_MIN_SHARE) else 1f
     Text(
         text = text,
         color = color,
-        style = if (share == 1f) style else style.copy(fontSize = density.shareOf(style.fontSize, share), lineHeight = density.shareOf(style.lineHeight, share)),
+        // With the space between the letters: left at its size, it pushed the last letter of a long word onto a line of its own
+        style = if (share == 1f) style else style.copy(
+            fontSize = density.shareOf(style.fontSize, share),
+            lineHeight = density.shareOf(style.lineHeight, share),
+            letterSpacing = density.shareOf(style.letterSpacing, share)
+        ),
         modifier = modifier,
         onTextLayout = { width = it.layoutInput.constraints.maxWidth }
     )
@@ -60,3 +65,6 @@ private fun Density.shareOf(size: TextUnit, share: Float): TextUnit = if (size.i
 
 /** How small the text may get, as a share of its normal size. */
 private const val WORDS_MIN_SHARE = 0.5f
+
+/** A little less than the place. Letters have whole pixels, so a small text is a bit wider than its share of the big one. */
+private const val WORDS_ROOM = 0.97f
